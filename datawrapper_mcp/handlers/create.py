@@ -17,8 +17,16 @@ async def create_chart(
 ) -> tuple[dict[str, Any], list[ImageContent]]:
     """Create a chart with full Pydantic model configuration.
 
+    Args:
+        arguments: The chart data, chart type, chart configuration and an
+            optional Datawrapper access token.
+
     Returns:
         A tuple of (metadata_dict, preview_images).
+
+    Raises:
+        ValueError: If the data cannot be read, the chart type is unknown, or
+            the chart configuration is invalid.
     """
     chart_type = arguments["chart_type"]
     token = arguments.get("access_token") or None  # normalize "" → None

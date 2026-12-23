@@ -17,8 +17,16 @@ async def update_chart(
 ) -> tuple[dict[str, Any], list[ImageContent]]:
     """Update an existing chart's data or configuration.
 
+    Args:
+        arguments: The chart ID, optional new data or chart configuration,
+            and an optional Datawrapper access token.
+
     Returns:
         A tuple of (metadata_dict, preview_images).
+
+    Raises:
+        ValueError: If the new data cannot be read or the chart configuration
+            is invalid.
     """
     chart_id = arguments["chart_id"]
     token = arguments.get("access_token")

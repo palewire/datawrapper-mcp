@@ -20,6 +20,11 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
     Returns:
         pandas DataFrame
 
+    Raises:
+        ValueError: If the data is empty, is raw CSV text, is not valid JSON,
+            is a file of an unsupported type, or is not a list of records or
+            a dict of arrays.
+
     Examples:
         >>> json_to_dataframe("/tmp/data.csv")
         >>> json_to_dataframe("/tmp/data.json")

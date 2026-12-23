@@ -10,7 +10,14 @@ from datawrapper_mcp.types import DeleteChartArgs
 
 
 async def delete_chart(arguments: DeleteChartArgs) -> list[TextContent]:
-    """Delete a chart permanently."""
+    """Delete a chart permanently.
+
+    Args:
+        arguments: The chart ID and an optional Datawrapper access token.
+
+    Returns:
+        A one-item list holding JSON text that confirms the deletion.
+    """
     chart_id = arguments["chart_id"]
     token = arguments.get("access_token")
 

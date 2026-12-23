@@ -27,18 +27,18 @@ class BearerTokenMiddleware(Middleware):
     tools listed in *inject_for*. An explicit ``access_token`` tool argument
     always takes precedence (via setdefault).
     On stdio transports, get_http_headers() returns {} so this is a no-op.
-
-    Parameters
-    ----------
-    inject_for:
-        Tool names whose arguments should receive the bearer token.
-        When *None* (the default), the token is injected into **every**
-        tool call — this preserves backward-compatible behaviour but may
-        cause validation errors for tools that do not declare an
-        ``access_token`` parameter.
     """
 
     def __init__(self, *, inject_for: frozenset[str] | None = None) -> None:
+        """Set which tools receive the bearer token.
+
+        Args:
+            inject_for: Tool names whose arguments should receive the bearer
+                token. When None (the default), the token is injected into
+                every tool call. That keeps the old behavior but may cause
+                validation errors for tools that do not declare an
+                ``access_token`` parameter.
+        """
         self._inject_for = inject_for
 
     async def on_call_tool(
@@ -46,6 +46,15 @@ class BearerTokenMiddleware(Middleware):
         context: MiddlewareContext,
         call_next: CallNext,
     ) -> ToolResult:
+        """Add the bearer token to the tool arguments when one was sent.
+
+        Args:
+            context: The incoming tool call.
+            call_next: Runs the rest of the middleware chain and the tool.
+
+        Returns:
+            The tool's result.
+        """
         headers = get_http_headers(include={"authorization"})
         auth = headers.get("authorization", "")
         if auth.startswith("Bearer ") and context.message:
@@ -69,6 +78,19 @@ class ErrorHandlingMiddleware(Middleware):
         context: MiddlewareContext,
         call_next: CallNext,
     ) -> ToolResult:
+        """Run the tool and turn any unhandled error into a tool error.
+
+        Args:
+            context: The incoming tool call.
+            call_next: Runs the rest of the middleware chain and the tool.
+
+        Returns:
+            The tool's result.
+
+        Raises:
+            CancelledError: If the call was cancelled. It is passed on as is.
+            ToolError: If the tool raises any other unhandled exception.
+        """
         try:
             return cast("ToolResult", await call_next(context))
         except asyncio.CancelledError:
@@ -99,13 +121,27 @@ class RateLimitingMiddleware(Middleware):
     """
 
     def __init__(self, max_calls: int = 60, period: float = 60.0) -> None:
+        """Set the rate limit.
+
+        Args:
+            max_calls: The most calls one caller may make in a period.
+            period: The length of the period, in seconds.
+        """
         self.max_calls = max_calls
         self.period = period
         self._timestamps: dict[str, list[float]] = {}
 
     @staticmethod
     def _rate_limit_key(context: MiddlewareContext) -> str:
-        """Derive a rate-limit bucket from the call's access token, if any."""
+        """Derive a rate-limit bucket from the call's access token, if any.
+
+        Args:
+            context: The incoming tool call.
+
+        Returns:
+            A bucket name built from a hash of the token, or the shared
+            default bucket when the call carries no token.
+        """
         arguments = context.message.arguments if context.message else None
         token = arguments.get("access_token") if arguments else None
         if not token:
@@ -120,6 +156,16 @@ class RateLimitingMiddleware(Middleware):
         context: MiddlewareContext,
         call_next: CallNext,
     ) -> ToolResult:
+        """Reject the call if its caller has used up the rate limit.
+
+        Args:
+            context: The incoming tool call.
+            call_next: Runs the rest of the middleware chain and the tool.
+
+        Returns:
+            The tool's result, or a "Rate limit exceeded" message in its place
+            when the caller made too many calls in the current period.
+        """
         key = self._rate_limit_key(context)
         now = time.monotonic()
         cutoff = now - self.period
@@ -168,6 +214,15 @@ class TimingMiddleware(Middleware):
         context: MiddlewareContext,
         call_next: CallNext,
     ) -> ToolResult:
+        """Run the tool and log how long it took.
+
+        Args:
+            context: The incoming tool call.
+            call_next: Runs the rest of the middleware chain and the tool.
+
+        Returns:
+            The tool's result.
+        """
         tool_name = context.message.name if context.message else "unknown"
         start = time.monotonic()
         try:

@@ -33,6 +33,20 @@ def resolve_chart_type(chart_type: str) -> type[Any]:
     The error lists close spelling matches (e.g. "stackedbar" ->
     "stacked_bar") so a calling model can self-correct on its next tool
     call, without needing an interactive round-trip back to a human.
+
+    Args:
+        chart_type: The simplified chart type name, such as "bar".
+
+    Returns:
+        The Pydantic class for that chart type.
+
+    Raises:
+        ValueError: If the name is not a known chart type. The message lists
+            close spelling matches.
+
+    Examples:
+        >>> resolve_chart_type("bar").__name__
+        'BarChart'
     """
     try:
         return CHART_CLASSES[chart_type]

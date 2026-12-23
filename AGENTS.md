@@ -44,8 +44,14 @@ make test
 # Run tests with a coverage report
 make coverage
 
-# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor)
+# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor, suppression baseline)
 make check
+
+# Run any command in the project environment
+make run ARGS="pytest -x"
+
+# List finished worktrees that are safe to remove (add ARGS=--apply to remove them)
+make prune-worktrees
 
 # Full local verification suite (check + test + manifest + build)
 make verify
@@ -153,6 +159,13 @@ Do NOT pass:
    - Return `Sequence[TextContent | ImageContent]`
    - Pass through handler results
    - Wrap exceptions in TextContent
+
+### Docstrings
+
+Write Google-style docstrings with `Args`, `Returns` and `Raises` sections.
+Ruff enforces this (the `D` and `DOC` rules). Tests are exempt. So are the
+tool functions in `server.py`, because their docstrings are the descriptions
+models read; the schema snapshot test guards them.
 
 ### Pydantic-Only Implementation
 
