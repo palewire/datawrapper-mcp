@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from typing import Any, cast
 
 from fastmcp import FastMCP
+from fastmcp.apps.config import UI_MIME_TYPE, AppConfig, app_config_to_meta_dict
 from fastmcp.tools import ToolResult
 from mcp.types import ImageContent, TextContent, ToolAnnotations
 from prefab_ui.app import PrefabApp
@@ -30,6 +31,7 @@ from .middleware import (
     RateLimitingMiddleware,
     TimingMiddleware,
 )
+from .preview_app import PREVIEW_APP, PREVIEW_CSP, PREVIEW_RESOURCE_URI, preview_html
 from .types import (
     CheckDatawrapperConnectionArgs,
     CreateChartArgs,
@@ -74,6 +76,16 @@ mcp = FastMCP(
         TimingMiddleware(),
     ],
 )
+
+
+@mcp.resource(
+    PREVIEW_RESOURCE_URI,
+    mime_type=UI_MIME_TYPE,
+    meta={"ui": app_config_to_meta_dict(AppConfig(csp=PREVIEW_CSP))},
+)
+async def preview_app_resource() -> str:
+    """The page that shows chart previews in MCP Apps hosts."""
+    return preview_html()
 
 
 @mcp.resource("datawrapper://chart-types")
@@ -211,7 +223,7 @@ async def check_datawrapper_connection(access_token: str | None = None) -> str:
 
 
 @mcp.tool(
-    app=True,
+    app=PREVIEW_APP,
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,
@@ -367,7 +379,7 @@ async def create_chart(
 
 
 @mcp.tool(
-    app=True,
+    app=PREVIEW_APP,
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,
@@ -499,7 +511,7 @@ async def get_chart(chart_id: str, access_token: str | None = None) -> str:
 
 
 @mcp.tool(
-    app=True,
+    app=PREVIEW_APP,
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,
