@@ -120,6 +120,21 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
         "multiple_column": "Grouped column chart - compare multiple series side-by-side",
         "scatter": "Scatter plot - visualize correlations between two variables",
         "stacked_bar": "Stacked bar chart - show part-to-whole relationships",
+        "stacked_column": "Stacked column chart - part-to-whole relationships, vertical",
+        "grouped_bar": "Grouped bar chart - compare several series per category, horizontal",
+        "grouped_column": "Grouped column chart - compare several series per category, vertical",
+        "bullet_bar": "Bullet bar chart - compare a value against a target or range",
+        "split_bar": "Split bar chart - bars split into two sides, such as a population pyramid",
+        "pie": "Pie chart - show shares of a whole",
+        "donut": "Donut chart - pie chart with a hollow center",
+        "multiple_pie": "Multiple pies - small multiples of pie charts",
+        "multiple_donut": "Multiple donuts - small multiples of donut charts",
+        "election_donut": "Election donut - half-donut for seats in a parliament or legislature",
+        "multiple_line": "Multiple lines - small multiples of line charts, one panel per series",
+        "dual_axis": "Dual axis chart - columns and lines on two different y-axes",
+        "waterfall": "Waterfall chart - show how steps add up to a total",
+        "dot_plot": "Dot plot - show values as dots along an axis",
+        "range_plot": "Range plot - show the span between two values per category",
     }
 
     result = "Available Datawrapper chart types:\n\n"
@@ -303,7 +318,8 @@ async def create_chart(
             ALTERNATIVE (only for extremely large datasets where inline data is impractical):
             4. File path to CSV or JSON: "/path/to/data.csv" or "/path/to/data.json"
         chart_type: Type of chart to create. Use list_chart_types to see all available types.
-            Common types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar
+            Common types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar,
+            pie, donut, stacked_column, grouped_column, waterfall
         chart_config: Complete chart configuration as a Pydantic model dict
         access_token: Optional Datawrapper API token. When provided, charts are
                       created in the caller's account (recommended). When omitted,
