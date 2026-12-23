@@ -112,7 +112,7 @@
             "description": "Complete chart configuration as a Pydantic model dict"
           },
           "chart_type": {
-            "description": "Type of chart to create. Use list_chart_types to see all available types.\nCommon types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar",
+            "description": "Type of chart to create. Use list_chart_types to see all available types.\nCommon types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar,\npie, donut, stacked_column, grouped_column, waterfall",
             "type": "string"
           },
           "data": {

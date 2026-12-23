@@ -64,7 +64,7 @@ Here's a more complete example showing how to create, publish, update, and displ
 
 ## Chart Types
 
-bar, line, area, arrow, column, multiple column, scatter, stacked bar
+bar, line, area, arrow, column, multiple column, scatter, stacked bar, stacked column, grouped bar, grouped column, bullet bar, split bar, pie, donut, multiple pie, multiple donut, election donut, multiple line, dual axis, waterfall, dot plot, range plot
 
 Use `list_chart_types` to see descriptions, then `get_chart_schema` to explore configuration options for any type.
 

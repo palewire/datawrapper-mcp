@@ -125,6 +125,21 @@ Note: over SSE/HTTP the transport should use TLS to protect tokens in transit.
 - `multiple_column`: MultipleColumnChart
 - `scatter`: ScatterPlot
 - `stacked_bar`: StackedBarChart
+- `bullet_bar`: BulletBarChart
+- `donut`: DonutChart
+- `dot_plot`: DotPlot
+- `dual_axis`: DualAxisChart
+- `election_donut`: ElectionDonutChart
+- `grouped_bar`: GroupedBarChart
+- `grouped_column`: GroupedColumnChart
+- `multiple_donut`: MultipleDonutChart
+- `multiple_line`: MultipleLineChart
+- `multiple_pie`: MultiplePieChart
+- `pie`: PieChart
+- `range_plot`: RangePlot
+- `split_bar`: SplitBarChart
+- `stacked_column`: StackedColumnChart
+- `waterfall`: WaterfallChart
 
 ## Data Format Guidelines
 
