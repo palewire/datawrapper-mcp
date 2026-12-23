@@ -38,6 +38,7 @@ keywords = ["datawrapper", "mcp", "model-context-protocol", "charts", "visualiza
 dev = [
     "check-manifest",
     "check-wheel-contents",
+    "click",
     "deptry",
     "pre-commit",
     "ruff",
@@ -73,6 +74,10 @@ datawrapper_mcp = ["py.typed"]
 
 [tool.setuptools_scm]
 
+[tool.deptry.per_rule_ignores]
+# The scripts/ helpers run only in development, so a dev dependency is enough.
+DEP004 = ["click"]
+
 [tool.vulture]
 min_confidence = 80
 # Starlette route handlers must accept `request` even when unused.
@@ -80,8 +85,11 @@ ignore_names = ["request"]
 
 [tool.ruff]
 target-version = "py311"
+# pydoclint (DOC) rules are still in preview, so opt in to them by name only.
+preview = true
 
 [tool.ruff.lint]
+explicit-preview-rules = true
 select = [
     "E",    # pycodestyle
     "F",    # pyflakes
@@ -113,6 +121,12 @@ select = [
     "FLY",  # flynt - f-string conversion
     "PERF", # perflint - performance improvements
     "RUF",  # ruff-specific rules
+    "D",    # pydocstyle - docstring style
+    "DOC201",  # pydoclint - return not documented
+    "DOC402",  # pydoclint - yield not documented
+    "DOC403",  # pydoclint - yields documented but no yield
+    "DOC501",  # pydoclint - raised exception not documented
+    "DOC502",  # pydoclint - documented exception not raised
 ]
 ignore = [
     "E501",    # Line length
@@ -126,8 +140,13 @@ ignore = [
     "RUF005",  # Allow for adding lists
 ]
 
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = [
+    "D",       # Docstrings
+    "DOC",     # Docstring sections
     "ANN",     # Annotations
     "S105",    # Possible hardcoded password
     "S106",    # Possible hardcoded password as a keyword argument
@@ -142,20 +161,25 @@ ignore = [
     "TC001",   # TypedDict variable annotations are evaluated at runtime here
 ]
 "datawrapper_mcp/server.py" = [
+    "D",       # Tool docstrings are the descriptions models read; the schema snapshot guards them
+    "DOC",     # Same reason: changing section layout changes the tool text
     "TC001",   # These types are consumed at runtime by FastMCP's schema introspection
 ]
 
 [tool.ruff.format]
+# preview = true above is only for the DOC lint rules; keep the stable code style.
+preview = false
 docstring-code-format = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "scripts"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = [
     "-v",
     "--strict-config",
+    "--doctest-modules",
     "--strict-markers",
     "--tb=short",
     "--durations=10",
@@ -165,6 +189,9 @@ asyncio_mode = "auto"
 timeout = 60
 xfail_strict = true
 markers = [
+    "unit: Unit tests",
+    "component: Component tests",
+    "e2e: End-to-end tests",
     "integration: exercises a real subprocess or Docker container (slow; run once, not per Python version)",
 ]
 
@@ -195,14 +222,14 @@ exclude = [
 
 [tool.ty.rules]
 invalid-argument-type = "error"
-invalid-return-type = "error"
-invalid-key = "error"
+invalid-explicit-return = "error"
+invalid-typed-dict-key = "error"
 invalid-assignment = "error"
-invalid-method-override = "error"
-unresolved-attribute = "error"
+incompatible-method-override = "error"
+missing-attribute = "error"
 possibly-missing-attribute = "error"
 missing-type-argument = "error"
 no-matching-overload = "error"
-unsound-return-statement = "error"
+unsound-return = "error"
 possibly-unresolved-reference = "warn"
 unused-ignore-comment = "error"

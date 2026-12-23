@@ -11,7 +11,14 @@ from datawrapper_mcp.types import GetChartArgs
 
 
 async def get_chart_info(arguments: GetChartArgs) -> list[TextContent]:
-    """Get information about an existing chart including complete configuration."""
+    """Get information about an existing chart including complete configuration.
+
+    Args:
+        arguments: The chart ID and an optional Datawrapper access token.
+
+    Returns:
+        A one-item list holding JSON text with the chart's details.
+    """
     chart_id = arguments["chart_id"]
     token = arguments.get("access_token")
 

@@ -1,6 +1,11 @@
+# AI stuff
+.claude
+.goals
+
 *.tar
 .mcpregistry*
 .DS_Store
+.env.worktree
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

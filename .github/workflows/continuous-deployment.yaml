@@ -81,6 +81,10 @@ jobs:
         name: Audit GitHub Actions workflows with Zizmor
         run: uv run zizmor .github/workflows
 
+      - id: suppression-check
+        name: Check that lint and type suppressions have not grown
+        run: uv run python scripts/check_suppression_inventory.py
+
   test-python:
     name: Test Python code
     runs-on: ubuntu-latest

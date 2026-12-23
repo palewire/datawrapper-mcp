@@ -14,7 +14,14 @@ from .preview import try_export_preview
 async def publish_chart(
     arguments: PublishChartArgs,
 ) -> tuple[dict[str, Any], list[ImageContent]]:
-    """Publish a chart and return metadata plus a PNG preview when available."""
+    """Publish a chart and return metadata plus a PNG preview when available.
+
+    Args:
+        arguments: The chart ID and an optional Datawrapper access token.
+
+    Returns:
+        A tuple of (metadata_dict, preview_images).
+    """
     chart_id = arguments["chart_id"]
     token = arguments.get("access_token")
 

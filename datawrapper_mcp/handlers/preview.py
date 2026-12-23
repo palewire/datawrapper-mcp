@@ -23,6 +23,13 @@ async def try_export_preview(
     Runs the (synchronous, network-bound) export in a thread so a slow
     Datawrapper render doesn't block the event loop - and therefore every
     other concurrent tool call on this server - while it waits.
+
+    Args:
+        chart: The chart to export.
+        access_token: Optional Datawrapper access token.
+
+    Returns:
+        The PNG preview as an inline image, or None if the export failed.
     """
     try:
         png_bytes = await asyncio.to_thread(

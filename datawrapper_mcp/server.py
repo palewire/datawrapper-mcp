@@ -33,7 +33,6 @@ from .middleware import (
 from .types import (
     CheckDatawrapperConnectionArgs,
     CreateChartArgs,
-    DeleteChartArgs,
     ExportChartPngArgs,
     GetChartArgs,
     GetChartSchemaArgs,
@@ -640,13 +639,10 @@ async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
         Confirmation message
     """
     result = await delete_chart_handler(
-        cast(
-            "DeleteChartArgs",
-            {
-                "chart_id": chart_id,
-                **({"access_token": access_token} if access_token else {}),
-            },
-        )
+        {
+            "chart_id": chart_id,
+            **({"access_token": access_token} if access_token else {}),
+        }
     )
     return result[0].text
 
