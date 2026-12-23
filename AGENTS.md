@@ -273,7 +273,7 @@ tooltip_number_format = "00.00"
 
 ## Dependencies
 
-- `datawrapper>=2.0.7`: Python wrapper with Pydantic models
+- `datawrapper>=3.0.0rc1`: Python wrapper with Pydantic models (from TestPyPI until 3.0.0 is released)
 - `mcp>=2.4.1`: Model Context Protocol SDK
 - `pandas>=2.0.0`: Data manipulation
 
