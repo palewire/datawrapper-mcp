@@ -11,7 +11,8 @@
       "name": "chart_types_resource",
       "uri": "datawrapper://chart-types"
     },
-    "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html": {
+    "ui://datawrapper/preview.html": {
+      "description": "The page that shows chart previews in MCP Apps hosts.",
       "meta": {
         "fastmcp": {
           "tags": []
@@ -25,8 +26,8 @@
         }
       },
       "mime_type": "text/html;profile=mcp-app",
-      "name": "Prefab Renderer",
-      "uri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
+      "name": "preview_app_resource",
+      "uri": "ui://datawrapper/preview.html"
     }
   },
   "tools": {
@@ -144,7 +145,7 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
+          "resourceUri": "ui://datawrapper/preview.html"
         }
       },
       "name": "create_chart",
@@ -465,7 +466,7 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
+          "resourceUri": "ui://datawrapper/preview.html"
         }
       },
       "name": "publish_chart",
@@ -545,7 +546,7 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
+          "resourceUri": "ui://datawrapper/preview.html"
         }
       },
       "name": "update_chart",
