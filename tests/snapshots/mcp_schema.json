@@ -11,7 +11,7 @@
       "name": "chart_types_resource",
       "uri": "datawrapper://chart-types"
     },
-    "ui://prefab/tool/0e81d0d02e3f/renderer.html": {
+    "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html": {
       "meta": {
         "fastmcp": {
           "tags": []
@@ -25,42 +25,8 @@
         }
       },
       "mime_type": "text/html;profile=mcp-app",
-      "name": "Prefab Renderer (update_chart)",
-      "uri": "ui://prefab/tool/0e81d0d02e3f/renderer.html"
-    },
-    "ui://prefab/tool/4751e697a18d/renderer.html": {
-      "meta": {
-        "fastmcp": {
-          "tags": []
-        },
-        "ui": {
-          "csp": {
-            "resourceDomains": [
-              "https://cdn.jsdelivr.net"
-            ]
-          }
-        }
-      },
-      "mime_type": "text/html;profile=mcp-app",
-      "name": "Prefab Renderer (create_chart)",
-      "uri": "ui://prefab/tool/4751e697a18d/renderer.html"
-    },
-    "ui://prefab/tool/7e3fba315d34/renderer.html": {
-      "meta": {
-        "fastmcp": {
-          "tags": []
-        },
-        "ui": {
-          "csp": {
-            "resourceDomains": [
-              "https://cdn.jsdelivr.net"
-            ]
-          }
-        }
-      },
-      "mime_type": "text/html;profile=mcp-app",
-      "name": "Prefab Renderer (publish_chart)",
-      "uri": "ui://prefab/tool/7e3fba315d34/renderer.html"
+      "name": "Prefab Renderer",
+      "uri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
     }
   },
   "tools": {
@@ -178,7 +144,7 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/tool/4751e697a18d/renderer.html"
+          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
         }
       },
       "name": "create_chart",
@@ -447,7 +413,7 @@
         "open_world_hint": false,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList all available Datawrapper chart types with brief descriptions.\n\nUse this tool to discover which chart types you can create. After choosing a type,\nuse get_chart_schema(chart_type) to explore detailed configuration options.\n\nReturns:\n    List of available chart types with descriptions",
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList all available Datawrapper chart types with brief descriptions.\n\nUse this tool to discover which chart types you can create. After choosing a type,\nuse get_chart_schema(chart_type) to explore detailed configuration options.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {},
@@ -499,7 +465,7 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/tool/7e3fba315d34/renderer.html"
+          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
         }
       },
       "name": "publish_chart",
@@ -579,7 +545,7 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/tool/0e81d0d02e3f/renderer.html"
+          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
         }
       },
       "name": "update_chart",

@@ -74,7 +74,7 @@ Use `list_chart_types` to see descriptions, then `get_chart_schema` to explore c
 
 - A Datawrapper account (sign up at https://datawrapper.de/signup/)
 - An MCP client such as [Claude](https://claude.ai/) or [OpenAI Codex](https://openai.com/codex/)
-- Python 3.10 or higher
+- Python 3.11 or higher
 
 ### Get Your API Token
 

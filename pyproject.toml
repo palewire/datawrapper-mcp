@@ -5,16 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "datawrapper-mcp"
 dynamic = ["version"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "datawrapper>=2.0.14",
-    "fastmcp[apps]==4.0.3",
-    "mcp>=2.0.0,<3.0.0",
-    "prefab-ui==0.20.2",
+    "fastmcp[apps]==4.2.11",
+    "mcp>=2.4.1,<3.0.0",
+    "prefab-ui==0.22.0",
     "pandas>=2.0.0",
     "starlette>=1.0.1",
-    'exceptiongroup; python_version<"3.11"',
-    'typing_extensions>=4.0.0; python_version<"3.11"',
 ]
 authors = [
   { name="Ben Welsh", email="b@palewi.re" },
@@ -26,10 +24,10 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "License :: OSI Approved :: MIT License",
     "Intended Audience :: Developers",
     "Typing :: Typed",
@@ -80,12 +78,8 @@ min_confidence = 80
 # Starlette route handlers must accept `request` even when unused.
 ignore_names = ["request"]
 
-[tool.deptry.per_rule_ignores]
-# Backport used implicitly by asyncio's exception-group handling on Python <3.11.
-DEP002 = ["exceptiongroup"]
-
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
@@ -186,7 +180,7 @@ exclude_also = [
 ]
 
 [tool.ty.environment]
-python-version = "3.10"
+python-version = "3.11"
 
 [tool.ty.src]
 include = ["datawrapper_mcp"]
