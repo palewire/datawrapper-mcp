@@ -1,6 +1,7 @@
 """Utility functions for the Datawrapper MCP server."""
 
 import json
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
@@ -110,3 +111,28 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
         '  2. Dict of arrays: {"year": [2020, 2021], "value": [100, 150]}\n'
         "  3. JSON string in either format above"
     )
+
+
+UNKNOWN_VERSION = "0+unknown"
+"""Version reported when the package is not installed, as in our Docker image."""
+
+
+def server_version() -> str:
+    """Look up the installed version of this package.
+
+    FastMCP reports its own version to clients unless told otherwise. This
+    gives it ours. The Docker image runs from copied files, not an installed
+    package, so there the lookup fails and the fallback is used.
+
+    Returns:
+        The installed version of datawrapper-mcp, or ``UNKNOWN_VERSION`` if the
+        package is not installed.
+
+    Examples:
+        >>> isinstance(server_version(), str)
+        True
+    """
+    try:
+        return version("datawrapper-mcp")
+    except PackageNotFoundError:
+        return UNKNOWN_VERSION

@@ -39,6 +39,7 @@ from .types import (
     PublishChartArgs,
     UpdateChartArgs,
 )
+from .utils import server_version
 
 # Maximum base64 PNG size (bytes) to include inline in PrefabUI view.
 # structuredContent has a 25,000 token limit; 200KB base64 ≈ 67K tokens.
@@ -51,6 +52,8 @@ MAX_PREVIEW_BYTES = 200_000
 # off it, and TimingMiddleware sits innermost to time the tool call alone.
 mcp = FastMCP(
     "datawrapper-mcp",
+    # Report our own version to clients, not FastMCP's.
+    version=server_version(),
     # Lets whoever installs the server hand the model house-style guidance
     # (e.g. required custom fields, naming conventions) without any code
     # change here — the MCP client folds this into the model's context.
