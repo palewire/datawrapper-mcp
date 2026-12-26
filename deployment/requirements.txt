@@ -6,7 +6,7 @@ mcp>=2.4.1,<3.0.0
 datawrapper>=2.0.14
 
 # Data manipulation
-pandas>=2.0.0
+pandas>=3.1.2
 
 # UI components
 prefab-ui==0.22.0
