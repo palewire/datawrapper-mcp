@@ -3,7 +3,7 @@ fastmcp[apps]==4.2.11
 mcp>=2.4.1,<3.0.0
 
 # Datawrapper API integration
-datawrapper>=2.0.14
+datawrapper>=2.1.0
 
 # Data manipulation
 pandas>=2.0.0
