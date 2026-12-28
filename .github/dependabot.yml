@@ -1,5 +1,5 @@
-# Dependabot settings. The standard is documented in AGENTS.md
-# in palewire/python-open-source-template.
+# Dependabot settings. The standard is documented in AGENTS.md of
+# palewire/python-open-source-template (see issue #358).
 
 version: 2
 updates:
@@ -17,6 +17,13 @@ updates:
       python-dependencies:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # docutils 0.23 makes the lock file pull in a very old Sphinx.
+      - dependency-name: "docutils"
+        versions: [">=0.23, <0.24"]
+      # soupsieve 4 makes the lock file pull in a very old beautifulsoup4.
+      - dependency-name: "soupsieve"
+        versions: [">=4, <5"]
 
   - package-ecosystem: "pip"
     directory: "/deployment"
@@ -32,6 +39,13 @@ updates:
       python-dependencies:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # docutils 0.23 makes the lock file pull in a very old Sphinx.
+      - dependency-name: "docutils"
+        versions: [">=0.23, <0.24"]
+      # soupsieve 4 makes the lock file pull in a very old beautifulsoup4.
+      - dependency-name: "soupsieve"
+        versions: [">=4, <5"]
 
   - package-ecosystem: "npm"
     directory: "/openclaw-plugin"
