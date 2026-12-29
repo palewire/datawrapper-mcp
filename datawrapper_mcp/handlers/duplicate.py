@@ -7,15 +7,16 @@ from datawrapper import get_chart
 from mcp.types import ImageContent
 
 from datawrapper_mcp.chart_data import ChartData
-from datawrapper_mcp.types import CopyChartArgs
+from datawrapper_mcp.folders import Folders
+from datawrapper_mcp.types import DuplicateChartArgs
 
 from .preview import try_export_preview
 
 
-async def copy_chart(
-    arguments: CopyChartArgs,
+async def duplicate_chart(
+    arguments: DuplicateChartArgs,
 ) -> tuple[dict[str, Any], list[ImageContent]]:
-    """Copy a chart with the library's ``duplicate()``, then adjust the copy.
+    """Duplicate a chart with the library's ``duplicate()``, then adjust the copy.
 
     Datawrapper gives a copy of a chart in a personal folder the user's default
     theme instead of the chart's own, so the original's theme is set back. A new
@@ -24,13 +25,19 @@ async def copy_chart(
 
     Args:
         arguments: The ID of the chart to copy, an optional new title, an
-            optional folder ID and an optional Datawrapper access token.
+            optional folder path and an optional Datawrapper access token.
 
     Returns:
         A tuple of (metadata_dict, preview_images). Errors from Datawrapper, such
-        as a chart or folder that does not exist, pass through unchanged.
+        as a chart that does not exist, pass through unchanged.
     """
     token = arguments.get("access_token") or None
+
+    # Find the folder first, so a bad path fails before anything is copied.
+    folder = None
+    if arguments.get("folder"):
+        folders = await asyncio.to_thread(Folders.load, token)
+        folder = folders.find(arguments["folder"])
 
     source = await asyncio.to_thread(
         get_chart, arguments["chart_id"], access_token=token
@@ -42,8 +49,8 @@ async def copy_chart(
         copy.title = arguments["title"]
     ChartData().apply_to(copy)
     await asyncio.to_thread(copy.update, access_token=token)
-    if "folder_id" in arguments:
-        await asyncio.to_thread(copy.move, arguments["folder_id"], access_token=token)
+    if folder:
+        await asyncio.to_thread(copy.move, folder.folder_id, access_token=token)
 
     metadata: dict[str, Any] = {
         "chart_id": copy.chart_id,

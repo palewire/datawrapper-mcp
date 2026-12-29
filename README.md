@@ -61,7 +61,10 @@ Here's a more complete example showing how to create, publish, update, and displ
 | `get_chart`        | Retrieve a chart's configuration and metadata      |
 | `delete_chart`     | Permanently delete a chart                         |
 | `export_chart_png` | Export a chart as a PNG image                      |
-| `copy_chart`       | Copy a chart, optionally with a new title or folder |
+| `duplicate_chart`       | Duplicate a chart, optionally with a new title or folder |
+| `list_folders`     | List personal and team folders and their paths |
+| `create_folder`    | Create a folder, optionally inside another folder (by path) |
+| `move_chart`       | Move a chart into a folder (by path)                      |
 
 ## Chart Types
 
