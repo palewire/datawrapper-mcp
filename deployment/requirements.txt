@@ -3,9 +3,10 @@ fastmcp[apps]==4.2.11
 mcp>=2.4.1,<3.0.0
 
 # Datawrapper API integration
-# Temporary: 3.0.0rc3 is only on TestPyPI. Remove the next line once 3.0.0 is on PyPI.
---extra-index-url https://test.pypi.org/simple/
-datawrapper>=3.0.0rc3
+# Temporary: 3.0.0rc3 is only on TestPyPI. Only this one file comes from there, pinned
+# by its hash, so no other package can be pulled from TestPyPI. Replace the next line
+# with "datawrapper>=3.0.0" once 3.0.0 is on PyPI.
+datawrapper @ https://test-files.pythonhosted.org/packages/8a/df/c0d34a0757f110b74d66b68d22a4d9c5153b44f475ce5178d559c29594c2/datawrapper-3.0.0rc3-py3-none-any.whl#sha256=7b2aecb6479d3251a48d55f8d96cb5ed57d698ca1e0501b2fdbeb34f4dd976b0
 
 # Data manipulation
 pandas>=2.0.0

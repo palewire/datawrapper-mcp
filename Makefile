@@ -98,14 +98,17 @@ build: ## Build source and wheel distributions
 	$(UV) build --sdist --wheel
 	$(RUN) twine check dist/*
 
-# Temporary: --extra-index-url is needed while datawrapper 3.0.0rc3 is only on TestPyPI.
+# Temporary: datawrapper 3.0.0rc3 is only on TestPyPI, so install that one hash-pinned file
+# first. Everything else comes from PyPI. Remove the DATAWRAPPER_RC line once 3.0.0 is on PyPI.
+DATAWRAPPER_RC = https://test-files.pythonhosted.org/packages/8a/df/c0d34a0757f110b74d66b68d22a4d9c5153b44f475ce5178d559c29594c2/datawrapper-3.0.0rc3-py3-none-any.whl#sha256=7b2aecb6479d3251a48d55f8d96cb5ed57d698ca1e0501b2fdbeb34f4dd976b0
 package-check: ## Build, install, and import PACKAGE in an isolated environment
 	@test -n "$(PACKAGE)" || { echo "Set PACKAGE to the library import name."; exit 2; }
 	@temp_dir=$$(mktemp -d); trap 'rm -rf "$$temp_dir"' EXIT; \
 	$(UV) build --wheel --out-dir "$$temp_dir/dist"; \
 	$(RUN) check-wheel-contents "$$temp_dir"/dist/*.whl; \
 	$(UV) venv --no-project "$$temp_dir/venv"; \
-	$(UV) pip install --python "$$temp_dir/venv/bin/python" --extra-index-url https://test.pypi.org/simple/ --index-strategy unsafe-best-match "$$temp_dir"/dist/*.whl; \
+	$(UV) pip install --python "$$temp_dir/venv/bin/python" "$(DATAWRAPPER_RC)"; \
+	$(UV) pip install --python "$$temp_dir/venv/bin/python" "$$temp_dir"/dist/*.whl; \
 	cd "$$temp_dir" && "$$temp_dir/venv/bin/python" -c 'import importlib; importlib.import_module("$(PACKAGE)")'
 
 package-verify: package-check coverage ## Run package import and coverage checks
