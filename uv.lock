@@ -736,7 +736,7 @@ wheels = [
 
 [[package]]
 name = "datawrapper"
-version = "3.0.0rc2"
+version = "3.0.0rc3"
 source = { registry = "https://test.pypi.org/simple/" }
 dependencies = [
     { name = "chardet" },
@@ -748,9 +748,9 @@ dependencies = [
     { name = "pydantic", version = "2.14.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.15'" },
     { name = "requests" },
 ]
-sdist = { url = "https://test-files.pythonhosted.org/packages/5d/71/16cb3c1762eed25f9d988805d9b813b632e732ea0dc9dfb1376ef097ff62/datawrapper-3.0.0rc2.tar.gz", hash = "sha256:ac2919754e884a6d83bc8af7b1ae47c73bbc0674430806c5953a66a24c1ab080", size = 4210315, upload-time = "2026-12-29T16:40:40.976Z" }
+sdist = { url = "https://test-files.pythonhosted.org/packages/22/42/378bc549849f337d2a47747b0ee96b420f62d2405f28f2012b6b52f4b641/datawrapper-3.0.0rc3.tar.gz", hash = "sha256:5b3e1a284297d4ba130c6340a0a22a30e14da11c1f4f62e0ebdc60589e2ba111", size = 4234016, upload-time = "2026-12-29T19:57:08.641Z" }
 wheels = [
-    { url = "https://test-files.pythonhosted.org/packages/7f/e8/7a28f2a72ce13b1f99bc98e9d774fe3e1f46aeee0b27a19fc8b9024ef305/datawrapper-3.0.0rc2-py3-none-any.whl", hash = "sha256:572f56ee6465d9432305287c2c9a36826508d5093839d10c9223532860893498", size = 398302, upload-time = "2026-12-29T16:40:39.406Z" },
+    { url = "https://test-files.pythonhosted.org/packages/8a/df/c0d34a0757f110b74d66b68d22a4d9c5153b44f475ce5178d559c29594c2/datawrapper-3.0.0rc3-py3-none-any.whl", hash = "sha256:7b2aecb6479d3251a48d55f8d96cb5ed57d698ca1e0501b2fdbeb34f4dd976b0", size = 412350, upload-time = "2026-12-29T19:57:07.046Z" },
 ]
 
 [[package]]
@@ -791,7 +791,7 @@ test = [
 
 [package.metadata]
 requires-dist = [
-    { name = "datawrapper", specifier = ">=3.0.0rc2", index = "https://test.pypi.org/simple/" },
+    { name = "datawrapper", specifier = ">=3.0.0rc3", index = "https://test.pypi.org/simple/" },
     { name = "fastmcp", extras = ["apps"], specifier = "==4.2.11" },
     { name = "mcp", specifier = ">=2.4.1,<3.0.0" },
     { name = "pandas", specifier = ">=2.0.0" },
