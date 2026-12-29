@@ -8,6 +8,8 @@ from typing import Any
 
 import pandas as pd
 
+from datawrapper_mcp.config import resolve_chart_type
+
 
 def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
     """Convert JSON data to a pandas DataFrame.
@@ -143,6 +145,16 @@ def explain_config_error(
         <BLANKLINE>
         Next: call get_chart_schema(chart_type='bar', settings=['sort_bars'])
     """
+    # The names get_chart_schema accepts for this chart type, and the aliases
+    # (such as "sort-bars") that stand for them. Only these go in the next call.
+    valid_names: set[str] = set()
+    aliases: dict[str, str] = {}
+    if chart_type:
+        for field, info in resolve_chart_type(chart_type).model_fields.items():
+            valid_names.add(field)
+            if info.alias:
+                aliases[info.alias] = field
+
     problems: list[str] = []
     settings: list[str] = []
 
@@ -152,14 +164,23 @@ def explain_config_error(
             problems.append(str(each))
             continue
         for item in details():
-            location = ".".join(str(part) for part in item.get("loc", ()))
+            path = [str(part) for part in item.get("loc", ())]
+            if path:
+                path[0] = aliases.get(path[0], path[0])
+                if path[0] in valid_names:
+                    settings.append(path[0])
+            location = ".".join(path)
             message = str(item.get("msg", "")).removeprefix("Value error, ")
             problems.append(f"{location}: {message}" if location else message)
-            if item.get("loc"):
-                settings.append(str(item["loc"][0]))
 
+    # A "did you mean" hint is only used when it names a setting of the chart
+    # itself, not a key inside a nested setting such as lines.
     for problem in problems:
-        settings.extend(re.findall(r"Did you mean '([^']+)'", problem))
+        settings.extend(
+            hint
+            for hint in re.findall(r"Did you mean '([^']+)'", problem)
+            if hint in valid_names
+        )
     settings = list(dict.fromkeys(settings))
 
     if chart_type and settings:

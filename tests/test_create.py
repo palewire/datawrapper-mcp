@@ -44,3 +44,33 @@ async def test_bad_settings_are_named_with_the_next_call(config, line):
     message = str(exc_info.value)
     assert line in message
     assert "get_chart_schema(chart_type='bar'" in message
+
+
+async def test_next_call_names_only_settings_the_schema_lookup_accepts():
+    """A typo inside a nested setting is not passed on as a setting to look up."""
+    with pytest.raises(ValueError, match="Invalid chart configuration") as exc_info:
+        await create_chart(
+            {
+                "data": [{"a": 1}],
+                "chart_type": "line",
+                "chart_config": {"lines": [{"column": "a", "wdth": "style1"}]},
+            }
+        )
+
+    message = str(exc_info.value)
+    assert "Did you mean 'width'" in message
+    assert message.endswith("Next: call get_chart_schema(chart_type='line')")
+
+
+async def test_an_alias_is_reported_by_its_python_name():
+    """A value error under "sort-bars" is looked up as sort_bars."""
+    with pytest.raises(ValueError, match="Invalid chart configuration") as exc_info:
+        await create_chart(
+            {
+                "data": [{"a": 1}],
+                "chart_type": "bar",
+                "chart_config": {"sort-bars": "x"},
+            }
+        )
+
+    assert "settings=['sort_bars']" in str(exc_info.value)
