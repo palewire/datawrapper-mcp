@@ -130,7 +130,7 @@
                 "type": "object"
               }
             ],
-            "description": "Chart data. RECOMMENDED: Pass data inline as a list or dict.\nPREFERRED FORMATS (use these first):\n1. List of records (RECOMMENDED): [{\"year\": 2020, \"sales\": 100}, {\"year\": 2021, \"sales\": 150}]\n2. Dict of arrays: {\"year\": [2020, 2021], \"sales\": [100, 150]}\n3. JSON string of format 1 or 2: '[{\"year\": 2020, \"sales\": 100}]'\nALTERNATIVE (only for extremely large datasets where inline data is impractical):\n4. File path to CSV or JSON: \"/path/to/data.csv\" or \"/path/to/data.json\""
+            "description": "Chart data. RECOMMENDED: Pass data inline as a list or dict.\nPREFERRED FORMATS (use these first):\n1. List of records (RECOMMENDED): [{\"year\": 2020, \"sales\": 100}, {\"year\": 2021, \"sales\": 150}]\n2. Dict of arrays: {\"year\": [2020, 2021], \"sales\": [100, 150]}\n3. JSON string of format 1 or 2: '[{\"year\": 2020, \"sales\": 100}]'\nALTERNATIVE (only for extremely large datasets where inline data is impractical):\n4. File path to CSV or JSON: \"/path/to/data.csv\" or \"/path/to/data.json\"\nFor chart_type locator_map, each row is one pin: give \"longitude\" and \"latitude\"\ncolumns (degrees) and an optional \"title\" column."
           }
         },
         "required": [

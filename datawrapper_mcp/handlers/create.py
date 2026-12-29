@@ -10,6 +10,7 @@ from datawrapper_mcp.types import CreateChartArgs
 from datawrapper_mcp.utils import (
     explain_config_error,
     json_to_dataframe,
+    set_chart_data,
 )
 
 from .preview import try_export_preview
@@ -47,7 +48,7 @@ async def create_chart(
         raise ValueError(explain_config_error(e, chart_type)) from e
 
     # Set data on chart instance
-    chart.data = df
+    set_chart_data(chart, df)
 
     # Create chart using Pydantic instance method. Synchronous and
     # network-bound, so run it off the event loop (see export.py/preview.py).

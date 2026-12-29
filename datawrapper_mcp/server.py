@@ -149,6 +149,10 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
         "waterfall": "Waterfall chart - show how steps add up to a total",
         "dot_plot": "Dot plot - show values as dots along an axis",
         "range_plot": "Range plot - show the span between two values per category",
+        "table": "Table - rows and columns, with optional bars, heatmap colors and sorting",
+        "choropleth_map": "Choropleth map - color regions such as countries or states by a value",
+        "symbol_map": "Symbol map - draw sized or colored symbols at places on a map",
+        "locator_map": "Locator map - pins, labels and shapes placed on a map",
     }
 
     result = "Available Datawrapper chart types:\n\n"
@@ -325,6 +329,8 @@ async def create_chart(
             3. JSON string of format 1 or 2: '[{"year": 2020, "sales": 100}]'
             ALTERNATIVE (only for extremely large datasets where inline data is impractical):
             4. File path to CSV or JSON: "/path/to/data.csv" or "/path/to/data.json"
+            For chart_type locator_map, each row is one pin: give "longitude" and "latitude"
+            columns (degrees) and an optional "title" column.
         chart_type: Type of chart to create. Use list_chart_types to see all available types.
             Common types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar,
             pie, donut, stacked_column, grouped_column, waterfall

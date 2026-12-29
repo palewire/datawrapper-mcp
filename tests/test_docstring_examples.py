@@ -12,6 +12,7 @@ import pytest
 
 from datawrapper_mcp.config import CHART_CLASSES
 from datawrapper_mcp.server import create_chart, update_chart
+from datawrapper_mcp.utils import set_chart_data
 
 DATA = pd.DataFrame({"year": [2020, 2021], "sales": [100, 150], "profit": [10, 20]})
 
@@ -74,6 +75,6 @@ def test_example_works(example):
         with warnings.catch_warnings():
             warnings.simplefilter("error", UserWarning)
             chart = chart_class.model_validate(config)
-            chart.data = DATA
+            set_chart_data(chart, DATA.assign(longitude=10.0, latitude=60.0))
             # Some values are only checked when the chart is prepared for sending.
             chart.serialize_model()
