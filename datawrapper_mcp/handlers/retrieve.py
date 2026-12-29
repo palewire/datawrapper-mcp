@@ -6,7 +6,7 @@ import json
 from datawrapper import get_chart
 from mcp.types import TextContent
 
-from datawrapper_mcp.config import API_TYPE_TO_SIMPLIFIED
+from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.types import GetChartArgs
 
 
@@ -34,7 +34,8 @@ async def get_chart_info(arguments: GetChartArgs) -> list[TextContent]:
         config["data"] = config["data"].to_dict(orient="records")
 
     # Convert API type to simplified name for consistency with list_chart_types
-    simplified_type = API_TYPE_TO_SIMPLIFIED.get(chart.chart_type, chart.chart_type)
+    known = CHART_TYPES.from_api_id(chart.chart_type)
+    simplified_type = known.name if known else chart.chart_type
 
     result = {
         "chart_id": chart.chart_id,

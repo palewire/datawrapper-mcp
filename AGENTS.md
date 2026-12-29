@@ -68,8 +68,10 @@ See `make help` for the complete list of available commands.
 datawrapper_mcp/
 ├── __init__.py          # Package initialization
 ├── server.py            # Main MCP server implementation
-├── config.py            # Configuration and chart type mappings
-├── utils.py             # Utility functions (data conversion, API token)
+├── config.py            # ChartType and the CHART_TYPES registry
+├── chart_data.py        # ChartData: reads rows and puts them on a chart
+├── errors.py            # ConfigError: plain-language config problems
+├── utils.py             # Server version lookup
 └── handlers/            # Handler modules for each operation
     ├── create.py        # Chart creation handler
     ├── update.py        # Chart update handler
@@ -228,10 +230,9 @@ dw.get_chart()
 # Required for ty - annotate chart classes as type[Any]
 from typing import Any
 
-# Use resolve_chart_type(), not CHART_CLASSES[chart_type] directly - it
-# raises a helpful ValueError with "did you mean" suggestions instead of a
-# bare KeyError.
-chart_class: type[Any] = resolve_chart_type(chart_type)
+# Use CHART_TYPES.get(), which raises a helpful ValueError with
+# "did you mean" suggestions instead of a bare KeyError.
+chart_class: type[Any] = CHART_TYPES.get(chart_type).chart_class
 ```
 
 Run `make type-check` (or `uv run ty check`) to check static types.
