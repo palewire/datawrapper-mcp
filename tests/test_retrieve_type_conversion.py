@@ -35,6 +35,10 @@ from datawrapper_mcp.handlers.retrieve import get_chart_info
         ("split_bar", "d3-bars-split"),
         ("stacked_column", "stacked-column-chart"),
         ("waterfall", "waterfall"),
+        ("table", "tables"),
+        ("choropleth_map", "d3-maps-choropleth"),
+        ("symbol_map", "d3-maps-symbols"),
+        ("locator_map", "locator-map"),
     ],
 )
 async def test_get_chart_info_returns_simplified_type(simplified_name, api_type):

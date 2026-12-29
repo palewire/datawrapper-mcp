@@ -10,6 +10,7 @@ from datawrapper_mcp.types import UpdateChartArgs
 from datawrapper_mcp.utils import (
     explain_config_error,
     json_to_dataframe,
+    set_chart_data,
 )
 
 from .preview import try_export_preview
@@ -48,7 +49,7 @@ async def update_chart(
     # Update data if provided
     if "data" in arguments:
         df = json_to_dataframe(arguments["data"])
-        chart.data = df
+        set_chart_data(chart, df, replace=True)
 
     # Update config if provided
     if "chart_config" in arguments:

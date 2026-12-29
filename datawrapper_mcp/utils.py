@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from datawrapper import LocatorMap, Marker, PointMarker
+from datawrapper.charts import BaseChart
 
 from datawrapper_mcp.config import resolve_chart_type
 
@@ -114,6 +116,51 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
         '  2. Dict of arrays: {"year": [2020, 2021], "value": [100, 150]}\n'
         "  3. JSON string in either format above"
     )
+
+
+def set_chart_data(chart: BaseChart, df: pd.DataFrame, replace: bool = False) -> None:
+    """Put a table of data on a chart.
+
+    A locator map takes no data table. Its pins are markers, so each row of the
+    table becomes one pin, placed by the ``longitude`` and ``latitude`` columns
+    and labeled by a ``title`` column when there is one. When creating a chart,
+    pins already set in chart_config are kept. When updating (``replace=True``),
+    the table's rows replace the chart's existing pins.
+
+    Args:
+        chart: The chart to put the data on.
+        df: The table. For a locator map it needs ``longitude`` and
+            ``latitude`` columns.
+        replace: For a locator map, whether the rows replace pins the chart
+            already has. Leave False to keep pins set in chart_config.
+
+    Raises:
+        ValueError: If a locator map table is missing a place column.
+
+    Examples:
+        >>> chart = LocatorMap()
+        >>> set_chart_data(
+        ...     chart, pd.DataFrame({"longitude": [10.7], "latitude": [59.9]})
+        ... )
+        >>> len(chart.markers)
+        1
+    """
+    if not isinstance(chart, LocatorMap):
+        chart.data = df
+        return
+    if chart.markers and not replace:
+        return
+    missing = {"longitude", "latitude"} - set(df.columns)
+    if missing:
+        raise ValueError(
+            "A locator map needs a table with 'longitude' and 'latitude' columns "
+            f"(degrees), one row per pin. Missing: {', '.join(sorted(missing))}. "
+            "An optional 'title' column labels each pin."
+        )
+    pins: list[Marker] = list(
+        PointMarker.from_dataframe(df, title="title" if "title" in df.columns else None)
+    )
+    chart.markers = pins
 
 
 def explain_config_error(

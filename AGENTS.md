@@ -143,6 +143,10 @@ Note: over SSE/HTTP the transport should use TLS to protect tokens in transit.
 - `split_bar`: SplitBarChart
 - `stacked_column`: StackedColumnChart
 - `waterfall`: WaterfallChart
+- `table`: TableChart
+- `choropleth_map`: ChoroplethMap
+- `symbol_map`: SymbolMap
+- `locator_map`: LocatorMap
 
 ## Data Format Guidelines
 
