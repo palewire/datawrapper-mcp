@@ -6,7 +6,7 @@ from typing import Any
 
 from mcp.types import TextContent
 
-from datawrapper_mcp.config import resolve_chart_type
+from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.types import GetChartSchemaArgs
 
 MAX_LISTED_VALUES = 8
@@ -30,7 +30,7 @@ class ChartSettings:
         Args:
             chart_type: The simplified chart type name, such as "bar".
         """
-        chart_class: type[Any] = resolve_chart_type(chart_type)
+        chart_class: type[Any] = CHART_TYPES.get(chart_type).chart_class
         schema = chart_class.model_json_schema(by_alias=False)
         self.chart_type = chart_type
         self.class_name = chart_class.__name__

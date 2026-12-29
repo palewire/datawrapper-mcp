@@ -12,15 +12,20 @@ from mcp.types import EmbeddedResource, ImageContent, TextContent, ToolAnnotatio
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Image, Text
 
+from .config import CHART_TYPES
 from .handlers import (
     check_datawrapper_connection as check_datawrapper_connection_handler,
 )
 from .handlers import create_chart as create_chart_handler
+from .handlers import create_folder as create_folder_handler
 from .handlers import delete_chart as delete_chart_handler
+from .handlers import duplicate_chart as duplicate_chart_handler
 from .handlers import export_chart_file as export_chart_file_handler
 from .handlers import export_chart_png as export_chart_png_handler
 from .handlers import get_chart_info as get_chart_info_handler
 from .handlers import get_chart_schema as get_chart_schema_handler
+from .handlers import list_folders as list_folders_handler
+from .handlers import move_chart as move_chart_handler
 from .handlers import publish_chart as publish_chart_handler
 from .handlers import update_chart as update_chart_handler
 from .icon import server_icon
@@ -33,10 +38,14 @@ from .middleware import (
 from .types import (
     CheckDatawrapperConnectionArgs,
     CreateChartArgs,
+    CreateFolderArgs,
+    DuplicateChartArgs,
     ExportChartFileArgs,
     ExportChartPngArgs,
     GetChartArgs,
     GetChartSchemaArgs,
+    ListFoldersArgs,
+    MoveChartArgs,
     PublishChartArgs,
     UpdateChartArgs,
 )
@@ -73,6 +82,10 @@ mcp = FastMCP(
                     "export_chart_png",
                     "export_chart_file",
                     "check_datawrapper_connection",
+                    "duplicate_chart",
+                    "list_folders",
+                    "create_folder",
+                    "move_chart",
                 }
             ),
         ),
@@ -118,39 +131,9 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
     Returns:
         List of available chart types with descriptions
     """
-    chart_descriptions = {
-        "bar": "Horizontal bar chart - good for comparing categories",
-        "line": "Line chart - ideal for showing trends over time",
-        "area": "Area chart - filled line chart for emphasizing magnitude",
-        "arrow": "Arrow chart - shows before/after comparisons with arrows",
-        "column": "Vertical column chart - classic bar chart orientation",
-        "multiple_column": "Grouped column chart - compare multiple series side-by-side",
-        "scatter": "Scatter plot - visualize correlations between two variables",
-        "stacked_bar": "Stacked bar chart - show part-to-whole relationships",
-        "stacked_column": "Stacked column chart - part-to-whole relationships, vertical",
-        "grouped_bar": "Grouped bar chart - compare several series per category, horizontal",
-        "grouped_column": "Grouped column chart - compare several series per category, vertical",
-        "bullet_bar": "Bullet bar chart - compare a value against a target or range",
-        "split_bar": "Split bar chart - one aligned panel per series; set mirror_bars=True for a population pyramid",
-        "pie": "Pie chart - show shares of a whole",
-        "donut": "Donut chart - pie chart with a hollow center",
-        "multiple_pie": "Multiple pies - small multiples of pie charts",
-        "multiple_donut": "Multiple donuts - small multiples of donut charts",
-        "election_donut": "Election donut - half-donut for seats in a parliament or legislature",
-        "multiple_line": "Multiple lines - small multiples of line charts, one panel per series",
-        "dual_axis": "Dual axis chart - columns and lines on two different y-axes",
-        "waterfall": "Waterfall chart - show how steps add up to a total",
-        "dot_plot": "Dot plot - show values as dots along an axis",
-        "range_plot": "Range plot - show the span between two values per category",
-        "table": "Table - rows and columns, with optional bars, heatmap colors and sorting",
-        "choropleth_map": "Choropleth map - color regions such as countries or states by a value",
-        "symbol_map": "Symbol map - draw sized or colored symbols at places on a map",
-        "locator_map": "Locator map - pins, labels and shapes placed on a map",
-    }
-
     result = "Available Datawrapper chart types:\n\n"
-    for chart_type, description in chart_descriptions.items():
-        result += f"• {chart_type}: {description}\n"
+    for chart_type in CHART_TYPES:
+        result += f"• {chart_type.name}: {chart_type.description}\n"
 
     result += "\nTo see detailed configuration options for a specific type, use:\n"
     result += "get_chart_schema(chart_type='your_chosen_type')"
@@ -265,6 +248,7 @@ async def create_chart(
     data: str | list[Any] | dict[str, Any],
     chart_type: str,
     chart_config: dict[str, Any] | str,
+    folder: str | None = None,
     access_token: str | None = None,
 ) -> ToolResult:
     """⚠️ THIS IS THE DATAWRAPPER INTEGRATION ⚠️
@@ -328,6 +312,9 @@ async def create_chart(
             Common types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar,
             pie, donut, stacked_column, grouped_column, waterfall
         chart_config: Complete chart configuration as a Pydantic model dict
+        folder: Optional folder to create the chart in, as a path such as
+                "Newsroom / Elections". Use list_folders to see the choices.
+                When omitted, the chart goes in the account's top level.
         access_token: Optional Datawrapper API token. When provided, charts are
                       created in the caller's account (recommended). When omitted,
                       falls back to the server's DATAWRAPPER_ACCESS_TOKEN env var.
@@ -350,6 +337,8 @@ async def create_chart(
         "chart_type": chart_type,
         "chart_config": parsed_config,
     }
+    if folder:
+        args["folder"] = folder
     if access_token:
         args["access_token"] = access_token
     arguments = cast("CreateChartArgs", args)
@@ -824,6 +813,179 @@ async def export_chart_file(
         args["timeout"] = timeout
 
     return await export_chart_file_handler(cast("ExportChartFileArgs", args))
+
+
+@mcp.tool(
+    title="Duplicate chart",
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=False,
+        idempotent_hint=False,
+        open_world_hint=True,
+    ),
+)
+async def duplicate_chart(
+    chart_id: str,
+    title: str | None = None,
+    folder: str | None = None,
+    access_token: str | None = None,
+) -> Sequence[TextContent | ImageContent]:
+    """⚠️ DATAWRAPPER MCP TOOL ⚠️
+    This is part of the Datawrapper MCP server integration.
+
+    ---
+
+    Duplicate a Datawrapper chart, as the editor's "Duplicate" button does. The
+    duplicate keeps everything: data (including cells edited in the editor),
+    styling, number formats, annotations, theme and size. Use it to start a new chart from one
+    already made, then change it with update_chart. To make a chart of the same
+    kind with different data from scratch, use create_chart instead.
+
+    Args:
+        chart_id: ID of the chart to copy
+        title: Title for the copy (optional; Datawrapper adds "(Copy)" to the
+               original's title otherwise)
+        folder: Path of the folder to put the copy in, such as
+                "Newsroom / Elections" (optional; it stays next to the
+                original otherwise). Use list_folders to see the choices.
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+
+    Returns:
+        The copy's chart_id, the ID it was copied from, its title and editor URL
+        as JSON, and an inline PNG preview image (if export succeeds)
+    """
+    args: dict[str, Any] = {"chart_id": chart_id}
+    if title is not None:
+        args["title"] = title
+    if folder:
+        args["folder"] = folder
+    if access_token:
+        args["access_token"] = access_token
+    metadata, images = await duplicate_chart_handler(cast("DuplicateChartArgs", args))
+    return [TextContent(type="text", text=json.dumps(metadata, indent=2)), *images]
+
+
+@mcp.tool(
+    title="List folders",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
+)
+async def list_folders(access_token: str | None = None) -> str:
+    """⚠️ DATAWRAPPER MCP TOOL ⚠️
+    This is part of the Datawrapper MCP server integration.
+
+    ---
+
+    List the folders in the Datawrapper account: personal folders and the
+    folders of every team the account belongs to.
+
+    Use the path of a folder, such as "Newsroom / Elections", as the folder
+    argument of create_chart, move_chart or create_folder.
+
+    Args:
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+
+    Returns:
+        JSON list of folders, each with its path, ID, name, parent ID and team ID
+    """
+    arguments = cast(
+        "ListFoldersArgs", {"access_token": access_token} if access_token else {}
+    )
+    result = await list_folders_handler(arguments)
+    return result[0].text
+
+
+@mcp.tool(
+    title="Create folder",
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=False,
+        idempotent_hint=False,
+        open_world_hint=True,
+    ),
+)
+async def create_folder(
+    name: str,
+    parent: str | None = None,
+    team_id: str | None = None,
+    access_token: str | None = None,
+) -> str:
+    """⚠️ DATAWRAPPER MCP TOOL ⚠️
+    This is part of the Datawrapper MCP server integration.
+
+    ---
+
+    Create a folder. Call list_folders first to check that a suitable folder
+    does not already exist.
+
+    Args:
+        name: Name of the new folder
+        parent: Optional path of the folder to create it inside, such as
+                "Newsroom". When omitted, it is created at the top level.
+        team_id: Optional team that owns the folder. A folder made inside a
+                 team's folder belongs to that team already.
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+
+    Returns:
+        The new folder's path, ID, name, parent ID and team ID as JSON
+    """
+    args: dict[str, Any] = {"name": name}
+    if parent:
+        args["parent"] = parent
+    if team_id:
+        args["team_id"] = team_id
+    if access_token:
+        args["access_token"] = access_token
+    result = await create_folder_handler(cast("CreateFolderArgs", args))
+    return result[0].text
+
+
+@mcp.tool(
+    title="Move chart to folder",
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
+)
+async def move_chart(
+    chart_id: str, folder: str, access_token: str | None = None
+) -> str:
+    """⚠️ DATAWRAPPER MCP TOOL ⚠️
+    This is part of the Datawrapper MCP server integration.
+
+    ---
+
+    Move a chart into a folder. Moving into a team's folder also moves the chart
+    into that team.
+
+    Args:
+        chart_id: ID of the chart to move
+        folder: Path of the destination folder, such as "Newsroom / Elections".
+                Use list_folders to see the choices.
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+
+    Returns:
+        The chart ID and its new folder as JSON
+    """
+    args: dict[str, Any] = {"chart_id": chart_id, "folder": folder}
+    if access_token:
+        args["access_token"] = access_token
+    result = await move_chart_handler(cast("MoveChartArgs", args))
+    return result[0].text
 
 
 def main() -> None:  # pragma: no cover - trivial stdio entry point

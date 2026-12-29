@@ -51,17 +51,21 @@ Here's a more complete example showing how to create, publish, update, and displ
 
 ## Tools
 
-| Tool                | Description                                    |
-| ------------------- | ---------------------------------------------- |
-| `list_chart_types`  | List available chart types with descriptions   |
-| `get_chart_schema`  | List a chart type's settings and explain them  |
-| `create_chart`      | Create a new chart with data and configuration |
-| `update_chart`      | Update an existing chart's data or styling     |
-| `publish_chart`     | Publish a chart to make it publicly accessible |
-| `get_chart`         | Retrieve a chart's configuration and metadata  |
-| `delete_chart`      | Permanently delete a chart                     |
-| `export_chart_png`  | Export a chart as a PNG image                  |
-| `export_chart_file` | Export a chart as an SVG or PDF file           |
+| Tool                | Description                                                 |
+| ------------------- | ----------------------------------------------------------- |
+| `list_chart_types`  | List available chart types with descriptions                |
+| `get_chart_schema`  | List a chart type's settings and explain them               |
+| `create_chart`      | Create a new chart with data and configuration              |
+| `update_chart`      | Update an existing chart's data or styling                  |
+| `publish_chart`     | Publish a chart to make it publicly accessible              |
+| `get_chart`         | Retrieve a chart's configuration and metadata               |
+| `delete_chart`      | Permanently delete a chart                                  |
+| `export_chart_png`  | Export a chart as a PNG image                               |
+| `export_chart_file` | Export a chart as an SVG or PDF file                        |
+| `duplicate_chart`   | Duplicate a chart, optionally with a new title or folder    |
+| `list_folders`      | List personal and team folders and their paths              |
+| `create_folder`     | Create a folder, optionally inside another folder (by path) |
+| `move_chart`        | Move a chart into a folder (by path)                        |
 
 ## Chart Types
 

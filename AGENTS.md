@@ -68,8 +68,11 @@ See `make help` for the complete list of available commands.
 datawrapper_mcp/
 ├── __init__.py          # Package initialization
 ├── server.py            # Main MCP server implementation
-├── config.py            # Configuration and chart type mappings
-├── utils.py             # Utility functions (data conversion, API token)
+├── config.py            # ChartType and the CHART_TYPES registry
+├── chart_data.py        # ChartData: reads rows and puts them on a chart
+├── errors.py            # ConfigError: plain-language config problems
+├── folders.py           # Folders: find a folder by its path
+├── utils.py             # Server version lookup
 └── handlers/            # Handler modules for each operation
     ├── create.py        # Chart creation handler
     ├── update.py        # Chart update handler
@@ -77,6 +80,7 @@ datawrapper_mcp/
     ├── publish.py       # Chart publishing handler
     ├── export.py        # Chart export handler
     ├── retrieve.py      # Chart retrieval handler
+    ├── folders.py       # Folder listing/creation and chart moving handlers
     └── schema.py        # Schema retrieval handler
 ```
 
@@ -92,6 +96,10 @@ datawrapper_mcp/
 | `publish_chart` | Publish chart (only on explicit user request) |
 | `export_chart_png` | Export as PNG (only on explicit user request) |
 | `export_chart_file` | Export as SVG or PDF (only on explicit user request) |
+| `duplicate_chart` | Duplicate a chart, optionally with a new title or folder |
+| `list_folders` | List personal and team folders and their paths |
+| `create_folder` | Create a folder |
+| `move_chart` | Move a chart into a folder |
 
 **Important**: `publish_chart`, `export_chart_png` and `export_chart_file` should ONLY be used when explicitly requested by the user.
 
@@ -228,10 +236,9 @@ dw.get_chart()
 # Required for ty - annotate chart classes as type[Any]
 from typing import Any
 
-# Use resolve_chart_type(), not CHART_CLASSES[chart_type] directly - it
-# raises a helpful ValueError with "did you mean" suggestions instead of a
-# bare KeyError.
-chart_class: type[Any] = resolve_chart_type(chart_type)
+# Use CHART_TYPES.get(), which raises a helpful ValueError with
+# "did you mean" suggestions instead of a bare KeyError.
+chart_class: type[Any] = CHART_TYPES.get(chart_type).chart_class
 ```
 
 Run `make type-check` (or `uv run ty check`) to check static types.
