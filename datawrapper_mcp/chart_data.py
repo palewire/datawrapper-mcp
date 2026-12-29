@@ -1,0 +1,185 @@
+"""The data an agent sends for a chart."""
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+from datawrapper import LocatorMap, Marker, PointMarker
+from datawrapper.charts import BaseChart
+
+
+class ChartData:
+    """The data an agent sends for a chart, read into a table.
+
+    Leave ``data`` out when there is no new data. Putting that on a fetched
+    chart then keeps the chart's data as Datawrapper has it.
+
+    Attributes:
+        table: The data as a table, or None when no data was sent.
+
+    Examples:
+        >>> ChartData([{"a": 1, "b": 2}]).table.shape
+        (1, 2)
+        >>> ChartData().table is None
+        True
+    """
+
+    def __init__(self, data: str | list[Any] | dict[str, Any] | None = None) -> None:
+        """Read the data an agent sent.
+
+        Args:
+            data: One of:
+                - File path to CSV or JSON file (e.g., "/path/to/data.csv")
+                - List of records: [{"col1": val1, "col2": val2}, ...]
+                - Dict of arrays: {"col1": [val1, val2], "col2": [val3, val4]}
+                - JSON string in either format above
+                - None, when no data was sent
+
+        A ValueError is raised if the data is empty, is raw CSV text, is not
+        valid JSON, is a file of an unsupported type, or is not a list of
+        records or a dict of arrays.
+        """
+        self.table: pd.DataFrame | None = None if data is None else self._read(data)
+
+    @staticmethod
+    def _read(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
+        """Convert data an agent sent into a pandas table.
+
+        Args:
+            data: A file path, a list of records, a dict of arrays, or a JSON
+                string of either.
+
+        Returns:
+            The data as a table.
+
+        Raises:
+            ValueError: If the data cannot be read as a table.
+        """
+        if isinstance(data, str):
+            # Check if it's a file path that exists
+            if Path(data).is_file():
+                if data.endswith(".csv"):
+                    return pd.read_csv(data)
+                if data.endswith(".json"):
+                    with Path(data).open() as f:
+                        file_data = json.load(f)
+                    # Recursively process the loaded JSON data
+                    return ChartData._read(file_data)
+                raise ValueError(
+                    f"Unsupported file type: {data}\n\n"
+                    "Supported file types:\n"
+                    "  - .csv (CSV files)\n"
+                    "  - .json (JSON files containing list of dicts or dict of arrays)"
+                )
+
+            # Check if it looks like CSV content (not a file path)
+            if "\n" in data and "," in data and not data.strip().startswith(("[", "{")):
+                raise ValueError(
+                    "CSV strings are not supported. Please save to a file first.\n\n"
+                    "Options:\n"
+                    "  1. Save CSV to a file and pass the file path\n"
+                    '  2. Parse CSV to list of dicts: [{"col": val}, ...]\n'
+                    '  3. Parse CSV to dict of arrays: {"col": [vals]}\n\n'
+                    "Example:\n"
+                    '  data = [{"year": 2020, "value": 100}, {"year": 2021, "value": 150}]'
+                )
+
+            # Try to parse as JSON string
+            try:
+                data = json.loads(data)
+            except json.JSONDecodeError as e:
+                raise ValueError(
+                    f"Invalid JSON string: {e}\n\n"
+                    "Expected one of:\n"
+                    "  1. File path: '/path/to/data.csv' or '/path/to/data.json'\n"
+                    '  2. JSON string: \'[{"year": 2020, "value": 100}, ...]\'\n'
+                    '  3. JSON string: \'{"year": [2020, 2021], "value": [100, 150]}\''
+                ) from e
+
+        if isinstance(data, list):
+            if not data:
+                raise ValueError(
+                    "Data list is empty. Please provide at least one row of data."
+                )
+            if not all(isinstance(item, dict) for item in data):
+                raise ValueError(
+                    "List format must contain dictionaries.\n\n"
+                    "Expected format:\n"
+                    '  [{"year": 2020, "value": 100}, {"year": 2021, "value": 150}]\n\n'
+                    f"Got: {type(data[0]).__name__} in list"
+                )
+            # List of records: [{"col1": val1, "col2": val2}, ...]
+            return pd.DataFrame(data)
+        if isinstance(data, dict):
+            if not data:
+                raise ValueError(
+                    "Data dict is empty. Please provide at least one column of data."
+                )
+            # Check if it's a dict of arrays (all values should be lists)
+            if not all(isinstance(v, list) for v in data.values()):
+                value_types = [type(v).__name__ for v in data.values()]
+                raise ValueError(
+                    "Dict format must have lists as values.\n\n"
+                    "Expected format:\n"
+                    '  {"year": [2020, 2021], "value": [100, 150]}\n\n'
+                    f"Got dict with values of type: {value_types}"
+                )
+            # Dict of arrays: {"col1": [val1, val2], "col2": [val3, val4]}
+            return pd.DataFrame(data)
+        raise ValueError(
+            f"Unsupported data type: {type(data).__name__}\n\n"
+            "Data must be one of:\n"
+            '  1. List of dicts: [{"year": 2020, "value": 100}, ...]\n'
+            '  2. Dict of arrays: {"year": [2020, 2021], "value": [100, 150]}\n'
+            "  3. JSON string in either format above"
+        )
+
+    def apply_to(self, chart: BaseChart, replace: bool = False) -> None:
+        """Put the data on a chart.
+
+        With no data sent, the chart's data is left as it was. A chart fetched
+        from Datawrapper holds its data as pandas read it, and saving sends that
+        back. That rewrites the data: a blank header cell comes back as
+        "Unnamed: 1", which breaks settings that point to the column by its
+        Datawrapper name. The library does not upload an empty table, so that
+        is what the chart gets.
+
+        A locator map takes no data table. Its pins are markers, so each row of
+        the table becomes one pin, placed by the ``longitude`` and ``latitude``
+        columns and labeled by a ``title`` column when there is one. When
+        creating a chart, pins already set in chart_config are kept. When
+        updating (``replace=True``), the rows replace the chart's pins. With no
+        data sent, a locator map keeps its pins.
+
+        Args:
+            chart: The chart to put the data on.
+            replace: For a locator map, whether the rows replace pins the chart
+                already has. Leave False to keep pins set in chart_config.
+
+        Raises:
+            ValueError: If a locator map table is missing a place column.
+
+        Examples:
+            >>> chart = LocatorMap()
+            >>> places = pd.DataFrame({"longitude": [10.7], "latitude": [59.9]})
+            >>> ChartData(places.to_dict("records")).apply_to(chart)
+            >>> len(chart.markers)
+            1
+        """
+        if not isinstance(chart, LocatorMap):
+            chart.data = pd.DataFrame() if self.table is None else self.table
+            return
+        if self.table is None or (chart.markers and not replace):
+            return
+        missing = {"longitude", "latitude"} - set(self.table.columns)
+        if missing:
+            raise ValueError(
+                "A locator map needs a table with 'longitude' and 'latitude' "
+                f"columns (degrees), one row per pin. Missing: "
+                f"{', '.join(sorted(missing))}. "
+                "An optional 'title' column labels each pin."
+            )
+        title = "title" if "title" in self.table.columns else None
+        pins: list[Marker] = list(PointMarker.from_dataframe(self.table, title=title))
+        chart.markers = pins

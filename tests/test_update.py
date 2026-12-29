@@ -1,8 +1,12 @@
 """Tests for update_chart validation."""
 
+import copy
 from unittest.mock import MagicMock, PropertyMock, patch
 
 import pytest
+from datawrapper import BarChart, Datawrapper, LineChart
+
+from datawrapper_mcp.handlers.update import update_chart
 
 
 async def test_update_with_high_level_fields(mock_api_token, mock_get_chart):
@@ -244,3 +248,43 @@ async def test_update_invalid_config_raises_helpful_value_error(
         await update_chart(arguments)
 
     assert "get_chart_schema" in str(exc_info.value)
+
+
+@pytest.mark.parametrize(
+    ("chart", "config", "path"),
+    [
+        (
+            BarChart(title="t", color_category={"a": "#111111", "b": "#222222"}),
+            {"color_category": {"a": "#999999"}},
+            ("color-category", "map"),
+        ),
+        (
+            LineChart(title="t", lines=[{"column": "a"}, {"column": "b"}]),
+            {"lines": [{"column": "a", "width": "style2"}]},
+            ("lines",),
+        ),
+    ],
+    ids=["color_category", "lines"],
+)
+async def test_partial_update_does_not_delete_saved_settings(chart, config, path):
+    """Entries left out of an update must not be sent to Datawrapper as null."""
+    saved = {"id": "abc12", **chart.serialize_model()}
+
+    def fake_get(self, url, *args, **kwargs):
+        return "x,a,b\n1,2,3\n" if url.endswith("/data") else copy.deepcopy(saved)
+
+    with (
+        patch.object(Datawrapper, "get", fake_get),
+        patch.object(Datawrapper, "patch", return_value=saved) as mock_patch,
+        patch.object(Datawrapper, "put", return_value=True),
+        patch("datawrapper_mcp.handlers.update.try_export_preview", return_value=None),
+    ):
+        await update_chart(
+            {"chart_id": "abc12", "chart_config": config, "access_token": "fake"}
+        )
+
+    sent = mock_patch.call_args.kwargs["data"]["metadata"]["visualize"]
+    for key in path:
+        sent = sent[key]
+    assert "a" in sent
+    assert "b" not in sent

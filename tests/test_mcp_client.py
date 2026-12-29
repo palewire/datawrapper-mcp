@@ -6,12 +6,14 @@ middleware (error handling, rate limiting, timing), and content serialization.
 """
 
 import json
+from typing import ClassVar
 from unittest.mock import MagicMock, patch
 
 import pytest
-from datawrapper import BarChart
+from datawrapper import BarChart, Folder
 from fastmcp import Client
 
+from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.server import mcp
 
 
@@ -56,7 +58,17 @@ class TestGetChartSchema:
         data = json.loads(result.content[0].text)
         assert data["chart_type"] == "bar"
         assert data["class_name"] == "BarChart"
-        assert "properties" in data["schema"]
+        assert "sort_bars" in data["settings"]
+
+    @pytest.mark.parametrize("settings", [["lines"], '["lines"]', "lines"])
+    async def test_returns_details_of_named_settings(self, client, settings):
+        """The names can be a list, a JSON string of a list, or one name."""
+        result = await client.call_tool(
+            "get_chart_schema", {"chart_type": "line", "settings": settings}
+        )
+
+        data = json.loads(result.content[0].text)
+        assert list(data["schema"]["properties"]) == ["lines"]
 
     async def test_invalid_chart_type_raises_error(self, client):
         from fastmcp.exceptions import ToolError
@@ -252,15 +264,19 @@ class TestCreateChart:
     async def test_creates_chart_in_folder(
         self, client, mock_api_token, mock_create_flow
     ):
-        result = await client.call_tool(
-            "create_chart",
-            {
-                "data": [{"year": 2020, "value": 100}],
-                "chart_type": "bar",
-                "chart_config": {"title": "Test Chart"},
-                "folder_id": 201,
-            },
-        )
+        with patch(
+            "datawrapper_mcp.folders.Folder.list_all",
+            return_value=[Folder(folder_id=201, name="Elections")],
+        ):
+            result = await client.call_tool(
+                "create_chart",
+                {
+                    "data": [{"year": 2020, "value": 100}],
+                    "chart_type": "bar",
+                    "chart_config": {"title": "Test Chart"},
+                    "folder": "elections",
+                },
+            )
 
         assert not result.is_error
         mock_create_flow.create.assert_called_once_with(
@@ -515,58 +531,68 @@ class TestCheckDatawrapperConnection:
 class TestFolders:
     """list_folders, create_folder and move_chart through the full MCP stack."""
 
+    TREE: ClassVar[list[Folder]] = [
+        Folder(folder_id=1, name="Newsroom", team_id="team1"),
+        Folder(folder_id=7, name="Budget", parent_id=1, team_id="team1"),
+    ]
+
     @pytest.fixture
-    def mock_folder_client(self):
-        client = MagicMock()
-        with patch(
-            "datawrapper_mcp.handlers.folders.Datawrapper", return_value=client
-        ) as mock_class:
-            yield mock_class, client
+    def folders(self):
+        with patch("datawrapper_mcp.folders.Folder.list_all", return_value=self.TREE):
+            yield
 
-    async def test_list_folders(self, client, mock_api_token, mock_folder_client):
-        _, dw = mock_folder_client
-        dw.get_folders.return_value = {
-            "list": [
-                {
-                    "type": "team",
-                    "id": "team1",
-                    "name": "Newsroom",
-                    "charts": [],
-                    "folders": [{"id": 7, "name": "Budget", "charts": []}],
-                }
-            ]
-        }
-
+    async def test_list_folders(self, client, mock_api_token, folders):
         result = await client.call_tool("list_folders", {})
 
         assert not result.is_error
         data = json.loads(result.content[0].text)
-        assert data["folders"][0]["path"] == "Newsroom / Budget"
+        assert data[1]["path"] == "Newsroom / Budget"
 
-    async def test_create_folder(self, client, mock_api_token, mock_folder_client):
-        _, dw = mock_folder_client
-        dw.create_folder.return_value = {"id": 8, "name": "New", "teamId": "team1"}
-
-        result = await client.call_tool(
-            "create_folder", {"name": "New", "team_id": "team1"}
-        )
-
-        assert not result.is_error
-        dw.create_folder.assert_called_once_with("New", parent_id=None, team_id="team1")
-        assert json.loads(result.content[0].text)["id"] == 8
-
-    async def test_move_chart_forwards_explicit_token(self, client, mock_folder_client):
-        mock_class, dw = mock_folder_client
-        dw.move_chart.return_value = {"id": "abc123", "folderId": 7}
-
-        result = await client.call_tool(
-            "move_chart",
-            {"chart_id": "abc123", "folder_id": 7, "access_token": "explicit_xyz"},
-        )
+    async def test_create_folder(self, client, mock_api_token, folders):
+        made = Folder(folder_id=8, name="New", parent_id=1, team_id="team1")
+        with patch(
+            "datawrapper_mcp.handlers.folders.Folder.create", return_value=made
+        ) as create:
+            result = await client.call_tool(
+                "create_folder", {"name": "New", "parent": "Newsroom"}
+            )
 
         assert not result.is_error
-        dw.move_chart.assert_called_once_with("abc123", 7)
-        mock_class.assert_called_once_with(access_token="explicit_xyz")
+        create.assert_called_once_with(
+            "New", parent_id=1, team_id="team1", access_token=None
+        )
+        assert json.loads(result.content[0].text)["path"] == "Newsroom / New"
+
+    async def test_move_chart_forwards_explicit_token(self, client, folders):
+        chart = MagicMock()
+        with (
+            patch("datawrapper_mcp.handlers.folders.get_chart", return_value=chart),
+            patch(
+                "datawrapper_mcp.folders.Folder.list_all", return_value=self.TREE
+            ) as list_all,
+        ):
+            result = await client.call_tool(
+                "move_chart",
+                {
+                    "chart_id": "abc123",
+                    "folder": "Newsroom / Budget",
+                    "access_token": "explicit_xyz",
+                },
+            )
+
+        assert not result.is_error
+        chart.move.assert_called_once_with(7, access_token="explicit_xyz")
+        list_all.assert_called_once_with(access_token="explicit_xyz")
+
+    async def test_unknown_folder_lists_the_choices(
+        self, client, mock_api_token, folders
+    ):
+        from fastmcp.exceptions import ToolError
+
+        with pytest.raises(ToolError, match="Newsroom / Budget"):
+            await client.call_tool(
+                "move_chart", {"chart_id": "abc123", "folder": "Sports"}
+            )
 
 
 class TestExportChartPng:
@@ -609,11 +635,22 @@ class TestExportChartPng:
 class TestChartTypesResource:
     """The datawrapper://chart-types resource."""
 
-    async def test_lists_chart_schemas(self, client):
+    async def test_is_a_short_index_of_every_type(self, client):
         result = await client.read_resource("datawrapper://chart-types")
 
         assert len(result) == 1
-        data = json.loads(result[0].text)
-        assert "bar" in data
-        assert "class_name" in data["bar"]
-        assert "schema" in data["bar"]
+        text = result[0].text
+        for chart_type in CHART_TYPES:
+            assert f"• {chart_type.name}: " in text
+        assert "get_chart_schema" in text
+        assert len(text) < 5_000
+
+
+class TestChartSchemaResource:
+    """The datawrapper://chart-types/{chart_type}/schema resource."""
+
+    async def test_lists_the_settings_of_a_chart_type(self, client):
+        result = await client.read_resource("datawrapper://chart-types/bar/schema")
+
+        assert len(result) == 1
+        assert "sort_bars" in result[0].text

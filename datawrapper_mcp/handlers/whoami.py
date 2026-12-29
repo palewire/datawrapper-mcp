@@ -27,7 +27,18 @@ _TOKEN_SETTINGS_URL = "https://app.datawrapper.de/account/api-tokens"  # noqa: S
 async def check_datawrapper_connection(
     arguments: CheckDatawrapperConnectionArgs,
 ) -> list[TextContent]:
-    """Report which Datawrapper account the current token authenticates as."""
+    """Report which Datawrapper account the current token authenticates as.
+
+    Args:
+        arguments: An optional Datawrapper access token. Without one, the
+            DATAWRAPPER_ACCESS_TOKEN environment variable is used.
+
+    Returns:
+        A one-item list holding text that names the account.
+
+    Raises:
+        ValueError: If Datawrapper rejects the token or cannot be reached.
+    """
     # Datawrapper() only reads DATAWRAPPER_ACCESS_TOKEN as *its own* default
     # argument, evaluated once at import time - passing an explicit None
     # here would override that and produce a literal "Bearer None" request,

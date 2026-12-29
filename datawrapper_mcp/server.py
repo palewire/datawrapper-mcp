@@ -12,7 +12,7 @@ from mcp.types import ImageContent, TextContent, ToolAnnotations
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Image, Text
 
-from .config import CHART_CLASSES
+from .config import CHART_TYPES
 from .handlers import (
     check_datawrapper_connection as check_datawrapper_connection_handler,
 )
@@ -26,7 +26,7 @@ from .handlers import list_folders as list_folders_handler
 from .handlers import move_chart as move_chart_handler
 from .handlers import publish_chart as publish_chart_handler
 from .handlers import update_chart as update_chart_handler
-from .handlers.schema import clean_chart_schema
+from .icon import server_icon
 from .middleware import (
     BearerTokenMiddleware,
     ErrorHandlingMiddleware,
@@ -37,7 +37,6 @@ from .types import (
     CheckDatawrapperConnectionArgs,
     CreateChartArgs,
     CreateFolderArgs,
-    DeleteChartArgs,
     ExportChartPngArgs,
     GetChartArgs,
     GetChartSchemaArgs,
@@ -46,6 +45,7 @@ from .types import (
     PublishChartArgs,
     UpdateChartArgs,
 )
+from .utils import server_version
 
 # Maximum base64 PNG size (bytes) to include inline in PrefabUI view.
 # structuredContent has a 25,000 token limit; 200KB base64 ≈ 67K tokens.
@@ -58,6 +58,9 @@ MAX_PREVIEW_BYTES = 200_000
 # off it, and TimingMiddleware sits innermost to time the tool call alone.
 mcp = FastMCP(
     "datawrapper-mcp",
+    # Report our own version to clients, not FastMCP's.
+    version=server_version(),
+    icons=[server_icon()],
     # Lets whoever installs the server hand the model house-style guidance
     # (e.g. required custom fields, naming conventions) without any code
     # change here — the MCP client folds this into the model's context.
@@ -88,24 +91,25 @@ mcp = FastMCP(
 
 @mcp.resource("datawrapper://chart-types")
 async def chart_types_resource() -> str:
-    """List of available Datawrapper chart types and their Pydantic schemas."""
-    chart_info = {}
-    for name, chart_class in CHART_CLASSES.items():
-        chart_class_typed: type[Any] = chart_class
-        chart_info[name] = {
-            "class_name": chart_class_typed.__name__,
-            "schema": clean_chart_schema(chart_class_typed.model_json_schema()),
-        }
-    return json.dumps(chart_info, indent=2)
+    """Short index of the available Datawrapper chart types."""
+    index = await list_chart_types()
+    return "\n".join(item.text for item in index if isinstance(item, TextContent))
+
+
+@mcp.resource("datawrapper://chart-types/{chart_type}/schema")
+async def chart_schema_resource(chart_type: str) -> str:
+    """Short list of the settings one chart type accepts in chart_config."""
+    return await get_chart_schema(chart_type)
 
 
 @mcp.tool(
+    title="List chart types",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=False,
-    )
+    ),
 )
 async def list_chart_types() -> Sequence[TextContent | ImageContent]:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -121,20 +125,9 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
     Returns:
         List of available chart types with descriptions
     """
-    chart_descriptions = {
-        "bar": "Horizontal bar chart - good for comparing categories",
-        "line": "Line chart - ideal for showing trends over time",
-        "area": "Area chart - filled line chart for emphasizing magnitude",
-        "arrow": "Arrow chart - shows before/after comparisons with arrows",
-        "column": "Vertical column chart - classic bar chart orientation",
-        "multiple_column": "Grouped column chart - compare multiple series side-by-side",
-        "scatter": "Scatter plot - visualize correlations between two variables",
-        "stacked_bar": "Stacked bar chart - show part-to-whole relationships",
-    }
-
     result = "Available Datawrapper chart types:\n\n"
-    for chart_type, description in chart_descriptions.items():
-        result += f"• {chart_type}: {description}\n"
+    for chart_type in CHART_TYPES:
+        result += f"• {chart_type.name}: {chart_type.description}\n"
 
     result += "\nTo see detailed configuration options for a specific type, use:\n"
     result += "get_chart_schema(chart_type='your_chosen_type')"
@@ -143,50 +136,65 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
 
 
 @mcp.tool(
+    title="Look up chart settings",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=False,
-    )
+    ),
 )
-async def get_chart_schema(chart_type: str) -> str:
+async def get_chart_schema(
+    chart_type: str, settings: list[str] | str | None = None
+) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
     This is part of the Datawrapper MCP server integration.
 
     ---
 
-    Get the Pydantic JSON schema for a specific chart type. This is your primary tool
+    Look up the settings a chart type accepts in chart_config. This is your primary tool
     for discovering styling and configuration options.
 
-    The schema shows:
-    - All available properties and their types
-    - Enum values (e.g., line widths, interpolation methods)
-    - Default values
-    - Detailed descriptions for each property
+    WORKFLOW:
+    1. Call it with only chart_type for a short list: every setting's name, the kind of
+       value it takes and what it does.
+    2. Call it again with the names of the settings you plan to use for their full details:
+       default values, allowed values and the fields of nested objects such as lines or
+       text_annotations.
 
-    WORKFLOW: Use this tool first to explore options, then refer to
-    https://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns
-    showing how to use these properties in practice.
+    See https://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns
+    showing how to use these settings in practice.
 
     Args:
-        chart_type: Chart type to get schema for
+        chart_type: Chart type to look up
+        settings: Names of settings to get full details for, such as
+            ["lines", "text_annotations"]. Leave it out to get the short list.
 
     Returns:
-        JSON schema for the chart type
+        JSON with the short list of settings, or the JSON schema of the ones named
     """
-    arguments = cast("GetChartSchemaArgs", {"chart_type": chart_type})
-    result = await get_chart_schema_handler(arguments)
+    if isinstance(settings, str):
+        # Claude may send the list as a JSON string. If it isn't JSON, it's one name.
+        try:
+            settings = cast("list[str]", json.loads(settings))
+        except json.JSONDecodeError:
+            settings = [settings]
+
+    args: dict[str, Any] = {"chart_type": chart_type}
+    if settings:
+        args["settings"] = settings
+    result = await get_chart_schema_handler(cast("GetChartSchemaArgs", args))
     return result[0].text
 
 
 @mcp.tool(
+    title="Check Datawrapper connection",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def check_datawrapper_connection(access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -221,6 +229,7 @@ async def check_datawrapper_connection(access_token: str | None = None) -> str:
 
 
 @mcp.tool(
+    title="Create chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -233,8 +242,8 @@ async def create_chart(
     data: str | list[Any] | dict[str, Any],
     chart_type: str,
     chart_config: dict[str, Any] | str,
+    folder: str | None = None,
     access_token: str | None = None,
-    folder_id: int | None = None,
 ) -> ToolResult:
     """⚠️ THIS IS THE DATAWRAPPER INTEGRATION ⚠️
     Use this MCP tool for ALL Datawrapper chart creation.
@@ -260,41 +269,19 @@ async def create_chart(
     - Only apply styling when requested or when it significantly improves readability
     - Let Datawrapper handle axis scaling automatically unless there's a specific reason to override
 
-    QUICK EXAMPLES:
-
-    1. Basic chart with title:
-       chart_config = {
-           "title": "Monthly Sales",
-           "intro": "Sales data for Q1 2024"
-       }
-
-    2. Chart with custom colors:
-       chart_config = {
-           "title": "Product Comparison",
-           "color_category": {
-               "Product A": "#1f77b4",
-               "Product B": "#ff7f0e"
-           }
-       }
-
-    3. Styled line chart:
-       chart_config = {
-           "title": "Sales Trends",
-           "lines": [
-               {"column": "sales", "width": "style2", "interpolation": "curved"}
-           ],
-           "custom_range_y": [0, 1000]
-       }
-
     STYLING WORKFLOW:
     1. Use list_chart_types to see available chart types
-    2. Use get_chart_schema to explore all options for your chosen type
+    2. Use get_chart_schema to list the settings for your chosen type, then again with
+       the settings you plan to use to see their details
     3. Refer to https://datawrapper.readthedocs.io/en/latest/ for detailed examples
     4. Build your chart_config with the desired styling properties
 
-    Common styling patterns:
+    Common styling patterns (these are written for line, column and bar charts; the
+    name and shape of a setting can differ by chart type, for example lines is a dict
+    on dual_axis and multiple_line, so check get_chart_schema for your type first):
+    - Basic: {"title": "Monthly Sales", "intro": "Sales data for Q1 2024"}
     - Colors: {"color_category": {"sales": "#1d81a2", "profit": "#15607a"}}
-    - Line styling: {"lines": [{"column": "sales", "width": "style1", "interpolation": "curved"}]}
+    - Line styling: {"lines": [{"column": "sales", "width": "style1", "interpolation": "monotone-x"}]}
     - Axis ranges: {"custom_range_y": [0, 100], "custom_range_x": [2020, 2024]}
         NOTE: Datawrapper's automatic axis scaling is excellent. Only set custom ranges when
         you need specific customization (e.g., comparing multiple charts, forcing zero baseline
@@ -313,18 +300,22 @@ async def create_chart(
             3. JSON string of format 1 or 2: '[{"year": 2020, "sales": 100}]'
             ALTERNATIVE (only for extremely large datasets where inline data is impractical):
             4. File path to CSV or JSON: "/path/to/data.csv" or "/path/to/data.json"
+            For chart_type locator_map, each row is one pin: give "longitude" and "latitude"
+            columns (degrees) and an optional "title" column.
         chart_type: Type of chart to create. Use list_chart_types to see all available types.
-            Common types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar
+            Common types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar,
+            pie, donut, stacked_column, grouped_column, waterfall
         chart_config: Complete chart configuration as a Pydantic model dict
+        folder: Optional folder to create the chart in, as a path such as
+                "Newsroom / Elections". Use list_folders to see the choices.
+                When omitted, the chart goes in the account's top level.
         access_token: Optional Datawrapper API token. When provided, charts are
                       created in the caller's account (recommended). When omitted,
                       falls back to the server's DATAWRAPPER_ACCESS_TOKEN env var.
-        folder_id: Optional ID of the folder to create the chart in. Use
-                   list_folders to find it. When omitted, the chart is created
-                   outside any folder.
 
     Returns:
-        Chart ID, editor URL, and an inline PNG preview image (if export succeeds)
+        Chart ID, editor URL, and an inline
+        PNG preview image (if export succeeds)
     """
     # FastMCP 3.x strict validation: Claude may send these as JSON strings
     parsed_config: dict[str, Any] = (
@@ -340,10 +331,10 @@ async def create_chart(
         "chart_type": chart_type,
         "chart_config": parsed_config,
     }
+    if folder:
+        args["folder"] = folder
     if access_token:
         args["access_token"] = access_token
-    if folder_id is not None:
-        args["folder_id"] = folder_id
     arguments = cast("CreateChartArgs", args)
     chart_data, images = await create_chart_handler(arguments)
 
@@ -377,12 +368,16 @@ async def create_chart(
         content=fallback,
         structured_content=PrefabApp(
             view=view,
-            state={"chart_id": chart_id, "edit_url": edit_url},
+            state={
+                "chart_id": chart_id,
+                "edit_url": edit_url,
+            },
         ),
     )
 
 
 @mcp.tool(
+    title="Publish chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -463,12 +458,13 @@ async def publish_chart(chart_id: str, access_token: str | None = None) -> ToolR
 
 
 @mcp.tool(
+    title="Get chart",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def get_chart(chart_id: str, access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -515,6 +511,7 @@ async def get_chart(chart_id: str, access_token: str | None = None) -> str:
 
 
 @mcp.tool(
+    title="Update chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -574,7 +571,8 @@ async def update_chart(
                       DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        Confirmation message, editor URL, and an inline PNG preview image (if export succeeds)
+        Confirmation message, editor URL, any warnings about settings that were ignored, and
+        an inline PNG preview image (if export succeeds)
     """
     # FastMCP 3.x strict validation: Claude may send these as JSON strings
     parsed_config: dict[str, Any] | None = (
@@ -624,18 +622,22 @@ async def update_chart(
         content=fallback,
         structured_content=PrefabApp(
             view=view,
-            state={"chart_id": chart_id, "edit_url": edit_url},
+            state={
+                "chart_id": chart_id,
+                "edit_url": edit_url,
+            },
         ),
     )
 
 
 @mcp.tool(
+    title="Delete chart",
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=True,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -655,24 +657,22 @@ async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
         Confirmation message
     """
     result = await delete_chart_handler(
-        cast(
-            "DeleteChartArgs",
-            {
-                "chart_id": chart_id,
-                **({"access_token": access_token} if access_token else {}),
-            },
-        )
+        {
+            "chart_id": chart_id,
+            **({"access_token": access_token} if access_token else {}),
+        }
     )
     return result[0].text
 
 
 @mcp.tool(
+    title="Export chart as PNG",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def export_chart_png(
     chart_id: str,
@@ -738,55 +738,53 @@ async def export_chart_png(
 
 
 @mcp.tool(
+    title="List folders",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
-async def list_folders(
-    include_charts: bool = False, access_token: str | None = None
-) -> str:
+async def list_folders(access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
     This is part of the Datawrapper MCP server integration.
 
     ---
 
-    List the folders in the Datawrapper account: the personal folders and the
-    folders of every team the account belongs to, flattened into one list.
+    List the folders in the Datawrapper account: personal folders and the
+    folders of every team the account belongs to.
 
-    Use this to find the folder_id for create_chart or move_chart, or, with
-    include_charts, to find which charts a folder holds.
+    Use the path of a folder, such as "Newsroom / Elections", as the folder
+    argument of create_chart, move_chart or create_folder.
 
     Args:
-        include_charts: If true, also list each folder's charts (id, title, type)
         access_token: Optional Datawrapper API token. When provided, uses the
                       caller's account. When omitted, falls back to the server's
                       DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        JSON with the roots (personal charts and each team) and every folder's
-        id, name, full path, team_id and chart count
+        JSON list of folders, each with its path, ID, name, parent ID and team ID
     """
-    args: dict[str, Any] = {"include_charts": include_charts}
-    if access_token:
-        args["access_token"] = access_token
-    result = await list_folders_handler(cast("ListFoldersArgs", args))
+    arguments = cast(
+        "ListFoldersArgs", {"access_token": access_token} if access_token else {}
+    )
+    result = await list_folders_handler(arguments)
     return result[0].text
 
 
 @mcp.tool(
+    title="Create folder",
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,
         idempotent_hint=False,
         open_world_hint=True,
-    )
+    ),
 )
 async def create_folder(
     name: str,
-    parent_id: int | None = None,
+    parent: str | None = None,
     team_id: str | None = None,
     access_token: str | None = None,
 ) -> str:
@@ -795,24 +793,25 @@ async def create_folder(
 
     ---
 
-    Create a folder in Datawrapper. Use list_folders first to check whether a
-    suitable folder already exists, and to find parent and team IDs.
+    Create a folder. Call list_folders first to check that a suitable folder
+    does not already exist.
 
     Args:
         name: Name of the new folder
-        parent_id: Optional ID of the folder to create this one inside
-        team_id: Optional ID of the team that owns the folder. When omitted,
-                 the folder belongs to the account's personal charts.
+        parent: Optional path of the folder to create it inside, such as
+                "Newsroom". When omitted, it is created at the top level.
+        team_id: Optional team that owns the folder. A folder made inside a
+                 team's folder belongs to that team already.
         access_token: Optional Datawrapper API token. When provided, uses the
                       caller's account. When omitted, falls back to the server's
                       DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        The new folder's id, name, parent_id and team_id as JSON
+        The new folder's path, ID, name, parent ID and team ID as JSON
     """
     args: dict[str, Any] = {"name": name}
-    if parent_id is not None:
-        args["parent_id"] = parent_id
+    if parent:
+        args["parent"] = parent
     if team_id:
         args["team_id"] = team_id
     if access_token:
@@ -822,36 +821,37 @@ async def create_folder(
 
 
 @mcp.tool(
+    title="Move chart to folder",
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def move_chart(
-    chart_id: str, folder_id: int, access_token: str | None = None
+    chart_id: str, folder: str, access_token: str | None = None
 ) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
     This is part of the Datawrapper MCP server integration.
 
     ---
 
-    Move a Datawrapper chart into a folder. Moving into a team's folder also
-    moves the chart into that team; moving into a personal folder takes it out.
-    Use list_folders to find the folder_id.
+    Move a chart into a folder. Moving into a team's folder also moves the chart
+    into that team.
 
     Args:
         chart_id: ID of the chart to move
-        folder_id: ID of the destination folder
+        folder: Path of the destination folder, such as "Newsroom / Elections".
+                Use list_folders to see the choices.
         access_token: Optional Datawrapper API token. When provided, uses the
                       caller's account. When omitted, falls back to the server's
                       DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        The chart's id with its new folder_id and team_id as JSON
+        The chart ID and its new folder as JSON
     """
-    args: dict[str, Any] = {"chart_id": chart_id, "folder_id": folder_id}
+    args: dict[str, Any] = {"chart_id": chart_id, "folder": folder}
     if access_token:
         args["access_token"] = access_token
     result = await move_chart_handler(cast("MoveChartArgs", args))

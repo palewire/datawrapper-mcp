@@ -1,12 +1,6 @@
 """Type definitions for handler function arguments."""
 
-import sys
-from typing import Any, TypedDict
-
-if sys.version_info >= (3, 11):
-    from typing import NotRequired
-else:
-    from typing_extensions import NotRequired
+from typing import Any, NotRequired, TypedDict
 
 
 class CreateChartArgs(TypedDict):
@@ -15,7 +9,7 @@ class CreateChartArgs(TypedDict):
     data: str | list[dict[str, Any]] | dict[str, list[Any]]
     chart_type: str
     chart_config: dict[str, Any]
-    folder_id: NotRequired[int]
+    folder: NotRequired[str]
     access_token: NotRequired[str]
 
 
@@ -53,6 +47,7 @@ class GetChartSchemaArgs(TypedDict):
     """Arguments for get_chart_schema handler."""
 
     chart_type: str
+    settings: NotRequired[list[str]]
 
 
 class CheckDatawrapperConnectionArgs(TypedDict):
@@ -79,7 +74,6 @@ class ExportChartPngArgs(TypedDict):
 class ListFoldersArgs(TypedDict):
     """Arguments for list_folders handler."""
 
-    include_charts: NotRequired[bool]
     access_token: NotRequired[str]
 
 
@@ -87,7 +81,7 @@ class CreateFolderArgs(TypedDict):
     """Arguments for create_folder handler."""
 
     name: str
-    parent_id: NotRequired[int]
+    parent: NotRequired[str]
     team_id: NotRequired[str]
     access_token: NotRequired[str]
 
@@ -96,5 +90,5 @@ class MoveChartArgs(TypedDict):
     """Arguments for move_chart handler."""
 
     chart_id: str
-    folder_id: int
+    folder: str
     access_token: NotRequired[str]
