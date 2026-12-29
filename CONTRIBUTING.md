@@ -50,6 +50,23 @@ committing it.
 
 Before you release your package, be sure to customize the `setup.py` file to fit your project.
 
+### Browser test
+
+One test checks that the chart preview from `create_chart` really shows up in an
+MCP Apps host, the kind of app that draws the preview inside a chat. It opens
+the [example host](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-host)
+in Chromium, calls the tool and looks for the chart image. Datawrapper itself is
+faked, so no token is needed. You do need Node.js, an internet connection and
+port 8081 free.
+
+```sh
+make browser-test
+```
+
+The first run downloads and builds the host in `.cache/mcp-apps-host`. To update
+it, change the commit in `scripts/build_mcp_apps_host.sh`. Each run saves a
+picture of the page to `browser-screenshots/`. `make test` leaves this test out.
+
 ## Releasing
 
 # Releasing

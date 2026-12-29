@@ -44,6 +44,9 @@ make test
 # Run tests with a coverage report
 make coverage
 
+# Check the chart preview renders in a real browser (needs Node.js)
+make browser-test
+
 # Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor, suppression baseline)
 make check
 

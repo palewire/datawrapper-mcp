@@ -109,6 +109,9 @@ venv.bak/
 # mypy
 .mypy_cache/
 
+# Screenshots saved by the browser test
+browser-screenshots/
+
 # ruff
 .ruff_cache/
 
