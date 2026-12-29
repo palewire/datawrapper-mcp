@@ -8,15 +8,15 @@ from unittest.mock import MagicMock, patch
 import pytest
 from mcp.types import BlobResourceContents, TextContent, TextResourceContents
 
-from datawrapper_mcp.handlers.export import export_chart_file, export_chart_png
-from datawrapper_mcp.types import ExportChartFileArgs, ExportChartPngArgs
+from datawrapper_mcp.handlers.export import export_chart
+from datawrapper_mcp.types import ExportChartArgs
 
 
-class TestExportChartPng:
-    """Tests for export_chart_png handler."""
+class TestExportChartAsImage:
+    """Tests for the export_chart handler with PNG, the default."""
 
     async def test_export_with_border_parameters(self):
-        """Test export_chart_png with border_width and border_color."""
+        """Test export_chart with border_width and border_color."""
         # Mock chart with export_png method
         mock_chart = MagicMock()
         mock_chart.export_png.return_value = b"PNG_IMAGE_DATA"
@@ -25,14 +25,14 @@ class TestExportChartPng:
             mock_get_chart.return_value = mock_chart
 
             # Create arguments with border parameters
-            args: ExportChartPngArgs = {
+            args: ExportChartArgs = {
                 "chart_id": "test123",
                 "border_width": 10,
                 "border_color": "#FF0000",
             }
 
             # Call handler
-            result = await export_chart_png(args)
+            result = await export_chart(args)
 
             # Verify get_chart was called correctly
             mock_get_chart.assert_called_once_with("test123", access_token=None)
@@ -50,7 +50,7 @@ class TestExportChartPng:
             assert result[0].data == expected_base64
 
     async def test_export_with_all_parameters(self):
-        """Test export_chart_png with all parameters including borders."""
+        """Test export_chart with all parameters including borders."""
         # Mock chart with export_png method
         mock_chart = MagicMock()
         mock_chart.export_png.return_value = b"PNG_IMAGE_DATA"
@@ -59,7 +59,7 @@ class TestExportChartPng:
             mock_get_chart.return_value = mock_chart
 
             # Create arguments with all parameters
-            args: ExportChartPngArgs = {
+            args: ExportChartArgs = {
                 "chart_id": "test123",
                 "width": 800,
                 "height": 600,
@@ -71,7 +71,7 @@ class TestExportChartPng:
             }
 
             # Call handler
-            result = await export_chart_png(args)
+            result = await export_chart(args)
 
             # Verify export_png was called with all parameters
             mock_chart.export_png.assert_called_once_with(
@@ -98,14 +98,14 @@ class TestExportChartPng:
         with patch("datawrapper_mcp.handlers.export.get_chart") as mock_get_chart:
             mock_get_chart.return_value = mock_chart
 
-            args: ExportChartPngArgs = {"chart_id": "test123", "timeout": 90}
+            args: ExportChartArgs = {"chart_id": "test123", "timeout": 90}
 
-            await export_chart_png(args)
+            await export_chart(args)
 
             mock_chart.export_png.assert_called_once_with(timeout=90, access_token=None)
 
     async def test_export_runs_off_the_event_loop(self):
-        """export_chart_png shouldn't block the event loop while it waits.
+        """export_chart shouldn't block the event loop while it waits.
 
         Regression test for the bug where a slow, synchronous Datawrapper
         API call would freeze every other concurrent tool call on the
@@ -130,7 +130,7 @@ class TestExportChartPng:
 
             start = time.monotonic()
             other = asyncio.create_task(other_task())
-            await export_chart_png({"chart_id": "test123"})
+            await export_chart({"chart_id": "test123"})
             await other
 
         # The unrelated task should have completed well before the slow
@@ -138,7 +138,7 @@ class TestExportChartPng:
         assert released_at["other_task"] - start < 0.15
 
     async def test_export_without_border_parameters(self):
-        """Test export_chart_png without border parameters."""
+        """Test export_chart without border parameters."""
         # Mock chart with export_png method
         mock_chart = MagicMock()
         mock_chart.export_png.return_value = b"PNG_IMAGE_DATA"
@@ -147,14 +147,14 @@ class TestExportChartPng:
             mock_get_chart.return_value = mock_chart
 
             # Create arguments without border parameters
-            args: ExportChartPngArgs = {
+            args: ExportChartArgs = {
                 "chart_id": "test123",
                 "width": 800,
                 "height": 600,
             }
 
             # Call handler
-            result = await export_chart_png(args)
+            result = await export_chart(args)
 
             # Verify export_png was called without border parameters
             mock_chart.export_png.assert_called_once_with(
@@ -165,8 +165,20 @@ class TestExportChartPng:
             assert len(result) == 1
             assert result[0].type == "image"
 
+    async def test_explicit_png_matches_the_default(self):
+        chart = MagicMock()
+        chart.export_png.return_value = b"PNG_IMAGE_DATA"
+
+        with patch("datawrapper_mcp.handlers.export.get_chart", return_value=chart):
+            default = await export_chart({"chart_id": "abc"})
+            explicit = await export_chart({"chart_id": "abc", "format": "png"})
+
+        assert explicit == default
+        chart.export_svg.assert_not_called()
+        chart.export_pdf.assert_not_called()
+
     async def test_export_minimal_parameters(self):
-        """Test export_chart_png with only chart_id."""
+        """Test export_chart with only chart_id."""
         # Mock chart with export_png method
         mock_chart = MagicMock()
         mock_chart.export_png.return_value = b"PNG_IMAGE_DATA"
@@ -175,10 +187,10 @@ class TestExportChartPng:
             mock_get_chart.return_value = mock_chart
 
             # Create arguments with only chart_id
-            args: ExportChartPngArgs = {"chart_id": "test123"}
+            args: ExportChartArgs = {"chart_id": "test123"}
 
             # Call handler
-            result = await export_chart_png(args)
+            result = await export_chart(args)
 
             # Verify export_png was called with no parameters
             mock_chart.export_png.assert_called_once_with(access_token=None)
@@ -189,7 +201,7 @@ class TestExportChartPng:
             assert result[0].mime_type == "image/png"
 
     async def test_export_with_only_border_width(self):
-        """Test export_chart_png with only border_width (no color)."""
+        """Test export_chart with only border_width (no color)."""
         # Mock chart with export_png method
         mock_chart = MagicMock()
         mock_chart.export_png.return_value = b"PNG_IMAGE_DATA"
@@ -198,13 +210,13 @@ class TestExportChartPng:
             mock_get_chart.return_value = mock_chart
 
             # Create arguments with only border_width
-            args: ExportChartPngArgs = {
+            args: ExportChartArgs = {
                 "chart_id": "test123",
                 "border_width": 15,
             }
 
             # Call handler
-            result = await export_chart_png(args)
+            result = await export_chart(args)
 
             # Verify export_png was called with only border_width
             mock_chart.export_png.assert_called_once_with(
@@ -216,7 +228,7 @@ class TestExportChartPng:
             assert result[0].type == "image"
 
     async def test_export_with_only_border_color(self):
-        """Test export_chart_png with only border_color (no width)."""
+        """Test export_chart with only border_color (no width)."""
         # Mock chart with export_png method
         mock_chart = MagicMock()
         mock_chart.export_png.return_value = b"PNG_IMAGE_DATA"
@@ -225,13 +237,13 @@ class TestExportChartPng:
             mock_get_chart.return_value = mock_chart
 
             # Create arguments with only border_color
-            args: ExportChartPngArgs = {
+            args: ExportChartArgs = {
                 "chart_id": "test123",
                 "border_color": "#0000FF",
             }
 
             # Call handler
-            result = await export_chart_png(args)
+            result = await export_chart(args)
 
             # Verify export_png was called with only border_color
             mock_chart.export_png.assert_called_once_with(
@@ -253,14 +265,14 @@ class TestExportChartPng:
             mock_get_chart.return_value = mock_chart
 
             # Create arguments
-            args: ExportChartPngArgs = {
+            args: ExportChartArgs = {
                 "chart_id": "test123",
                 "border_width": 10,
                 "border_color": "#FFFFFF",
             }
 
             # Call handler
-            result = await export_chart_png(args)
+            result = await export_chart(args)
 
             # Verify base64 encoding
             expected_base64 = base64.b64encode(test_png_data).decode("utf-8")
@@ -272,7 +284,7 @@ class TestExportChartPng:
             mock_get_chart.side_effect = Exception("Chart not found")
 
             # Create arguments
-            args: ExportChartPngArgs = {
+            args: ExportChartArgs = {
                 "chart_id": "invalid123",
                 "border_width": 10,
                 "border_color": "#FF0000",
@@ -280,7 +292,7 @@ class TestExportChartPng:
 
             # Verify exception is raised
             with pytest.raises(Exception, match="Chart not found"):
-                await export_chart_png(args)
+                await export_chart(args)
 
 
 SVG_BYTES = (
@@ -299,11 +311,11 @@ def file_chart():
         yield chart
 
 
-class TestExportChartFile:
-    """Tests for export_chart_file handler."""
+class TestExportChartAsFile:
+    """Tests for the export_chart handler with SVG and PDF."""
 
     async def test_svg_result(self, file_chart):
-        note, file = await export_chart_file({"chart_id": "abc", "format": "svg"})
+        note, file = await export_chart({"chart_id": "abc", "format": "svg"})
 
         assert isinstance(note, TextContent)
         assert note.text == (
@@ -318,7 +330,7 @@ class TestExportChartFile:
         file_chart.export_pdf.assert_not_called()
 
     async def test_pdf_result(self, file_chart):
-        note, file = await export_chart_file({"chart_id": "abc", "format": "pdf"})
+        note, file = await export_chart({"chart_id": "abc", "format": "pdf"})
 
         assert isinstance(note, TextContent)
         assert note.text == (
@@ -345,23 +357,34 @@ class TestExportChartFile:
             "border_color": "#00FF00",
             "timeout": 90,
         }
-        args: ExportChartFileArgs = {
+        args: ExportChartArgs = {
             "chart_id": "abc",
             "format": file_format,
             "mode": "cmyk" if file_format == "pdf" else "rgb",
             **options,
         }
 
-        await export_chart_file(args)
+        await export_chart(args)
 
         export = getattr(file_chart, f"export_{file_format}")
         export.assert_called_once_with(**options, **extra, access_token=None)
 
-    async def test_cmyk_svg_fails_before_any_request(self):
+    @pytest.mark.parametrize("file_format", ["png", "svg"])
+    async def test_cmyk_without_pdf_fails_before_any_request(self, file_format):
         with patch("datawrapper_mcp.handlers.export.get_chart") as mock_get_chart:
             with pytest.raises(ValueError, match="only available for PDF"):
-                await export_chart_file(
-                    {"chart_id": "abc", "format": "svg", "mode": "cmyk"}
+                await export_chart(
+                    {"chart_id": "abc", "format": file_format, "mode": "cmyk"}
+                )
+
+        mock_get_chart.assert_not_called()
+
+    @pytest.mark.parametrize("file_format", ["svg", "pdf"])
+    async def test_zoom_without_png_fails_before_any_request(self, file_format):
+        with patch("datawrapper_mcp.handlers.export.get_chart") as mock_get_chart:
+            with pytest.raises(ValueError, match="only available for PNG"):
+                await export_chart(
+                    {"chart_id": "abc", "format": file_format, "zoom": 2}
                 )
 
         mock_get_chart.assert_not_called()
@@ -392,7 +415,7 @@ class TestExportChartFile:
         ):
             start = time.monotonic()
             other = asyncio.create_task(other_task())
-            await export_chart_file({"chart_id": "abc", "format": file_format})
+            await export_chart({"chart_id": "abc", "format": file_format})
             await other
 
         assert released_at["other_task"] - start < 0.15

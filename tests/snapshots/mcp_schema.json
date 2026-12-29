@@ -357,14 +357,14 @@
       "name": "duplicate_chart",
       "title": "Duplicate chart"
     },
-    "export_chart_file": {
+    "export_chart": {
       "annotations": {
         "destructive_hint": false,
         "idempotent_hint": true,
         "open_world_hint": true,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nExport a Datawrapper chart as an SVG or PDF file.\nThe chart must be created first using create_chart.\nIMPORTANT: Only use this tool when the user explicitly asks for an SVG or PDF.",
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nExport a Datawrapper chart as a PNG, SVG or PDF.\nA PNG is displayed inline. An SVG or PDF is returned as a file.\nThe chart must be created first using create_chart.\nIMPORTANT: Only use this tool when the user explicitly requests to see the chart image\nor export it. Do not automatically export charts after creation unless specifically asked.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -402,8 +402,10 @@
             "type": "string"
           },
           "format": {
-            "description": "File type, \"svg\" or \"pdf\"",
+            "default": "png",
+            "description": "\"png\" to show the chart as an image, \"svg\" for a file that can be\n    edited in design software, or \"pdf\" for print",
             "enum": [
+              "png",
               "svg",
               "pdf"
             ],
@@ -445,111 +447,6 @@
               }
             ],
             "default": null,
-            "description": "Seconds to wait for the export before giving up (optional).\n     Defaults to 30s."
-          },
-          "transparent": {
-            "default": false,
-            "description": "If true, exports with transparent background",
-            "type": "boolean"
-          },
-          "width": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Width of the chart in pixels (optional)"
-          }
-        },
-        "required": [
-          "chart_id",
-          "format"
-        ],
-        "type": "object"
-      },
-      "meta": {
-        "fastmcp": {
-          "tags": []
-        }
-      },
-      "name": "export_chart_file",
-      "title": "Export chart as SVG or PDF"
-    },
-    "export_chart_png": {
-      "annotations": {
-        "destructive_hint": false,
-        "idempotent_hint": true,
-        "open_world_hint": true,
-        "read_only_hint": true
-      },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nExport a Datawrapper chart as PNG and display it inline.\nThe chart must be created first using create_chart.\nSupports high-resolution output via the zoom parameter.\nIMPORTANT: Only use this tool when the user explicitly requests to see the chart image\nor export it as PNG. Do not automatically export charts after creation unless specifically asked.",
-      "input_schema": {
-        "additionalProperties": false,
-        "properties": {
-          "access_token": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Optional Datawrapper API token. When provided, uses the\n          caller's account. When omitted, falls back to the server's\n          DATAWRAPPER_ACCESS_TOKEN env var."
-          },
-          "border_color": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Color of the border, e.g., '#FFFFFF' (optional)"
-          },
-          "border_width": {
-            "default": 0,
-            "description": "Margin around visualization in pixels",
-            "type": "integer"
-          },
-          "chart_id": {
-            "description": "ID of the chart to export",
-            "type": "string"
-          },
-          "height": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Height of the image in pixels (optional)"
-          },
-          "plain": {
-            "default": false,
-            "description": "If true, exports only the visualization without header/footer",
-            "type": "boolean"
-          },
-          "timeout": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
             "description": "Seconds to wait for the export before giving up (optional).\n     Defaults to 30s. Large or complex charts (e.g. high zoom values)\n     may need a longer timeout to finish rendering server-side."
           },
           "transparent": {
@@ -567,12 +464,19 @@
               }
             ],
             "default": null,
-            "description": "Width of the image in pixels (optional)"
+            "description": "Width of the chart in pixels (optional)"
           },
           "zoom": {
-            "default": 2,
-            "description": "Scale multiplier for resolution, e.g., 2 = 2x resolution",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "PNG only. Scale multiplier for resolution, e.g., 3 = 3x resolution\n  (optional). Defaults to 2."
           }
         },
         "required": [
@@ -585,8 +489,8 @@
           "tags": []
         }
       },
-      "name": "export_chart_png",
-      "title": "Export chart as PNG"
+      "name": "export_chart",
+      "title": "Export chart"
     },
     "get_chart": {
       "annotations": {

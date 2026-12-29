@@ -14,7 +14,7 @@ from mcp.types import (
     TextResourceContents,
 )
 
-from datawrapper_mcp.types import ExportChartFileArgs, ExportChartPngArgs
+from datawrapper_mcp.types import ExportChartArgs
 
 # Settings passed to the library unchanged, whatever the file format.
 EXPORT_SETTINGS = (
@@ -33,7 +33,7 @@ def _export_settings(arguments: Mapping[str, object]) -> dict[str, Any]:
     """Pick out the export settings that the caller provided.
 
     Args:
-        arguments: The arguments given to an export handler.
+        arguments: The arguments given to the export handler.
 
     Returns:
         Only the export settings present in ``arguments``.
@@ -45,87 +45,70 @@ def _export_settings(arguments: Mapping[str, object]) -> dict[str, Any]:
     return {key: arguments[key] for key in EXPORT_SETTINGS if key in arguments}
 
 
-async def export_chart_png(arguments: ExportChartPngArgs) -> list[ImageContent]:
-    """Export a chart as PNG and return it as inline image.
-
-    Args:
-        arguments: The chart ID, optional export settings such as width,
-            height and zoom, and an optional Datawrapper access token.
-
-    Returns:
-        A one-item list holding the PNG as an inline image.
-    """
-    chart_id = arguments["chart_id"]
-    token = arguments.get("access_token")
-
-    export_params = _export_settings(arguments)
-
-    # Get chart using factory function. Both this and export_png below are
-    # synchronous, network-bound calls into the Datawrapper API - run them in
-    # a thread so a slow request doesn't block the event loop, and therefore
-    # every other concurrent tool call on this server, while it waits.
-    chart = await asyncio.to_thread(get_chart, chart_id, access_token=token)
-
-    # Export PNG using Pydantic instance method
-    png_bytes = await asyncio.to_thread(
-        chart.export_png,
-        **export_params,
-        access_token=token,
-    )
-
-    # Encode to base64
-    base64_data = base64.b64encode(png_bytes).decode("utf-8")
-
-    return [
-        ImageContent(
-            type="image",
-            data=base64_data,
-            mime_type="image/png",
-        )
-    ]
-
-
-async def export_chart_file(
-    arguments: ExportChartFileArgs,
-) -> list[TextContent | EmbeddedResource]:
-    """Export a chart as SVG or PDF and return the file inside the response.
+async def export_chart(
+    arguments: ExportChartArgs,
+) -> list[TextContent | ImageContent | EmbeddedResource]:
+    """Export a chart as PNG, SVG or PDF and return it inside the response.
 
     Nothing is written to the server's disk. Errors from Datawrapper are
     passed on to the caller unchanged.
 
     Args:
-        arguments: The chart ID, the file format, optional export settings
-            such as width, height and color mode, and an optional Datawrapper
-            access token.
+        arguments: The chart ID, the file format (PNG if not given), optional
+            export settings such as width, height, zoom and color mode, and an
+            optional Datawrapper access token.
 
     Returns:
-        A short note naming the file and its size, followed by the file itself:
-        SVG as text, PDF as base64.
+        For PNG, the image on its own. For SVG and PDF, a short note naming the
+        file and its size, followed by the file: SVG as text, PDF as base64.
 
     Raises:
-        ValueError: If CMYK color is asked for with SVG.
+        ValueError: If a setting is given that the format doesn't support:
+            zoom without PNG, or CMYK color without PDF.
 
     Example:
-        >>> note, file = await export_chart_file(
+        >>> [image] = await export_chart(
+        ...     {"chart_id": "abc123", "zoom": 3}
+        ... )  # doctest: +SKIP
+        >>> note, file = await export_chart(
         ...     {"chart_id": "abc123", "format": "pdf", "mode": "cmyk"}
         ... )  # doctest: +SKIP
     """
     chart_id = arguments["chart_id"]
-    file_format = arguments["format"]
+    file_format = arguments.get("format", "png")
     token = arguments.get("access_token")
     mode = arguments.get("mode", "rgb")
 
-    if file_format == "svg" and mode == "cmyk":
+    if file_format != "pdf" and mode == "cmyk":
         raise ValueError('CMYK color is only available for PDF. Use format="pdf".')
+    if file_format != "png" and "zoom" in arguments:
+        raise ValueError(
+            "zoom is only available for PNG. Use width and height to change the "
+            "size of an SVG or PDF."
+        )
 
     export_params = _export_settings(arguments)
     if file_format == "pdf":
         export_params["mode"] = mode
 
-    # Both calls wait on the network, so run them in a thread.
+    # Both calls wait on the network. Run them in a thread so a slow request
+    # doesn't hold up every other tool call on this server.
     chart = await asyncio.to_thread(get_chart, chart_id, access_token=token)
-    export = chart.export_svg if file_format == "svg" else chart.export_pdf
+    export = {
+        "png": chart.export_png,
+        "svg": chart.export_svg,
+        "pdf": chart.export_pdf,
+    }[file_format]
     data = await asyncio.to_thread(export, **export_params, access_token=token)
+
+    if file_format == "png":
+        return [
+            ImageContent(
+                type="image",
+                data=base64.b64encode(data).decode("ascii"),
+                mime_type="image/png",
+            )
+        ]
 
     file_name = f"datawrapper-{chart_id}.{file_format}"
     uri = f"file:///{file_name}"

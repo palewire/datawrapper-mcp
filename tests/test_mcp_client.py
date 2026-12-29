@@ -596,13 +596,13 @@ class TestFolders:
             )
 
 
-class TestExportChartPng:
-    """export_chart_png through the full MCP stack."""
+class TestExportChartAsImage:
+    """export_chart with PNG, the default, through the full MCP stack."""
 
     async def test_exports_with_only_required_args(
         self, client, mock_api_token, mock_existing_chart_flow
     ):
-        result = await client.call_tool("export_chart_png", {"chart_id": "abc123"})
+        result = await client.call_tool("export_chart", {"chart_id": "abc123"})
 
         assert not result.is_error
         image_items = [item for item in result.content if item.type == "image"]
@@ -613,7 +613,7 @@ class TestExportChartPng:
         self, client, mock_api_token, mock_existing_chart_flow
     ):
         result = await client.call_tool(
-            "export_chart_png",
+            "export_chart",
             {
                 "chart_id": "abc123",
                 "width": 800,
@@ -633,8 +633,8 @@ class TestExportChartPng:
         assert len(image_items) == 1
 
 
-class TestExportChartFile:
-    """export_chart_file through the full MCP stack."""
+class TestExportChartAsFile:
+    """export_chart with SVG and PDF through the full MCP stack."""
 
     @pytest.mark.parametrize(
         ("file_format", "mime_type"),
@@ -652,7 +652,7 @@ class TestExportChartFile:
         export.return_value = b"<svg/>"
 
         result = await client.call_tool(
-            "export_chart_file", {"chart_id": "abc123", "format": file_format}
+            "export_chart", {"chart_id": "abc123", "format": file_format}
         )
 
         assert not result.is_error
@@ -674,7 +674,7 @@ class TestExportChartFile:
             return_value={"authorization": "Bearer header_token"},
         ):
             await client.call_tool(
-                "export_chart_file", {"chart_id": "abc123", "format": "svg"}
+                "export_chart", {"chart_id": "abc123", "format": "svg"}
             )
 
         export = mock_existing_chart_flow.export_svg
@@ -687,28 +687,33 @@ class TestExportChartFile:
 
         with pytest.raises(ToolError, match="format"):
             await client.call_tool(
-                "export_chart_file", {"chart_id": "abc123", "format": "gif"}
+                "export_chart", {"chart_id": "abc123", "format": "gif"}
             )
 
+        mock_existing_chart_flow.export_png.assert_not_called()
         mock_existing_chart_flow.export_svg.assert_not_called()
         mock_existing_chart_flow.export_pdf.assert_not_called()
 
+    async def test_explains_zoom_with_a_file_format(
+        self, client, mock_api_token, mock_existing_chart_flow
+    ):
+        from fastmcp.exceptions import ToolError
+
+        with pytest.raises(ToolError, match="zoom is only available for PNG"):
+            await client.call_tool(
+                "export_chart", {"chart_id": "abc123", "format": "pdf", "zoom": 3}
+            )
+
     @pytest.mark.parametrize(
-        ("tool", "method", "arguments"),
+        ("method", "arguments"),
         [
-            ("export_chart_png", "export_png", {}),
-            ("export_chart_file", "export_svg", {"format": "svg"}),
-            ("export_chart_file", "export_pdf", {"format": "pdf"}),
+            ("export_png", {}),
+            ("export_svg", {"format": "svg"}),
+            ("export_pdf", {"format": "pdf"}),
         ],
     )
-    async def test_reports_datawrapper_failure_like_png(
-        self,
-        client,
-        mock_api_token,
-        mock_existing_chart_flow,
-        tool,
-        method,
-        arguments,
+    async def test_reports_datawrapper_failure(
+        self, client, mock_api_token, mock_existing_chart_flow, method, arguments
     ):
         from fastmcp.exceptions import ToolError
 
@@ -717,10 +722,10 @@ class TestExportChartFile:
         getattr(mock_existing_chart_flow, method).side_effect = failure
 
         with pytest.raises(ToolError) as error:
-            await client.call_tool(tool, {"chart_id": "abc123", **arguments})
+            await client.call_tool("export_chart", {"chart_id": "abc123", **arguments})
 
         assert str(error.value) == (
-            f"Error in {tool}: Error calling tool '{tool}': {failure}"
+            f"Error in export_chart: Error calling tool 'export_chart': {failure}"
         )
 
 

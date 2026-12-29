@@ -65,29 +65,15 @@ class DuplicateChartArgs(TypedDict):
     access_token: NotRequired[str]
 
 
-class ExportChartPngArgs(TypedDict):
-    """Arguments for export_chart_png handler."""
+class ExportChartArgs(TypedDict):
+    """Arguments for export_chart handler."""
 
     chart_id: str
+    format: NotRequired[Literal["png", "svg", "pdf"]]
     width: NotRequired[int]
     height: NotRequired[int]
     plain: NotRequired[bool]
     zoom: NotRequired[int]
-    transparent: NotRequired[bool]
-    border_width: NotRequired[int]
-    border_color: NotRequired[str]
-    access_token: NotRequired[str]
-    timeout: NotRequired[int]
-
-
-class ExportChartFileArgs(TypedDict):
-    """Arguments for export_chart_file handler."""
-
-    chart_id: str
-    format: Literal["svg", "pdf"]
-    width: NotRequired[int]
-    height: NotRequired[int]
-    plain: NotRequired[bool]
     transparent: NotRequired[bool]
     border_width: NotRequired[int]
     border_color: NotRequired[str]

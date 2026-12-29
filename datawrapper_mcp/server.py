@@ -20,8 +20,7 @@ from .handlers import create_chart as create_chart_handler
 from .handlers import create_folder as create_folder_handler
 from .handlers import delete_chart as delete_chart_handler
 from .handlers import duplicate_chart as duplicate_chart_handler
-from .handlers import export_chart_file as export_chart_file_handler
-from .handlers import export_chart_png as export_chart_png_handler
+from .handlers import export_chart as export_chart_handler
 from .handlers import get_chart_info as get_chart_info_handler
 from .handlers import get_chart_schema as get_chart_schema_handler
 from .handlers import list_folders as list_folders_handler
@@ -40,8 +39,7 @@ from .types import (
     CreateChartArgs,
     CreateFolderArgs,
     DuplicateChartArgs,
-    ExportChartFileArgs,
-    ExportChartPngArgs,
+    ExportChartArgs,
     GetChartArgs,
     GetChartSchemaArgs,
     ListFoldersArgs,
@@ -79,8 +77,7 @@ mcp = FastMCP(
                     "get_chart",
                     "update_chart",
                     "delete_chart",
-                    "export_chart_png",
-                    "export_chart_file",
+                    "export_chart",
                     "check_datawrapper_connection",
                     "duplicate_chart",
                     "list_folders",
@@ -672,7 +669,7 @@ async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
 
 
 @mcp.tool(
-    title="Export chart as PNG",
+    title="Export chart",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
@@ -680,106 +677,40 @@ async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
         open_world_hint=True,
     ),
 )
-async def export_chart_png(
+async def export_chart(
     chart_id: str,
+    format: Literal["png", "svg", "pdf"] = "png",
     width: int | None = None,
     height: int | None = None,
     plain: bool = False,
-    zoom: int = 2,
-    transparent: bool = False,
-    border_width: int = 0,
-    border_color: str | None = None,
-    access_token: str | None = None,
-    timeout: int | None = None,
-) -> Sequence[TextContent | ImageContent]:
-    """⚠️ DATAWRAPPER MCP TOOL ⚠️
-    This is part of the Datawrapper MCP server integration.
-
-    ---
-
-    Export a Datawrapper chart as PNG and display it inline.
-    The chart must be created first using create_chart.
-    Supports high-resolution output via the zoom parameter.
-    IMPORTANT: Only use this tool when the user explicitly requests to see the chart image
-    or export it as PNG. Do not automatically export charts after creation unless specifically asked.
-
-    Args:
-        chart_id: ID of the chart to export
-        width: Width of the image in pixels (optional)
-        height: Height of the image in pixels (optional)
-        plain: If true, exports only the visualization without header/footer
-        zoom: Scale multiplier for resolution, e.g., 2 = 2x resolution
-        transparent: If true, exports with transparent background
-        border_width: Margin around visualization in pixels
-        border_color: Color of the border, e.g., '#FFFFFF' (optional)
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
-        timeout: Seconds to wait for the export before giving up (optional).
-                 Defaults to 30s. Large or complex charts (e.g. high zoom values)
-                 may need a longer timeout to finish rendering server-side.
-
-    Returns:
-        PNG image content
-    """
-    args: dict[str, Any] = {
-        "chart_id": chart_id,
-        "plain": plain,
-        "zoom": zoom,
-        "transparent": transparent,
-        "border_width": border_width,
-    }
-    if width is not None:
-        args["width"] = width
-    if height is not None:
-        args["height"] = height
-    if border_color is not None:
-        args["border_color"] = border_color
-    if access_token:
-        args["access_token"] = access_token
-    if timeout is not None:
-        args["timeout"] = timeout
-
-    return await export_chart_png_handler(cast("ExportChartPngArgs", args))
-
-
-@mcp.tool(
-    title="Export chart as SVG or PDF",
-    annotations=ToolAnnotations(
-        read_only_hint=True,
-        destructive_hint=False,
-        idempotent_hint=True,
-        open_world_hint=True,
-    ),
-)
-async def export_chart_file(
-    chart_id: str,
-    format: Literal["svg", "pdf"],
-    width: int | None = None,
-    height: int | None = None,
-    plain: bool = False,
+    zoom: int | None = None,
     transparent: bool = False,
     border_width: int = 0,
     border_color: str | None = None,
     mode: Literal["rgb", "cmyk"] = "rgb",
     access_token: str | None = None,
     timeout: int | None = None,
-) -> Sequence[TextContent | EmbeddedResource]:
+) -> Sequence[TextContent | ImageContent | EmbeddedResource]:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
     This is part of the Datawrapper MCP server integration.
 
     ---
 
-    Export a Datawrapper chart as an SVG or PDF file.
+    Export a Datawrapper chart as a PNG, SVG or PDF.
+    A PNG is displayed inline. An SVG or PDF is returned as a file.
     The chart must be created first using create_chart.
-    IMPORTANT: Only use this tool when the user explicitly asks for an SVG or PDF.
+    IMPORTANT: Only use this tool when the user explicitly requests to see the chart image
+    or export it. Do not automatically export charts after creation unless specifically asked.
 
     Args:
         chart_id: ID of the chart to export
-        format: File type, "svg" or "pdf"
+        format: "png" to show the chart as an image, "svg" for a file that can be
+                edited in design software, or "pdf" for print
         width: Width of the chart in pixels (optional)
         height: Height of the chart in pixels (optional)
         plain: If true, exports only the visualization without header/footer
+        zoom: PNG only. Scale multiplier for resolution, e.g., 3 = 3x resolution
+              (optional). Defaults to 2.
         transparent: If true, exports with transparent background
         border_width: Margin around visualization in pixels
         border_color: Color of the border, e.g., '#FFFFFF' (optional)
@@ -788,10 +719,11 @@ async def export_chart_file(
                       caller's account. When omitted, falls back to the server's
                       DATAWRAPPER_ACCESS_TOKEN env var.
         timeout: Seconds to wait for the export before giving up (optional).
-                 Defaults to 30s.
+                 Defaults to 30s. Large or complex charts (e.g. high zoom values)
+                 may need a longer timeout to finish rendering server-side.
 
     Returns:
-        A short note and the exported file
+        The PNG image, or a short note and the SVG or PDF file
     """
     args: dict[str, Any] = {
         "chart_id": chart_id,
@@ -805,6 +737,8 @@ async def export_chart_file(
         args["width"] = width
     if height is not None:
         args["height"] = height
+    if zoom is not None:
+        args["zoom"] = zoom
     if border_color is not None:
         args["border_color"] = border_color
     if access_token:
@@ -812,7 +746,7 @@ async def export_chart_file(
     if timeout is not None:
         args["timeout"] = timeout
 
-    return await export_chart_file_handler(cast("ExportChartFileArgs", args))
+    return await export_chart_handler(cast("ExportChartArgs", args))
 
 
 @mcp.tool(
