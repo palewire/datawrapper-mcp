@@ -6,8 +6,8 @@ from typing import Any
 from datawrapper import get_chart
 from mcp.types import ImageContent
 
+from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.types import CopyChartArgs
-from datawrapper_mcp.utils import leave_chart_data_alone
 
 from .preview import try_export_preview
 
@@ -40,7 +40,7 @@ async def copy_chart(
     copy.theme = source.theme
     if "title" in arguments:
         copy.title = arguments["title"]
-    leave_chart_data_alone(copy)
+    ChartData().apply_to(copy)
     await asyncio.to_thread(copy.update, access_token=token)
     if "folder_id" in arguments:
         await asyncio.to_thread(copy.move, arguments["folder_id"], access_token=token)
