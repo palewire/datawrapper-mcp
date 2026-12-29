@@ -282,32 +282,6 @@ async def create_chart(
     - Only apply styling when requested or when it significantly improves readability
     - Let Datawrapper handle axis scaling automatically unless there's a specific reason to override
 
-    QUICK EXAMPLES:
-
-    1. Basic chart with title:
-       chart_config = {
-           "title": "Monthly Sales",
-           "intro": "Sales data for Q1 2024"
-       }
-
-    2. Chart with custom colors:
-       chart_config = {
-           "title": "Product Comparison",
-           "color_category": {
-               "Product A": "#1f77b4",
-               "Product B": "#ff7f0e"
-           }
-       }
-
-    3. Styled line chart:
-       chart_config = {
-           "title": "Sales Trends",
-           "lines": [
-               {"column": "sales", "width": "style2", "interpolation": "monotone-x"}
-           ],
-           "custom_range_y": [0, 1000]
-       }
-
     STYLING WORKFLOW:
     1. Use list_chart_types to see available chart types
     2. Use get_chart_schema to list the settings for your chosen type, then again with
@@ -315,7 +289,10 @@ async def create_chart(
     3. Refer to https://datawrapper.readthedocs.io/en/latest/ for detailed examples
     4. Build your chart_config with the desired styling properties
 
-    Common styling patterns:
+    Common styling patterns (these are written for line, column and bar charts; the
+    name and shape of a setting can differ by chart type, for example lines is a dict
+    on dual_axis and multiple_line, so check get_chart_schema for your type first):
+    - Basic: {"title": "Monthly Sales", "intro": "Sales data for Q1 2024"}
     - Colors: {"color_category": {"sales": "#1d81a2", "profit": "#15607a"}}
     - Line styling: {"lines": [{"column": "sales", "width": "style1", "interpolation": "monotone-x"}]}
     - Axis ranges: {"custom_range_y": [0, 100], "custom_range_x": [2020, 2024]}

@@ -1,6 +1,7 @@
 """Utility functions for the Datawrapper MCP server."""
 
 import json
+import re
 import threading
 import warnings
 from collections.abc import Generator
@@ -115,6 +116,65 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
         '  2. Dict of arrays: {"year": [2020, 2021], "value": [100, 150]}\n'
         "  3. JSON string in either format above"
     )
+
+
+def explain_config_error(
+    error: Exception | list[Exception], chart_type: str | None = None
+) -> str:
+    """Explain a rejected chart_config so an agent can fix it in one more try.
+
+    Lists each problem on its own line, naming the setting, then says the
+    exact call to make next. Datawrapper 3.0 rejects an unknown setting with a
+    "did you mean" hint, which is carried through.
+
+    Args:
+        error: The error raised while checking or applying chart_config, or a
+            list of them. A pydantic ``ValidationError`` is split into one line
+            per problem.
+        chart_type: The chart type, to name in the next call. Leave out when
+            it is not known, such as when updating an existing chart.
+
+    Returns:
+        A message that starts with "Invalid chart configuration".
+
+    Examples:
+        >>> error = ValueError(
+        ...     "BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?"
+        ... )
+        >>> print(explain_config_error(error, "bar"))
+        Invalid chart configuration:
+        - BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?
+        <BLANKLINE>
+        Next: call get_chart_schema(chart_type='bar', settings=['sort_bars'])
+    """
+    problems: list[str] = []
+    settings: list[str] = []
+
+    for each in error if isinstance(error, list) else [error]:
+        details = getattr(each, "errors", None)
+        if not callable(details):
+            problems.append(str(each))
+            continue
+        for item in details():
+            location = ".".join(str(part) for part in item.get("loc", ()))
+            message = str(item.get("msg", "")).removeprefix("Value error, ")
+            problems.append(f"{location}: {message}" if location else message)
+            if item.get("loc"):
+                settings.append(str(item["loc"][0]))
+
+    for problem in problems:
+        settings.extend(re.findall(r"Did you mean '([^']+)'", problem))
+    settings = list(dict.fromkeys(settings))
+
+    if chart_type and settings:
+        names = ", ".join(repr(name) for name in settings)
+        call = f"get_chart_schema(chart_type='{chart_type}', settings=[{names}])"
+    elif chart_type:
+        call = f"get_chart_schema(chart_type='{chart_type}')"
+    else:
+        call = "get_chart_schema with this chart's type"
+    lines = "\n".join(f"- {problem}" for problem in problems)
+    return f"Invalid chart configuration:\n{lines}\n\nNext: call {call}"
 
 
 @contextmanager

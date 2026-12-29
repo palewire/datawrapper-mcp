@@ -7,7 +7,11 @@ from datawrapper import get_chart
 from mcp.types import ImageContent
 
 from datawrapper_mcp.types import UpdateChartArgs
-from datawrapper_mcp.utils import collect_warnings, json_to_dataframe
+from datawrapper_mcp.utils import (
+    collect_warnings,
+    explain_config_error,
+    json_to_dataframe,
+)
 
 from .preview import try_export_preview
 
@@ -62,17 +66,21 @@ async def update_chart(
                     if field_info.alias:
                         alias_to_field[field_info.alias] = field_name
 
+                problems: list[Exception] = []
                 for key, value in arguments["chart_config"].items():
                     # Convert alias to field name if needed
                     field_name = alias_to_field.get(key, key)
-                    setattr(chart, field_name, value)
+                    try:
+                        setattr(chart, field_name, value)
+                    except (ValueError, TypeError) as problem:
+                        problems.append(problem)
 
             except Exception as e:
-                raise ValueError(
-                    f"Invalid chart configuration: {e!s}\n\n"
-                    f"Use get_chart_schema to see the valid schema for this chart type. "
-                    f"Only high-level Pydantic fields are accepted."
-                ) from e
+                raise ValueError(explain_config_error(e)) from e
+
+            if problems:
+                # Report every bad setting at once, not just the first.
+                raise ValueError(explain_config_error(problems))
 
     # Update using Pydantic instance method
     await asyncio.to_thread(chart.update, access_token=token)
