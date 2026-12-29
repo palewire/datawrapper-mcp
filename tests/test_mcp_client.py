@@ -12,6 +12,7 @@ import pytest
 from datawrapper import BarChart
 from fastmcp import Client
 
+from datawrapper_mcp.config import CHART_CLASSES
 from datawrapper_mcp.server import mcp
 
 
@@ -56,7 +57,17 @@ class TestGetChartSchema:
         data = json.loads(result.content[0].text)
         assert data["chart_type"] == "bar"
         assert data["class_name"] == "BarChart"
-        assert "properties" in data["schema"]
+        assert "sort_bars" in data["settings"]
+
+    @pytest.mark.parametrize("settings", [["lines"], '["lines"]', "lines"])
+    async def test_returns_details_of_named_settings(self, client, settings):
+        """The names can be a list, a JSON string of a list, or one name."""
+        result = await client.call_tool(
+            "get_chart_schema", {"chart_type": "line", "settings": settings}
+        )
+
+        data = json.loads(result.content[0].text)
+        assert list(data["schema"]["properties"]) == ["lines"]
 
     async def test_invalid_chart_type_raises_error(self, client):
         from fastmcp.exceptions import ToolError
@@ -534,11 +545,12 @@ class TestExportChartPng:
 class TestChartTypesResource:
     """The datawrapper://chart-types resource."""
 
-    async def test_lists_chart_schemas(self, client):
+    async def test_is_a_short_index_of_every_type(self, client):
         result = await client.read_resource("datawrapper://chart-types")
 
         assert len(result) == 1
-        data = json.loads(result[0].text)
-        assert "bar" in data
-        assert "class_name" in data["bar"]
-        assert "schema" in data["bar"]
+        text = result[0].text
+        for chart_type in CHART_CLASSES:
+            assert f"• {chart_type}: " in text
+        assert "get_chart_schema" in text
+        assert len(text) < 5_000

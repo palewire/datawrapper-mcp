@@ -46,6 +46,7 @@ class GetChartSchemaArgs(TypedDict):
     """Arguments for get_chart_schema handler."""
 
     chart_type: str
+    settings: NotRequired[list[str]]
 
 
 class CheckDatawrapperConnectionArgs(TypedDict):

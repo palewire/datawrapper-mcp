@@ -82,7 +82,7 @@ datawrapper_mcp/
 | Tool | Description |
 |------|-------------|
 | `create_chart` | Create chart with full Pydantic config |
-| `get_chart_schema` | Get JSON schema for a chart type |
+| `get_chart_schema` | List the settings of a chart type, or get full details for the ones you name |
 | `get_chart` | Retrieve chart info and complete configuration |
 | `update_chart` | Update chart data or configuration |
 | `delete_chart` | Delete a chart |
@@ -247,7 +247,7 @@ mock_get_chart.side_effect = FailedRequestError(mock_response)
 
 ## Chart Styling Workflow
 
-1. Use `get_chart_schema` to explore available styling options
+1. Use `get_chart_schema` to list the available settings, then again with `settings=[...]` for details of the ones you plan to use
 2. Reference documentation: https://datawrapper.readthedocs.io/en/latest/
 3. Use high-level Pydantic fields only (never `metadata` or `visualize`)
 4. Apply config via `create_chart` or `update_chart`
@@ -255,7 +255,7 @@ mock_get_chart.side_effect = FailedRequestError(mock_response)
 Common styling patterns:
 ```python
 color_category = {"column_name": "#hex_color"}
-lines = [{"column": "name", "width": "style1", "interpolation": "curved"}]
+lines = [{"column": "name", "width": "style1", "interpolation": "monotone-x"}]
 custom_range_y = [min, max]
 y_grid_format = "0"
 tooltip_number_format = "00.00"
