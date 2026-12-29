@@ -8,6 +8,7 @@ from datawrapper import (
     ArrowChart,
     BarChart,
     BulletBarChart,
+    ChoroplethMap,
     ColumnChart,
     DonutChart,
     DotPlot,
@@ -16,6 +17,7 @@ from datawrapper import (
     GroupedBarChart,
     GroupedColumnChart,
     LineChart,
+    LocatorMap,
     MultipleColumnChart,
     MultipleDonutChart,
     MultipleLineChart,
@@ -26,6 +28,8 @@ from datawrapper import (
     SplitBarChart,
     StackedBarChart,
     StackedColumnChart,
+    SymbolMap,
+    TableChart,
     WaterfallChart,
 )
 
@@ -54,6 +58,10 @@ CHART_CLASSES: dict[str, type[Any]] = {
     "split_bar": SplitBarChart,
     "stacked_column": StackedColumnChart,
     "waterfall": WaterfallChart,
+    "table": TableChart,
+    "choropleth_map": ChoroplethMap,
+    "symbol_map": SymbolMap,
+    "locator_map": LocatorMap,
 }
 
 
@@ -119,4 +127,8 @@ API_TYPE_TO_SIMPLIFIED: dict[str, str] = {
     "d3-bars-split": "split_bar",
     "stacked-column-chart": "stacked_column",
     "waterfall": "waterfall",
+    "tables": "table",
+    "d3-maps-choropleth": "choropleth_map",
+    "d3-maps-symbols": "symbol_map",
+    "locator-map": "locator_map",
 }
