@@ -1,15 +1,14 @@
 """Utility functions for the Datawrapper MCP server."""
 
 import json
-import threading
-import warnings
-from collections.abc import Generator
-from contextlib import contextmanager
+import re
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import Any, TextIO
+from typing import Any
 
 import pandas as pd
+
+from datawrapper_mcp.config import resolve_chart_type
 
 
 def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
@@ -117,78 +116,82 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
     )
 
 
-@contextmanager
-def collect_warnings() -> Generator[list[str]]:
-    """Collect the warnings the Datawrapper library gives inside a ``with`` block.
+def explain_config_error(
+    error: Exception | list[Exception], chart_type: str | None = None
+) -> str:
+    """Explain a rejected chart_config so an agent can fix it in one more try.
 
-    The library warns, rather than fails, when it drops something it does not
-    recognize, such as a misspelled setting. Collecting the text lets a tool
-    pass it on to the agent.
-
-    Python's warning settings are shared by the whole process, so do not
-    ``await`` inside the block. Warnings from other threads, which may be
-    working on someone else's chart, are left alone. So are deprecation
-    warnings, which are about the library's own code.
-
-    Yields:
-        The text of each different warning, filled in as warnings arrive.
-
-    Examples:
-        >>> with collect_warnings() as messages:
-        ...     warnings.warn("Unknown setting: sort_bar", stacklevel=1)
-        >>> messages
-        ['Unknown setting: sort_bar']
-    """
-    messages: list[str] = []
-    this_thread = threading.get_ident()
-
-    with warnings.catch_warnings():
-        # Python normally shows a repeated warning only once per process.
-        warnings.simplefilter("always", UserWarning)
-        show_normally = warnings.showwarning
-
-        def keep(
-            message: Warning | str,
-            category: type[Warning],
-            filename: str,
-            lineno: int,
-            file: TextIO | None = None,
-            line: str | None = None,
-        ) -> None:
-            if threading.get_ident() != this_thread or not issubclass(
-                category, UserWarning
-            ):
-                show_normally(message, category, filename, lineno, file, line)
-            elif str(message) not in messages:
-                messages.append(str(message))
-
-        # Replacing this function is Python's documented way to redirect warnings,
-        # but type checkers see it as fixed.
-        warnings_module: Any = warnings
-        warnings_module.showwarning = keep
-        yield messages
-
-
-def format_warnings(messages: list[str]) -> str:
-    """Write library warnings as text to add to the end of a tool's result.
+    Lists each problem on its own line, naming the setting, then says the
+    exact call to make next. Datawrapper 3.0 rejects an unknown setting with a
+    "did you mean" hint, which is carried through.
 
     Args:
-        messages: The text of each warning.
+        error: The error raised while checking or applying chart_config, or a
+            list of them. A pydantic ``ValidationError`` is split into one line
+            per problem.
+        chart_type: The chart type, to name in the next call. Leave out when
+            it is not known, such as when updating an existing chart.
 
     Returns:
-        A heading and one line per warning, or an empty string if there are none.
+        A message that starts with "Invalid chart configuration".
 
     Examples:
-        >>> format_warnings([])
-        ''
-        >>> print(format_warnings(["Unknown setting: sort_bar"]).strip())
-        Warnings (part of your request may not have been applied):
-        - Unknown setting: sort_bar
+        >>> error = ValueError(
+        ...     "BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?"
+        ... )
+        >>> print(explain_config_error(error, "bar"))
+        Invalid chart configuration:
+        - BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?
+        <BLANKLINE>
+        Next: call get_chart_schema(chart_type='bar', settings=['sort_bars'])
     """
-    if not messages:
-        return ""
-    lines = "\n".join(f"- {message}" for message in messages)
-    return f"\n\nWarnings (part of your request may not have been applied):\n{lines}"
+    # The names get_chart_schema accepts for this chart type, and the aliases
+    # (such as "sort-bars") that stand for them. Only these go in the next call.
+    valid_names: set[str] = set()
+    aliases: dict[str, str] = {}
+    if chart_type:
+        for field, info in resolve_chart_type(chart_type).model_fields.items():
+            valid_names.add(field)
+            if info.alias:
+                aliases[info.alias] = field
+
+    problems: list[str] = []
+    settings: list[str] = []
+
+    for each in error if isinstance(error, list) else [error]:
+        details = getattr(each, "errors", None)
+        if not callable(details):
+            problems.append(str(each))
+            continue
+        for item in details():
+            path = [str(part) for part in item.get("loc", ())]
+            if path:
+                path[0] = aliases.get(path[0], path[0])
+                if path[0] in valid_names:
+                    settings.append(path[0])
+            location = ".".join(path)
+            message = str(item.get("msg", "")).removeprefix("Value error, ")
+            problems.append(f"{location}: {message}" if location else message)
+
+    # A "did you mean" hint is only used when it names a setting of the chart
+    # itself, not a key inside a nested setting such as lines.
+    for problem in problems:
+        settings.extend(
+            hint
+            for hint in re.findall(r"Did you mean '([^']+)'", problem)
+            if hint in valid_names
+        )
+    settings = list(dict.fromkeys(settings))
+
+    if chart_type and settings:
+        names = ", ".join(repr(name) for name in settings)
+        call = f"get_chart_schema(chart_type='{chart_type}', settings=[{names}])"
+    elif chart_type:
+        call = f"get_chart_schema(chart_type='{chart_type}')"
+    else:
+        call = "get_chart_schema with this chart's type"
+    lines = "\n".join(f"- {problem}" for problem in problems)
+    return f"Invalid chart configuration:\n{lines}\n\nNext: call {call}"
 
 
 UNKNOWN_VERSION = "0+unknown"

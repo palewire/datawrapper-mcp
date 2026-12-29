@@ -37,7 +37,7 @@ from .types import (
     PublishChartArgs,
     UpdateChartArgs,
 )
-from .utils import format_warnings, server_version
+from .utils import server_version
 
 # Maximum base64 PNG size (bytes) to include inline in PrefabUI view.
 # structuredContent has a 25,000 token limit; 200KB base64 ≈ 67K tokens.
@@ -84,13 +84,20 @@ async def chart_types_resource() -> str:
     return "\n".join(item.text for item in index if isinstance(item, TextContent))
 
 
+@mcp.resource("datawrapper://chart-types/{chart_type}/schema")
+async def chart_schema_resource(chart_type: str) -> str:
+    """Short list of the settings one chart type accepts in chart_config."""
+    return await get_chart_schema(chart_type)
+
+
 @mcp.tool(
+    title="List chart types",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=False,
-    )
+    ),
 )
 async def list_chart_types() -> Sequence[TextContent | ImageContent]:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -143,12 +150,13 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
 
 
 @mcp.tool(
+    title="Look up chart settings",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=False,
-    )
+    ),
 )
 async def get_chart_schema(
     chart_type: str, settings: list[str] | str | None = None
@@ -194,12 +202,13 @@ async def get_chart_schema(
 
 
 @mcp.tool(
+    title="Check Datawrapper connection",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def check_datawrapper_connection(access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -234,6 +243,7 @@ async def check_datawrapper_connection(access_token: str | None = None) -> str:
 
 
 @mcp.tool(
+    title="Create chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -272,32 +282,6 @@ async def create_chart(
     - Only apply styling when requested or when it significantly improves readability
     - Let Datawrapper handle axis scaling automatically unless there's a specific reason to override
 
-    QUICK EXAMPLES:
-
-    1. Basic chart with title:
-       chart_config = {
-           "title": "Monthly Sales",
-           "intro": "Sales data for Q1 2024"
-       }
-
-    2. Chart with custom colors:
-       chart_config = {
-           "title": "Product Comparison",
-           "color_category": {
-               "Product A": "#1f77b4",
-               "Product B": "#ff7f0e"
-           }
-       }
-
-    3. Styled line chart:
-       chart_config = {
-           "title": "Sales Trends",
-           "lines": [
-               {"column": "sales", "width": "style2", "interpolation": "monotone-x"}
-           ],
-           "custom_range_y": [0, 1000]
-       }
-
     STYLING WORKFLOW:
     1. Use list_chart_types to see available chart types
     2. Use get_chart_schema to list the settings for your chosen type, then again with
@@ -305,7 +289,10 @@ async def create_chart(
     3. Refer to https://datawrapper.readthedocs.io/en/latest/ for detailed examples
     4. Build your chart_config with the desired styling properties
 
-    Common styling patterns:
+    Common styling patterns (these are written for line, column and bar charts; the
+    name and shape of a setting can differ by chart type, for example lines is a dict
+    on dual_axis and multiple_line, so check get_chart_schema for your type first):
+    - Basic: {"title": "Monthly Sales", "intro": "Sales data for Q1 2024"}
     - Colors: {"color_category": {"sales": "#1d81a2", "profit": "#15607a"}}
     - Line styling: {"lines": [{"column": "sales", "width": "style1", "interpolation": "monotone-x"}]}
     - Axis ranges: {"custom_range_y": [0, 100], "custom_range_x": [2020, 2024]}
@@ -335,7 +322,7 @@ async def create_chart(
                       falls back to the server's DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        Chart ID, editor URL, any warnings about settings that were ignored, and an inline
+        Chart ID, editor URL, and an inline
         PNG preview image (if export succeeds)
     """
     # FastMCP 3.x strict validation: Claude may send these as JSON strings
@@ -360,15 +347,13 @@ async def create_chart(
     chart_id = chart_data["chart_id"]
     edit_url = chart_data["edit_url"]
     title = chart_data.get("title", "")
-    library_warnings = chart_data["warnings"]
     image_item = images[0] if images else None
 
     # Build non-Apps fallback content (TextContent + optional ImageContent)
     fallback: list[TextContent | ImageContent] = [
         TextContent(
             type="text",
-            text=f"Chart '{title}' created (ID: {chart_id}). Edit: {edit_url}"
-            + format_warnings(library_warnings),
+            text=f"Chart '{title}' created (ID: {chart_id}). Edit: {edit_url}",
         )
     ]
     if image_item:
@@ -392,13 +377,13 @@ async def create_chart(
             state={
                 "chart_id": chart_id,
                 "edit_url": edit_url,
-                "warnings": library_warnings,
             },
         ),
     )
 
 
 @mcp.tool(
+    title="Publish chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -479,12 +464,13 @@ async def publish_chart(chart_id: str, access_token: str | None = None) -> ToolR
 
 
 @mcp.tool(
+    title="Get chart",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def get_chart(chart_id: str, access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -531,6 +517,7 @@ async def get_chart(chart_id: str, access_token: str | None = None) -> str:
 
 
 @mcp.tool(
+    title="Update chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -614,15 +601,13 @@ async def update_chart(
 
     edit_url = chart_data.get("edit_url", "")
     title = chart_data.get("title", "")
-    library_warnings = chart_data["warnings"]
     image_item = images[0] if images else None
 
     # Build non-Apps fallback content (TextContent + optional ImageContent)
     fallback: list[TextContent | ImageContent] = [
         TextContent(
             type="text",
-            text=f"Chart '{title}' updated (ID: {chart_id}). Edit: {edit_url}"
-            + format_warnings(library_warnings),
+            text=f"Chart '{title}' updated (ID: {chart_id}). Edit: {edit_url}",
         )
     ]
     if image_item:
@@ -646,19 +631,19 @@ async def update_chart(
             state={
                 "chart_id": chart_id,
                 "edit_url": edit_url,
-                "warnings": library_warnings,
             },
         ),
     )
 
 
 @mcp.tool(
+    title="Delete chart",
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=True,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -687,12 +672,13 @@ async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
 
 
 @mcp.tool(
+    title="Export chart as PNG",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def export_chart_png(
     chart_id: str,
