@@ -98,7 +98,7 @@ build: ## Build source and wheel distributions
 	$(UV) build --sdist --wheel
 	$(RUN) twine check dist/*
 
-# Temporary: --extra-index-url is needed while datawrapper 3.0.0rc1 is only on TestPyPI.
+# Temporary: --extra-index-url is needed while datawrapper 3.0.0rc2 is only on TestPyPI.
 package-check: ## Build, install, and import PACKAGE in an isolated environment
 	@test -n "$(PACKAGE)" || { echo "Set PACKAGE to the library import name."; exit 2; }
 	@temp_dir=$$(mktemp -d); trap 'rm -rf "$$temp_dir"' EXIT; \
