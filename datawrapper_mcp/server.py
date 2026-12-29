@@ -755,19 +755,20 @@ async def export_chart_png(
 
 
 @mcp.tool(
+    title="Copy chart",
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,
         idempotent_hint=False,
         open_world_hint=True,
-    )
+    ),
 )
 async def copy_chart(
     chart_id: str,
     title: str | None = None,
     folder_id: int | None = None,
     access_token: str | None = None,
-) -> list[TextContent | ImageContent]:
+) -> Sequence[TextContent | ImageContent]:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
     This is part of the Datawrapper MCP server integration.
 
@@ -790,8 +791,8 @@ async def copy_chart(
                       DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        The copy's chart_id, title, folder_id and editor URL as JSON, and an
-        inline PNG preview image (if export succeeds)
+        The copy's chart_id, the ID it was copied from, its title and editor URL
+        as JSON, and an inline PNG preview image (if export succeeds)
     """
     args: dict[str, Any] = {"chart_id": chart_id}
     if title is not None:
@@ -800,7 +801,8 @@ async def copy_chart(
         args["folder_id"] = folder_id
     if access_token:
         args["access_token"] = access_token
-    return await copy_chart_handler(cast("CopyChartArgs", args))
+    metadata, images = await copy_chart_handler(cast("CopyChartArgs", args))
+    return [TextContent(type="text", text=json.dumps(metadata, indent=2)), *images]
 
 
 def main() -> None:  # pragma: no cover - trivial stdio entry point

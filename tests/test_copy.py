@@ -1,69 +1,72 @@
 """Tests for the copy_chart handler."""
 
-import json
 from unittest.mock import MagicMock, patch
 
+import pandas as pd
 import pytest
+from datawrapper import BarChart
 
 from datawrapper_mcp.handlers.copy import copy_chart
 
 
 @pytest.fixture
-def mock_copy_api():
-    """Patch the source chart, its copy and the client that edits the copy."""
+def library():
+    """Patch the fetched chart, its copy, and the preview, keeping real classes."""
     source = MagicMock()
     source.theme = "cambio-colombia"
-    copy = MagicMock()
+    copy = BarChart(title="Chart (Copy)", theme="datawrapper")
     copy.chart_id = "copy1"
-    copy.title = "Chart (Copy)"
-    copy.get_editor_url.return_value = "https://app.datawrapper.de/chart/copy1/edit"
     source.duplicate.return_value = copy
     with (
         patch(
             "datawrapper_mcp.handlers.copy.get_chart", return_value=source
         ) as mock_get,
-        patch("datawrapper_mcp.handlers.copy.Datawrapper") as mock_client_class,
-        patch(
-            "datawrapper_mcp.handlers.copy.try_export_preview", return_value=None
-        ) as mock_preview,
+        patch.object(BarChart, "update", autospec=True) as mock_update,
+        patch.object(BarChart, "move", autospec=True) as mock_move,
+        patch.object(BarChart, "get_editor_url", return_value="https://example.com"),
+        patch("datawrapper_mcp.handlers.copy.try_export_preview", return_value=None),
     ):
-        client = mock_client_class.return_value
-        client._CHARTS_URL = "https://api.datawrapper.de/v3/charts"
-        client.patch.return_value = {"title": "Chart (Copy)", "folderId": 7}
-        yield mock_get, source, copy, client, mock_preview
+        yield mock_get, source, copy, mock_update, mock_move
 
 
-async def test_copy_restores_the_theme(mock_copy_api):
-    """A copy of a personal chart gets the default theme, so it's set back."""
-    mock_get, source, _, client, mock_preview = mock_copy_api
+async def test_copy_uses_the_library_and_restores_the_theme(library):
+    """A copy gets the original's theme back, through update()."""
+    mock_get, source, copy, mock_update, mock_move = library
 
-    result = await copy_chart({"chart_id": "orig1"})
+    metadata, images = await copy_chart({"chart_id": "orig1"})
 
     mock_get.assert_called_once_with("orig1", access_token=None)
     source.duplicate.assert_called_once_with(access_token=None)
-    client.patch.assert_called_once_with(
-        "https://api.datawrapper.de/v3/charts/copy1",
-        data={"theme": "cambio-colombia"},
-    )
-    assert json.loads(result[0].text) == {
+    assert copy.theme == "cambio-colombia"
+    mock_update.assert_called_once_with(copy, access_token=None)
+    mock_move.assert_not_called()
+    assert metadata == {
         "chart_id": "copy1",
         "copied_from": "orig1",
         "title": "Chart (Copy)",
-        "folder_id": 7,
-        "edit_url": "https://app.datawrapper.de/chart/copy1/edit",
+        "edit_url": "https://example.com",
     }
-    assert len(result) == 1
-    mock_preview.assert_called_once()
+    assert images == []
 
 
-async def test_copy_sets_title_and_folder_in_the_same_request(mock_copy_api):
-    *_, client, _ = mock_copy_api
+async def test_copy_sets_the_title_and_moves_it_to_the_folder(library):
+    *_, copy, mock_update, mock_move = library
 
-    await copy_chart(
+    metadata, _ = await copy_chart(
         {"chart_id": "orig1", "title": "New", "folder_id": 9, "access_token": "tok"}
     )
 
-    client.patch.assert_called_once_with(
-        "https://api.datawrapper.de/v3/charts/copy1",
-        data={"theme": "cambio-colombia", "title": "New", "folderId": 9},
-    )
+    assert metadata["title"] == "New"
+    mock_update.assert_called_once_with(copy, access_token="tok")
+    mock_move.assert_called_once_with(copy, 9, access_token="tok")
+
+
+async def test_copy_does_not_upload_the_data_again(library):
+    """Saving the copy must not rewrite its data, as pandas parsed it."""
+    *_, copy, _, _ = library
+    copy.data = pd.DataFrame({"a": [1]})  # a fetched chart holds its data
+    assert copy.serialize_data() is not None
+
+    await copy_chart({"chart_id": "orig1"})
+
+    assert copy.serialize_data() is None
