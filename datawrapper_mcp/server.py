@@ -119,7 +119,7 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
         "grouped_bar": "Grouped bar chart - compare several series per category, horizontal",
         "grouped_column": "Grouped column chart - compare several series per category, vertical",
         "bullet_bar": "Bullet bar chart - compare a value against a target or range",
-        "split_bar": "Split bar chart - bars split into two sides, such as a population pyramid",
+        "split_bar": "Split bar chart - one aligned panel per series; set mirror_bars=True for a population pyramid",
         "pie": "Pie chart - show shares of a whole",
         "donut": "Donut chart - pie chart with a hollow center",
         "multiple_pie": "Multiple pies - small multiples of pie charts",
