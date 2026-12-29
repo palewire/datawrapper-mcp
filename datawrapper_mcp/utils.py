@@ -118,18 +118,21 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
     )
 
 
-def set_chart_data(chart: BaseChart, df: pd.DataFrame) -> None:
+def set_chart_data(chart: BaseChart, df: pd.DataFrame, replace: bool = False) -> None:
     """Put a table of data on a chart.
 
     A locator map takes no data table. Its pins are markers, so each row of the
     table becomes one pin, placed by the ``longitude`` and ``latitude`` columns
-    and labeled by a ``title`` column when there is one. Pins already set in
-    chart_config are kept.
+    and labeled by a ``title`` column when there is one. When creating a chart,
+    pins already set in chart_config are kept. When updating (``replace=True``),
+    the table's rows replace the chart's existing pins.
 
     Args:
         chart: The chart to put the data on.
         df: The table. For a locator map it needs ``longitude`` and
             ``latitude`` columns.
+        replace: For a locator map, whether the rows replace pins the chart
+            already has. Leave False to keep pins set in chart_config.
 
     Raises:
         ValueError: If a locator map table is missing a place column.
@@ -145,7 +148,7 @@ def set_chart_data(chart: BaseChart, df: pd.DataFrame) -> None:
     if not isinstance(chart, LocatorMap):
         chart.data = df
         return
-    if chart.markers:
+    if chart.markers and not replace:
         return
     missing = {"longitude", "latitude"} - set(df.columns)
     if missing:

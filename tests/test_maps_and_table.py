@@ -2,12 +2,14 @@
 
 from unittest.mock import patch
 
+import pandas as pd
 import pytest
 from datawrapper import ChoroplethMap, LocatorMap, SymbolMap, TableChart
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
 from datawrapper_mcp.server import mcp
+from datawrapper_mcp.utils import set_chart_data
 
 created = []
 
@@ -68,3 +70,17 @@ async def test_locator_map_turns_each_row_into_a_pin(no_network):
 async def test_locator_map_without_place_columns_says_what_is_needed(no_network):
     with pytest.raises(ToolError, match="'longitude' and 'latitude'"):
         await create("locator_map", [{"name": "a", "value": 1}], {"title": "Cities"})
+
+
+def test_updating_a_locator_map_replaces_its_pins():
+    """Update rows replace the pins a chart already has; create keeps config pins."""
+    pins = pd.DataFrame({"title": ["Oslo"], "longitude": [10.75], "latitude": [59.91]})
+    rows = pd.DataFrame({"title": ["Bergen"], "longitude": [5.32], "latitude": [60.39]})
+
+    chart = LocatorMap()
+    set_chart_data(chart, pins)
+    set_chart_data(chart, rows)
+    assert [marker.title for marker in chart.markers] == ["Oslo"]
+
+    set_chart_data(chart, rows, replace=True)
+    assert [marker.title for marker in chart.markers] == ["Bergen"]
