@@ -3,7 +3,7 @@
 from unittest.mock import AsyncMock, patch
 
 import pandas as pd
-from datawrapper import BarChart
+from datawrapper import BarChart, LocatorMap, PointMarker
 
 from datawrapper_mcp.handlers.update import update_chart
 
@@ -44,3 +44,34 @@ async def test_update_with_data_uploads_it(mock_api_token):
     assert csv is not None
     assert "Kids" in csv
     assert "Unnamed" not in csv
+
+
+async def test_config_only_update_of_a_locator_map_keeps_its_pins(mock_api_token):
+    """A locator map takes no data table, so there is nothing to clear."""
+    chart = LocatorMap(
+        title="Fetched",
+        markers=PointMarker.from_dataframe(
+            pd.DataFrame({"longitude": [10.75], "latitude": [59.91]})
+        ),
+    )
+    chart.chart_id = "abc12"
+    saved: list[LocatorMap] = []
+
+    def fake_update(self: LocatorMap, access_token: str | None = None) -> LocatorMap:
+        saved.append(self)
+        return self
+
+    with (
+        patch("datawrapper_mcp.handlers.update.get_chart", return_value=chart),
+        patch.object(LocatorMap, "update", fake_update),
+        patch(
+            "datawrapper_mcp.handlers.update.try_export_preview",
+            new=AsyncMock(return_value=None),
+        ),
+    ):
+        await update_chart(
+            {"chart_id": "abc12", "chart_config": {"title": "New title"}}
+        )
+
+    assert saved[0].title == "New title"
+    assert len(saved[0].markers) == 1

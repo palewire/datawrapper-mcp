@@ -1,0 +1,53 @@
+{
+  "entries": [
+    {
+      "path": "datawrapper_mcp/handlers/whoami.py",
+      "tool": "ruff",
+      "rule": "S105",
+      "reason": "a URL, not a secret",
+      "count": 1
+    },
+    {
+      "path": "datawrapper_mcp/server.py",
+      "tool": "ty",
+      "rule": "call-arg",
+      "reason": "",
+      "count": 6
+    },
+    {
+      "path": "deployment/app.py",
+      "tool": "ruff",
+      "rule": "S104",
+      "reason": "container listens on all interfaces",
+      "count": 1
+    },
+    {
+      "path": "scripts/worktree_bootstrap.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "Commands are never shell strings.",
+      "count": 2
+    },
+    {
+      "path": "scripts/worktree_prune.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "fixed git and gh argument lists, no shell",
+      "count": 1
+    },
+    {
+      "path": "tests/test_data_validation.py",
+      "tool": "ty",
+      "rule": "arg-type",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "tests/test_deployment.py",
+      "tool": "ruff",
+      "rule": "F401",
+      "reason": "registers custom routes on the shared mcp instance",
+      "count": 1
+    }
+  ]
+}

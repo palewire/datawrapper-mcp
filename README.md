@@ -54,7 +54,7 @@ Here's a more complete example showing how to create, publish, update, and displ
 | Tool               | Description                                        |
 | ------------------ | -------------------------------------------------- |
 | `list_chart_types` | List available chart types with descriptions       |
-| `get_chart_schema` | Get the full configuration schema for a chart type |
+| `get_chart_schema` | List a chart type's settings and explain them      |
 | `create_chart`     | Create a new chart with data and configuration     |
 | `update_chart`     | Update an existing chart's data or styling         |
 | `publish_chart`    | Publish a chart to make it publicly accessible     |
@@ -64,7 +64,7 @@ Here's a more complete example showing how to create, publish, update, and displ
 
 ## Chart Types
 
-bar, line, area, arrow, column, multiple column, scatter, stacked bar
+bar, line, area, arrow, column, multiple column, scatter, stacked bar, stacked column, grouped bar, grouped column, bullet bar, split bar, pie, donut, multiple pie, multiple donut, election donut, multiple line, dual axis, waterfall, dot plot, range plot, table, choropleth map, symbol map, locator map
 
 Use `list_chart_types` to see descriptions, then `get_chart_schema` to explore configuration options for any type.
 
@@ -74,7 +74,7 @@ Use `list_chart_types` to see descriptions, then `get_chart_schema` to explore c
 
 - A Datawrapper account (sign up at https://datawrapper.de/signup/)
 - An MCP client such as [Claude](https://claude.ai/) or [OpenAI Codex](https://openai.com/codex/)
-- Python 3.10 or higher
+- Python 3.11 or higher
 
 ### Get Your API Token
 

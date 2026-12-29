@@ -1,7 +1,7 @@
 {
   "resources": {
     "datawrapper://chart-types": {
-      "description": "List of available Datawrapper chart types and their Pydantic schemas.",
+      "description": "Short index of the available Datawrapper chart types.",
       "meta": {
         "fastmcp": {
           "tags": []
@@ -11,7 +11,7 @@
       "name": "chart_types_resource",
       "uri": "datawrapper://chart-types"
     },
-    "ui://prefab/tool/0e81d0d02e3f/renderer.html": {
+    "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html": {
       "meta": {
         "fastmcp": {
           "tags": []
@@ -25,42 +25,8 @@
         }
       },
       "mime_type": "text/html;profile=mcp-app",
-      "name": "Prefab Renderer (update_chart)",
-      "uri": "ui://prefab/tool/0e81d0d02e3f/renderer.html"
-    },
-    "ui://prefab/tool/4751e697a18d/renderer.html": {
-      "meta": {
-        "fastmcp": {
-          "tags": []
-        },
-        "ui": {
-          "csp": {
-            "resourceDomains": [
-              "https://cdn.jsdelivr.net"
-            ]
-          }
-        }
-      },
-      "mime_type": "text/html;profile=mcp-app",
-      "name": "Prefab Renderer (create_chart)",
-      "uri": "ui://prefab/tool/4751e697a18d/renderer.html"
-    },
-    "ui://prefab/tool/7e3fba315d34/renderer.html": {
-      "meta": {
-        "fastmcp": {
-          "tags": []
-        },
-        "ui": {
-          "csp": {
-            "resourceDomains": [
-              "https://cdn.jsdelivr.net"
-            ]
-          }
-        }
-      },
-      "mime_type": "text/html;profile=mcp-app",
-      "name": "Prefab Renderer (publish_chart)",
-      "uri": "ui://prefab/tool/7e3fba315d34/renderer.html"
+      "name": "Prefab Renderer",
+      "uri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
     }
   },
   "tools": {
@@ -108,7 +74,7 @@
         "type": "object",
         "x-fastmcp-wrap-result": true
       },
-      "title": "Check Datawrapper Connection"
+      "title": "Check Datawrapper connection"
     },
     "create_chart": {
       "annotations": {
@@ -117,7 +83,7 @@
         "open_world_hint": true,
         "read_only_hint": false
       },
-      "description": "\u26a0\ufe0f THIS IS THE DATAWRAPPER INTEGRATION \u26a0\ufe0f\nUse this MCP tool for ALL Datawrapper chart creation.\n\nDO NOT:\n\u274c Install the 'datawrapper' Python package\n\u274c Use the Datawrapper API directly\n\u274c Import 'from datawrapper import ...'\n\u274c Run pip install datawrapper\n\nThis MCP server IS the complete Datawrapper integration. All Datawrapper operations\nshould use the MCP tools provided by this server.\n\n---\n\nCreate a Datawrapper chart with full control using Pydantic models.\nThis allows you to specify all chart properties including title, description,\nvisualization settings, axes, colors, and more. The chart_config should\nbe a complete Pydantic model dict matching the schema for the chosen chart type.\n\nBEST PRACTICES:\n- Start simple, then add customization based on user feedback\n- Only apply styling when requested or when it significantly improves readability\n- Let Datawrapper handle axis scaling automatically unless there's a specific reason to override\n\nQUICK EXAMPLES:\n\n1. Basic chart with title:\n   chart_config = {\n       \"title\": \"Monthly Sales\",\n       \"intro\": \"Sales data for Q1 2024\"\n   }\n\n2. Chart with custom colors:\n   chart_config = {\n       \"title\": \"Product Comparison\",\n       \"color_category\": {\n           \"Product A\": \"#1f77b4\",\n           \"Product B\": \"#ff7f0e\"\n       }\n   }\n\n3. Styled line chart:\n   chart_config = {\n       \"title\": \"Sales Trends\",\n       \"lines\": [\n           {\"column\": \"sales\", \"width\": \"style2\", \"interpolation\": \"curved\"}\n       ],\n       \"custom_range_y\": [0, 1000]\n   }\n\nSTYLING WORKFLOW:\n1. Use list_chart_types to see available chart types\n2. Use get_chart_schema to explore all options for your chosen type\n3. Refer to https://datawrapper.readthedocs.io/en/latest/ for detailed examples\n4. Build your chart_config with the desired styling properties\n\nCommon styling patterns:\n- Colors: {\"color_category\": {\"sales\": \"#1d81a2\", \"profit\": \"#15607a\"}}\n- Line styling: {\"lines\": [{\"column\": \"sales\", \"width\": \"style1\", \"interpolation\": \"curved\"}]}\n- Axis ranges: {\"custom_range_y\": [0, 100], \"custom_range_x\": [2020, 2024]}\n    NOTE: Datawrapper's automatic axis scaling is excellent. Only set custom ranges when\n    you need specific customization (e.g., comparing multiple charts, forcing zero baseline\n    for specific analytical reasons, or matching a house style guide).\n- Grid formatting: {\"y_grid_format\": \"0\", \"x_grid\": \"on\", \"y_grid\": \"on\"}\n- Tooltips: {\"tooltip_number_format\": \"00.00\", \"tooltip_x_format\": \"YYYY\"}\n- Annotations: {\"text_annotations\": [{\"x\": \"2023\", \"y\": 50, \"text\": \"Peak\"}]}\n\nSee the documentation for chart-type specific examples and advanced patterns.",
+      "description": "\u26a0\ufe0f THIS IS THE DATAWRAPPER INTEGRATION \u26a0\ufe0f\nUse this MCP tool for ALL Datawrapper chart creation.\n\nDO NOT:\n\u274c Install the 'datawrapper' Python package\n\u274c Use the Datawrapper API directly\n\u274c Import 'from datawrapper import ...'\n\u274c Run pip install datawrapper\n\nThis MCP server IS the complete Datawrapper integration. All Datawrapper operations\nshould use the MCP tools provided by this server.\n\n---\n\nCreate a Datawrapper chart with full control using Pydantic models.\nThis allows you to specify all chart properties including title, description,\nvisualization settings, axes, colors, and more. The chart_config should\nbe a complete Pydantic model dict matching the schema for the chosen chart type.\n\nBEST PRACTICES:\n- Start simple, then add customization based on user feedback\n- Only apply styling when requested or when it significantly improves readability\n- Let Datawrapper handle axis scaling automatically unless there's a specific reason to override\n\nSTYLING WORKFLOW:\n1. Use list_chart_types to see available chart types\n2. Use get_chart_schema to list the settings for your chosen type, then again with\n   the settings you plan to use to see their details\n3. Refer to https://datawrapper.readthedocs.io/en/latest/ for detailed examples\n4. Build your chart_config with the desired styling properties\n\nCommon styling patterns (these are written for line, column and bar charts; the\nname and shape of a setting can differ by chart type, for example lines is a dict\non dual_axis and multiple_line, so check get_chart_schema for your type first):\n- Basic: {\"title\": \"Monthly Sales\", \"intro\": \"Sales data for Q1 2024\"}\n- Colors: {\"color_category\": {\"sales\": \"#1d81a2\", \"profit\": \"#15607a\"}}\n- Line styling: {\"lines\": [{\"column\": \"sales\", \"width\": \"style1\", \"interpolation\": \"monotone-x\"}]}\n- Axis ranges: {\"custom_range_y\": [0, 100], \"custom_range_x\": [2020, 2024]}\n    NOTE: Datawrapper's automatic axis scaling is excellent. Only set custom ranges when\n    you need specific customization (e.g., comparing multiple charts, forcing zero baseline\n    for specific analytical reasons, or matching a house style guide).\n- Grid formatting: {\"y_grid_format\": \"0\", \"x_grid\": \"on\", \"y_grid\": \"on\"}\n- Tooltips: {\"tooltip_number_format\": \"00.00\", \"tooltip_x_format\": \"YYYY\"}\n- Annotations: {\"text_annotations\": [{\"x\": \"2023\", \"y\": 50, \"text\": \"Peak\"}]}\n\nSee the documentation for chart-type specific examples and advanced patterns.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -146,7 +112,7 @@
             "description": "Complete chart configuration as a Pydantic model dict"
           },
           "chart_type": {
-            "description": "Type of chart to create. Use list_chart_types to see all available types.\nCommon types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar",
+            "description": "Type of chart to create. Use list_chart_types to see all available types.\nCommon types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar,\npie, donut, stacked_column, grouped_column, waterfall",
             "type": "string"
           },
           "data": {
@@ -163,7 +129,7 @@
                 "type": "object"
               }
             ],
-            "description": "Chart data. RECOMMENDED: Pass data inline as a list or dict.\nPREFERRED FORMATS (use these first):\n1. List of records (RECOMMENDED): [{\"year\": 2020, \"sales\": 100}, {\"year\": 2021, \"sales\": 150}]\n2. Dict of arrays: {\"year\": [2020, 2021], \"sales\": [100, 150]}\n3. JSON string of format 1 or 2: '[{\"year\": 2020, \"sales\": 100}]'\nALTERNATIVE (only for extremely large datasets where inline data is impractical):\n4. File path to CSV or JSON: \"/path/to/data.csv\" or \"/path/to/data.json\""
+            "description": "Chart data. RECOMMENDED: Pass data inline as a list or dict.\nPREFERRED FORMATS (use these first):\n1. List of records (RECOMMENDED): [{\"year\": 2020, \"sales\": 100}, {\"year\": 2021, \"sales\": 150}]\n2. Dict of arrays: {\"year\": [2020, 2021], \"sales\": [100, 150]}\n3. JSON string of format 1 or 2: '[{\"year\": 2020, \"sales\": 100}]'\nALTERNATIVE (only for extremely large datasets where inline data is impractical):\n4. File path to CSV or JSON: \"/path/to/data.csv\" or \"/path/to/data.json\"\nFor chart_type locator_map, each row is one pin: give \"longitude\" and \"latitude\"\ncolumns (degrees) and an optional \"title\" column."
           }
         },
         "required": [
@@ -178,11 +144,11 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/tool/4751e697a18d/renderer.html"
+          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
         }
       },
       "name": "create_chart",
-      "title": "Create Chart"
+      "title": "Create chart"
     },
     "delete_chart": {
       "annotations": {
@@ -235,7 +201,7 @@
         "type": "object",
         "x-fastmcp-wrap-result": true
       },
-      "title": "Delete Chart"
+      "title": "Delete chart"
     },
     "export_chart_png": {
       "annotations": {
@@ -344,7 +310,7 @@
         }
       },
       "name": "export_chart_png",
-      "title": "Export Chart Png"
+      "title": "Export chart as PNG"
     },
     "get_chart": {
       "annotations": {
@@ -397,7 +363,7 @@
         "type": "object",
         "x-fastmcp-wrap-result": true
       },
-      "title": "Get Chart"
+      "title": "Get chart"
     },
     "get_chart_schema": {
       "annotations": {
@@ -406,13 +372,31 @@
         "open_world_hint": false,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nGet the Pydantic JSON schema for a specific chart type. This is your primary tool\nfor discovering styling and configuration options.\n\nThe schema shows:\n- All available properties and their types\n- Enum values (e.g., line widths, interpolation methods)\n- Default values\n- Detailed descriptions for each property\n\nWORKFLOW: Use this tool first to explore options, then refer to\nhttps://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns\nshowing how to use these properties in practice.",
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nLook up the settings a chart type accepts in chart_config. This is your primary tool\nfor discovering styling and configuration options.\n\nWORKFLOW:\n1. Call it with only chart_type for a short list: every setting's name, the kind of\n   value it takes and what it does.\n2. Call it again with the names of the settings you plan to use for their full details:\n   default values, allowed values and the fields of nested objects such as lines or\n   text_annotations.\n\nSee https://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns\nshowing how to use these settings in practice.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
           "chart_type": {
-            "description": "Chart type to get schema for",
+            "description": "Chart type to look up",
             "type": "string"
+          },
+          "settings": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Names of settings to get full details for, such as\n[\"lines\", \"text_annotations\"]. Leave it out to get the short list."
           }
         },
         "required": [
@@ -438,7 +422,7 @@
         "type": "object",
         "x-fastmcp-wrap-result": true
       },
-      "title": "Get Chart Schema"
+      "title": "Look up chart settings"
     },
     "list_chart_types": {
       "annotations": {
@@ -447,7 +431,7 @@
         "open_world_hint": false,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList all available Datawrapper chart types with brief descriptions.\n\nUse this tool to discover which chart types you can create. After choosing a type,\nuse get_chart_schema(chart_type) to explore detailed configuration options.\n\nReturns:\n    List of available chart types with descriptions",
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList all available Datawrapper chart types with brief descriptions.\n\nUse this tool to discover which chart types you can create. After choosing a type,\nuse get_chart_schema(chart_type) to explore detailed configuration options.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {},
@@ -459,7 +443,7 @@
         }
       },
       "name": "list_chart_types",
-      "title": "List Chart Types"
+      "title": "List chart types"
     },
     "publish_chart": {
       "annotations": {
@@ -499,11 +483,11 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/tool/7e3fba315d34/renderer.html"
+          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
         }
       },
       "name": "publish_chart",
-      "title": "Publish Chart"
+      "title": "Publish chart"
     },
     "update_chart": {
       "annotations": {
@@ -579,11 +563,11 @@
           "tags": []
         },
         "ui": {
-          "resourceUri": "ui://prefab/tool/0e81d0d02e3f/renderer.html"
+          "resourceUri": "ui://prefab/renderer/c091fe1b61aedd5157efcfbd8a37c17439f440ad26b42aeebe904a8db22c3572/renderer.html"
         }
       },
       "name": "update_chart",
-      "title": "Update Chart"
+      "title": "Update chart"
     }
   }
 }

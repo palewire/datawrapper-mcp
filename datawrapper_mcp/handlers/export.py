@@ -11,7 +11,15 @@ from datawrapper_mcp.types import ExportChartPngArgs
 
 
 async def export_chart_png(arguments: ExportChartPngArgs) -> list[ImageContent]:
-    """Export a chart as PNG and return it as inline image."""
+    """Export a chart as PNG and return it as inline image.
+
+    Args:
+        arguments: The chart ID, optional export settings such as width,
+            height and zoom, and an optional Datawrapper access token.
+
+    Returns:
+        A one-item list holding the PNG as an inline image.
+    """
     chart_id = arguments["chart_id"]
     token = arguments.get("access_token")
 

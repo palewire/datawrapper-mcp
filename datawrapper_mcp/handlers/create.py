@@ -7,7 +7,11 @@ from mcp.types import ImageContent
 
 from datawrapper_mcp.config import resolve_chart_type
 from datawrapper_mcp.types import CreateChartArgs
-from datawrapper_mcp.utils import json_to_dataframe
+from datawrapper_mcp.utils import (
+    explain_config_error,
+    json_to_dataframe,
+    set_chart_data,
+)
 
 from .preview import try_export_preview
 
@@ -17,8 +21,16 @@ async def create_chart(
 ) -> tuple[dict[str, Any], list[ImageContent]]:
     """Create a chart with full Pydantic model configuration.
 
+    Args:
+        arguments: The chart data, chart type, chart configuration and an
+            optional Datawrapper access token.
+
     Returns:
         A tuple of (metadata_dict, preview_images).
+
+    Raises:
+        ValueError: If the data cannot be read, the chart type is unknown, or
+            the chart configuration is invalid.
     """
     chart_type = arguments["chart_type"]
     token = arguments.get("access_token") or None  # normalize "" → None
@@ -33,14 +45,10 @@ async def create_chart(
     try:
         chart = chart_class.model_validate(arguments["chart_config"])
     except Exception as e:
-        raise ValueError(
-            f"Invalid chart configuration: {e!s}\n\n"
-            f"Use get_chart_schema with chart_type '{chart_type}' "
-            f"to see the valid schema."
-        ) from e
+        raise ValueError(explain_config_error(e, chart_type)) from e
 
     # Set data on chart instance
-    chart.data = df
+    set_chart_data(chart, df)
 
     # Create chart using Pydantic instance method. Synchronous and
     # network-bound, so run it off the event loop (see export.py/preview.py).

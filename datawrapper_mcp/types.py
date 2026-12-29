@@ -1,12 +1,6 @@
 """Type definitions for handler function arguments."""
 
-import sys
-from typing import Any, TypedDict
-
-if sys.version_info >= (3, 11):
-    from typing import NotRequired
-else:
-    from typing_extensions import NotRequired
+from typing import Any, NotRequired, TypedDict
 
 
 class CreateChartArgs(TypedDict):
@@ -52,6 +46,7 @@ class GetChartSchemaArgs(TypedDict):
     """Arguments for get_chart_schema handler."""
 
     chart_type: str
+    settings: NotRequired[list[str]]
 
 
 class CheckDatawrapperConnectionArgs(TypedDict):

@@ -1,0 +1,150 @@
+"""Open the chart preview from create_chart in a real MCP Apps host.
+
+Run it with ``make browser-test``. The preview's renderer comes from the
+jsDelivr CDN, as it does for users, so this needs an internet connection.
+"""
+
+import json
+import os
+import shutil
+import socket
+import subprocess
+import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
+from pathlib import Path
+
+import pytest
+from playwright.sync_api import ConsoleMessage, Page, expect, sync_playwright
+
+from tests.browser.fake_datawrapper_server import PNG_WIDTH
+from tests.integration.conftest import free_port, wait_until_ready
+
+pytestmark = [pytest.mark.browser, pytest.mark.timeout(120)]
+
+ROOT = Path(__file__).resolve().parents[2]
+HOST_DIR = ROOT / ".cache" / "mcp-apps-host"
+SCREENSHOT = ROOT / "browser-screenshots" / "chart-preview.png"
+# The built host page has this address written into it, so it cannot move.
+SANDBOX_PORT = 8081
+TITLE = "Browser test chart"
+
+
+@contextmanager
+def server(
+    command: list[str], url: str, log: Path, cwd: Path, env: dict[str, str]
+) -> Iterator[None]:
+    """Run a server while the block runs, and print its output afterwards."""
+    with log.open("w") as output:
+        process = subprocess.Popen(
+            command, cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT
+        )
+        try:
+            wait_until_ready(url, timeout=30)
+            assert process.poll() is None, f"{command} stopped: {log.read_text()}"
+            yield
+        finally:
+            process.terminate()
+            process.wait(timeout=10)
+            # pytest only shows this when the test fails.
+            print(f"--- {log.name}\n{log.read_text()}")
+
+
+@pytest.fixture
+def host_url(tmp_path: Path) -> Iterator[str]:
+    """Start the MCP server and the host, and give the host page's address."""
+    if not (HOST_DIR / ".built").exists():
+        pytest.fail("The MCP Apps host is not built. Run: make mcp-apps-host")
+    with socket.socket() as probe:
+        if probe.connect_ex(("127.0.0.1", SANDBOX_PORT)) == 0:
+            pytest.fail(f"Port {SANDBOX_PORT} is in use, and the host needs it.")
+    node = shutil.which("node")
+    assert node, "Node.js is not installed"
+
+    mcp_port, host_port = free_port(), free_port()
+    mcp_url = f"http://127.0.0.1:{mcp_port}/mcp"
+    url = f"http://localhost:{host_port}"
+    # Built from nothing, so no real token or setting of yours is passed on.
+    env = {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"]}
+    mcp_env = env | {
+        "DATAWRAPPER_ACCESS_TOKEN": "fake-token-for-browser-test",
+        "FASTMCP_CHECK_FOR_UPDATES": "off",
+        # Stops FastMCP reading a .env file in this folder.
+        "FASTMCP_ENV_FILE": os.devnull,
+    }
+    host_env = env | {
+        "HOST_PORT": str(host_port),
+        "SANDBOX_PORT": str(SANDBOX_PORT),
+        "SERVERS": json.dumps([mcp_url]),
+    }
+    mcp_command = [
+        sys.executable,
+        "-m",
+        "tests.browser.fake_datawrapper_server",
+        f"--port={mcp_port}",
+        f"--allow-origin={url}",
+    ]
+    host_command = [node, "--import", "tsx", "examples/basic-host/serve.ts"]
+
+    with server(mcp_command, mcp_url, tmp_path / "mcp.log", ROOT, mcp_env):
+        with server(host_command, url, tmp_path / "host.log", HOST_DIR, host_env):
+            yield url
+
+
+def watch_for_problems(page: Page) -> list[str]:
+    """Collect blocked content, script errors and failed requests in any frame."""
+    problems: list[str] = []
+
+    def on_console(message: ConsoleMessage) -> None:
+        # Chromium reports anything the security policy blocks in the console.
+        if "Content Security Policy" in message.text:
+            problems.append(f"blocked: {message.text}")
+
+    def on_response(response) -> None:
+        # The host page has no icon, so the browser's request for one fails.
+        if response.status >= 400 and not response.url.endswith("/favicon.ico"):
+            problems.append(f"HTTP {response.status}: {response.url}")
+
+    page.on("console", on_console)
+    page.on("pageerror", lambda error: problems.append(f"page error: {error}"))
+    page.on(
+        "requestfailed",
+        lambda request: problems.append(f"failed: {request.url} {request.failure}"),
+    )
+    page.on("response", on_response)
+    return problems
+
+
+def test_create_chart_preview_renders(host_url: str) -> None:
+    tool_input = {
+        "data": [{"fruit": "Apples", "count": 8}, {"fruit": "Pears", "count": 5}],
+        "chart_type": "bar",
+        "chart_config": {"title": TITLE},
+    }
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        problems = watch_for_problems(page)
+        try:
+            page.goto(f"{host_url}/?tool=create_chart&theme=hide")
+            # The host fills in the tool's defaults when it picks the tool, so
+            # wait for that before typing over them.
+            expect(page.locator("select").nth(1)).to_have_value("create_chart")
+            page.locator("textarea").fill(json.dumps(tool_input))
+            page.get_by_role("button", name="Call Tool").click()
+
+            # The host shows the page in a frame inside a frame.
+            preview = page.frame_locator("iframe").frame_locator("iframe")
+            image = preview.get_by_role("img", name=TITLE)
+            expect(image).to_be_visible(timeout=30_000)
+            # A broken image can still be "visible"; only a decoded one has a width.
+            expect(image).to_have_js_property("naturalWidth", PNG_WIDTH)
+            # Let the host finish resizing the frame and late errors show up.
+            page.wait_for_timeout(1000)
+        finally:
+            SCREENSHOT.parent.mkdir(exist_ok=True)
+            page.screenshot(path=SCREENSHOT, full_page=True)
+            print("--- browser problems", *problems, sep="\n")
+            browser.close()
+
+    assert problems == []
