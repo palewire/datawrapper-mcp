@@ -105,9 +105,9 @@ build: ## Build source and wheel distributions
 	$(UV) build --sdist --wheel
 	$(RUN) twine check dist/*
 
-# Temporary: datawrapper 3.0.0rc3 is only on TestPyPI, so install that one hash-pinned file
+# Temporary: datawrapper 3.0.0rc4 is only on TestPyPI, so install that one hash-pinned file
 # first. Everything else comes from PyPI. Remove the DATAWRAPPER_RC line once 3.0.0 is on PyPI.
-DATAWRAPPER_RC = https://test-files.pythonhosted.org/packages/8a/df/c0d34a0757f110b74d66b68d22a4d9c5153b44f475ce5178d559c29594c2/datawrapper-3.0.0rc3-py3-none-any.whl#sha256=7b2aecb6479d3251a48d55f8d96cb5ed57d698ca1e0501b2fdbeb34f4dd976b0
+DATAWRAPPER_RC = https://test-files.pythonhosted.org/packages/38/07/cea9f64957a1bfe0d3ca6f607f7f40defe6a12dd65f2c1032c6d28205323/datawrapper-3.0.0rc4-py3-none-any.whl#sha256=2dc543dbbaa6e1d3241149fbaae82c81e22fad8c7f8b869df65594d65adbc265
 package-check: ## Build, install, and import PACKAGE in an isolated environment
 	@test -n "$(PACKAGE)" || { echo "Set PACKAGE to the library import name."; exit 2; }
 	@temp_dir=$$(mktemp -d); trap 'rm -rf "$$temp_dir"' EXIT; \
