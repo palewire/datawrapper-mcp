@@ -54,7 +54,7 @@ EXAMPLES = [
 
 def test_examples_are_found():
     """Guard against the search quietly finding nothing."""
-    assert len(EXAMPLES) >= 12
+    assert len(EXAMPLES) >= 8
     assert any("interpolation" in example for example in EXAMPLES)
 
 

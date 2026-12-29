@@ -554,3 +554,13 @@ class TestChartTypesResource:
             assert f"• {chart_type}: " in text
         assert "get_chart_schema" in text
         assert len(text) < 5_000
+
+
+class TestChartSchemaResource:
+    """The datawrapper://chart-types/{chart_type}/schema resource."""
+
+    async def test_lists_the_settings_of_a_chart_type(self, client):
+        result = await client.read_resource("datawrapper://chart-types/bar/schema")
+
+        assert len(result) == 1
+        assert "sort_bars" in result[0].text
