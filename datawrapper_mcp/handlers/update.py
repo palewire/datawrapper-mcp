@@ -10,6 +10,7 @@ from datawrapper_mcp.types import UpdateChartArgs
 from datawrapper_mcp.utils import (
     explain_config_error,
     json_to_dataframe,
+    leave_chart_data_alone,
     set_chart_data,
 )
 
@@ -46,10 +47,14 @@ async def update_chart(
     # what was saved. With no record, update() removes nothing.
     chart._saved_settings = None
 
-    # Update data if provided
+    # Update data if provided. Otherwise leave the chart's data alone: empty
+    # data isn't uploaded, while sending back what get_chart parsed would
+    # rewrite it (blank header cells come back as "Unnamed: 1", and so on).
     if "data" in arguments:
         df = json_to_dataframe(arguments["data"])
         set_chart_data(chart, df, replace=True)
+    else:
+        leave_chart_data_alone(chart)
 
     # Update config if provided
     if "chart_config" in arguments:

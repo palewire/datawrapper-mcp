@@ -163,6 +163,30 @@ def set_chart_data(chart: BaseChart, df: pd.DataFrame, replace: bool = False) ->
     chart.markers = pins
 
 
+def leave_chart_data_alone(chart: BaseChart) -> None:
+    """Make sure saving a chart does not upload its data again.
+
+    A chart fetched from Datawrapper holds its data as pandas read it, and
+    saving sends that back. That rewrites the data: a blank header cell comes
+    back as "Unnamed: 1", which breaks settings that point to the column by
+    its Datawrapper name. An empty table is not uploaded, so the chart's data
+    stays as it was. A locator map has no data table, so there is nothing to
+    clear.
+
+    Args:
+        chart: The fetched chart that is about to be saved.
+
+    Examples:
+        >>> from datawrapper import BarChart
+        >>> chart = BarChart(data=pd.DataFrame({"a": [1]}))
+        >>> leave_chart_data_alone(chart)
+        >>> chart.serialize_data() is None
+        True
+    """
+    if not isinstance(chart, LocatorMap):
+        chart.data = pd.DataFrame()
+
+
 def explain_config_error(
     error: Exception | list[Exception], chart_type: str | None = None
 ) -> str:
