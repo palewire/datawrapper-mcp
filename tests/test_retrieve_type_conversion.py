@@ -128,3 +128,12 @@ def test_chart_class_validates_a_title_only_config(simplified_name):
 
     assert chart.title == "Test"
     assert chart_class.model_json_schema()["properties"]
+
+
+@pytest.mark.parametrize("simplified_name", NAMES)
+def test_every_chart_type_has_a_description_from_the_library(simplified_name):
+    """Each type is described by its library docstring, never left blank."""
+    description = CHART_TYPES.get(simplified_name).description
+
+    assert description.endswith(".")
+    assert len(description) > 20

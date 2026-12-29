@@ -57,9 +57,7 @@ class TestCreateChartPreview:
         chart_cls = MagicMock()
         chart_cls.model_validate.return_value = mock_instance
         with (
-            patch.object(
-                CHART_TYPES, "get", return_value=ChartType("bar", chart_cls, "Bars")
-            ),
+            patch.object(CHART_TYPES, "get", return_value=ChartType("bar", chart_cls)),
             patch("datawrapper_mcp.handlers.create.ChartData"),
         ):
             arguments = {
@@ -91,9 +89,7 @@ class TestCreateChartPreview:
         chart_cls = MagicMock()
         chart_cls.model_validate.return_value = mock_instance
         with (
-            patch.object(
-                CHART_TYPES, "get", return_value=ChartType("bar", chart_cls, "Bars")
-            ),
+            patch.object(CHART_TYPES, "get", return_value=ChartType("bar", chart_cls)),
             patch("datawrapper_mcp.handlers.create.ChartData"),
         ):
             arguments = {
