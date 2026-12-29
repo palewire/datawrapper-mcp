@@ -357,14 +357,14 @@
       "name": "duplicate_chart",
       "title": "Duplicate chart"
     },
-    "export_chart_png": {
+    "export_chart": {
       "annotations": {
         "destructive_hint": false,
         "idempotent_hint": true,
         "open_world_hint": true,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nExport a Datawrapper chart as PNG and display it inline.\nThe chart must be created first using create_chart.\nSupports high-resolution output via the zoom parameter.\nIMPORTANT: Only use this tool when the user explicitly requests to see the chart image\nor export it as PNG. Do not automatically export charts after creation unless specifically asked.",
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nExport a Datawrapper chart as a PNG, SVG or PDF.\nA PNG is displayed inline. An SVG or PDF is returned as a file.\nThe chart must be created first using create_chart.\nIMPORTANT: Only use this tool when the user explicitly requests to see the chart image\nor export it. Do not automatically export charts after creation unless specifically asked.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -401,6 +401,16 @@
             "description": "ID of the chart to export",
             "type": "string"
           },
+          "format": {
+            "default": "png",
+            "description": "\"png\" to show the chart as an image, \"svg\" for a file that can be\n    edited in design software, or \"pdf\" for print",
+            "enum": [
+              "png",
+              "svg",
+              "pdf"
+            ],
+            "type": "string"
+          },
           "height": {
             "anyOf": [
               {
@@ -411,7 +421,16 @@
               }
             ],
             "default": null,
-            "description": "Height of the image in pixels (optional)"
+            "description": "Height of the chart in pixels (optional)"
+          },
+          "mode": {
+            "default": "rgb",
+            "description": "Color mode. \"cmyk\" is for print and works with PDF only.",
+            "enum": [
+              "rgb",
+              "cmyk"
+            ],
+            "type": "string"
           },
           "plain": {
             "default": false,
@@ -445,12 +464,19 @@
               }
             ],
             "default": null,
-            "description": "Width of the image in pixels (optional)"
+            "description": "Width of the chart in pixels (optional)"
           },
           "zoom": {
-            "default": 2,
-            "description": "Scale multiplier for resolution, e.g., 2 = 2x resolution",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "PNG only. Scale multiplier for resolution, e.g., 3 = 3x resolution\n  (optional). Defaults to 2."
           }
         },
         "required": [
@@ -463,8 +489,8 @@
           "tags": []
         }
       },
-      "name": "export_chart_png",
-      "title": "Export chart as PNG"
+      "name": "export_chart",
+      "title": "Export chart"
     },
     "get_chart": {
       "annotations": {

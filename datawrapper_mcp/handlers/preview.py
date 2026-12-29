@@ -9,7 +9,7 @@ from mcp.types import ImageContent
 
 logger = logging.getLogger(__name__)
 
-# Keep this shorter than export_chart_png's default: a preview is a
+# Keep this shorter than export_chart's default: a preview is a
 # best-effort addition to create/publish/update, not the primary request,
 # so it shouldn't hold up that response for as long as an explicit export.
 PREVIEW_EXPORT_TIMEOUT = 15

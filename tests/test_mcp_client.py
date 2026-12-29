@@ -11,6 +11,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 from datawrapper import BarChart, Folder
+from datawrapper.exceptions import FailedRequestError
 from fastmcp import Client
 
 from datawrapper_mcp.config import CHART_TYPES
@@ -595,13 +596,13 @@ class TestFolders:
             )
 
 
-class TestExportChartPng:
-    """export_chart_png through the full MCP stack."""
+class TestExportChartAsImage:
+    """export_chart with PNG, the default, through the full MCP stack."""
 
     async def test_exports_with_only_required_args(
         self, client, mock_api_token, mock_existing_chart_flow
     ):
-        result = await client.call_tool("export_chart_png", {"chart_id": "abc123"})
+        result = await client.call_tool("export_chart", {"chart_id": "abc123"})
 
         assert not result.is_error
         image_items = [item for item in result.content if item.type == "image"]
@@ -612,7 +613,7 @@ class TestExportChartPng:
         self, client, mock_api_token, mock_existing_chart_flow
     ):
         result = await client.call_tool(
-            "export_chart_png",
+            "export_chart",
             {
                 "chart_id": "abc123",
                 "width": 800,
@@ -630,6 +631,102 @@ class TestExportChartPng:
         assert not result.is_error
         image_items = [item for item in result.content if item.type == "image"]
         assert len(image_items) == 1
+
+
+class TestExportChartAsFile:
+    """export_chart with SVG and PDF through the full MCP stack."""
+
+    @pytest.mark.parametrize(
+        ("file_format", "mime_type"),
+        [("svg", "image/svg+xml"), ("pdf", "application/pdf")],
+    )
+    async def test_exports_each_format(
+        self,
+        client,
+        mock_api_token,
+        mock_existing_chart_flow,
+        file_format,
+        mime_type,
+    ):
+        export = getattr(mock_existing_chart_flow, f"export_{file_format}")
+        export.return_value = b"<svg/>"
+
+        result = await client.call_tool(
+            "export_chart", {"chart_id": "abc123", "format": file_format}
+        )
+
+        assert not result.is_error
+        assert result.structured_content is None
+        assert [item.type for item in result.content] == ["text", "resource"]
+        assert result.content[1].resource.mime_type == mime_type
+        assert str(result.content[1].resource.uri) == (
+            f"file:///datawrapper-abc123.{file_format}"
+        )
+
+    async def test_bearer_header_reaches_the_library(
+        self, client, mock_api_token, mock_existing_chart_flow
+    ):
+        """A hosted caller's header token is used for their export."""
+        mock_existing_chart_flow.export_svg.return_value = b"<svg/>"
+
+        with patch(
+            "datawrapper_mcp.middleware.get_http_headers",
+            return_value={"authorization": "Bearer header_token"},
+        ):
+            await client.call_tool(
+                "export_chart", {"chart_id": "abc123", "format": "svg"}
+            )
+
+        export = mock_existing_chart_flow.export_svg
+        assert export.call_args.kwargs["access_token"] == "header_token"
+
+    async def test_rejects_unknown_format(
+        self, client, mock_api_token, mock_existing_chart_flow
+    ):
+        from fastmcp.exceptions import ToolError
+
+        with pytest.raises(ToolError, match="format"):
+            await client.call_tool(
+                "export_chart", {"chart_id": "abc123", "format": "gif"}
+            )
+
+        mock_existing_chart_flow.export_png.assert_not_called()
+        mock_existing_chart_flow.export_svg.assert_not_called()
+        mock_existing_chart_flow.export_pdf.assert_not_called()
+
+    async def test_explains_zoom_with_a_file_format(
+        self, client, mock_api_token, mock_existing_chart_flow
+    ):
+        from fastmcp.exceptions import ToolError
+
+        with pytest.raises(ToolError, match="zoom is only available for PNG"):
+            await client.call_tool(
+                "export_chart", {"chart_id": "abc123", "format": "pdf", "zoom": 3}
+            )
+
+    @pytest.mark.parametrize(
+        ("method", "arguments"),
+        [
+            ("export_png", {}),
+            ("export_svg", {"format": "svg"}),
+            ("export_pdf", {"format": "pdf"}),
+        ],
+    )
+    async def test_reports_datawrapper_failure(
+        self, client, mock_api_token, mock_existing_chart_flow, method, arguments
+    ):
+        from fastmcp.exceptions import ToolError
+
+        response = MagicMock(status_code=500, content=b"Server broke")
+        failure = FailedRequestError(response)
+        getattr(mock_existing_chart_flow, method).side_effect = failure
+
+        with pytest.raises(ToolError) as error:
+            await client.call_tool("export_chart", {"chart_id": "abc123", **arguments})
+
+        assert str(error.value) == (
+            f"Error in export_chart: Error calling tool 'export_chart': {failure}"
+        )
 
 
 class TestChartTypesResource:

@@ -22,7 +22,7 @@ EXPECTED_TOOL_ORDER = [
     "get_chart",
     "update_chart",
     "delete_chart",
-    "export_chart_png",
+    "export_chart",
     "duplicate_chart",
     "list_folders",
     "create_folder",
