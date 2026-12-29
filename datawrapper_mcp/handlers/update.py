@@ -37,6 +37,12 @@ async def update_chart(
     chart = await asyncio.to_thread(get_chart, chart_id, access_token=token)
 
     with collect_warnings() as library_warnings:
+        # Since datawrapper 3.0, update() deletes any saved setting that is
+        # missing from the new value, so changing one color would erase the
+        # others. This tool promises to merge, so drop the library's record of
+        # what was saved. With no record, update() removes nothing.
+        chart._saved_settings = None
+
         # Update data if provided
         if "data" in arguments:
             df = json_to_dataframe(arguments["data"])
