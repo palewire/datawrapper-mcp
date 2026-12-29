@@ -7,7 +7,6 @@ from collections.abc import Sequence
 from typing import Any, cast
 
 from fastmcp import FastMCP
-from fastmcp.apps.config import UI_MIME_TYPE, AppConfig, app_config_to_meta_dict
 from fastmcp.tools import ToolResult
 from mcp.types import ImageContent, TextContent, ToolAnnotations
 from prefab_ui.app import PrefabApp
@@ -23,13 +22,13 @@ from .handlers import get_chart_info as get_chart_info_handler
 from .handlers import get_chart_schema as get_chart_schema_handler
 from .handlers import publish_chart as publish_chart_handler
 from .handlers import update_chart as update_chart_handler
+from .icon import server_icon
 from .middleware import (
     BearerTokenMiddleware,
     ErrorHandlingMiddleware,
     RateLimitingMiddleware,
     TimingMiddleware,
 )
-from .preview_app import PREVIEW_APP, PREVIEW_CSP, PREVIEW_RESOURCE_URI, preview_html
 from .types import (
     CheckDatawrapperConnectionArgs,
     CreateChartArgs,
@@ -54,6 +53,7 @@ mcp = FastMCP(
     "datawrapper-mcp",
     # Report our own version to clients, not FastMCP's.
     version=server_version(),
+    icons=[server_icon()],
     # Lets whoever installs the server hand the model house-style guidance
     # (e.g. required custom fields, naming conventions) without any code
     # change here — the MCP client folds this into the model's context.
@@ -77,16 +77,6 @@ mcp = FastMCP(
         TimingMiddleware(),
     ],
 )
-
-
-@mcp.resource(
-    PREVIEW_RESOURCE_URI,
-    mime_type=UI_MIME_TYPE,
-    meta={"ui": app_config_to_meta_dict(AppConfig(csp=PREVIEW_CSP))},
-)
-async def preview_app_resource() -> str:
-    """The page that shows chart previews in MCP Apps hosts."""
-    return preview_html()
 
 
 @mcp.resource("datawrapper://chart-types")
@@ -260,7 +250,7 @@ async def check_datawrapper_connection(access_token: str | None = None) -> str:
 
 @mcp.tool(
     title="Create chart",
-    app=PREVIEW_APP,
+    app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,
@@ -402,7 +392,7 @@ async def create_chart(
 
 @mcp.tool(
     title="Publish chart",
-    app=PREVIEW_APP,
+    app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,
@@ -536,7 +526,7 @@ async def get_chart(chart_id: str, access_token: str | None = None) -> str:
 
 @mcp.tool(
     title="Update chart",
-    app=PREVIEW_APP,
+    app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=False,

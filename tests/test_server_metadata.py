@@ -1,8 +1,11 @@
 """Tests for what the server reports about itself and the order of its tools."""
 
+import base64
+import struct
 from importlib.metadata import PackageNotFoundError
 from unittest.mock import patch
 
+import pytest
 from fastmcp import Client
 
 from datawrapper_mcp.server import mcp
@@ -51,3 +54,34 @@ def test_server_reports_our_version_not_fastmcps():
 
     assert mcp.version != fastmcp.__version__
     assert mcp.version == server_version()
+
+
+@pytest.mark.parametrize("mode", ["legacy", "auto"])
+async def test_server_icon_follows_claudes_rules(mode):
+    """Old and new clients receive one icon that meets the limits Claude publishes.
+
+    Claude shows no error when an icon breaks a rule; it just leaves it out.
+    https://claude.com/docs/connectors/building/mcp-apps/design-guidelines
+    """
+    async with Client(transport=mcp, mode=mode) as client:
+        info = client.server_info
+
+    assert info is not None
+    assert info.icons is not None
+    assert len(info.icons) == 1
+    icon = info.icons[0]
+    prefix = "data:image/png;base64,"
+    assert icon.mime_type == "image/png"
+    assert icon.src.startswith(prefix)
+
+    png = base64.b64decode(icon.src.removeprefix(prefix), validate=True)
+    assert png.startswith(b"\x89PNG\r\n\x1a\n")
+    assert len(png) < 10_000
+    # A PNG stores its width and height right after its opening bytes.
+    width, height = struct.unpack(">II", png[16:24])
+    assert width == height
+    assert 64 <= width <= 128
+    assert icon.sizes == [f"{width}x{height}"]
+    # Past about 16,000 characters, Claude drops everything the server says
+    # about itself.
+    assert len(info.model_dump_json(by_alias=True, exclude_none=True)) < 16_000
