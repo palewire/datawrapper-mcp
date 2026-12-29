@@ -73,7 +73,7 @@ datawrapper-mcp = "datawrapper_mcp.server:main"
 include = ["datawrapper_mcp*"]
 
 [tool.setuptools.package-data]
-datawrapper_mcp = ["py.typed"]
+datawrapper_mcp = ["py.typed", "icon.png"]
 
 [tool.setuptools_scm]
 

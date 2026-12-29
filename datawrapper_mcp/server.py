@@ -22,6 +22,7 @@ from .handlers import get_chart_info as get_chart_info_handler
 from .handlers import get_chart_schema as get_chart_schema_handler
 from .handlers import publish_chart as publish_chart_handler
 from .handlers import update_chart as update_chart_handler
+from .icon import server_icon
 from .middleware import (
     BearerTokenMiddleware,
     ErrorHandlingMiddleware,
@@ -52,6 +53,7 @@ mcp = FastMCP(
     "datawrapper-mcp",
     # Report our own version to clients, not FastMCP's.
     version=server_version(),
+    icons=[server_icon()],
     # Lets whoever installs the server hand the model house-style guidance
     # (e.g. required custom fields, naming conventions) without any code
     # change here — the MCP client folds this into the model's context.
