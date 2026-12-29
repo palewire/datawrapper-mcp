@@ -2,6 +2,7 @@
 
 from .create import create_chart
 from .delete import delete_chart
+from .duplicate import duplicate_chart
 from .export import export_chart_png
 from .folders import create_folder, list_folders, move_chart
 from .publish import publish_chart
@@ -15,6 +16,7 @@ __all__ = [
     "create_chart",
     "create_folder",
     "delete_chart",
+    "duplicate_chart",
     "export_chart_png",
     "get_chart_info",
     "get_chart_schema",

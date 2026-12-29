@@ -95,6 +95,7 @@ datawrapper_mcp/
 | `delete_chart` | Delete a chart |
 | `publish_chart` | Publish chart (only on explicit user request) |
 | `export_chart_png` | Export as PNG (only on explicit user request) |
+| `duplicate_chart` | Duplicate a chart, optionally with a new title or folder |
 | `list_folders` | List personal and team folders and their paths |
 | `create_folder` | Create a folder |
 | `move_chart` | Move a chart into a folder |

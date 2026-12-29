@@ -19,6 +19,7 @@ from .handlers import (
 from .handlers import create_chart as create_chart_handler
 from .handlers import create_folder as create_folder_handler
 from .handlers import delete_chart as delete_chart_handler
+from .handlers import duplicate_chart as duplicate_chart_handler
 from .handlers import export_chart_png as export_chart_png_handler
 from .handlers import get_chart_info as get_chart_info_handler
 from .handlers import get_chart_schema as get_chart_schema_handler
@@ -37,6 +38,7 @@ from .types import (
     CheckDatawrapperConnectionArgs,
     CreateChartArgs,
     CreateFolderArgs,
+    DuplicateChartArgs,
     ExportChartPngArgs,
     GetChartArgs,
     GetChartSchemaArgs,
@@ -77,6 +79,7 @@ mcp = FastMCP(
                     "delete_chart",
                     "export_chart_png",
                     "check_datawrapper_connection",
+                    "duplicate_chart",
                     "list_folders",
                     "create_folder",
                     "move_chart",
@@ -735,6 +738,58 @@ async def export_chart_png(
         args["timeout"] = timeout
 
     return await export_chart_png_handler(cast("ExportChartPngArgs", args))
+
+
+@mcp.tool(
+    title="Duplicate chart",
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=False,
+        idempotent_hint=False,
+        open_world_hint=True,
+    ),
+)
+async def duplicate_chart(
+    chart_id: str,
+    title: str | None = None,
+    folder: str | None = None,
+    access_token: str | None = None,
+) -> Sequence[TextContent | ImageContent]:
+    """⚠️ DATAWRAPPER MCP TOOL ⚠️
+    This is part of the Datawrapper MCP server integration.
+
+    ---
+
+    Duplicate a Datawrapper chart, as the editor's "Duplicate" button does. The
+    duplicate keeps everything: data (including cells edited in the editor),
+    styling, number formats, annotations, theme and size. Use it to start a new chart from one
+    already made, then change it with update_chart. To make a chart of the same
+    kind with different data from scratch, use create_chart instead.
+
+    Args:
+        chart_id: ID of the chart to copy
+        title: Title for the copy (optional; Datawrapper adds "(Copy)" to the
+               original's title otherwise)
+        folder: Path of the folder to put the copy in, such as
+                "Newsroom / Elections" (optional; it stays next to the
+                original otherwise). Use list_folders to see the choices.
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+
+    Returns:
+        The copy's chart_id, the ID it was copied from, its title and editor URL
+        as JSON, and an inline PNG preview image (if export succeeds)
+    """
+    args: dict[str, Any] = {"chart_id": chart_id}
+    if title is not None:
+        args["title"] = title
+    if folder:
+        args["folder"] = folder
+    if access_token:
+        args["access_token"] = access_token
+    metadata, images = await duplicate_chart_handler(cast("DuplicateChartArgs", args))
+    return [TextContent(type="text", text=json.dumps(metadata, indent=2)), *images]
 
 
 @mcp.tool(
