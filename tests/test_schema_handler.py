@@ -6,8 +6,10 @@ from typing import Any, get_args
 import pytest
 from pydantic import BaseModel
 
-from datawrapper_mcp.config import CHART_CLASSES
+from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.handlers.schema import ChartSettings, get_chart_schema
+
+NAMES = [chart_type.name for chart_type in CHART_TYPES]
 
 
 async def test_get_chart_schema_returns_text_content():
@@ -110,7 +112,7 @@ async def test_short_list_covers_every_setting_by_python_name():
     result = await get_chart_schema({"chart_type": "bar"})
     settings = json.loads(result[0].text)["settings"]
 
-    assert set(settings) == set(CHART_CLASSES["bar"].model_fields)
+    assert set(settings) == set(CHART_TYPES.get("bar").chart_class.model_fields)
     assert "sort_bars" in settings
     assert "sort-bars" not in settings
 
@@ -126,7 +128,7 @@ async def test_short_list_describes_kinds_of_values():
     assert bar["label_alignment"].startswith('"left" | "right". ')
 
 
-@pytest.mark.parametrize("chart_type", CHART_CLASSES)
+@pytest.mark.parametrize("chart_type", NAMES)
 async def test_short_list_stays_short(chart_type):
     """The first answer an agent gets should not fill up its context."""
     result = await get_chart_schema({"chart_type": chart_type})
@@ -168,10 +170,10 @@ async def test_details_drop_made_up_titles_but_keep_title_settings():
     assert "title" not in schema["$defs"]["Line"]
 
 
-@pytest.mark.parametrize("chart_type", CHART_CLASSES)
+@pytest.mark.parametrize("chart_type", NAMES)
 async def test_details_of_every_setting(chart_type):
     """Every setting of every chart type can be looked up."""
-    names = list(CHART_CLASSES[chart_type].model_fields)
+    names = list(CHART_TYPES.get(chart_type).chart_class.model_fields)
     result = await get_chart_schema({"chart_type": chart_type, "settings": names})
     text = result[0].text
 
@@ -201,11 +203,11 @@ def _models_in(annotation: Any, found: set[type[BaseModel]]) -> set[type[BaseMod
     return found
 
 
-@pytest.mark.parametrize("chart_type", CHART_CLASSES)
+@pytest.mark.parametrize("chart_type", NAMES)
 def test_library_accepts_the_python_names_we_show(chart_type):
     """Every chart class and nested object takes Python names, not only
     Datawrapper's own names, which is what makes our short list correct."""
-    for model in _models_in(CHART_CLASSES[chart_type], set()):
+    for model in _models_in(CHART_TYPES.get(chart_type).chart_class, set()):
         has_other_names = any(
             field.alias and field.alias != name
             for name, field in model.model_fields.items()

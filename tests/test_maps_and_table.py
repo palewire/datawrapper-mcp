@@ -8,8 +8,8 @@ from datawrapper import ChoroplethMap, LocatorMap, SymbolMap, TableChart
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
 
+from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.server import mcp
-from datawrapper_mcp.utils import set_chart_data
 
 created = []
 
@@ -78,9 +78,9 @@ def test_updating_a_locator_map_replaces_its_pins():
     rows = pd.DataFrame({"title": ["Bergen"], "longitude": [5.32], "latitude": [60.39]})
 
     chart = LocatorMap()
-    set_chart_data(chart, pins)
-    set_chart_data(chart, rows)
+    ChartData(pins.to_dict("records")).apply_to(chart)
+    ChartData(rows.to_dict("records")).apply_to(chart)
     assert [marker.title for marker in chart.markers] == ["Oslo"]
 
-    set_chart_data(chart, rows, replace=True)
+    ChartData(rows.to_dict("records")).apply_to(chart, replace=True)
     assert [marker.title for marker in chart.markers] == ["Bergen"]
