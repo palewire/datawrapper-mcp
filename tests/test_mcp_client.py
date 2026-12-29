@@ -6,10 +6,11 @@ middleware (error handling, rate limiting, timing), and content serialization.
 """
 
 import json
+from typing import ClassVar
 from unittest.mock import MagicMock, patch
 
 import pytest
-from datawrapper import BarChart
+from datawrapper import BarChart, Folder
 from fastmcp import Client
 
 from datawrapper_mcp.config import CHART_TYPES
@@ -260,6 +261,28 @@ class TestCreateChart:
         assert not result.is_error
         assert "abc123" in result.content[0].text
 
+    async def test_creates_chart_in_folder(
+        self, client, mock_api_token, mock_create_flow
+    ):
+        with patch(
+            "datawrapper_mcp.folders.Folder.list_all",
+            return_value=[Folder(folder_id=201, name="Elections")],
+        ):
+            result = await client.call_tool(
+                "create_chart",
+                {
+                    "data": [{"year": 2020, "value": 100}],
+                    "chart_type": "bar",
+                    "chart_config": {"title": "Test Chart"},
+                    "folder": "elections",
+                },
+            )
+
+        assert not result.is_error
+        mock_create_flow.create.assert_called_once_with(
+            access_token=None, folder_id=201
+        )
+
     async def test_includes_inline_preview_when_available(
         self, client, mock_api_token, mock_create_flow_with_preview
     ):
@@ -503,6 +526,73 @@ class TestCheckDatawrapperConnection:
                 await client.call_tool(
                     "check_datawrapper_connection", {"access_token": "bad"}
                 )
+
+
+class TestFolders:
+    """list_folders, create_folder and move_chart through the full MCP stack."""
+
+    TREE: ClassVar[list[Folder]] = [
+        Folder(folder_id=1, name="Newsroom", team_id="team1"),
+        Folder(folder_id=7, name="Budget", parent_id=1, team_id="team1"),
+    ]
+
+    @pytest.fixture
+    def folders(self):
+        with patch("datawrapper_mcp.folders.Folder.list_all", return_value=self.TREE):
+            yield
+
+    async def test_list_folders(self, client, mock_api_token, folders):
+        result = await client.call_tool("list_folders", {})
+
+        assert not result.is_error
+        data = json.loads(result.content[0].text)
+        assert data[1]["path"] == "Newsroom / Budget"
+
+    async def test_create_folder(self, client, mock_api_token, folders):
+        made = Folder(folder_id=8, name="New", parent_id=1, team_id="team1")
+        with patch(
+            "datawrapper_mcp.handlers.folders.Folder.create", return_value=made
+        ) as create:
+            result = await client.call_tool(
+                "create_folder", {"name": "New", "parent": "Newsroom"}
+            )
+
+        assert not result.is_error
+        create.assert_called_once_with(
+            "New", parent_id=1, team_id="team1", access_token=None
+        )
+        assert json.loads(result.content[0].text)["path"] == "Newsroom / New"
+
+    async def test_move_chart_forwards_explicit_token(self, client, folders):
+        chart = MagicMock()
+        with (
+            patch("datawrapper_mcp.handlers.folders.get_chart", return_value=chart),
+            patch(
+                "datawrapper_mcp.folders.Folder.list_all", return_value=self.TREE
+            ) as list_all,
+        ):
+            result = await client.call_tool(
+                "move_chart",
+                {
+                    "chart_id": "abc123",
+                    "folder": "Newsroom / Budget",
+                    "access_token": "explicit_xyz",
+                },
+            )
+
+        assert not result.is_error
+        chart.move.assert_called_once_with(7, access_token="explicit_xyz")
+        list_all.assert_called_once_with(access_token="explicit_xyz")
+
+    async def test_unknown_folder_lists_the_choices(
+        self, client, mock_api_token, folders
+    ):
+        from fastmcp.exceptions import ToolError
+
+        with pytest.raises(ToolError, match="Newsroom / Budget"):
+            await client.call_tool(
+                "move_chart", {"chart_id": "abc123", "folder": "Sports"}
+            )
 
 
 class TestExportChartPng:

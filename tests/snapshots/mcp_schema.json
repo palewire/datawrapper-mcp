@@ -130,6 +130,18 @@
               }
             ],
             "description": "Chart data. RECOMMENDED: Pass data inline as a list or dict.\nPREFERRED FORMATS (use these first):\n1. List of records (RECOMMENDED): [{\"year\": 2020, \"sales\": 100}, {\"year\": 2021, \"sales\": 150}]\n2. Dict of arrays: {\"year\": [2020, 2021], \"sales\": [100, 150]}\n3. JSON string of format 1 or 2: '[{\"year\": 2020, \"sales\": 100}]'\nALTERNATIVE (only for extremely large datasets where inline data is impractical):\n4. File path to CSV or JSON: \"/path/to/data.csv\" or \"/path/to/data.json\"\nFor chart_type locator_map, each row is one pin: give \"longitude\" and \"latitude\"\ncolumns (degrees) and an optional \"title\" column."
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional folder to create the chart in, as a path such as\n    \"Newsroom / Elections\". Use list_folders to see the choices.\n    When omitted, the chart goes in the account's top level."
           }
         },
         "required": [
@@ -149,6 +161,83 @@
       },
       "name": "create_chart",
       "title": "Create chart"
+    },
+    "create_folder": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": false,
+        "open_world_hint": true,
+        "read_only_hint": false
+      },
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nCreate a folder. Call list_folders first to check that a suitable folder\ndoes not already exist.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional Datawrapper API token. When provided, uses the\n          caller's account. When omitted, falls back to the server's\n          DATAWRAPPER_ACCESS_TOKEN env var."
+          },
+          "name": {
+            "description": "Name of the new folder",
+            "type": "string"
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional path of the folder to create it inside, such as\n    \"Newsroom\". When omitted, it is created at the top level."
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional team that owns the folder. A folder made inside a\n     team's folder belongs to that team already."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "name": "create_folder",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Create folder"
     },
     "delete_chart": {
       "annotations": {
@@ -444,6 +533,110 @@
       },
       "name": "list_chart_types",
       "title": "List chart types"
+    },
+    "list_folders": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": true,
+        "read_only_hint": true
+      },
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList the folders in the Datawrapper account: personal folders and the\nfolders of every team the account belongs to.\n\nUse the path of a folder, such as \"Newsroom / Elections\", as the folder\nargument of create_chart, move_chart or create_folder.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional Datawrapper API token. When provided, uses the\n          caller's account. When omitted, falls back to the server's\n          DATAWRAPPER_ACCESS_TOKEN env var."
+          }
+        },
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "name": "list_folders",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "List folders"
+    },
+    "move_chart": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": true,
+        "read_only_hint": false
+      },
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nMove a chart into a folder. Moving into a team's folder also moves the chart\ninto that team.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional Datawrapper API token. When provided, uses the\n          caller's account. When omitted, falls back to the server's\n          DATAWRAPPER_ACCESS_TOKEN env var."
+          },
+          "chart_id": {
+            "description": "ID of the chart to move",
+            "type": "string"
+          },
+          "folder": {
+            "description": "Path of the destination folder, such as \"Newsroom / Elections\".\n    Use list_folders to see the choices.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chart_id",
+          "folder"
+        ],
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "name": "move_chart",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Move chart to folder"
     },
     "publish_chart": {
       "annotations": {

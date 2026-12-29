@@ -8,6 +8,7 @@ from mcp.types import ImageContent
 from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.errors import ConfigError
+from datawrapper_mcp.folders import Folders
 from datawrapper_mcp.types import CreateChartArgs
 
 from .preview import try_export_preview
@@ -19,8 +20,10 @@ async def create_chart(
     """Create a chart with full Pydantic model configuration.
 
     Args:
-        arguments: The chart data, chart type, chart configuration and an
-            optional Datawrapper access token.
+        arguments: The chart data, chart type, chart configuration, an optional
+            folder path and an optional Datawrapper access token. A folder path
+            that matches no folder, or several, raises a ValueError that lists
+            the choices.
 
     Returns:
         A tuple of (metadata_dict, preview_images).
@@ -46,9 +49,15 @@ async def create_chart(
     # Set data on chart instance
     data.apply_to(chart)
 
+    # Find the folder before creating anything, so a bad path fails first.
+    where: dict[str, int] = {}
+    if arguments.get("folder"):
+        folders = await asyncio.to_thread(Folders.load, token)
+        where["folder_id"] = folders.find(arguments["folder"]).folder_id
+
     # Create chart using Pydantic instance method. Synchronous and
     # network-bound, so run it off the event loop (see export.py/preview.py).
-    await asyncio.to_thread(chart.create, access_token=token)
+    await asyncio.to_thread(chart.create, access_token=token, **where)
 
     metadata: dict[str, Any] = {
         "chart_id": chart.chart_id,

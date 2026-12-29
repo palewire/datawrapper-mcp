@@ -71,6 +71,7 @@ datawrapper_mcp/
 ├── config.py            # ChartType and the CHART_TYPES registry
 ├── chart_data.py        # ChartData: reads rows and puts them on a chart
 ├── errors.py            # ConfigError: plain-language config problems
+├── folders.py           # Folders: find a folder by its path
 ├── utils.py             # Server version lookup
 └── handlers/            # Handler modules for each operation
     ├── create.py        # Chart creation handler
@@ -79,6 +80,7 @@ datawrapper_mcp/
     ├── publish.py       # Chart publishing handler
     ├── export.py        # Chart export handler
     ├── retrieve.py      # Chart retrieval handler
+    ├── folders.py       # Folder listing/creation and chart moving handlers
     └── schema.py        # Schema retrieval handler
 ```
 
@@ -93,6 +95,9 @@ datawrapper_mcp/
 | `delete_chart` | Delete a chart |
 | `publish_chart` | Publish chart (only on explicit user request) |
 | `export_chart_png` | Export as PNG (only on explicit user request) |
+| `list_folders` | List personal and team folders and their paths |
+| `create_folder` | Create a folder |
+| `move_chart` | Move a chart into a folder |
 
 **Important**: `publish_chart` and `export_chart_png` should ONLY be used when explicitly requested by the user.
 
