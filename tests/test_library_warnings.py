@@ -7,6 +7,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from datawrapper import BarChart
 from fastmcp import Client
+from fastmcp.exceptions import ToolError
 
 from datawrapper_mcp.server import mcp
 from datawrapper_mcp.utils import collect_warnings
@@ -49,15 +50,11 @@ async def create_bar_chart(config):
         )
 
 
-async def test_create_reports_a_misspelled_setting(no_network):
-    # Twice, because Python normally shows a repeated warning only once.
-    for _ in range(2):
-        result = await create_bar_chart({"title": "Test", "sort_bar": True})
-
-        text = result.content[0].text
-        assert text.startswith("Chart 'Test' created")
-        assert text.count("unrecognized field(s): sort_bar") == 1
-        assert "sort_bar" in str(result.structured_content["state"]["warnings"])
+async def test_create_rejects_a_misspelled_setting(no_network):
+    # Since datawrapper 3.0.0rc3 the library raises an error for an unknown
+    # setting, with a "did you mean" hint, instead of warning about it.
+    with pytest.raises(ToolError, match="Did you mean 'sort_bars'"):
+        await create_bar_chart({"title": "Test", "sort_bar": True})
 
 
 async def test_create_without_mistakes_has_no_warnings(no_network):
