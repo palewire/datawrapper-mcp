@@ -6,7 +6,7 @@ import pytest
 
 from datawrapper_mcp.handlers.create import create_chart
 from datawrapper_mcp.handlers.delete import delete_chart
-from datawrapper_mcp.handlers.export import export_chart_png
+from datawrapper_mcp.handlers.export import export_chart_file, export_chart_png
 from datawrapper_mcp.handlers.publish import publish_chart
 from datawrapper_mcp.handlers.retrieve import get_chart_info
 from datawrapper_mcp.handlers.update import update_chart
@@ -184,3 +184,22 @@ async def test_export_forwards_token(mock_chart):
 
     mock_get.assert_called_once_with("tok_test", access_token=USER_TOKEN)
     mock_chart.export_png.assert_called_once_with(access_token=USER_TOKEN)
+
+
+# -- export_chart_file --
+
+
+@pytest.mark.parametrize("file_format", ["svg", "pdf"])
+async def test_export_file_forwards_token(mock_chart, file_format):
+    """export_chart_file passes access_token to get_chart and the export call."""
+    export = getattr(mock_chart, f"export_{file_format}")
+    export.return_value = b"<svg/>"
+    with patch(
+        "datawrapper_mcp.handlers.export.get_chart", return_value=mock_chart
+    ) as mock_get:
+        await export_chart_file(
+            {"chart_id": "tok_test", "format": file_format, "access_token": USER_TOKEN}
+        )
+
+    mock_get.assert_called_once_with("tok_test", access_token=USER_TOKEN)
+    assert export.call_args.kwargs["access_token"] == USER_TOKEN

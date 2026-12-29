@@ -1,6 +1,6 @@
 """Type definitions for handler function arguments."""
 
-from typing import Any, NotRequired, TypedDict
+from typing import Any, Literal, NotRequired, TypedDict
 
 
 class CreateChartArgs(TypedDict):
@@ -66,5 +66,21 @@ class ExportChartPngArgs(TypedDict):
     transparent: NotRequired[bool]
     border_width: NotRequired[int]
     border_color: NotRequired[str]
+    access_token: NotRequired[str]
+    timeout: NotRequired[int]
+
+
+class ExportChartFileArgs(TypedDict):
+    """Arguments for export_chart_file handler."""
+
+    chart_id: str
+    format: Literal["svg", "pdf"]
+    width: NotRequired[int]
+    height: NotRequired[int]
+    plain: NotRequired[bool]
+    transparent: NotRequired[bool]
+    border_width: NotRequired[int]
+    border_color: NotRequired[str]
+    mode: NotRequired[Literal["rgb", "cmyk"]]
     access_token: NotRequired[str]
     timeout: NotRequired[int]

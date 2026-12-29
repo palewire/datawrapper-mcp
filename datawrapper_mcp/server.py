@@ -4,11 +4,11 @@ import contextlib
 import json
 import os
 from collections.abc import Sequence
-from typing import Any, cast
+from typing import Any, Literal, cast
 
 from fastmcp import FastMCP
 from fastmcp.tools import ToolResult
-from mcp.types import ImageContent, TextContent, ToolAnnotations
+from mcp.types import EmbeddedResource, ImageContent, TextContent, ToolAnnotations
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Image, Text
 
@@ -17,6 +17,7 @@ from .handlers import (
 )
 from .handlers import create_chart as create_chart_handler
 from .handlers import delete_chart as delete_chart_handler
+from .handlers import export_chart_file as export_chart_file_handler
 from .handlers import export_chart_png as export_chart_png_handler
 from .handlers import get_chart_info as get_chart_info_handler
 from .handlers import get_chart_schema as get_chart_schema_handler
@@ -32,6 +33,7 @@ from .middleware import (
 from .types import (
     CheckDatawrapperConnectionArgs,
     CreateChartArgs,
+    ExportChartFileArgs,
     ExportChartPngArgs,
     GetChartArgs,
     GetChartSchemaArgs,
@@ -69,6 +71,7 @@ mcp = FastMCP(
                     "update_chart",
                     "delete_chart",
                     "export_chart_png",
+                    "export_chart_file",
                     "check_datawrapper_connection",
                 }
             ),
@@ -749,6 +752,78 @@ async def export_chart_png(
         args["timeout"] = timeout
 
     return await export_chart_png_handler(cast("ExportChartPngArgs", args))
+
+
+@mcp.tool(
+    title="Export chart as SVG or PDF",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
+)
+async def export_chart_file(
+    chart_id: str,
+    format: Literal["svg", "pdf"],
+    width: int | None = None,
+    height: int | None = None,
+    plain: bool = False,
+    transparent: bool = False,
+    border_width: int = 0,
+    border_color: str | None = None,
+    mode: Literal["rgb", "cmyk"] = "rgb",
+    access_token: str | None = None,
+    timeout: int | None = None,
+) -> Sequence[TextContent | EmbeddedResource]:
+    """⚠️ DATAWRAPPER MCP TOOL ⚠️
+    This is part of the Datawrapper MCP server integration.
+
+    ---
+
+    Export a Datawrapper chart as an SVG or PDF file.
+    The chart must be created first using create_chart.
+    IMPORTANT: Only use this tool when the user explicitly asks for an SVG or PDF.
+
+    Args:
+        chart_id: ID of the chart to export
+        format: File type, "svg" or "pdf"
+        width: Width of the chart in pixels (optional)
+        height: Height of the chart in pixels (optional)
+        plain: If true, exports only the visualization without header/footer
+        transparent: If true, exports with transparent background
+        border_width: Margin around visualization in pixels
+        border_color: Color of the border, e.g., '#FFFFFF' (optional)
+        mode: Color mode. "cmyk" is for print and works with PDF only.
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+        timeout: Seconds to wait for the export before giving up (optional).
+                 Defaults to 30s.
+
+    Returns:
+        A short note and the exported file
+    """
+    args: dict[str, Any] = {
+        "chart_id": chart_id,
+        "format": format,
+        "plain": plain,
+        "transparent": transparent,
+        "border_width": border_width,
+        "mode": mode,
+    }
+    if width is not None:
+        args["width"] = width
+    if height is not None:
+        args["height"] = height
+    if border_color is not None:
+        args["border_color"] = border_color
+    if access_token:
+        args["access_token"] = access_token
+    if timeout is not None:
+        args["timeout"] = timeout
+
+    return await export_chart_file_handler(cast("ExportChartFileArgs", args))
 
 
 def main() -> None:  # pragma: no cover - trivial stdio entry point

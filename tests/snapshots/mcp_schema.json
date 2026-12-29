@@ -203,6 +203,128 @@
       },
       "title": "Delete chart"
     },
+    "export_chart_file": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": true,
+        "read_only_hint": true
+      },
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nExport a Datawrapper chart as an SVG or PDF file.\nThe chart must be created first using create_chart.\nIMPORTANT: Only use this tool when the user explicitly asks for an SVG or PDF.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional Datawrapper API token. When provided, uses the\n          caller's account. When omitted, falls back to the server's\n          DATAWRAPPER_ACCESS_TOKEN env var."
+          },
+          "border_color": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Color of the border, e.g., '#FFFFFF' (optional)"
+          },
+          "border_width": {
+            "default": 0,
+            "description": "Margin around visualization in pixels",
+            "type": "integer"
+          },
+          "chart_id": {
+            "description": "ID of the chart to export",
+            "type": "string"
+          },
+          "format": {
+            "description": "File type, \"svg\" or \"pdf\"",
+            "enum": [
+              "svg",
+              "pdf"
+            ],
+            "type": "string"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Height of the chart in pixels (optional)"
+          },
+          "mode": {
+            "default": "rgb",
+            "description": "Color mode. \"cmyk\" is for print and works with PDF only.",
+            "enum": [
+              "rgb",
+              "cmyk"
+            ],
+            "type": "string"
+          },
+          "plain": {
+            "default": false,
+            "description": "If true, exports only the visualization without header/footer",
+            "type": "boolean"
+          },
+          "timeout": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Seconds to wait for the export before giving up (optional).\n     Defaults to 30s."
+          },
+          "transparent": {
+            "default": false,
+            "description": "If true, exports with transparent background",
+            "type": "boolean"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Width of the chart in pixels (optional)"
+          }
+        },
+        "required": [
+          "chart_id",
+          "format"
+        ],
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "name": "export_chart_file",
+      "title": "Export chart as SVG or PDF"
+    },
     "export_chart_png": {
       "annotations": {
         "destructive_hint": false,

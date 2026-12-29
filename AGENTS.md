@@ -91,8 +91,9 @@ datawrapper_mcp/
 | `delete_chart` | Delete a chart |
 | `publish_chart` | Publish chart (only on explicit user request) |
 | `export_chart_png` | Export as PNG (only on explicit user request) |
+| `export_chart_file` | Export as SVG or PDF (only on explicit user request) |
 
-**Important**: `publish_chart` and `export_chart_png` should ONLY be used when explicitly requested by the user.
+**Important**: `publish_chart`, `export_chart_png` and `export_chart_file` should ONLY be used when explicitly requested by the user.
 
 ### Optional: Using your own Datawrapper token
 

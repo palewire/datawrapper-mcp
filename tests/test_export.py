@@ -6,9 +6,10 @@ import time
 from unittest.mock import MagicMock, patch
 
 import pytest
+from mcp.types import BlobResourceContents, TextContent, TextResourceContents
 
-from datawrapper_mcp.handlers.export import export_chart_png
-from datawrapper_mcp.types import ExportChartPngArgs
+from datawrapper_mcp.handlers.export import export_chart_file, export_chart_png
+from datawrapper_mcp.types import ExportChartFileArgs, ExportChartPngArgs
 
 
 class TestExportChartPng:
@@ -280,3 +281,118 @@ class TestExportChartPng:
             # Verify exception is raised
             with pytest.raises(Exception, match="Chart not found"):
                 await export_chart_png(args)
+
+
+SVG_BYTES = (
+    '<svg xmlns="http://www.w3.org/2000/svg"><text>Zürich 東京 €</text></svg>'.encode()
+)
+PDF_BYTES = b"%PDF-1.7\n\x00\xff\xfe binary"
+
+
+@pytest.fixture
+def file_chart():
+    """Patch get_chart to return a chart that exports SVG and PDF."""
+    chart = MagicMock()
+    chart.export_svg.return_value = SVG_BYTES
+    chart.export_pdf.return_value = PDF_BYTES
+    with patch("datawrapper_mcp.handlers.export.get_chart", return_value=chart):
+        yield chart
+
+
+class TestExportChartFile:
+    """Tests for export_chart_file handler."""
+
+    async def test_svg_result(self, file_chart):
+        note, file = await export_chart_file({"chart_id": "abc", "format": "svg"})
+
+        assert isinstance(note, TextContent)
+        assert note.text == (
+            f"Exported chart abc as SVG: datawrapper-abc.svg ({len(SVG_BYTES)} bytes)."
+        )
+        assert file.type == "resource"
+        assert isinstance(file.resource, TextResourceContents)
+        assert file.resource.mime_type == "image/svg+xml"
+        assert str(file.resource.uri) == "file:///datawrapper-abc.svg"
+        assert file.resource.text.encode("utf-8") == SVG_BYTES
+        file_chart.export_svg.assert_called_once_with(access_token=None)
+        file_chart.export_pdf.assert_not_called()
+
+    async def test_pdf_result(self, file_chart):
+        note, file = await export_chart_file({"chart_id": "abc", "format": "pdf"})
+
+        assert isinstance(note, TextContent)
+        assert note.text == (
+            f"Exported chart abc as PDF: datawrapper-abc.pdf ({len(PDF_BYTES)} bytes)."
+        )
+        assert file.type == "resource"
+        assert isinstance(file.resource, BlobResourceContents)
+        assert file.resource.mime_type == "application/pdf"
+        assert str(file.resource.uri) == "file:///datawrapper-abc.pdf"
+        assert base64.b64decode(file.resource.blob, validate=True) == PDF_BYTES
+        file_chart.export_pdf.assert_called_once_with(mode="rgb", access_token=None)
+        file_chart.export_svg.assert_not_called()
+
+    @pytest.mark.parametrize(
+        ("file_format", "extra"), [("svg", {}), ("pdf", {"mode": "cmyk"})]
+    )
+    async def test_forwards_options(self, file_chart, file_format, extra):
+        options = {
+            "width": 800,
+            "height": 600,
+            "plain": True,
+            "transparent": True,
+            "border_width": 5,
+            "border_color": "#00FF00",
+            "timeout": 90,
+        }
+        args: ExportChartFileArgs = {
+            "chart_id": "abc",
+            "format": file_format,
+            "mode": "cmyk" if file_format == "pdf" else "rgb",
+            **options,
+        }
+
+        await export_chart_file(args)
+
+        export = getattr(file_chart, f"export_{file_format}")
+        export.assert_called_once_with(**options, **extra, access_token=None)
+
+    async def test_cmyk_svg_fails_before_any_request(self):
+        with patch("datawrapper_mcp.handlers.export.get_chart") as mock_get_chart:
+            with pytest.raises(ValueError, match="only available for PDF"):
+                await export_chart_file(
+                    {"chart_id": "abc", "format": "svg", "mode": "cmyk"}
+                )
+
+        mock_get_chart.assert_not_called()
+
+    @pytest.mark.parametrize("file_format", ["svg", "pdf"])
+    async def test_export_runs_off_the_event_loop(self, file_format):
+        """Neither slow call may block other work on the server."""
+        released_at: dict[str, float] = {}
+        chart = MagicMock()
+
+        def slow_export(**_kwargs):
+            time.sleep(0.2)
+            return b"<svg/>"
+
+        def slow_get_chart(*_args, **_kwargs):
+            time.sleep(0.2)
+            return chart
+
+        async def other_task():
+            await asyncio.sleep(0.05)
+            released_at["other_task"] = time.monotonic()
+
+        chart.export_svg.side_effect = slow_export
+        chart.export_pdf.side_effect = slow_export
+
+        with patch(
+            "datawrapper_mcp.handlers.export.get_chart", side_effect=slow_get_chart
+        ):
+            start = time.monotonic()
+            other = asyncio.create_task(other_task())
+            await export_chart_file({"chart_id": "abc", "format": file_format})
+            await other
+
+        assert released_at["other_task"] - start < 0.15
