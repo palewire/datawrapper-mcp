@@ -37,6 +37,14 @@ def find_examples(docstring: str) -> list[str]:
     return examples
 
 
+# Settings that share a name with the examples' but take a different shape on
+# these chart types (a dict of lines instead of a list, other grid values).
+DIFFERENT_SHAPE = {
+    "dual_axis": {"lines"},
+    "multiple_line": {"lines"},
+    "grouped_column": {"x_grid", "y_grid"},
+}
+
 EXAMPLES = [
     example
     for tool in (create_chart, update_chart)
@@ -56,8 +64,9 @@ def test_example_works(example):
     config = ast.literal_eval(example)
     matching = [
         chart_class
-        for chart_class in CHART_CLASSES.values()
+        for chart_type, chart_class in CHART_CLASSES.items()
         if set(config) <= set(chart_class.model_fields)
+        and not set(config) & DIFFERENT_SHAPE.get(chart_type, set())
     ]
     assert matching, f"No chart type has all of these settings: {list(config)}"
 
