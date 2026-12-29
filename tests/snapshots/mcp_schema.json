@@ -292,6 +292,67 @@
       },
       "title": "Delete chart"
     },
+    "download_chart": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": true,
+        "read_only_hint": true
+      },
+      "description": "Used by the download buttons in the chart preview. Do not call this tool.\nTo export a chart, use export_chart instead.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional Datawrapper API token. When provided, uses the\n          caller's account. When omitted, falls back to the server's\n          DATAWRAPPER_ACCESS_TOKEN env var."
+          },
+          "chart_id": {
+            "description": "ID of the chart to download",
+            "type": "string"
+          },
+          "format": {
+            "description": "File type, \"svg\" or \"pdf\"",
+            "enum": [
+              "svg",
+              "pdf"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "chart_id",
+          "format"
+        ],
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        },
+        "ui": {
+          "visibility": [
+            "app"
+          ]
+        }
+      },
+      "name": "download_chart",
+      "output_schema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Download chart from the preview"
+    },
     "duplicate_chart": {
       "annotations": {
         "destructive_hint": false,

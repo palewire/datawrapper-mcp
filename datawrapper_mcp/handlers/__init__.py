@@ -3,7 +3,7 @@
 from .create import create_chart
 from .delete import delete_chart
 from .duplicate import duplicate_chart
-from .export import export_chart
+from .export import download_chart, export_chart
 from .folders import create_folder, list_folders, move_chart
 from .publish import publish_chart
 from .retrieve import get_chart_info
@@ -16,6 +16,7 @@ __all__ = [
     "create_chart",
     "create_folder",
     "delete_chart",
+    "download_chart",
     "duplicate_chart",
     "export_chart",
     "get_chart_info",

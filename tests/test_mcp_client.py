@@ -5,6 +5,7 @@ so every call goes through tool registration, parameter validation,
 middleware (error handling, rate limiting, timing), and content serialization.
 """
 
+import base64
 import json
 from typing import ClassVar
 from unittest.mock import MagicMock, patch
@@ -751,3 +752,89 @@ class TestChartSchemaResource:
 
         assert len(result) == 1
         assert "sort_bars" in result[0].text
+
+
+class TestDownloadButtons:
+    """The preview's download buttons, and the tool they call."""
+
+    CREATE: ClassVar[dict] = {
+        "data": [{"year": 2020, "value": 100}],
+        "chart_type": "bar",
+        "chart_config": {"title": "Test Chart"},
+    }
+
+    @pytest.mark.parametrize(
+        ("file_format", "mime_type"),
+        [("svg", "image/svg+xml"), ("pdf", "application/pdf")],
+    )
+    async def test_tool_returns_the_file(
+        self, client, mock_api_token, mock_existing_chart_flow, file_format, mime_type
+    ):
+        export = getattr(mock_existing_chart_flow, f"export_{file_format}")
+        export.return_value = b"\x00\xff file"
+
+        result = await client.call_tool(
+            "download_chart", {"chart_id": "abc123", "format": file_format}
+        )
+
+        assert result.structured_content == {
+            "filename": f"datawrapper-abc123.{file_format}",
+            "mime_type": mime_type,
+            "data": base64.b64encode(b"\x00\xff file").decode(),
+        }
+
+    async def test_tool_is_marked_as_only_for_the_preview(self, client):
+        tools = {tool.name: tool for tool in await client.list_tools()}
+
+        assert tools["download_chart"].meta["ui"]["visibility"] == ["app"]
+
+    async def test_tool_uses_the_header_token(
+        self, client, mock_api_token, mock_existing_chart_flow
+    ):
+        mock_existing_chart_flow.export_svg.return_value = b"<svg/>"
+
+        with patch(
+            "datawrapper_mcp.middleware.get_http_headers",
+            return_value={"authorization": "Bearer header_token"},
+        ):
+            await client.call_tool(
+                "download_chart", {"chart_id": "abc123", "format": "svg"}
+            )
+
+        export = mock_existing_chart_flow.export_svg
+        assert export.call_args.kwargs["access_token"] == "header_token"
+
+    @pytest.mark.parametrize(
+        ("tool", "arguments"),
+        [
+            ("create_chart", CREATE),
+            ("update_chart", {"chart_id": "abc123", "chart_config": {"title": "New"}}),
+            ("publish_chart", {"chart_id": "abc123"}),
+        ],
+    )
+    @pytest.mark.parametrize(
+        ("header", "argument", "offered"),
+        [(None, None, True), ("mine", None, True), (None, "mine", False)],
+    )
+    async def test_buttons_are_left_out_for_a_token_argument(
+        self,
+        client,
+        mock_api_token,
+        mock_existing_chart_flow,
+        tool,
+        arguments,
+        header,
+        argument,
+        offered,
+    ):
+        """The buttons can't pass on a token that was given as an argument."""
+        headers = {"authorization": f"Bearer {header}"} if header else {}
+        if argument:
+            arguments = arguments | {"access_token": argument}
+
+        with patch("datawrapper_mcp.middleware.get_http_headers", return_value=headers):
+            result = await client.call_tool(tool, arguments)
+
+        preview = json.dumps(result.structured_content)
+        assert ("download_chart" in preview) is offered
+        assert "mine" not in preview

@@ -66,6 +66,8 @@ Here's a more complete example showing how to create, publish, update, and displ
 | `create_folder`    | Create a folder, optionally inside another folder (by path) |
 | `move_chart`       | Move a chart into a folder (by path)                        |
 
+In apps that can show previews and save files from them, the preview of a new, updated or published chart has buttons to download it as an SVG or PDF.
+
 ## Chart Types
 
 bar, line, area, arrow, column, multiple column, scatter, stacked bar, stacked column, grouped bar, grouped column, bullet bar, split bar, pie, donut, multiple pie, multiple donut, election donut, multiple line, dual axis, waterfall, dot plot, range plot, table, choropleth map, symbol map, locator map

@@ -19,6 +19,19 @@ from mcp.types import TextContent
 logger = logging.getLogger("datawrapper_mcp")
 
 
+def bearer_token() -> str | None:
+    """Read the token from the current request's Authorization header.
+
+    Returns:
+        The token, or None when there isn't one, as is always the case when the
+        server runs over stdio.
+    """
+    auth = get_http_headers(include={"authorization"}).get("authorization", "")
+    if not auth.startswith("Bearer "):
+        return None
+    return auth.removeprefix("Bearer ").strip() or None
+
+
 class BearerTokenMiddleware(Middleware):
     """Inject Authorization bearer token as access_token into tool arguments.
 
@@ -55,18 +68,14 @@ class BearerTokenMiddleware(Middleware):
         Returns:
             The tool's result.
         """
-        headers = get_http_headers(include={"authorization"})
-        auth = headers.get("authorization", "")
-        if auth.startswith("Bearer ") and context.message:
-            token = auth.removeprefix("Bearer ").strip()
-            if (
-                token
-                and context.message.arguments is not None
-                and (
-                    self._inject_for is None or context.message.name in self._inject_for
-                )
-            ):
-                context.message.arguments.setdefault("access_token", token)
+        token = bearer_token()
+        if (
+            token
+            and context.message
+            and context.message.arguments is not None
+            and (self._inject_for is None or context.message.name in self._inject_for)
+        ):
+            context.message.arguments.setdefault("access_token", token)
         return cast("ToolResult", await call_next(context))
 
 
