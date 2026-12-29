@@ -5,26 +5,23 @@ Detailed setup instructions for each supported MCP client, plus Docker and Kuber
 ## Keeping your token in 1Password
 
 The examples in this guide put your Datawrapper token in a settings file. If you
-use 1Password, you can store a pointer there instead and keep the token out of
-the file.
+use 1Password, you can keep it in a 1Password Environment (a named set of
+variables) instead, and the settings file never holds the token.
 
-1. Save your [Datawrapper token](https://app.datawrapper.de/account/api-tokens)
-   in 1Password.
-2. Install the [1Password command-line tool](https://www.1password.dev/cli/get-started)
-   and turn on its connection to the 1Password app.
-3. In 1Password, click the arrow beside the token and choose **Copy Secret
-   Reference**. It looks like `op://Private/Datawrapper/credential`.
-4. Use the pointer in place of the token, and start the server through `op`:
+1. Install the [1Password command-line tool](https://www.1password.dev/cli/get-started),
+   version 2.41 or later, and turn on its connection to the 1Password app.
+2. In the 1Password app, open **Developer > View Environments** and create an
+   Environment. Add a variable named `DATAWRAPPER_ACCESS_TOKEN` that holds your
+   [Datawrapper token](https://app.datawrapper.de/account/api-tokens).
+3. Choose **Manage environment > Copy environment ID**. The ID is not secret.
+4. Start the server through `op`, with your ID in place of `YOUR_ENVIRONMENT_ID`:
 
 ```json
 {
   "mcpServers": {
     "datawrapper": {
       "command": "op",
-      "args": ["run", "--", "uvx", "datawrapper-mcp"],
-      "env": {
-        "DATAWRAPPER_ACCESS_TOKEN": "op://Private/Datawrapper/credential"
-      }
+      "args": ["run", "--environment", "YOUR_ENVIRONMENT_ID", "--", "uvx", "datawrapper-mcp"]
     }
   }
 }
@@ -34,13 +31,14 @@ In Claude Code, one command does the same:
 
 ```bash
 claude mcp add datawrapper --scope user \
-  --env DATAWRAPPER_ACCESS_TOKEN=op://Private/Datawrapper/credential \
-  -- op run -- uvx datawrapper-mcp
+  -- op run --environment YOUR_ENVIRONMENT_ID -- uvx datawrapper-mcp
 ```
 
-1Password asks you to approve access when the server starts. If your app can't
-find `op`, use its full path, which `which op` shows. The Claude Code and OpenClaw
-plugins start the server directly, so a pointer won't work with them.
+The server receives every variable in the Environment, so it is best to keep
+unrelated passwords out of it. 1Password may ask you to approve access when the
+server starts. If your app can't find `op`, use its full path, which `which op`
+shows. The Claude Code and OpenClaw plugins start the server directly, so they
+can't use this.
 
 ## Claude Desktop
 
