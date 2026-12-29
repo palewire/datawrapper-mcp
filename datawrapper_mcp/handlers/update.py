@@ -8,7 +8,6 @@ from mcp.types import ImageContent
 
 from datawrapper_mcp.types import UpdateChartArgs
 from datawrapper_mcp.utils import (
-    collect_warnings,
     explain_config_error,
     json_to_dataframe,
 )
@@ -40,47 +39,46 @@ async def update_chart(
     # (see export.py/preview.py).
     chart = await asyncio.to_thread(get_chart, chart_id, access_token=token)
 
-    with collect_warnings() as library_warnings:
-        # Since datawrapper 3.0, update() deletes any saved setting that is
-        # missing from the new value, so changing one color would erase the
-        # others. This tool promises to merge, so drop the library's record of
-        # what was saved. With no record, update() removes nothing.
-        chart._saved_settings = None
+    # Since datawrapper 3.0, update() deletes any saved setting that is
+    # missing from the new value, so changing one color would erase the
+    # others. This tool promises to merge, so drop the library's record of
+    # what was saved. With no record, update() removes nothing.
+    chart._saved_settings = None
 
-        # Update data if provided
-        if "data" in arguments:
-            df = json_to_dataframe(arguments["data"])
-            chart.data = df
+    # Update data if provided
+    if "data" in arguments:
+        df = json_to_dataframe(arguments["data"])
+        chart.data = df
 
-        # Update config if provided
-        if "chart_config" in arguments:
-            # Directly set attributes on the chart instance
-            # Pydantic will validate each assignment automatically due to validate_assignment=True
-            try:
-                # Build a mapping of aliases to field names
-                alias_to_field = {}
-                for field_name, field_info in chart.model_fields.items():
-                    # Add the field name itself
-                    alias_to_field[field_name] = field_name
-                    # Add any aliases
-                    if field_info.alias:
-                        alias_to_field[field_info.alias] = field_name
+    # Update config if provided
+    if "chart_config" in arguments:
+        # Directly set attributes on the chart instance
+        # Pydantic will validate each assignment automatically due to validate_assignment=True
+        try:
+            # Build a mapping of aliases to field names
+            alias_to_field = {}
+            for field_name, field_info in chart.model_fields.items():
+                # Add the field name itself
+                alias_to_field[field_name] = field_name
+                # Add any aliases
+                if field_info.alias:
+                    alias_to_field[field_info.alias] = field_name
 
-                problems: list[Exception] = []
-                for key, value in arguments["chart_config"].items():
-                    # Convert alias to field name if needed
-                    field_name = alias_to_field.get(key, key)
-                    try:
-                        setattr(chart, field_name, value)
-                    except (ValueError, TypeError) as problem:
-                        problems.append(problem)
+            problems: list[Exception] = []
+            for key, value in arguments["chart_config"].items():
+                # Convert alias to field name if needed
+                field_name = alias_to_field.get(key, key)
+                try:
+                    setattr(chart, field_name, value)
+                except (ValueError, TypeError) as problem:
+                    problems.append(problem)
 
-            except Exception as e:
-                raise ValueError(explain_config_error(e)) from e
+        except Exception as e:
+            raise ValueError(explain_config_error(e)) from e
 
-            if problems:
-                # Report every bad setting at once, not just the first.
-                raise ValueError(explain_config_error(problems))
+        if problems:
+            # Report every bad setting at once, not just the first.
+            raise ValueError(explain_config_error(problems))
 
     # Update using Pydantic instance method
     await asyncio.to_thread(chart.update, access_token=token)
@@ -89,7 +87,6 @@ async def update_chart(
         "chart_id": chart.chart_id,
         "title": chart.title,
         "edit_url": chart.get_editor_url(),
-        "warnings": library_warnings,
     }
 
     images: list[ImageContent] = []

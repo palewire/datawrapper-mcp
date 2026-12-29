@@ -37,7 +37,7 @@ from .types import (
     PublishChartArgs,
     UpdateChartArgs,
 )
-from .utils import format_warnings, server_version
+from .utils import server_version
 
 # Maximum base64 PNG size (bytes) to include inline in PrefabUI view.
 # structuredContent has a 25,000 token limit; 200KB base64 ≈ 67K tokens.
@@ -322,7 +322,7 @@ async def create_chart(
                       falls back to the server's DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        Chart ID, editor URL, any warnings about settings that were ignored, and an inline
+        Chart ID, editor URL, and an inline
         PNG preview image (if export succeeds)
     """
     # FastMCP 3.x strict validation: Claude may send these as JSON strings
@@ -347,15 +347,13 @@ async def create_chart(
     chart_id = chart_data["chart_id"]
     edit_url = chart_data["edit_url"]
     title = chart_data.get("title", "")
-    library_warnings = chart_data["warnings"]
     image_item = images[0] if images else None
 
     # Build non-Apps fallback content (TextContent + optional ImageContent)
     fallback: list[TextContent | ImageContent] = [
         TextContent(
             type="text",
-            text=f"Chart '{title}' created (ID: {chart_id}). Edit: {edit_url}"
-            + format_warnings(library_warnings),
+            text=f"Chart '{title}' created (ID: {chart_id}). Edit: {edit_url}",
         )
     ]
     if image_item:
@@ -379,7 +377,6 @@ async def create_chart(
             state={
                 "chart_id": chart_id,
                 "edit_url": edit_url,
-                "warnings": library_warnings,
             },
         ),
     )
@@ -604,15 +601,13 @@ async def update_chart(
 
     edit_url = chart_data.get("edit_url", "")
     title = chart_data.get("title", "")
-    library_warnings = chart_data["warnings"]
     image_item = images[0] if images else None
 
     # Build non-Apps fallback content (TextContent + optional ImageContent)
     fallback: list[TextContent | ImageContent] = [
         TextContent(
             type="text",
-            text=f"Chart '{title}' updated (ID: {chart_id}). Edit: {edit_url}"
-            + format_warnings(library_warnings),
+            text=f"Chart '{title}' updated (ID: {chart_id}). Edit: {edit_url}",
         )
     ]
     if image_item:
@@ -636,7 +631,6 @@ async def update_chart(
             state={
                 "chart_id": chart_id,
                 "edit_url": edit_url,
-                "warnings": library_warnings,
             },
         ),
     )
