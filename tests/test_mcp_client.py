@@ -12,7 +12,7 @@ import pytest
 from datawrapper import BarChart
 from fastmcp import Client
 
-from datawrapper_mcp.config import CHART_CLASSES
+from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.server import mcp
 
 
@@ -550,8 +550,8 @@ class TestChartTypesResource:
 
         assert len(result) == 1
         text = result[0].text
-        for chart_type in CHART_CLASSES:
-            assert f"• {chart_type}: " in text
+        for chart_type in CHART_TYPES:
+            assert f"• {chart_type.name}: " in text
         assert "get_chart_schema" in text
         assert len(text) < 5_000
 

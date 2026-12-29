@@ -12,6 +12,7 @@ from mcp.types import ImageContent, TextContent, ToolAnnotations
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Image, Text
 
+from .config import CHART_TYPES
 from .handlers import (
     check_datawrapper_connection as check_datawrapper_connection_handler,
 )
@@ -115,39 +116,9 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
     Returns:
         List of available chart types with descriptions
     """
-    chart_descriptions = {
-        "bar": "Horizontal bar chart - good for comparing categories",
-        "line": "Line chart - ideal for showing trends over time",
-        "area": "Area chart - filled line chart for emphasizing magnitude",
-        "arrow": "Arrow chart - shows before/after comparisons with arrows",
-        "column": "Vertical column chart - classic bar chart orientation",
-        "multiple_column": "Grouped column chart - compare multiple series side-by-side",
-        "scatter": "Scatter plot - visualize correlations between two variables",
-        "stacked_bar": "Stacked bar chart - show part-to-whole relationships",
-        "stacked_column": "Stacked column chart - part-to-whole relationships, vertical",
-        "grouped_bar": "Grouped bar chart - compare several series per category, horizontal",
-        "grouped_column": "Grouped column chart - compare several series per category, vertical",
-        "bullet_bar": "Bullet bar chart - compare a value against a target or range",
-        "split_bar": "Split bar chart - one aligned panel per series; set mirror_bars=True for a population pyramid",
-        "pie": "Pie chart - show shares of a whole",
-        "donut": "Donut chart - pie chart with a hollow center",
-        "multiple_pie": "Multiple pies - small multiples of pie charts",
-        "multiple_donut": "Multiple donuts - small multiples of donut charts",
-        "election_donut": "Election donut - half-donut for seats in a parliament or legislature",
-        "multiple_line": "Multiple lines - small multiples of line charts, one panel per series",
-        "dual_axis": "Dual axis chart - columns and lines on two different y-axes",
-        "waterfall": "Waterfall chart - show how steps add up to a total",
-        "dot_plot": "Dot plot - show values as dots along an axis",
-        "range_plot": "Range plot - show the span between two values per category",
-        "table": "Table - rows and columns, with optional bars, heatmap colors and sorting",
-        "choropleth_map": "Choropleth map - color regions such as countries or states by a value",
-        "symbol_map": "Symbol map - draw sized or colored symbols at places on a map",
-        "locator_map": "Locator map - pins, labels and shapes placed on a map",
-    }
-
     result = "Available Datawrapper chart types:\n\n"
-    for chart_type, description in chart_descriptions.items():
-        result += f"• {chart_type}: {description}\n"
+    for chart_type in CHART_TYPES:
+        result += f"• {chart_type.name}: {chart_type.description}\n"
 
     result += "\nTo see detailed configuration options for a specific type, use:\n"
     result += "get_chart_schema(chart_type='your_chosen_type')"

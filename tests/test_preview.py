@@ -3,6 +3,7 @@
 import base64
 from unittest.mock import MagicMock, patch
 
+from datawrapper_mcp.config import CHART_TYPES, ChartType
 from datawrapper_mcp.handlers.preview import (
     PREVIEW_EXPORT_TIMEOUT,
     try_export_preview,
@@ -56,14 +57,10 @@ class TestCreateChartPreview:
         chart_cls = MagicMock()
         chart_cls.model_validate.return_value = mock_instance
         with (
-            patch(
-                "datawrapper_mcp.config.CHART_CLASSES",
-                {"bar": chart_cls},
+            patch.object(
+                CHART_TYPES, "get", return_value=ChartType("bar", chart_cls, "Bars")
             ),
-            patch(
-                "datawrapper_mcp.handlers.create.json_to_dataframe",
-                return_value=MagicMock(),
-            ),
+            patch("datawrapper_mcp.handlers.create.ChartData"),
         ):
             arguments = {
                 "chart_type": "bar",
@@ -94,14 +91,10 @@ class TestCreateChartPreview:
         chart_cls = MagicMock()
         chart_cls.model_validate.return_value = mock_instance
         with (
-            patch(
-                "datawrapper_mcp.config.CHART_CLASSES",
-                {"bar": chart_cls},
+            patch.object(
+                CHART_TYPES, "get", return_value=ChartType("bar", chart_cls, "Bars")
             ),
-            patch(
-                "datawrapper_mcp.handlers.create.json_to_dataframe",
-                return_value=MagicMock(),
-            ),
+            patch("datawrapper_mcp.handlers.create.ChartData"),
         ):
             arguments = {
                 "chart_type": "bar",

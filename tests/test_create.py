@@ -4,6 +4,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from datawrapper_mcp.config import CHART_TYPES, ChartType
 from datawrapper_mcp.handlers.create import create_chart
 
 
@@ -13,7 +14,9 @@ async def test_invalid_chart_config_raises_helpful_value_error():
     mock_class = MagicMock()
     mock_class.model_validate.side_effect = ValueError("bad field: nope")
 
-    with patch("datawrapper_mcp.config.CHART_CLASSES", {"bar": mock_class}):
+    with patch.object(
+        CHART_TYPES, "get", return_value=ChartType("bar", mock_class, "Bars")
+    ):
         with pytest.raises(ValueError, match="Invalid chart configuration") as exc_info:
             await create_chart(
                 {

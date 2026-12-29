@@ -4,6 +4,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from datawrapper_mcp.config import CHART_TYPES, ChartType
 from datawrapper_mcp.handlers.create import create_chart
 from datawrapper_mcp.handlers.delete import delete_chart
 from datawrapper_mcp.handlers.export import export_chart_png
@@ -41,7 +42,9 @@ async def test_create_forwards_token(mock_chart):
     mock_class.model_validate.return_value = mock_chart
 
     with (
-        patch("datawrapper_mcp.config.CHART_CLASSES", {"bar": mock_class}),
+        patch.object(
+            CHART_TYPES, "get", return_value=ChartType("bar", mock_class, "Bars")
+        ),
         patch("datawrapper_mcp.handlers.create.try_export_preview") as mock_preview,
     ):
         mock_preview.return_value = None
@@ -64,7 +67,9 @@ async def test_create_normalizes_empty_token(mock_chart):
     mock_class.model_validate.return_value = mock_chart
 
     with (
-        patch("datawrapper_mcp.config.CHART_CLASSES", {"bar": mock_class}),
+        patch.object(
+            CHART_TYPES, "get", return_value=ChartType("bar", mock_class, "Bars")
+        ),
         patch("datawrapper_mcp.handlers.create.try_export_preview") as mock_preview,
     ):
         mock_preview.return_value = None

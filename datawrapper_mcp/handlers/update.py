@@ -6,13 +6,9 @@ from typing import Any
 from datawrapper import get_chart
 from mcp.types import ImageContent
 
+from datawrapper_mcp.chart_data import ChartData
+from datawrapper_mcp.errors import ConfigError
 from datawrapper_mcp.types import UpdateChartArgs
-from datawrapper_mcp.utils import (
-    explain_config_error,
-    json_to_dataframe,
-    leave_chart_data_alone,
-    set_chart_data,
-)
 
 from .preview import try_export_preview
 
@@ -30,8 +26,7 @@ async def update_chart(
         A tuple of (metadata_dict, preview_images).
 
     Raises:
-        ValueError: If the new data cannot be read or the chart configuration
-            is invalid.
+        ConfigError: If the chart configuration is invalid.
     """
     chart_id = arguments["chart_id"]
     token = arguments.get("access_token")
@@ -47,14 +42,8 @@ async def update_chart(
     # what was saved. With no record, update() removes nothing.
     chart._saved_settings = None
 
-    # Update data if provided. Otherwise leave the chart's data alone: empty
-    # data isn't uploaded, while sending back what get_chart parsed would
-    # rewrite it (blank header cells come back as "Unnamed: 1", and so on).
-    if "data" in arguments:
-        df = json_to_dataframe(arguments["data"])
-        set_chart_data(chart, df, replace=True)
-    else:
-        leave_chart_data_alone(chart)
+    # Update data if provided. Otherwise the chart's data is left alone.
+    ChartData(arguments.get("data")).apply_to(chart, replace=True)
 
     # Update config if provided
     if "chart_config" in arguments:
@@ -80,11 +69,11 @@ async def update_chart(
                     problems.append(problem)
 
         except Exception as e:
-            raise ValueError(explain_config_error(e)) from e
+            raise ConfigError(e) from e
 
         if problems:
             # Report every bad setting at once, not just the first.
-            raise ValueError(explain_config_error(problems))
+            raise ConfigError(problems)
 
     # Update using Pydantic instance method
     await asyncio.to_thread(chart.update, access_token=token)

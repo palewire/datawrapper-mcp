@@ -5,13 +5,10 @@ from typing import Any
 
 from mcp.types import ImageContent
 
-from datawrapper_mcp.config import resolve_chart_type
+from datawrapper_mcp.chart_data import ChartData
+from datawrapper_mcp.config import CHART_TYPES
+from datawrapper_mcp.errors import ConfigError
 from datawrapper_mcp.types import CreateChartArgs
-from datawrapper_mcp.utils import (
-    explain_config_error,
-    json_to_dataframe,
-    set_chart_data,
-)
 
 from .preview import try_export_preview
 
@@ -29,26 +26,25 @@ async def create_chart(
         A tuple of (metadata_dict, preview_images).
 
     Raises:
-        ValueError: If the data cannot be read, the chart type is unknown, or
-            the chart configuration is invalid.
+        ConfigError: If the chart configuration is invalid.
     """
     chart_type = arguments["chart_type"]
     token = arguments.get("access_token") or None  # normalize "" → None
 
-    # Convert data to DataFrame
-    df = json_to_dataframe(arguments["data"])
+    # Read the data an agent sent
+    data = ChartData(arguments["data"])
 
     # Get chart class and validate config
-    chart_class: type[Any] = resolve_chart_type(chart_type)
+    chart_class: type[Any] = CHART_TYPES.get(chart_type).chart_class
 
     # Validate and create chart using Pydantic model
     try:
         chart = chart_class.model_validate(arguments["chart_config"])
     except Exception as e:
-        raise ValueError(explain_config_error(e, chart_type)) from e
+        raise ConfigError(e, chart_type) from e
 
     # Set data on chart instance
-    set_chart_data(chart, df)
+    data.apply_to(chart)
 
     # Create chart using Pydantic instance method. Synchronous and
     # network-bound, so run it off the event loop (see export.py/preview.py).

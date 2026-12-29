@@ -10,9 +10,9 @@ import warnings
 import pandas as pd
 import pytest
 
-from datawrapper_mcp.config import CHART_CLASSES
+from datawrapper_mcp.chart_data import ChartData
+from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.server import create_chart, update_chart
-from datawrapper_mcp.utils import set_chart_data
 
 DATA = pd.DataFrame({"year": [2020, 2021], "sales": [100, 150], "profit": [10, 20]})
 
@@ -64,10 +64,10 @@ def test_example_works(example):
     """The library accepts the example on every chart type with its settings."""
     config = ast.literal_eval(example)
     matching = [
-        chart_class
-        for chart_type, chart_class in CHART_CLASSES.items()
-        if set(config) <= set(chart_class.model_fields)
-        and not set(config) & DIFFERENT_SHAPE.get(chart_type, set())
+        chart_type.chart_class
+        for chart_type in CHART_TYPES
+        if set(config) <= set(chart_type.chart_class.model_fields)
+        and not set(config) & DIFFERENT_SHAPE.get(chart_type.name, set())
     ]
     assert matching, f"No chart type has all of these settings: {list(config)}"
 
@@ -75,6 +75,8 @@ def test_example_works(example):
         with warnings.catch_warnings():
             warnings.simplefilter("error", UserWarning)
             chart = chart_class.model_validate(config)
-            set_chart_data(chart, DATA.assign(longitude=10.0, latitude=60.0))
+            ChartData(
+                DATA.assign(longitude=10.0, latitude=60.0).to_dict("records")
+            ).apply_to(chart)
             # Some values are only checked when the chart is prepared for sending.
             chart.serialize_model()
