@@ -84,13 +84,20 @@ async def chart_types_resource() -> str:
     return "\n".join(item.text for item in index if isinstance(item, TextContent))
 
 
+@mcp.resource("datawrapper://chart-types/{chart_type}/schema")
+async def chart_schema_resource(chart_type: str) -> str:
+    """Short list of the settings one chart type accepts in chart_config."""
+    return await get_chart_schema(chart_type)
+
+
 @mcp.tool(
+    title="List chart types",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=False,
-    )
+    ),
 )
 async def list_chart_types() -> Sequence[TextContent | ImageContent]:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -143,12 +150,13 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
 
 
 @mcp.tool(
+    title="Look up chart settings",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=False,
-    )
+    ),
 )
 async def get_chart_schema(
     chart_type: str, settings: list[str] | str | None = None
@@ -194,12 +202,13 @@ async def get_chart_schema(
 
 
 @mcp.tool(
+    title="Check Datawrapper connection",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def check_datawrapper_connection(access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -234,6 +243,7 @@ async def check_datawrapper_connection(access_token: str | None = None) -> str:
 
 
 @mcp.tool(
+    title="Create chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -399,6 +409,7 @@ async def create_chart(
 
 
 @mcp.tool(
+    title="Publish chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -479,12 +490,13 @@ async def publish_chart(chart_id: str, access_token: str | None = None) -> ToolR
 
 
 @mcp.tool(
+    title="Get chart",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def get_chart(chart_id: str, access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -531,6 +543,7 @@ async def get_chart(chart_id: str, access_token: str | None = None) -> str:
 
 
 @mcp.tool(
+    title="Update chart",
     app=True,
     annotations=ToolAnnotations(
         read_only_hint=False,
@@ -653,12 +666,13 @@ async def update_chart(
 
 
 @mcp.tool(
+    title="Delete chart",
     annotations=ToolAnnotations(
         read_only_hint=False,
         destructive_hint=True,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
@@ -687,12 +701,13 @@ async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
 
 
 @mcp.tool(
+    title="Export chart as PNG",
     annotations=ToolAnnotations(
         read_only_hint=True,
         destructive_hint=False,
         idempotent_hint=True,
         open_world_hint=True,
-    )
+    ),
 )
 async def export_chart_png(
     chart_id: str,

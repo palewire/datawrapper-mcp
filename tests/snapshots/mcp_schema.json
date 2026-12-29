@@ -74,7 +74,7 @@
         "type": "object",
         "x-fastmcp-wrap-result": true
       },
-      "title": "Check Datawrapper Connection"
+      "title": "Check Datawrapper connection"
     },
     "create_chart": {
       "annotations": {
@@ -148,7 +148,7 @@
         }
       },
       "name": "create_chart",
-      "title": "Create Chart"
+      "title": "Create chart"
     },
     "delete_chart": {
       "annotations": {
@@ -201,7 +201,7 @@
         "type": "object",
         "x-fastmcp-wrap-result": true
       },
-      "title": "Delete Chart"
+      "title": "Delete chart"
     },
     "export_chart_png": {
       "annotations": {
@@ -310,7 +310,7 @@
         }
       },
       "name": "export_chart_png",
-      "title": "Export Chart Png"
+      "title": "Export chart as PNG"
     },
     "get_chart": {
       "annotations": {
@@ -363,7 +363,7 @@
         "type": "object",
         "x-fastmcp-wrap-result": true
       },
-      "title": "Get Chart"
+      "title": "Get chart"
     },
     "get_chart_schema": {
       "annotations": {
@@ -422,7 +422,7 @@
         "type": "object",
         "x-fastmcp-wrap-result": true
       },
-      "title": "Get Chart Schema"
+      "title": "Look up chart settings"
     },
     "list_chart_types": {
       "annotations": {
@@ -443,7 +443,7 @@
         }
       },
       "name": "list_chart_types",
-      "title": "List Chart Types"
+      "title": "List chart types"
     },
     "publish_chart": {
       "annotations": {
@@ -487,7 +487,7 @@
         }
       },
       "name": "publish_chart",
-      "title": "Publish Chart"
+      "title": "Publish chart"
     },
     "update_chart": {
       "annotations": {
@@ -567,7 +567,7 @@
         }
       },
       "name": "update_chart",
-      "title": "Update Chart"
+      "title": "Update chart"
     }
   }
 }
