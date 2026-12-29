@@ -70,9 +70,7 @@ async def test_create_chart_runs_off_the_event_loop():
     mock_class.model_validate.return_value = mock_chart
 
     with (
-        patch.object(
-            CHART_TYPES, "get", return_value=ChartType("bar", mock_class, "Bars")
-        ),
+        patch.object(CHART_TYPES, "get", return_value=ChartType("bar", mock_class)),
         patch("datawrapper_mcp.handlers.create.try_export_preview", return_value=None),
     ):
         await _assert_runs_off_the_event_loop(
