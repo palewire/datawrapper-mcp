@@ -1,10 +1,13 @@
 """Tests for the get_chart_schema handler function."""
 
 import json
+from typing import Any, get_args
 
 import pytest
+from pydantic import BaseModel
 
-from datawrapper_mcp.handlers.schema import get_chart_schema
+from datawrapper_mcp.config import CHART_CLASSES
+from datawrapper_mcp.handlers.schema import ChartSettings, get_chart_schema
 
 
 async def test_get_chart_schema_returns_text_content():
@@ -34,13 +37,13 @@ async def test_get_chart_schema_response_structure():
     # Check all expected keys are present
     assert "chart_type" in data
     assert "class_name" in data
-    assert "schema" in data
+    assert "settings" in data
     assert "usage" in data
 
     # Check values
     assert data["chart_type"] == "column"
     assert data["class_name"] == "ColumnChart"
-    assert isinstance(data["schema"], dict)
+    assert isinstance(data["settings"], dict)
     assert isinstance(data["usage"], str)
     assert "create_chart" in data["usage"].lower()
 
@@ -55,15 +58,6 @@ async def test_get_chart_schema_json_serializable():
 
     # Re-serialize to ensure everything is serializable
     json.dumps(data)  # Should not raise
-
-
-async def test_get_chart_schema_removes_examples():
-    """Test that DataFrame examples are removed from schema."""
-    result = await get_chart_schema({"chart_type": "bar"})
-    data = json.loads(result[0].text)
-
-    # The schema should not contain examples field
-    assert "examples" not in data["schema"]
 
 
 @pytest.mark.parametrize(
@@ -86,8 +80,7 @@ async def test_get_chart_schema_all_chart_types(chart_type, expected_class):
 
     assert data["chart_type"] == chart_type
     assert data["class_name"] == expected_class
-    assert "schema" in data
-    assert isinstance(data["schema"], dict)
+    assert data["settings"]["title"].startswith("string. ")
 
 
 async def test_get_chart_schema_invalid_chart_type():
@@ -112,56 +105,111 @@ async def test_get_chart_schema_missing_chart_type():
         await get_chart_schema({})
 
 
-async def test_get_chart_schema_has_properties():
-    """Test that returned schema contains properties."""
+async def test_short_list_covers_every_setting_by_python_name():
+    """The short list has every setting, under the name used in Python."""
     result = await get_chart_schema({"chart_type": "bar"})
-    data = json.loads(result[0].text)
+    settings = json.loads(result[0].text)["settings"]
 
-    schema = data["schema"]
-    assert "properties" in schema
-    assert isinstance(schema["properties"], dict)
-    assert len(schema["properties"]) > 0
-
-
-async def test_get_chart_schema_property_count():
-    """Test that schema has a reasonable number of properties."""
-    result = await get_chart_schema({"chart_type": "column"})
-    data = json.loads(result[0].text)
-
-    properties = data["schema"].get("properties", {})
-    # Should have many properties for chart configuration
-    assert len(properties) > 10
+    assert set(settings) == set(CHART_CLASSES["bar"].model_fields)
+    assert "sort_bars" in settings
+    assert "sort-bars" not in settings
 
 
-async def test_get_chart_schema_has_type():
-    """Test that schema has type field."""
-    result = await get_chart_schema({"chart_type": "line"})
-    data = json.loads(result[0].text)
+async def test_short_list_describes_kinds_of_values():
+    """The short list spells out small choices and names nested objects."""
+    line = ChartSettings("line").summary()
+    bar = ChartSettings("bar").summary()
 
-    schema = data["schema"]
-    assert "type" in schema
-    assert schema["type"] == "object"
-
-
-async def test_get_chart_schema_no_dataframe_in_nested_objects():
-    """Test that no DataFrame objects exist anywhere in the result."""
-    result = await get_chart_schema({"chart_type": "scatter"})
-
-    # If this doesn't raise, there are no DataFrames
-    json_str = result[0].text
-    data = json.loads(json_str)
-
-    # Try to re-serialize the entire structure
-    # This will fail if any DataFrames are present
-    json.dumps(data, indent=2)
+    assert line["lines"].startswith("list of Line. ")
+    assert line["scale_y"].startswith('"linear" | "log". ')
+    assert line["x_grid_format"].startswith("DateFormat | NumberFormat | string. ")
+    assert bar["label_alignment"].startswith('"left" | "right". ')
 
 
-async def test_get_chart_schema_usage_field_helpful():
-    """Test that usage field provides helpful information."""
-    result = await get_chart_schema({"chart_type": "area"})
-    data = json.loads(result[0].text)
+@pytest.mark.parametrize("chart_type", CHART_CLASSES)
+async def test_short_list_stays_short(chart_type):
+    """The first answer an agent gets should not fill up its context."""
+    result = await get_chart_schema({"chart_type": chart_type})
 
-    usage = data["usage"]
-    assert len(usage) > 20  # Should be a meaningful message
-    assert "schema" in usage.lower()
-    assert "chart_config" in usage.lower() or "properties" in usage.lower()
+    assert len(result[0].text) < 15_000
+
+
+async def test_details_include_only_what_was_asked_for():
+    """Named settings come with the nested objects they use and no others."""
+    result = await get_chart_schema({"chart_type": "line", "settings": ["lines"]})
+    schema = json.loads(result[0].text)["schema"]
+
+    assert list(schema["properties"]) == ["lines"]
+    assert "column" in schema["$defs"]["Line"]["properties"]
+    # Line refers to LineWidth, so it is needed too.
+    assert "style2" in schema["$defs"]["LineWidth"]["enum"]
+    assert "Transform" not in schema["$defs"]
+
+
+async def test_details_of_a_simple_setting_have_no_definitions():
+    """A plain setting comes with its default and nothing else."""
+    result = await get_chart_schema({"chart_type": "bar", "settings": ["hide_title"]})
+    schema = json.loads(result[0].text)["schema"]
+
+    assert "$defs" not in schema
+    assert schema["properties"]["hide_title"]["default"] is False
+
+
+async def test_details_drop_made_up_titles_but_keep_title_settings():
+    """Settings called "title" stay. Titles that repeat the name go."""
+    result = await get_chart_schema(
+        {"chart_type": "line", "settings": ["title", "lines"]}
+    )
+    schema = json.loads(result[0].text)["schema"]
+
+    assert "title" not in schema["properties"]["title"]
+    assert schema["properties"]["title"]["type"] == "string"
+    assert "title" in schema["$defs"]["Line"]["properties"]
+    assert "title" not in schema["$defs"]["Line"]
+
+
+@pytest.mark.parametrize("chart_type", CHART_CLASSES)
+async def test_details_of_every_setting(chart_type):
+    """Every setting of every chart type can be looked up."""
+    names = list(CHART_CLASSES[chart_type].model_fields)
+    result = await get_chart_schema({"chart_type": chart_type, "settings": names})
+    text = result[0].text
+
+    assert list(json.loads(text)["schema"]["properties"]) == names
+    assert "\n" not in text
+
+
+async def test_unknown_setting_suggests_the_right_name():
+    """A misspelled setting gets a suggestion."""
+    with pytest.raises(ValueError, match="did you mean 'sort_bars'") as exc_info:
+        await get_chart_schema(
+            {"chart_type": "bar", "settings": ["sort-bars", "zzzzzz"]}
+        )
+
+    assert "'zzzzzz'." in str(exc_info.value)
+
+
+def _models_in(annotation: Any, found: set[type[BaseModel]]) -> set[type[BaseModel]]:
+    """Collect a model and every model nested inside its fields."""
+    is_model = isinstance(annotation, type) and issubclass(annotation, BaseModel)
+    if is_model and annotation not in found:
+        found.add(annotation)
+        for field in annotation.model_fields.values():
+            _models_in(field.annotation, found)
+    for part in get_args(annotation):
+        _models_in(part, found)
+    return found
+
+
+@pytest.mark.parametrize("chart_type", CHART_CLASSES)
+def test_library_accepts_the_python_names_we_show(chart_type):
+    """Every chart class and nested object takes Python names, not only
+    Datawrapper's own names, which is what makes our short list correct."""
+    for model in _models_in(CHART_CLASSES[chart_type], set()):
+        has_other_names = any(
+            field.alias and field.alias != name
+            for name, field in model.model_fields.items()
+        )
+        assert not has_other_names or model.model_config.get("populate_by_name"), (
+            f"{model.__name__} only accepts Datawrapper's own names"
+        )

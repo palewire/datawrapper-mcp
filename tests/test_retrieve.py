@@ -86,7 +86,9 @@ async def test_get_chart_info_config_can_be_reused():
     reusable_config = {
         "title": "Original Chart",
         "intro": "This is a line chart",
-        "lines": [{"column": "sales", "width": "style2", "interpolation": "curved"}],
+        "lines": [
+            {"column": "sales", "width": "style2", "interpolation": "monotone-x"}
+        ],
         "color_category": {"sales": "#1d81a2"},
         "custom_range_y": [0, 1000],
         "y_grid_format": "0,0",
@@ -104,7 +106,7 @@ async def test_get_chart_info_config_can_be_reused():
     assert "lines" in config
     assert config["lines"][0]["column"] == "sales"
     assert config["lines"][0]["width"] == "style2"
-    assert config["lines"][0]["interpolation"] == "curved"
+    assert config["lines"][0]["interpolation"] == "monotone-x"
     assert "color_category" in config
     assert "custom_range_y" in config
     assert "y_grid_format" in config

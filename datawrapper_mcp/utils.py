@@ -1,9 +1,13 @@
 """Utility functions for the Datawrapper MCP server."""
 
 import json
+import threading
+import warnings
+from collections.abc import Generator
+from contextlib import contextmanager
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
-from typing import Any
+from typing import Any, TextIO
 
 import pandas as pd
 
@@ -111,6 +115,80 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
         '  2. Dict of arrays: {"year": [2020, 2021], "value": [100, 150]}\n'
         "  3. JSON string in either format above"
     )
+
+
+@contextmanager
+def collect_warnings() -> Generator[list[str]]:
+    """Collect the warnings the Datawrapper library gives inside a ``with`` block.
+
+    The library warns, rather than fails, when it drops something it does not
+    recognize, such as a misspelled setting. Collecting the text lets a tool
+    pass it on to the agent.
+
+    Python's warning settings are shared by the whole process, so do not
+    ``await`` inside the block. Warnings from other threads, which may be
+    working on someone else's chart, are left alone. So are deprecation
+    warnings, which are about the library's own code.
+
+    Yields:
+        The text of each different warning, filled in as warnings arrive.
+
+    Examples:
+        >>> with collect_warnings() as messages:
+        ...     warnings.warn("Unknown setting: sort_bar", stacklevel=1)
+        >>> messages
+        ['Unknown setting: sort_bar']
+    """
+    messages: list[str] = []
+    this_thread = threading.get_ident()
+
+    with warnings.catch_warnings():
+        # Python normally shows a repeated warning only once per process.
+        warnings.simplefilter("always", UserWarning)
+        show_normally = warnings.showwarning
+
+        def keep(
+            message: Warning | str,
+            category: type[Warning],
+            filename: str,
+            lineno: int,
+            file: TextIO | None = None,
+            line: str | None = None,
+        ) -> None:
+            if threading.get_ident() != this_thread or not issubclass(
+                category, UserWarning
+            ):
+                show_normally(message, category, filename, lineno, file, line)
+            elif str(message) not in messages:
+                messages.append(str(message))
+
+        # Replacing this function is Python's documented way to redirect warnings,
+        # but type checkers see it as fixed.
+        warnings_module: Any = warnings
+        warnings_module.showwarning = keep
+        yield messages
+
+
+def format_warnings(messages: list[str]) -> str:
+    """Write library warnings as text to add to the end of a tool's result.
+
+    Args:
+        messages: The text of each warning.
+
+    Returns:
+        A heading and one line per warning, or an empty string if there are none.
+
+    Examples:
+        >>> format_warnings([])
+        ''
+        >>> print(format_warnings(["Unknown setting: sort_bar"]).strip())
+        Warnings (part of your request may not have been applied):
+        - Unknown setting: sort_bar
+    """
+    if not messages:
+        return ""
+    lines = "\n".join(f"- {message}" for message in messages)
+    return f"\n\nWarnings (part of your request may not have been applied):\n{lines}"
 
 
 UNKNOWN_VERSION = "0+unknown"

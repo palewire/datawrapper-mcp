@@ -7,7 +7,7 @@ from datawrapper import get_chart
 from mcp.types import ImageContent
 
 from datawrapper_mcp.types import UpdateChartArgs
-from datawrapper_mcp.utils import json_to_dataframe
+from datawrapper_mcp.utils import collect_warnings, json_to_dataframe
 
 from .preview import try_export_preview
 
@@ -36,36 +36,37 @@ async def update_chart(
     # (see export.py/preview.py).
     chart = await asyncio.to_thread(get_chart, chart_id, access_token=token)
 
-    # Update data if provided
-    if "data" in arguments:
-        df = json_to_dataframe(arguments["data"])
-        chart.data = df
+    with collect_warnings() as library_warnings:
+        # Update data if provided
+        if "data" in arguments:
+            df = json_to_dataframe(arguments["data"])
+            chart.data = df
 
-    # Update config if provided
-    if "chart_config" in arguments:
-        # Directly set attributes on the chart instance
-        # Pydantic will validate each assignment automatically due to validate_assignment=True
-        try:
-            # Build a mapping of aliases to field names
-            alias_to_field = {}
-            for field_name, field_info in chart.model_fields.items():
-                # Add the field name itself
-                alias_to_field[field_name] = field_name
-                # Add any aliases
-                if field_info.alias:
-                    alias_to_field[field_info.alias] = field_name
+        # Update config if provided
+        if "chart_config" in arguments:
+            # Directly set attributes on the chart instance
+            # Pydantic will validate each assignment automatically due to validate_assignment=True
+            try:
+                # Build a mapping of aliases to field names
+                alias_to_field = {}
+                for field_name, field_info in chart.model_fields.items():
+                    # Add the field name itself
+                    alias_to_field[field_name] = field_name
+                    # Add any aliases
+                    if field_info.alias:
+                        alias_to_field[field_info.alias] = field_name
 
-            for key, value in arguments["chart_config"].items():
-                # Convert alias to field name if needed
-                field_name = alias_to_field.get(key, key)
-                setattr(chart, field_name, value)
+                for key, value in arguments["chart_config"].items():
+                    # Convert alias to field name if needed
+                    field_name = alias_to_field.get(key, key)
+                    setattr(chart, field_name, value)
 
-        except Exception as e:
-            raise ValueError(
-                f"Invalid chart configuration: {e!s}\n\n"
-                f"Use get_chart_schema to see the valid schema for this chart type. "
-                f"Only high-level Pydantic fields are accepted."
-            ) from e
+            except Exception as e:
+                raise ValueError(
+                    f"Invalid chart configuration: {e!s}\n\n"
+                    f"Use get_chart_schema to see the valid schema for this chart type. "
+                    f"Only high-level Pydantic fields are accepted."
+                ) from e
 
     # Update using Pydantic instance method
     await asyncio.to_thread(chart.update, access_token=token)
@@ -74,6 +75,7 @@ async def update_chart(
         "chart_id": chart.chart_id,
         "title": chart.title,
         "edit_url": chart.get_editor_url(),
+        "warnings": library_warnings,
     }
 
     images: list[ImageContent] = []
