@@ -23,11 +23,19 @@ The MCP tools are the ONLY interface for Datawrapper chart operations.
 
 ## Environment Setup
 
+The Datawrapper API token lives in a 1Password Environment (a named set of
+variables). This runs one command with it, from any worktree, without a `.env`:
+
 ```bash
-# Required: Set your Datawrapper API token
-export DATAWRAPPER_ACCESS_TOKEN="your-token-here"
-# Get token from: https://app.datawrapper.de/account/api-tokens
+make run-with-secrets ARGS="datawrapper-mcp"
 ```
+
+Setup is in [CONTRIBUTING.md](CONTRIBUTING.md#keeping-your-token-in-1password).
+
+This uses a real token that can change live charts, so ask before running it.
+Tests never need it. Don't write a real token to a file, a command or the chat.
+Never read, print or copy the key file in `~/.config/datawrapper-mcp`, and don't
+use `op read`, `op environment secret` or `--no-masking` to show a value.
 
 ## Build and Test Commands
 
@@ -49,6 +57,9 @@ make browser-test
 
 # Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor, suppression baseline)
 make check
+
+# Run a command that needs the Datawrapper token from 1Password
+make run-with-secrets ARGS="datawrapper-mcp"
 
 # Run any command in the project environment
 make run ARGS="pytest -x"
@@ -294,7 +305,7 @@ tooltip_number_format = "00.00"
 
 | Issue | Solution |
 |-------|----------|
-| Missing API token | Set `DATAWRAPPER_ACCESS_TOKEN` environment variable |
+| Missing API token | Use `make run-with-secrets`, or set the `DATAWRAPPER_ACCESS_TOKEN` environment variable |
 | Invalid chart config | Use `get_chart_schema` to see valid options |
 | Data format errors | Pass list of dicts, dict of arrays, or JSON string |
 | Type errors | Check Pydantic validation messages |

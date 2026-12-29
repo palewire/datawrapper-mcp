@@ -16,7 +16,7 @@ SPACE := $(EMPTY) $(EMPTY)
 ENV_FILE_ESCAPED := $(subst $(SPACE),\$(SPACE),$(ENV_FILE))
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run $(if $(wildcard $(ENV_FILE_ESCAPED)),,--no-env-file)
 
-.PHONY: all help bootstrap prune-worktrees run install install-all install-dev install-test install-test-extras check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
+.PHONY: all help bootstrap prune-worktrees run run-with-secrets install install-all install-dev install-test install-test-extras check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -29,6 +29,9 @@ prune-worktrees: ## List finished worktrees that are safe to remove (ARGS=--appl
 
 run: ## Run any command in the project environment, for example: make run ARGS="pytest -x"
 	$(RUN) $(ARGS)
+
+run-with-secrets: ## Run a command with your 1Password token, for example: make run-with-secrets ARGS="datawrapper-mcp"
+	@UV="$(UV)" scripts/run-with-secrets.sh $(ARGS)
 
 install: install-all ## Install all development dependencies
 
