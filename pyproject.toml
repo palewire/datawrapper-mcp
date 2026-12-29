@@ -35,6 +35,9 @@ classifiers = [
 keywords = ["datawrapper", "mcp", "model-context-protocol", "charts", "visualization", "ai"]
 
 [dependency-groups]
+browser = [
+    "playwright",
+]
 dev = [
     "check-manifest",
     "check-wheel-contents",
@@ -193,6 +196,7 @@ markers = [
     "component: Component tests",
     "e2e: End-to-end tests",
     "integration: exercises a real subprocess or Docker container (slow; run once, not per Python version)",
+    "browser: opens the chart preview in a real browser (run with make browser-test)",
 ]
 
 [tool.coverage.run]

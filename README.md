@@ -54,7 +54,7 @@ Here's a more complete example showing how to create, publish, update, and displ
 | Tool               | Description                                        |
 | ------------------ | -------------------------------------------------- |
 | `list_chart_types` | List available chart types with descriptions       |
-| `get_chart_schema` | Get the full configuration schema for a chart type |
+| `get_chart_schema` | List a chart type's settings and explain them      |
 | `create_chart`     | Create a new chart with data and configuration     |
 | `update_chart`     | Update an existing chart's data or styling         |
 | `publish_chart`    | Publish a chart to make it publicly accessible     |

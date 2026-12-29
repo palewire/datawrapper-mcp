@@ -13,7 +13,6 @@ from mcp.types import ImageContent, TextContent, ToolAnnotations
 from prefab_ui.app import PrefabApp
 from prefab_ui.components import Column, Image, Text
 
-from .config import CHART_CLASSES
 from .handlers import (
     check_datawrapper_connection as check_datawrapper_connection_handler,
 )
@@ -24,7 +23,6 @@ from .handlers import get_chart_info as get_chart_info_handler
 from .handlers import get_chart_schema as get_chart_schema_handler
 from .handlers import publish_chart as publish_chart_handler
 from .handlers import update_chart as update_chart_handler
-from .handlers.schema import clean_chart_schema
 from .middleware import (
     BearerTokenMiddleware,
     ErrorHandlingMiddleware,
@@ -41,6 +39,7 @@ from .types import (
     PublishChartArgs,
     UpdateChartArgs,
 )
+from .utils import format_warnings, server_version
 
 # Maximum base64 PNG size (bytes) to include inline in PrefabUI view.
 # structuredContent has a 25,000 token limit; 200KB base64 ≈ 67K tokens.
@@ -53,6 +52,8 @@ MAX_PREVIEW_BYTES = 200_000
 # off it, and TimingMiddleware sits innermost to time the tool call alone.
 mcp = FastMCP(
     "datawrapper-mcp",
+    # Report our own version to clients, not FastMCP's.
+    version=server_version(),
     # Lets whoever installs the server hand the model house-style guidance
     # (e.g. required custom fields, naming conventions) without any code
     # change here — the MCP client folds this into the model's context.
@@ -90,15 +91,9 @@ async def preview_app_resource() -> str:
 
 @mcp.resource("datawrapper://chart-types")
 async def chart_types_resource() -> str:
-    """List of available Datawrapper chart types and their Pydantic schemas."""
-    chart_info = {}
-    for name, chart_class in CHART_CLASSES.items():
-        chart_class_typed: type[Any] = chart_class
-        chart_info[name] = {
-            "class_name": chart_class_typed.__name__,
-            "schema": clean_chart_schema(chart_class_typed.model_json_schema()),
-        }
-    return json.dumps(chart_info, indent=2)
+    """Short index of the available Datawrapper chart types."""
+    index = await list_chart_types()
+    return "\n".join(item.text for item in index if isinstance(item, TextContent))
 
 
 @mcp.tool(
@@ -152,33 +147,46 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
         open_world_hint=False,
     )
 )
-async def get_chart_schema(chart_type: str) -> str:
+async def get_chart_schema(
+    chart_type: str, settings: list[str] | str | None = None
+) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
     This is part of the Datawrapper MCP server integration.
 
     ---
 
-    Get the Pydantic JSON schema for a specific chart type. This is your primary tool
+    Look up the settings a chart type accepts in chart_config. This is your primary tool
     for discovering styling and configuration options.
 
-    The schema shows:
-    - All available properties and their types
-    - Enum values (e.g., line widths, interpolation methods)
-    - Default values
-    - Detailed descriptions for each property
+    WORKFLOW:
+    1. Call it with only chart_type for a short list: every setting's name, the kind of
+       value it takes and what it does.
+    2. Call it again with the names of the settings you plan to use for their full details:
+       default values, allowed values and the fields of nested objects such as lines or
+       text_annotations.
 
-    WORKFLOW: Use this tool first to explore options, then refer to
-    https://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns
-    showing how to use these properties in practice.
+    See https://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns
+    showing how to use these settings in practice.
 
     Args:
-        chart_type: Chart type to get schema for
+        chart_type: Chart type to look up
+        settings: Names of settings to get full details for, such as
+            ["lines", "text_annotations"]. Leave it out to get the short list.
 
     Returns:
-        JSON schema for the chart type
+        JSON with the short list of settings, or the JSON schema of the ones named
     """
-    arguments = cast("GetChartSchemaArgs", {"chart_type": chart_type})
-    result = await get_chart_schema_handler(arguments)
+    if isinstance(settings, str):
+        # Claude may send the list as a JSON string. If it isn't JSON, it's one name.
+        try:
+            settings = cast("list[str]", json.loads(settings))
+        except json.JSONDecodeError:
+            settings = [settings]
+
+    args: dict[str, Any] = {"chart_type": chart_type}
+    if settings:
+        args["settings"] = settings
+    result = await get_chart_schema_handler(cast("GetChartSchemaArgs", args))
     return result[0].text
 
 
@@ -282,20 +290,21 @@ async def create_chart(
        chart_config = {
            "title": "Sales Trends",
            "lines": [
-               {"column": "sales", "width": "style2", "interpolation": "curved"}
+               {"column": "sales", "width": "style2", "interpolation": "monotone-x"}
            ],
            "custom_range_y": [0, 1000]
        }
 
     STYLING WORKFLOW:
     1. Use list_chart_types to see available chart types
-    2. Use get_chart_schema to explore all options for your chosen type
+    2. Use get_chart_schema to list the settings for your chosen type, then again with
+       the settings you plan to use to see their details
     3. Refer to https://datawrapper.readthedocs.io/en/latest/ for detailed examples
     4. Build your chart_config with the desired styling properties
 
     Common styling patterns:
     - Colors: {"color_category": {"sales": "#1d81a2", "profit": "#15607a"}}
-    - Line styling: {"lines": [{"column": "sales", "width": "style1", "interpolation": "curved"}]}
+    - Line styling: {"lines": [{"column": "sales", "width": "style1", "interpolation": "monotone-x"}]}
     - Axis ranges: {"custom_range_y": [0, 100], "custom_range_x": [2020, 2024]}
         NOTE: Datawrapper's automatic axis scaling is excellent. Only set custom ranges when
         you need specific customization (e.g., comparing multiple charts, forcing zero baseline
@@ -322,7 +331,8 @@ async def create_chart(
                       falls back to the server's DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        Chart ID, editor URL, and an inline PNG preview image (if export succeeds)
+        Chart ID, editor URL, any warnings about settings that were ignored, and an inline
+        PNG preview image (if export succeeds)
     """
     # FastMCP 3.x strict validation: Claude may send these as JSON strings
     parsed_config: dict[str, Any] = (
@@ -346,13 +356,15 @@ async def create_chart(
     chart_id = chart_data["chart_id"]
     edit_url = chart_data["edit_url"]
     title = chart_data.get("title", "")
+    library_warnings = chart_data["warnings"]
     image_item = images[0] if images else None
 
     # Build non-Apps fallback content (TextContent + optional ImageContent)
     fallback: list[TextContent | ImageContent] = [
         TextContent(
             type="text",
-            text=f"Chart '{title}' created (ID: {chart_id}). Edit: {edit_url}",
+            text=f"Chart '{title}' created (ID: {chart_id}). Edit: {edit_url}"
+            + format_warnings(library_warnings),
         )
     ]
     if image_item:
@@ -373,7 +385,11 @@ async def create_chart(
         content=fallback,
         structured_content=PrefabApp(
             view=view,
-            state={"chart_id": chart_id, "edit_url": edit_url},
+            state={
+                "chart_id": chart_id,
+                "edit_url": edit_url,
+                "warnings": library_warnings,
+            },
         ),
     )
 
@@ -570,7 +586,8 @@ async def update_chart(
                       DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        Confirmation message, editor URL, and an inline PNG preview image (if export succeeds)
+        Confirmation message, editor URL, any warnings about settings that were ignored, and
+        an inline PNG preview image (if export succeeds)
     """
     # FastMCP 3.x strict validation: Claude may send these as JSON strings
     parsed_config: dict[str, Any] | None = (
@@ -593,13 +610,15 @@ async def update_chart(
 
     edit_url = chart_data.get("edit_url", "")
     title = chart_data.get("title", "")
+    library_warnings = chart_data["warnings"]
     image_item = images[0] if images else None
 
     # Build non-Apps fallback content (TextContent + optional ImageContent)
     fallback: list[TextContent | ImageContent] = [
         TextContent(
             type="text",
-            text=f"Chart '{title}' updated (ID: {chart_id}). Edit: {edit_url}",
+            text=f"Chart '{title}' updated (ID: {chart_id}). Edit: {edit_url}"
+            + format_warnings(library_warnings),
         )
     ]
     if image_item:
@@ -620,7 +639,11 @@ async def update_chart(
         content=fallback,
         structured_content=PrefabApp(
             view=view,
-            state={"chart_id": chart_id, "edit_url": edit_url},
+            state={
+                "chart_id": chart_id,
+                "edit_url": edit_url,
+                "warnings": library_warnings,
+            },
         ),
     )
 

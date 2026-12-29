@@ -7,7 +7,7 @@ from mcp.types import ImageContent
 
 from datawrapper_mcp.config import resolve_chart_type
 from datawrapper_mcp.types import CreateChartArgs
-from datawrapper_mcp.utils import json_to_dataframe
+from datawrapper_mcp.utils import collect_warnings, json_to_dataframe
 
 from .preview import try_export_preview
 
@@ -38,17 +38,18 @@ async def create_chart(
     chart_class: type[Any] = resolve_chart_type(chart_type)
 
     # Validate and create chart using Pydantic model
-    try:
-        chart = chart_class.model_validate(arguments["chart_config"])
-    except Exception as e:
-        raise ValueError(
-            f"Invalid chart configuration: {e!s}\n\n"
-            f"Use get_chart_schema with chart_type '{chart_type}' "
-            f"to see the valid schema."
-        ) from e
+    with collect_warnings() as library_warnings:
+        try:
+            chart = chart_class.model_validate(arguments["chart_config"])
+        except Exception as e:
+            raise ValueError(
+                f"Invalid chart configuration: {e!s}\n\n"
+                f"Use get_chart_schema with chart_type '{chart_type}' "
+                f"to see the valid schema."
+            ) from e
 
-    # Set data on chart instance
-    chart.data = df
+        # Set data on chart instance
+        chart.data = df
 
     # Create chart using Pydantic instance method. Synchronous and
     # network-bound, so run it off the event loop (see export.py/preview.py).
@@ -59,6 +60,7 @@ async def create_chart(
         "chart_type": chart_type,
         "title": chart.title,
         "edit_url": chart.get_editor_url(),
+        "warnings": library_warnings,
     }
 
     images: list[ImageContent] = []
