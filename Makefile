@@ -16,7 +16,7 @@ SPACE := $(EMPTY) $(EMPTY)
 ENV_FILE_ESCAPED := $(subst $(SPACE),\$(SPACE),$(ENV_FILE))
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run $(if $(wildcard $(ENV_FILE_ESCAPED)),,--no-env-file)
 
-.PHONY: all help bootstrap prune-worktrees run install install-all install-dev install-test install-test-extras check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
+.PHONY: all help bootstrap prune-worktrees run run-with-1password install install-all install-dev install-test install-test-extras check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -29,6 +29,13 @@ prune-worktrees: ## List finished worktrees that are safe to remove (ARGS=--appl
 
 run: ## Run any command in the project environment, for example: make run ARGS="pytest -x"
 	$(RUN) $(ARGS)
+
+# op replaces the 1Password pointers in the env file with the real values, for
+# this one command only, and hides them if they are printed.
+run-with-1password: ## Run a command with secrets from 1Password, for example: make run-with-1password ARGS="datawrapper-mcp"
+	@test -e "$(ENV_FILE)" || { echo "No $(ENV_FILE) file. Copy .env.example to .env first."; exit 2; }
+	@command -v op >/dev/null || { echo "The 1Password command-line tool is not installed. Run: brew install 1password-cli"; exit 2; }
+	op run --env-file="$(ENV_FILE)" -- env -u UV_ENV_FILE $(UV) run --no-env-file $(ARGS)
 
 install: install-all ## Install all development dependencies
 

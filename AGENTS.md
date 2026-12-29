@@ -23,11 +23,19 @@ The MCP tools are the ONLY interface for Datawrapper chart operations.
 
 ## Environment Setup
 
+The Datawrapper API token lives in 1Password. `.env` holds only a pointer to it.
+
 ```bash
-# Required: Set your Datawrapper API token
-export DATAWRAPPER_ACCESS_TOKEN="your-token-here"
-# Get token from: https://app.datawrapper.de/account/api-tokens
+# Once: copy the example, then set the pointer to your own 1Password item
+cp .env.example .env
+
+# Run any command that needs the real token
+make run-with-1password ARGS="datawrapper-mcp"
 ```
+
+1Password asks the person at the computer to approve access. Tests never need
+the token. Don't write a real token to a file, a command or the chat, and don't
+use `op read` or `--no-masking` to show it.
 
 ## Build and Test Commands
 
@@ -49,6 +57,9 @@ make browser-test
 
 # Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor, suppression baseline)
 make check
+
+# Run a command that needs the Datawrapper token from 1Password
+make run-with-1password ARGS="datawrapper-mcp"
 
 # Run any command in the project environment
 make run ARGS="pytest -x"
@@ -288,7 +299,7 @@ tooltip_number_format = "00.00"
 
 | Issue | Solution |
 |-------|----------|
-| Missing API token | Set `DATAWRAPPER_ACCESS_TOKEN` environment variable |
+| Missing API token | Use `make run-with-1password`, or set the `DATAWRAPPER_ACCESS_TOKEN` environment variable |
 | Invalid chart config | Use `get_chart_schema` to see valid options |
 | Data format errors | Pass list of dicts, dict of arrays, or JSON string |
 | Type errors | Check Pydantic validation messages |
