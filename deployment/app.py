@@ -11,13 +11,27 @@ from datawrapper_mcp.server import mcp
 
 @mcp.custom_route("/healthz", methods=["GET"])
 async def health_check(request: Request) -> JSONResponse:
-    """Health check endpoint for Kubernetes liveness/readiness probes."""
+    """Health check endpoint for Kubernetes liveness/readiness probes.
+
+    Args:
+        request: The incoming request. Not used.
+
+    Returns:
+        A JSON response saying the service is healthy.
+    """
     return JSONResponse({"status": "healthy", "service": "datawrapper-mcp"})
 
 
 @mcp.custom_route("/.well-known/mcp.json", methods=["GET"])
 async def well_known_mcp(request: Request) -> JSONResponse:
-    """MCP server discovery endpoint (SEP-1960)."""
+    """MCP server discovery endpoint (SEP-1960).
+
+    Args:
+        request: The incoming request. Not used.
+
+    Returns:
+        A JSON response that describes this server to MCP clients.
+    """
     return JSONResponse(
         {
             "mcp": {

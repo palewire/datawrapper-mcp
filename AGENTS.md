@@ -44,8 +44,17 @@ make test
 # Run tests with a coverage report
 make coverage
 
-# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor)
+# Check the chart preview renders in a real browser (needs Node.js)
+make browser-test
+
+# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor, suppression baseline)
 make check
+
+# Run any command in the project environment
+make run ARGS="pytest -x"
+
+# List finished worktrees that are safe to remove (add ARGS=--apply to remove them)
+make prune-worktrees
 
 # Full local verification suite (check + test + manifest + build)
 make verify
@@ -76,7 +85,7 @@ datawrapper_mcp/
 | Tool | Description |
 |------|-------------|
 | `create_chart` | Create chart with full Pydantic config |
-| `get_chart_schema` | Get JSON schema for a chart type |
+| `get_chart_schema` | List the settings of a chart type, or get full details for the ones you name |
 | `get_chart` | Retrieve chart info and complete configuration |
 | `update_chart` | Update chart data or configuration |
 | `delete_chart` | Delete a chart |
@@ -120,6 +129,25 @@ Note: over SSE/HTTP the transport should use TLS to protect tokens in transit.
 - `multiple_column`: MultipleColumnChart
 - `scatter`: ScatterPlot
 - `stacked_bar`: StackedBarChart
+- `bullet_bar`: BulletBarChart
+- `donut`: DonutChart
+- `dot_plot`: DotPlot
+- `dual_axis`: DualAxisChart
+- `election_donut`: ElectionDonutChart
+- `grouped_bar`: GroupedBarChart
+- `grouped_column`: GroupedColumnChart
+- `multiple_donut`: MultipleDonutChart
+- `multiple_line`: MultipleLineChart
+- `multiple_pie`: MultiplePieChart
+- `pie`: PieChart
+- `range_plot`: RangePlot
+- `split_bar`: SplitBarChart
+- `stacked_column`: StackedColumnChart
+- `waterfall`: WaterfallChart
+- `table`: TableChart
+- `choropleth_map`: ChoroplethMap
+- `symbol_map`: SymbolMap
+- `locator_map`: LocatorMap
 
 ## Data Format Guidelines
 
@@ -154,6 +182,13 @@ Do NOT pass:
    - Return `Sequence[TextContent | ImageContent]`
    - Pass through handler results
    - Wrap exceptions in TextContent
+
+### Docstrings
+
+Write Google-style docstrings with `Args`, `Returns` and `Raises` sections.
+Ruff enforces this (the `D` and `DOC` rules). Tests are exempt. So are the
+tool functions in `server.py`, because their docstrings are the descriptions
+models read; the schema snapshot test guards them.
 
 ### Pydantic-Only Implementation
 
@@ -235,7 +270,7 @@ mock_get_chart.side_effect = FailedRequestError(mock_response)
 
 ## Chart Styling Workflow
 
-1. Use `get_chart_schema` to explore available styling options
+1. Use `get_chart_schema` to list the available settings, then again with `settings=[...]` for details of the ones you plan to use
 2. Reference documentation: https://datawrapper.readthedocs.io/en/latest/
 3. Use high-level Pydantic fields only (never `metadata` or `visualize`)
 4. Apply config via `create_chart` or `update_chart`
@@ -243,7 +278,7 @@ mock_get_chart.side_effect = FailedRequestError(mock_response)
 Common styling patterns:
 ```python
 color_category = {"column_name": "#hex_color"}
-lines = [{"column": "name", "width": "style1", "interpolation": "curved"}]
+lines = [{"column": "name", "width": "style1", "interpolation": "monotone-x"}]
 custom_range_y = [min, max]
 y_grid_format = "0"
 tooltip_number_format = "00.00"
@@ -261,8 +296,8 @@ tooltip_number_format = "00.00"
 
 ## Dependencies
 
-- `datawrapper>=2.0.7`: Python wrapper with Pydantic models
-- `mcp[cli]>=1.20.0`: Model Context Protocol SDK
+- `datawrapper>=3.0.0rc3`: Python wrapper with Pydantic models (from TestPyPI until 3.0.0 is released)
+- `mcp>=2.4.1`: Model Context Protocol SDK
 - `pandas>=2.0.0`: Data manipulation
 
 ## Releasing

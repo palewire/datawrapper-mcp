@@ -7,7 +7,11 @@ from datawrapper import get_chart
 from mcp.types import ImageContent
 
 from datawrapper_mcp.types import UpdateChartArgs
-from datawrapper_mcp.utils import json_to_dataframe
+from datawrapper_mcp.utils import (
+    explain_config_error,
+    json_to_dataframe,
+    set_chart_data,
+)
 
 from .preview import try_export_preview
 
@@ -17,8 +21,16 @@ async def update_chart(
 ) -> tuple[dict[str, Any], list[ImageContent]]:
     """Update an existing chart's data or configuration.
 
+    Args:
+        arguments: The chart ID, optional new data or chart configuration,
+            and an optional Datawrapper access token.
+
     Returns:
         A tuple of (metadata_dict, preview_images).
+
+    Raises:
+        ValueError: If the new data cannot be read or the chart configuration
+            is invalid.
     """
     chart_id = arguments["chart_id"]
     token = arguments.get("access_token")
@@ -28,10 +40,16 @@ async def update_chart(
     # (see export.py/preview.py).
     chart = await asyncio.to_thread(get_chart, chart_id, access_token=token)
 
+    # Since datawrapper 3.0, update() deletes any saved setting that is
+    # missing from the new value, so changing one color would erase the
+    # others. This tool promises to merge, so drop the library's record of
+    # what was saved. With no record, update() removes nothing.
+    chart._saved_settings = None
+
     # Update data if provided
     if "data" in arguments:
         df = json_to_dataframe(arguments["data"])
-        chart.data = df
+        set_chart_data(chart, df, replace=True)
 
     # Update config if provided
     if "chart_config" in arguments:
@@ -47,17 +65,21 @@ async def update_chart(
                 if field_info.alias:
                     alias_to_field[field_info.alias] = field_name
 
+            problems: list[Exception] = []
             for key, value in arguments["chart_config"].items():
                 # Convert alias to field name if needed
                 field_name = alias_to_field.get(key, key)
-                setattr(chart, field_name, value)
+                try:
+                    setattr(chart, field_name, value)
+                except (ValueError, TypeError) as problem:
+                    problems.append(problem)
 
         except Exception as e:
-            raise ValueError(
-                f"Invalid chart configuration: {e!s}\n\n"
-                f"Use get_chart_schema to see the valid schema for this chart type. "
-                f"Only high-level Pydantic fields are accepted."
-            ) from e
+            raise ValueError(explain_config_error(e)) from e
+
+        if problems:
+            # Report every bad setting at once, not just the first.
+            raise ValueError(explain_config_error(problems))
 
     # Update using Pydantic instance method
     await asyncio.to_thread(chart.update, access_token=token)

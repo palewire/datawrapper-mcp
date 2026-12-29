@@ -1,6 +1,11 @@
+# AI stuff
+.claude
+.goals
+
 *.tar
 .mcpregistry*
 .DS_Store
+.env.worktree
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -103,6 +108,9 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# Screenshots saved by the browser test
+browser-screenshots/
 
 # ruff
 .ruff_cache/

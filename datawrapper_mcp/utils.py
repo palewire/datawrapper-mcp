@@ -1,10 +1,16 @@
 """Utility functions for the Datawrapper MCP server."""
 
 import json
+import re
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from datawrapper import LocatorMap, Marker, PointMarker
+from datawrapper.charts import BaseChart
+
+from datawrapper_mcp.config import resolve_chart_type
 
 
 def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
@@ -19,6 +25,11 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
 
     Returns:
         pandas DataFrame
+
+    Raises:
+        ValueError: If the data is empty, is raw CSV text, is not valid JSON,
+            is a file of an unsupported type, or is not a list of records or
+            a dict of arrays.
 
     Examples:
         >>> json_to_dataframe("/tmp/data.csv")
@@ -105,3 +116,151 @@ def json_to_dataframe(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
         '  2. Dict of arrays: {"year": [2020, 2021], "value": [100, 150]}\n'
         "  3. JSON string in either format above"
     )
+
+
+def set_chart_data(chart: BaseChart, df: pd.DataFrame, replace: bool = False) -> None:
+    """Put a table of data on a chart.
+
+    A locator map takes no data table. Its pins are markers, so each row of the
+    table becomes one pin, placed by the ``longitude`` and ``latitude`` columns
+    and labeled by a ``title`` column when there is one. When creating a chart,
+    pins already set in chart_config are kept. When updating (``replace=True``),
+    the table's rows replace the chart's existing pins.
+
+    Args:
+        chart: The chart to put the data on.
+        df: The table. For a locator map it needs ``longitude`` and
+            ``latitude`` columns.
+        replace: For a locator map, whether the rows replace pins the chart
+            already has. Leave False to keep pins set in chart_config.
+
+    Raises:
+        ValueError: If a locator map table is missing a place column.
+
+    Examples:
+        >>> chart = LocatorMap()
+        >>> set_chart_data(
+        ...     chart, pd.DataFrame({"longitude": [10.7], "latitude": [59.9]})
+        ... )
+        >>> len(chart.markers)
+        1
+    """
+    if not isinstance(chart, LocatorMap):
+        chart.data = df
+        return
+    if chart.markers and not replace:
+        return
+    missing = {"longitude", "latitude"} - set(df.columns)
+    if missing:
+        raise ValueError(
+            "A locator map needs a table with 'longitude' and 'latitude' columns "
+            f"(degrees), one row per pin. Missing: {', '.join(sorted(missing))}. "
+            "An optional 'title' column labels each pin."
+        )
+    pins: list[Marker] = list(
+        PointMarker.from_dataframe(df, title="title" if "title" in df.columns else None)
+    )
+    chart.markers = pins
+
+
+def explain_config_error(
+    error: Exception | list[Exception], chart_type: str | None = None
+) -> str:
+    """Explain a rejected chart_config so an agent can fix it in one more try.
+
+    Lists each problem on its own line, naming the setting, then says the
+    exact call to make next. Datawrapper 3.0 rejects an unknown setting with a
+    "did you mean" hint, which is carried through.
+
+    Args:
+        error: The error raised while checking or applying chart_config, or a
+            list of them. A pydantic ``ValidationError`` is split into one line
+            per problem.
+        chart_type: The chart type, to name in the next call. Leave out when
+            it is not known, such as when updating an existing chart.
+
+    Returns:
+        A message that starts with "Invalid chart configuration".
+
+    Examples:
+        >>> error = ValueError(
+        ...     "BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?"
+        ... )
+        >>> print(explain_config_error(error, "bar"))
+        Invalid chart configuration:
+        - BarChart has no setting 'sort_bar'. Did you mean 'sort_bars'?
+        <BLANKLINE>
+        Next: call get_chart_schema(chart_type='bar', settings=['sort_bars'])
+    """
+    # The names get_chart_schema accepts for this chart type, and the aliases
+    # (such as "sort-bars") that stand for them. Only these go in the next call.
+    valid_names: set[str] = set()
+    aliases: dict[str, str] = {}
+    if chart_type:
+        for field, info in resolve_chart_type(chart_type).model_fields.items():
+            valid_names.add(field)
+            if info.alias:
+                aliases[info.alias] = field
+
+    problems: list[str] = []
+    settings: list[str] = []
+
+    for each in error if isinstance(error, list) else [error]:
+        details = getattr(each, "errors", None)
+        if not callable(details):
+            problems.append(str(each))
+            continue
+        for item in details():
+            path = [str(part) for part in item.get("loc", ())]
+            if path:
+                path[0] = aliases.get(path[0], path[0])
+                if path[0] in valid_names:
+                    settings.append(path[0])
+            location = ".".join(path)
+            message = str(item.get("msg", "")).removeprefix("Value error, ")
+            problems.append(f"{location}: {message}" if location else message)
+
+    # A "did you mean" hint is only used when it names a setting of the chart
+    # itself, not a key inside a nested setting such as lines.
+    for problem in problems:
+        settings.extend(
+            hint
+            for hint in re.findall(r"Did you mean '([^']+)'", problem)
+            if hint in valid_names
+        )
+    settings = list(dict.fromkeys(settings))
+
+    if chart_type and settings:
+        names = ", ".join(repr(name) for name in settings)
+        call = f"get_chart_schema(chart_type='{chart_type}', settings=[{names}])"
+    elif chart_type:
+        call = f"get_chart_schema(chart_type='{chart_type}')"
+    else:
+        call = "get_chart_schema with this chart's type"
+    lines = "\n".join(f"- {problem}" for problem in problems)
+    return f"Invalid chart configuration:\n{lines}\n\nNext: call {call}"
+
+
+UNKNOWN_VERSION = "0+unknown"
+"""Version reported when the package is not installed, as in our Docker image."""
+
+
+def server_version() -> str:
+    """Look up the installed version of this package.
+
+    FastMCP reports its own version to clients unless told otherwise. This
+    gives it ours. The Docker image runs from copied files, not an installed
+    package, so there the lookup fails and the fallback is used.
+
+    Returns:
+        The installed version of datawrapper-mcp, or ``UNKNOWN_VERSION`` if the
+        package is not installed.
+
+    Examples:
+        >>> isinstance(server_version(), str)
+        True
+    """
+    try:
+        return version("datawrapper-mcp")
+    except PackageNotFoundError:
+        return UNKNOWN_VERSION
