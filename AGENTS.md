@@ -349,7 +349,7 @@ for, and `tests/test_docstring_examples.py` checks those labels.
 
 ## Dependencies
 
-- `datawrapper>=3.0.0rc5`: Python wrapper with Pydantic models (from TestPyPI until 3.0.0 is released)
+- `datawrapper>=3.0.0`: Python wrapper with Pydantic models
 - `mcp>=2.4.1`: Model Context Protocol SDK
 - `pandas>=2.0.0`: Data manipulation
 
