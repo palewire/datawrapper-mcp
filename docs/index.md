@@ -2,40 +2,11 @@
 
 A Model Context Protocol (MCP) server and app for creating Datawrapper charts using AI assistants.
 
-## Examples
+## Example
 
 You can provide a data file and simply ask for the chart you want. The draft will soon appear in the panel.
 
 ![A chat in Claude that turns a reading list into a Datawrapper area chart](../.github/books.png)
-
-Here's a more complete example showing how to create, publish, update, and display a chart by chatting with the assistant:
-
-```
-"Create a datawrapper line chart showing temperature trends with this data:
-2020, 15.5
-2021, 16.0
-2022, 16.5
-2023, 17.0"
-# The assistant creates the chart and returns the chart ID, e.g., "abc123"
-
-"Publish it."
-# The assistant publishes it and returns the public URL
-
-"Update chart with new data for 2024: 17.2°C"
-# The assistant updates the chart with the new data point
-
-"Make the line color dodger blue."
-# The assistant updates the chart configuration to set the line color
-
-"Show me the editor URL."
-# The assistant returns the Datawrapper editor URL where you can view/edit the chart
-
-"Show me the PNG."
-# The assistant embeds the PNG image of the chart in its contained response.
-
-"Suggest five ways to improve the chart."
-# See what happens!
-```
 
 ## Getting started
 
