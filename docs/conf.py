@@ -23,8 +23,7 @@ copyright = f"{year}, Ben Welsh"
 
 language = "en"
 templates_path = []
-html_static_path = ["_static"]
-html_css_files = ["chat.css"]
+html_static_path = []
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "proposals"]
 pygments_style = "sphinx"
 

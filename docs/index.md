@@ -2,30 +2,11 @@
 
 A Model Context Protocol (MCP) server and app for creating Datawrapper charts using AI assistants.
 
-## Examples
+## Example
 
 You can provide a data file and simply ask for the chart you want. The draft will soon appear in the panel.
 
 ![A chat in Claude that turns a reading list into a Datawrapper area chart](../.github/books.png)
-
-Here's a more complete example showing how to create, publish, update, and display a chart by chatting with the assistant:
-
-<div class="chat">
-<p class="you"><span class="speaker">You: </span>Make a line chart of these temperatures:<br>2020, 15.5<br>2021, 16.0<br>2022, 16.5<br>2023, 17.0</p>
-<p class="assistant"><span class="speaker">Assistant: </span>Done. Your line chart is ready as a draft.</p>
-<p class="you"><span class="speaker">You: </span>Publish it.</p>
-<p class="assistant"><span class="speaker">Assistant: </span>It’s published. Here’s the public link.</p>
-<p class="you"><span class="speaker">You: </span>Add 2024, at 17.2°C.</p>
-<p class="assistant"><span class="speaker">Assistant: </span>I added the new point to the chart.</p>
-<p class="you"><span class="speaker">You: </span>Make the line dodger blue.</p>
-<p class="assistant"><span class="speaker">Assistant: </span>The line is now dodger blue.</p>
-<p class="you"><span class="speaker">You: </span>Show me the editor link.</p>
-<p class="assistant"><span class="speaker">Assistant: </span>Here’s where you can view and edit it in Datawrapper.</p>
-<p class="you"><span class="speaker">You: </span>Show me the PNG.</p>
-<p class="assistant"><span class="speaker">Assistant: </span>Here’s an image of the chart.</p>
-<p class="you"><span class="speaker">You: </span>Suggest five ways to improve the chart.</p>
-<p class="assistant"><span class="speaker">Assistant: </span>Sure. Try it and see what you get!</p>
-</div>
 
 ## Getting started
 

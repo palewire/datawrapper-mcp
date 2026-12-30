@@ -25,7 +25,7 @@ recursive-include datawrapper_mcp *.py
 recursive-include datawrapper_mcp py.typed *.png
 recursive-include deployment *.py *.txt
 include docs/Makefile
-recursive-include docs *.md *.py *.css
+recursive-include docs *.md *.py
 prune docs/_build
 recursive-include scripts *.py *.json *.sh
 recursive-include .claude-plugin *
