@@ -3,6 +3,13 @@
 import re
 
 from datawrapper_mcp.config import CHART_TYPES
+from datawrapper_mcp.setting_hints import setting_hint
+
+UNKNOWN_SETTING = re.compile(
+    r"(?P<start>(?P<chart>\w+) has no setting '(?P<name>[^']*)'\.)"
+    r"(?: Did you mean '[^']*'\?)?"
+)
+"""The library's words for an unknown setting, with its suggestion if any."""
 
 
 class ConfigError(ValueError):
@@ -10,8 +17,8 @@ class ConfigError(ValueError):
 
     The message lists each problem on its own line, naming the setting, then
     says the exact call to make next. Datawrapper 3.0 rejects an unknown setting
-    with a "did you mean" hint, which is carried through. Only settings of the
-    chart itself go in the next call: aliases such as "sort-bars" become their
+    with a "did you mean" hint, which is carried through unless
+    ``setting_hints`` knows a better one. Only settings of the chart itself go in the next call: aliases such as "sort-bars" become their
     Python names, and a typo inside a nested setting such as ``lines`` is not
     passed on as a setting to look up.
 
@@ -70,6 +77,9 @@ class ConfigError(ValueError):
                 message = str(item.get("msg", "")).removeprefix("Value error, ")
                 self.problems.append(f"{location}: {message}" if location else message)
 
+        self.problems = [
+            UNKNOWN_SETTING.sub(self._better_hint, problem) for problem in self.problems
+        ]
         for problem in self.problems:
             self.settings.extend(
                 hint
@@ -83,6 +93,30 @@ class ConfigError(ValueError):
             f"Invalid chart configuration:\n{lines}\n\n"
             f"Next: call {self._next_call(chart_type)}"
         )
+
+    @staticmethod
+    def _better_hint(found: re.Match[str]) -> str:
+        """Swap the library's suggestion for a better one, when there is one.
+
+        Args:
+            found: A match of ``UNKNOWN_SETTING``.
+
+        Returns:
+            The text to put in its place. It is left as it was for a nested
+            object, such as a line, or when there is nothing better to say.
+
+        Examples:
+            >>> text = "BarChart has no setting 'source'."
+            >>> UNKNOWN_SETTING.sub(ConfigError._better_hint, text)
+            "BarChart has no setting 'source'. Did you mean 'source_name'?"
+        """
+        for chart_type in CHART_TYPES:
+            chart_class = chart_type.chart_class
+            if chart_class.__name__ == found["chart"]:
+                hint = setting_hint(found["name"], chart_class.model_fields)
+                if hint:
+                    return f"{found['start']} {hint}"
+        return found[0]
 
     def _next_call(self, chart_type: str | None) -> str:
         """Say which get_chart_schema call to make next.

@@ -1,5 +1,7 @@
 """Tests for data validation and error messages in ChartData."""
 
+import json
+
 import pytest
 
 from datawrapper_mcp.chart_data import ChartData
@@ -91,8 +93,26 @@ class TestCSVStringDetection:
 
         error_msg = str(exc_info.value)
         assert "CSV strings are not supported" in error_msg
-        assert "save to a file first" in error_msg
-        assert "Example:" in error_msg
+        assert "list of records" in error_msg
+        assert "file" not in error_msg
+        assert "Examples:" in error_msg
+
+    @pytest.mark.parametrize(
+        ("text", "message"),
+        [
+            ("year,value\n" + "2020,100\n" * 500, "list of records"),
+            ("x" * 5000, "Invalid JSON string"),
+        ],
+    )
+    def test_text_too_long_for_a_file_name(self, text, message):
+        """Long text gets the usual message, not "File name too long"."""
+        with pytest.raises(ValueError, match=message):
+            ChartData(text)
+
+    def test_long_json_text(self):
+        """JSON text too long to be a file name is still read."""
+        rows = [{"year": year, "value": 1} for year in range(1900, 2000)]
+        assert ChartData(json.dumps(rows)).table.shape == (100, 2)
 
     def test_tab_separated(self):
         """Test that tab-separated strings are rejected."""

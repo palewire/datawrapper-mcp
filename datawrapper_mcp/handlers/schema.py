@@ -7,6 +7,7 @@ from typing import Any
 from mcp.types import TextContent
 
 from datawrapper_mcp.config import CHART_TYPES
+from datawrapper_mcp.setting_hints import setting_hint
 from datawrapper_mcp.types import GetChartSchemaArgs
 
 MAX_LISTED_VALUES = 8
@@ -93,7 +94,7 @@ class ChartSettings:
         return schema
 
     def _with_suggestion(self, name: str) -> str:
-        """Add the closest real setting to a name that does not exist.
+        """Add the most likely real setting to a name that does not exist.
 
         Args:
             name: The name that was not found.
@@ -105,6 +106,9 @@ class ChartSettings:
             >>> ChartSettings("bar")._with_suggestion("sort-bars")
             "'sort-bars' (did you mean 'sort_bars'?)"
         """
+        hint = setting_hint(name, self.properties)
+        if hint:
+            return f"'{name}' ({hint[0].lower()}{hint[1:].rstrip('.')})"
         matches = difflib.get_close_matches(name, self.properties, n=1)
         return f"'{name}' (did you mean '{matches[0]}'?)" if matches else f"'{name}'"
 
