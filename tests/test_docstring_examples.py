@@ -19,6 +19,19 @@ from datawrapper_mcp.server import create_chart, update_chart
 DATA = pd.DataFrame({"year": [2020, 2021], "sales": [100, 150], "profit": [10, 20]})
 ALL_TYPES = [chart_type.name for chart_type in CHART_TYPES]
 
+# These place a note by its row. The library accepts "y" too, but Datawrapper
+# doesn't place the note by it.
+PLACES_NOTES_BY_ROW = {
+    "bar",
+    "stacked_bar",
+    "grouped_bar",
+    "bullet_bar",
+    "split_bar",
+    "dot_plot",
+    "range_plot",
+    "arrow",
+}
+
 
 def find_examples(docstring: str) -> list[tuple[str, str]]:
     """Split each "- chart types: {...}" line into its two parts.
@@ -66,6 +79,10 @@ def test_example_works(chart_type, config):
     settings = json.loads(config)
     unknown = set(settings) - set(chart_class.model_fields)
     assert not unknown, f"{chart_type} has no setting {unknown}"
+
+    for note in settings.get("text_annotations", []):
+        place = "row_index" if chart_type in PLACES_NOTES_BY_ROW else "y"
+        assert set(note) == {"x", place, "text", "align"}
 
     with warnings.catch_warnings():
         warnings.simplefilter("error", UserWarning)

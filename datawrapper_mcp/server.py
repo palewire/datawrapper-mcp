@@ -311,7 +311,19 @@ async def create_chart(
     - line, area, multiple_line, multiple_column, dual_axis: {"y_grid_format": "0,0", "tooltip_number_format": "0,0.0", "tooltip_x_format": "YYYY"}
     - pie, donut: {"value_label_format": "0.0"}
     - every type except waterfall, table, choropleth_map, symbol_map, locator_map: {"color_category": {"sales": "#1d81a2", "profit": "#15607a"}}
-    - every type except pie, donut, multiple_pie, multiple_donut, election_donut, table, locator_map: {"text_annotations": [{"x": "2023", "y": 50, "text": "Peak"}]}
+
+    Notes and shading: only add these when asked. A note in the wrong form is saved
+    without an error but left out of the chart, so look at the preview to check it.
+    For types not listed here, look up text_annotations with get_chart_schema.
+    align is the part of the text that sits on the spot: "br" puts the text above and to
+    the left, "bc" centers it above, and "ml" puts it to the right.
+    - line, area: {"text_annotations": [{"x": "2023", "y": 50, "text": "Peak", "align": "br"}]}
+    - bar, stacked_bar, dot_plot, range_plot, arrow: {"text_annotations": [{"x": 50, "row_index": 0, "text": "Peak", "align": "ml"}]}
+        x is a value. row_index is the row in your data, counting from 0.
+    - column, stacked_column, grouped_column: {"text_annotations": [{"x": 2, "y": 50, "text": "Peak", "align": "bc"}]}
+        x is the number of the column, counting from 1. But on column and stacked_column,
+        when the labels are dates or years, x is the label instead, such as "2023".
+    - line, area: {"range_annotations": [{"type": "x", "x0": "2020", "x1": "2021"}]}
 
     Axis ranges: Datawrapper's automatic axis scaling is excellent. Only set a range when
     you need to (e.g., comparing multiple charts, or matching a house style guide).
