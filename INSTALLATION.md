@@ -40,6 +40,54 @@ server starts. If your app can't find `op`, use its full path, which `which op`
 shows. The Claude Code and OpenClaw plugins start the server directly, so they
 can't use this.
 
+## Signing in on a hosted server
+
+If whoever runs your server has turned its [sign-in page](#turning-on-the-sign-in-page)
+on, you only need its address, which ends in `/mcp`. Your app opens a page that
+says which app is asking. Paste your own
+[Datawrapper API token](https://app.datawrapper.de/account/api-tokens) there,
+with the scopes the page lists, and you are connected. The server does not save
+the token. To cut off access, delete the token in Datawrapper.
+
+Replace `https://your-domain.example` with your server's address below.
+
+- **Claude (web, desktop and mobile):** go to **Customize > Connectors**, click
+  **Add custom connector**, enter `https://your-domain.example/mcp`, then click
+  **Connect** and follow the page.
+- **Claude Code:** run
+  `claude mcp add --transport http datawrapper https://your-domain.example/mcp`,
+  then type `/mcp` and choose to sign in.
+- **ChatGPT:** turn on **Developer mode**, add a connector with
+  `https://your-domain.example/mcp` and choose **OAuth**. See
+  [ChatGPT](#chatgpt).
+- **Cursor:** add this to `.cursor/mcp.json`, then choose to log in when Cursor
+  asks:
+
+  ```json
+  {
+    "mcpServers": {
+      "datawrapper": { "url": "https://your-domain.example/mcp" }
+    }
+  }
+  ```
+
+- **VS Code:** add this to `.vscode/mcp.json` and allow the sign-in when VS Code
+  asks:
+
+  ```json
+  {
+    "servers": {
+      "datawrapper": {
+        "type": "http",
+        "url": "https://your-domain.example/mcp"
+      }
+    }
+  }
+  ```
+
+A token sent in the header `Authorization: Bearer <token>` keeps working, with
+or without the sign-in page.
+
 ## Claude Desktop
 
 **Using uvx (recommended)**
@@ -127,10 +175,10 @@ If an organization admin is adding this once for the whole org (Team/Enterprise
 **Organization Settings > Connectors**), the same **No sign-in** + **Request
 headers** flow above works there too — but the credential is shared by
 everyone who uses that connector, not per-person. Claude has no way to attach
-a different header value per user to a single connector, so if you need
-per-person Datawrapper accounts on an admin-provisioned, org-wide connector
-instead, an OAuth-based "linked account" mode that solves this is in
-development — see [issue #57](https://github.com/palewire/datawrapper-mcp/issues/57).
+a different header value per user to a single connector. If each person needs
+their own Datawrapper account on an org-wide connector, turn on the server's
+[sign-in page](#turning-on-the-sign-in-page) and add the connector without a
+header, so each person signs in with their own token.
 
 ## Claude Code
 
@@ -284,7 +332,8 @@ requires a running streamable-http deployment (see
 4. Choose an auth method (OAuth, API key, or none) and click **Save**
 5. In a chat, click **+** > **More** > **Developer Mode** and select the connector
 
-The server needs your own Datawrapper token in the header
+The server needs your own Datawrapper token, either through its
+[sign-in page](#signing-in-on-a-hosted-server) (choose **OAuth**) or in the header
 `Authorization: Bearer <token>`. Chart tools refuse calls that arrive without it.
 
 ## OpenAI Codex
@@ -429,6 +478,46 @@ over HTTPS so tokens are protected on the way.
 - `MCP_SERVER_HOST`: Server host (default: `0.0.0.0`)
 - `MCP_SERVER_PORT`: Server port (default: `8501`)
 - `MCP_SERVER_NAME`: Server name (default: `datawrapper-mcp`)
+- `SIGN_IN_SECRET`, `PUBLIC_URL`, `SIGN_IN_EXTRA_APPS`: see below
+
+### Turning on the sign-in page
+
+The sign-in page lets people connect by adding your server's address, without
+setting up a header. It is off until you set `SIGN_IN_SECRET`.
+
+| Setting | What it is |
+| --- | --- |
+| `SIGN_IN_SECRET` | The key that encrypts everything the server hands out. At least 32 characters. Keep it private. |
+| `PUBLIC_URL` | The https address people reach the server at, with nothing after the host name. |
+| `SIGN_IN_EXTRA_APPS` | Optional. More return addresses to allow, separated by commas. `*` is a wildcard. |
+
+Make a secret with:
+
+```bash
+openssl rand -base64 32
+```
+
+The server stops at startup if a setting is wrong.
+
+Only known apps may use the page: Claude, ChatGPT, VS Code, Cursor and apps
+running on the person's own computer. Add others with `SIGN_IN_EXTRA_APPS`.
+While the page is on, every MCP request needs a token, including ones for tools
+that don't touch Datawrapper. A token given only as the `access_token` tool
+argument is no longer enough.
+
+An access token lasts an hour and is renewed automatically. A connection ends
+after 30 days without use, and after 180 days in any case.
+
+Limits to know about:
+
+- The server saves no tokens, so it can't end one person's connection. They do
+  that by deleting the token in Datawrapper.
+- Whoever holds the secret can read the Datawrapper token inside any encrypted
+  value they get hold of.
+- Changing the secret signs everyone out.
+- Run one copy of the server. It remembers in memory which one-time codes and
+  refresh tokens have been used, so a second copy would not know, and a restart
+  forgets them.
 
 ### Health Check Endpoint
 
