@@ -12,6 +12,8 @@ DOCS = Path(__file__).parents[1] / "docs"
 TIDYTUESDAY = "https://github.com/rfordatascience/tidytuesday"
 # Whose chart goes on the front of each week.
 COVER = "opus"
+# Weeks where that chart is badly drawn, and whose goes there instead.
+OTHER_COVERS = {"2026-03-24": "sonnet"}
 
 
 @dataclass
@@ -85,7 +87,8 @@ class SiteBuilder:
             >>> builder = SiteBuilder(docs=Path("nowhere"))
             >>> builder._cover(builder.tasks[0])
         """
-        first = sorted(self.models, key=lambda model: model.key != COVER)
+        cover = OTHER_COVERS.get(task.id, COVER)
+        first = sorted(self.models, key=lambda model: model.key != cover)
         pictures = (self._image(model, task) for model in first)
         return next((picture for picture in pictures if picture), None)
 
