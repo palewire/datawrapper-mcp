@@ -110,7 +110,7 @@ datawrapper_mcp/
 |------|-------------|
 | `create_chart` | Create chart with full Pydantic config |
 | `get_chart_schema` | Show the data layout, a sample and the settings of a chart type, or get full details for the ones you name |
-| `get_chart` | Retrieve chart info and complete configuration |
+| `get_chart` | Retrieve a chart's data and complete configuration |
 | `update_chart` | Update chart data or configuration |
 | `delete_chart` | Delete a chart |
 | `publish_chart` | Publish chart (only on explicit user request) |

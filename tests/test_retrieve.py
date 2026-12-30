@@ -4,8 +4,12 @@ import json
 from unittest.mock import MagicMock, patch
 
 import pandas as pd
+from datawrapper import BarChart
+from fastmcp import Client
 
+from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.handlers.retrieve import get_chart_info
+from datawrapper_mcp.server import mcp
 
 
 async def test_get_chart_info_returns_complete_config():
@@ -246,3 +250,39 @@ async def test_get_chart_info_with_none_data():
     config = response["config"]
     assert config["data"] is None
     assert config["title"] == "No Data Test"
+
+
+async def test_get_chart_can_leave_out_the_data():
+    """The tool returns the rows unless told not to, and the settings either way."""
+    chart = BarChart(title="Fruit", data=pd.DataFrame({"fruit": ["Pear"], "tons": [5]}))
+    chart.chart_id = "abc12"
+
+    with patch("datawrapper_mcp.handlers.retrieve.get_chart", return_value=chart):
+        async with Client(transport=mcp) as client:
+            full, short = [
+                json.loads(
+                    (await client.call_tool("get_chart", arguments)).content[0].text
+                )["config"]
+                for arguments in (
+                    {"chart_id": "abc12"},
+                    {"chart_id": "abc12", "include_data": False},
+                )
+            ]
+
+    assert full.pop("data") == [{"fruit": "Pear", "tons": 5}]
+    assert short == full
+
+
+async def test_blank_cells_survive_a_round_trip():
+    """A blank cell reads as null, and is blank again when the rows are sent back."""
+    table = pd.DataFrame({"fruit": ["Pear", None], "tons": [5, None]})
+    chart = BarChart(title="Fruit", data=table)
+    chart.chart_id = "abc12"
+
+    with patch("datawrapper_mcp.handlers.retrieve.get_chart", return_value=chart):
+        result = await get_chart_info({"chart_id": "abc12"})
+
+    assert "NaN" not in result[0].text
+    rows = json.loads(result[0].text)["config"]["data"]
+    assert rows == [{"fruit": "Pear", "tons": 5}, {"fruit": None, "tons": None}]
+    assert ChartData(rows).table.to_csv() == table.to_csv()

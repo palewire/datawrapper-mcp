@@ -471,16 +471,23 @@ async def publish_chart(chart_id: str, access_token: str | None = None) -> ToolR
         open_world_hint=True,
     ),
 )
-async def get_chart(chart_id: str, access_token: str | None = None) -> str:
+async def get_chart(
+    chart_id: str,
+    include_data: bool = True,
+    access_token: str | None = None,
+) -> str:
     """⚠️ DATAWRAPPER MCP TOOL ⚠️
     This is part of the Datawrapper MCP server integration.
 
     ---
 
     Get information about an existing Datawrapper chart,
-    including its complete configuration, metadata, and URLs.
+    including its data, complete configuration, metadata, and URLs.
 
-    The returned configuration can be used to:
+    The result can be used to:
+    - Read the chart's data, for any chart the account can open
+    - Change the data: edit the rows, then send all of them to update_chart,
+      which replaces the old data
     - Understand how a chart is styled and configured
     - Adapt the configuration to a new dataset
     - Clone a chart's styling to create similar visualizations
@@ -491,23 +498,27 @@ async def get_chart(chart_id: str, access_token: str | None = None) -> str:
     - type: Simplified chart type name (bar, line, stacked_bar, etc.) - same format
             as used in list_chart_types and create_chart
     - config: Complete Pydantic model configuration including all styling,
-              colors, axes, tooltips, annotations, and other properties
+              colors, axes, tooltips, annotations, and other properties.
+              The chart's rows are in config.data
     - public_url: Public URL if published
     - edit_url: Editor URL
 
     Args:
         chart_id: ID of the chart to retrieve
+        include_data: Whether to include the chart's rows. Set this to false when you
+                      only need the settings, because some charts have thousands of rows.
         access_token: Optional Datawrapper API token. When provided, uses the
                       caller's account. When omitted, falls back to the server's
                       DATAWRAPPER_ACCESS_TOKEN env var.
 
     Returns:
-        Chart information including complete configuration and URLs
+        Chart information including its data, complete configuration and URLs
     """
     arguments = cast(
         "GetChartArgs",
         {
             "chart_id": chart_id,
+            "include_data": include_data,
             **({"access_token": access_token} if access_token else {}),
         },
     )
