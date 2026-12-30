@@ -3,12 +3,14 @@
 import asyncio
 from typing import Any
 
+import pandas as pd
 from datawrapper import get_chart
 from mcp.types import ImageContent
 
 from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.errors import ConfigError
 from datawrapper_mcp.label_checks import LabelChecker
+from datawrapper_mcp.label_fixes import LabelFixer
 from datawrapper_mcp.types import UpdateChartArgs
 
 from .preview import try_export_preview
@@ -44,6 +46,10 @@ async def update_chart(
     # what was saved. With no record, update() removes nothing.
     chart._saved_settings = None
 
+    # With no new data, the label checks look at the rows the chart has now.
+    saved = getattr(chart, "data", None) if arguments.get("data") is None else None
+    rows = saved if isinstance(saved, pd.DataFrame) else None
+
     # Update data if provided. Otherwise the chart's data is left alone.
     ChartData(arguments.get("data")).apply_to(chart, replace=True)
 
@@ -77,10 +83,13 @@ async def update_chart(
             # Report every bad setting at once, not just the first.
             raise ConfigError(problems)
 
+    # Stop number labels and years being drawn as something else.
+    LabelFixer(chart, rows).fix()
+
     # Look for likely mistakes. This never blocks the save: some charts do these
     # things on purpose, so the assistant sees the list and decides.
     warnings = [str(problem) for problem in chart.check()]
-    warnings += LabelChecker(chart).warnings(warnings)
+    warnings += LabelChecker(chart, rows).warnings(warnings)
 
     # Update using Pydantic instance method
     await asyncio.to_thread(chart.update, access_token=token)

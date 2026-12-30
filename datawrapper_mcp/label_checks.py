@@ -5,6 +5,8 @@ from dataclasses import dataclass
 import pandas as pd
 from datawrapper.charts import BaseChart
 
+from datawrapper_mcp.label_fixes import LabelFixer
+
 VALUE_FORMATS = (
     "value_label_format",
     "value_labels_format",
@@ -25,7 +27,8 @@ class LabelChecker:
     a share does not hide the mistake.
 
     Attributes:
-        chart: The chart, with its data on it.
+        chart: The chart.
+        table: The chart's rows, when the chart itself holds none.
 
     Examples:
         >>> from datawrapper import BarChart
@@ -38,6 +41,7 @@ class LabelChecker:
     """
 
     chart: BaseChart
+    table: pd.DataFrame | None = None
 
     def warnings(self, known: list[str] | None = None) -> list[str]:
         """List the percent formats that would draw shares wrongly.
@@ -56,7 +60,7 @@ class LabelChecker:
         """
         if not isinstance(self.chart, BaseChart):
             return []
-        data = self.chart.data
+        data = self.chart.data if self.table is None else self.table
         if not isinstance(data, pd.DataFrame) or data.empty or self._percentages():
             return []
         already = {warning.split(":", 1)[0] for warning in known or []}
@@ -128,7 +132,7 @@ class LabelChecker:
             # A bar chart draws one column: the one named, or the first of numbers.
             chosen = getattr(self.chart, "bar_column", None)
             numbers = [
-                n for n in drawn if self._numbers(pd.Series(data[n])) is not None
+                n for n in drawn if LabelFixer._numbers(pd.Series(data[n])) is not None
             ]
             drawn = [n for n in names if n == chosen] or numbers[:1]
         return dict.fromkeys(VALUE_FORMATS, drawn)
@@ -149,27 +153,6 @@ class LabelChecker:
         """
         return str(getattr(value, "value", value) or "")
 
-    @staticmethod
-    def _numbers(column: pd.Series) -> pd.Series | None:
-        """Read a column as numbers.
-
-        Args:
-            column: One column of the table.
-
-        Returns:
-            Its numbers without the blanks, or None when any cell is not a
-            number or all are blank.
-
-        Examples:
-            >>> LabelChecker._numbers(pd.Series(["1", "x"])) is None
-            True
-        """
-        cells = column.dropna()
-        numbers = pd.to_numeric(cells, errors="coerce")
-        if cells.empty or numbers.isna().any():
-            return None
-        return pd.Series(numbers)
-
     @classmethod
     def _is_share(cls, column: pd.Series) -> bool:
         """Say whether a column holds shares of one.
@@ -184,7 +167,7 @@ class LabelChecker:
             >>> LabelChecker._is_share(pd.Series([0.4, 1]))
             True
         """
-        numbers = cls._numbers(column)
+        numbers = LabelFixer._numbers(column)
         if numbers is None:
             return False
         return bool((numbers.abs() <= 1).all() and (numbers % 1 != 0).any())
