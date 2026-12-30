@@ -11,11 +11,12 @@ import time
 from typing import cast
 
 from fastmcp.exceptions import ToolError
-from fastmcp.server.dependencies import get_http_headers
+from fastmcp.server.dependencies import get_access_token, get_http_headers
 from fastmcp.server.middleware import CallNext, Middleware, MiddlewareContext
 from fastmcp.tools import ToolResult
 from mcp.types import TextContent
 
+from datawrapper_mcp.sign_in.tokens import SEALED_PREFIX, DatawrapperAccessToken
 from datawrapper_mcp.utils import is_hosted
 
 logger = logging.getLogger("datawrapper_mcp")
@@ -29,16 +30,30 @@ SIGN_IN_MESSAGE = (
 
 
 def bearer_token() -> str | None:
-    """Read the token from the current request's Authorization header.
+    """Find the Datawrapper token that came with the current request.
+
+    When the sign-in page is on, the header holds an encrypted value and the
+    token is the one found inside it. Otherwise the header holds the token.
 
     Returns:
         The token, or None when there isn't one, as is always the case when the
-        server runs over stdio.
+        server runs over stdio. An encrypted value that nothing has opened is
+        never returned, so it can't be sent to Datawrapper.
+
+    Examples:
+        >>> bearer_token() is None
+        True
     """
+    caller = get_access_token()
+    if isinstance(caller, DatawrapperAccessToken):
+        return caller.datawrapper_token.get_secret_value()
     auth = get_http_headers(include={"authorization"}).get("authorization", "")
     if not auth.startswith("Bearer "):
         return None
-    return auth.removeprefix("Bearer ").strip() or None
+    token = auth.removeprefix("Bearer ").strip()
+    if token.startswith(SEALED_PREFIX):
+        return None
+    return token or None
 
 
 class BearerTokenMiddleware(Middleware):

@@ -757,11 +757,14 @@ wheels = [
 name = "datawrapper-mcp"
 source = { editable = "." }
 dependencies = [
+    { name = "cryptography" },
     { name = "datawrapper" },
     { name = "fastmcp", extra = ["apps"] },
     { name = "mcp" },
     { name = "pandas" },
     { name = "prefab-ui" },
+    { name = "pydantic", version = "2.13.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.15'" },
+    { name = "pydantic", version = "2.14.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.15'" },
     { name = "requests" },
     { name = "starlette" },
 ]
@@ -795,11 +798,13 @@ test = [
 
 [package.metadata]
 requires-dist = [
+    { name = "cryptography", specifier = ">=43" },
     { name = "datawrapper", specifier = ">=3.0.0rc5", index = "https://test.pypi.org/simple/" },
     { name = "fastmcp", extras = ["apps"], specifier = "==4.2.11" },
     { name = "mcp", specifier = ">=2.4.1,<3.0.0" },
     { name = "pandas", specifier = ">=2.0.0" },
     { name = "prefab-ui", specifier = "==0.22.0" },
+    { name = "pydantic", specifier = ">=2.11" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "starlette", specifier = ">=1.0.1" },
 ]

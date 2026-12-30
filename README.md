@@ -14,6 +14,13 @@ A Model Context Protocol (MCP) server and app for creating Datawrapper charts us
 > treat it yet as a finished, zero-maintenance install path for a wider
 > rollout.
 
+## Hosted servers
+
+A server run over HTTP can offer a sign-in page: you add its address to your app,
+paste your own Datawrapper token on the page, and you're connected. Whoever runs
+the server has to
+[turn it on](INSTALLATION.md#turning-on-the-sign-in-page).
+
 ## Example Usage
 
 You can provide a data file and simply ask for the chart you want. The draft will soon appear in the panel.

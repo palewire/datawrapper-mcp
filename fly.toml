@@ -8,6 +8,10 @@ primary_region = 'ewr'
 
 [build]
 
+[env]
+# Only used by the sign-in page, which stays off until SIGN_IN_SECRET is set.
+PUBLIC_URL = "https://datawrapper-mcp.fly.dev"
+
 [http_service]
 internal_port = 8501
 force_https = true
