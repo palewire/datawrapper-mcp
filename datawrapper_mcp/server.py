@@ -342,9 +342,15 @@ async def create_chart(
             4. File path to CSV or JSON: "/path/to/data.csv" or "/path/to/data.json"
             For chart_type locator_map, each row is one pin: give "longitude" and "latitude"
             columns (degrees) and an optional "title" column.
-        chart_type: Type of chart to create. Use list_chart_types to see all available types.
-            Common types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar,
-            pie, donut, stacked_column, grouped_column, waterfall
+        chart_type: Type of chart to create. Use list_chart_types to see what each one is for.
+            Bars: bar, stacked_bar, grouped_bar, split_bar, bullet_bar
+            Columns: column, stacked_column, grouped_column, multiple_column
+            Lines and areas: line, multiple_line, area, dual_axis
+            Shares of a whole: pie, donut, multiple_pie, multiple_donut
+            Seats each party won in a parliament or council: election_donut, not donut
+            Changes, gaps and ranges: waterfall, arrow, dot_plot, range_plot
+            Other: scatter, table
+            Maps: choropleth_map, symbol_map, locator_map
         chart_config: Complete chart configuration as a Pydantic model dict
         folder: Optional folder to create the chart in, as a path such as
                 "Newsroom / Elections". Use list_folders to see the choices.
