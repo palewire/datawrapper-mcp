@@ -930,3 +930,22 @@ class TestPublishButton:
         preview = json.dumps(result.structured_content)
         assert "publish_for_preview" not in preview
         assert "mine" not in preview
+
+
+class TestSearchCharts:
+    """search_charts through the full MCP stack."""
+
+    async def test_search_charts(self, client, mock_api_token):
+        listing = {
+            "total": 1,
+            "list": [{"id": "abc12", "title": "Jobs", "type": "d3-bars"}],
+        }
+        with patch(
+            "datawrapper_mcp.handlers.search.Datawrapper.get_charts",
+            return_value=listing,
+        ):
+            result = await client.call_tool("search_charts", {"search": "jobs"})
+
+        assert not result.is_error
+        data = json.loads(result.content[0].text)
+        assert data["charts"][0]["chart_id"] == "abc12"

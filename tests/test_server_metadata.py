@@ -29,6 +29,7 @@ EXPECTED_TOOL_ORDER = [
     "list_folders",
     "create_folder",
     "move_chart",
+    "search_charts",
 ]
 
 
