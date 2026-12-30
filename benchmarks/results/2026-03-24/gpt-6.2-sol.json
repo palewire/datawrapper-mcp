@@ -2,72 +2,131 @@
  "task_id": "2026-03-24",
  "model": "gpt-6.2-sol",
  "chart": {
-  "chart_type": "bar",
+  "chart_type": "line",
+  "data": {
+   "Thousands of decimal digits": [
+    10,
+    12.328,
+    15.199,
+    18.738,
+    23.101,
+    28.48,
+    35.112,
+    43.288,
+    53.367,
+    65.793,
+    81.113,
+    100,
+    123.285,
+    151.991,
+    187.382,
+    231.013,
+    284.804,
+    351.119,
+    368.514,
+    368.515,
+    432.876,
+    533.67,
+    657.933,
+    811.131,
+    1000
+   ],
+   "Largest gap from 10%": [
+    0.52,
+    0.455873,
+    0.388841,
+    0.428007,
+    0.345872,
+    0.39677,
+    0.302461,
+    0.355295,
+    0.224296,
+    0.139377,
+    0.172229,
+    0.137,
+    0.114775,
+    0.137574,
+    0.095634,
+    0.111119,
+    0.110462,
+    0.099425,
+    0.100023,
+    0.099996,
+    0.071013,
+    0.074203,
+    0.071998,
+    0.057562,
+    0.0452
+   ],
+   "0.1 percentage point threshold": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ]
+  },
   "chart_config": {
-   "title": "Every digit of π comes within 0.05 percentage points of 10%",
-   "intro": "In the first million decimal places, 5 appears most often and 6 least often. Bars show how many more or fewer times each digit appears than the 100,000 expected under an even split.",
-   "notes": "The analysis starts after the decimal point. Each percentage point represents 10,000 digits.",
+   "title": "By 368,515 decimal places, every digit of π stays close to 10%",
+   "intro": "From that point through one million decimal places, each digit accounts for 9.9% to 10.1% of the digits counted. The blue line tracks the largest gap from 10% across digits 0–9, in percentage points.",
+   "notes": "The horizontal axis shows thousands of decimal digits. The line connects selected checkpoints from 10,000 onward. The cutoff was calculated at every decimal place. The initial 3 is excluded.",
    "source_name": "TidyTuesday · One Million Digits of Pi",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-03-24",
-   "label_column": "Digit",
-   "bar_column": "Difference from 100,000",
-   "show_value_labels": true,
-   "value_label_alignment": "diverging",
-   "custom_range": [
-    -550,
-    550
+   "color_category": {
+    "Largest gap from 10%": "#17698A",
+    "0.1 percentage point threshold": "#A45B23"
+   },
+   "custom_ticks_x": [
+    0,
+    250,
+    500,
+    750,
+    1000
    ],
-   "sort_bars": false,
-   "base_color": "#007F86",
-   "thick_bars": true,
-   "aria_description": "Diverging bar chart of digit counts relative to 100,000. Digit 6 has the largest shortfall at 452 fewer occurrences, and digit 5 has the largest surplus at 359 more."
-  },
-  "data": {
-   "Digit": [
-    "0",
-    "1",
-    "2",
-    "3",
-    "4",
-    "5",
-    "6",
-    "7",
-    "8",
-    "9"
+   "custom_ticks_y": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5
    ],
-   "Difference from 100,000": [
-    -41,
-    -242,
-    26,
-    229,
-    230,
-    359,
-    -452,
-    -200,
-    -15,
-    106
+   "custom_range_y": [
+    0,
+    0.55
    ],
-   "Observed count": [
-    99959,
-    99758,
-    100026,
-    100229,
-    100230,
-    100359,
-    99548,
-    99800,
-    99985,
-    100106
-   ]
+   "show_tooltips": true,
+   "tooltip_number_format": "0.00000",
+   "aria_description": "Line chart showing the largest absolute gap between any digit's cumulative share and 10%. The gap falls from 0.52 percentage points at 10,000 decimal digits to 0.0452 at one million. Starting at 368,515 decimal digits it stays within 0.1 percentage points through the end of the dataset."
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()[-5000:]); print((p/'pi_digits.csv').open().read(250))",
-  "import pandas as pd,numpy as np\np=pd.read_csv('{data}/pi_digits.csv'); a=p.digit.to_numpy()[1:]; assert np.array_equal(p.digit_position,np.arange(1,len(p)+1)); print(len(a),np.bincount(a)); b=np.r_[0,np.flatnonzero(a[1:]!=a[:-1])+1,len(a)]; d=np.diff(b); print(np.bincount(d)); print([(int(b[i]+1),int(a[b[i]]),int(d[i])) for i in np.flatnonzero(d>=7)])"
+  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()[-2500:]); print((p/'pi_digits.csv').open().read(200))",
+  "import numpy as np,pandas as pd\np='{data}/pi_digits.csv'; d=pd.read_csv(p).digit.to_numpy()[1:]; n=np.arange(1,len(d)+1); c=np.array([np.cumsum(d==i) for i in range(10)]); err=np.abs(10*c-n).max(axis=0); last=np.flatnonzero(err*100>n)[-1]+1; print(len(d),c[:,-1],last+1); x=np.unique(np.r_[np.geomspace(100,1000000,45).round().astype(int),last,last+1]); print(dict(N=np.round(np.log10(x),6).tolist(),D=np.round(10*err[x-1]/x,6).tolist()))"
  ],
- "reply": "Created a [Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine) showing how far each digit’s count falls above or below 100,000, the count under an even split.\n\nIn the first million digits after the decimal point, **5 was the most frequent** at 100,359 and **6 was the least frequent** at 99,548. All ten digits came within 0.05 percentage points of 10%.\n\nThe longest repeated run was seven consecutive 3s, starting at decimal place 710,100.",
- "seconds": 17.7,
+ "reply": "Created a Datawrapper line chart showing how close the digits of π get to a 10% share as more decimal places are counted. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nUsing 9.9% to 10.1% as the stability band, **368,515 decimal places** is the first point from which all ten digits stay in that band through the end of the dataset. At one million decimal places, **6** is the least frequent digit at **9.9548%**, and **5** is the most frequent at **10.0359%**.\n\nThe calculation excludes the leading 3 and checks every decimal position. The chart shows selected checkpoints starting at 10,000 digits.",
+ "seconds": 22.2,
  "cost_usd": null,
- "input_tokens": 59921,
- "output_tokens": 770
+ "input_tokens": 59992,
+ "output_tokens": 1279
 }

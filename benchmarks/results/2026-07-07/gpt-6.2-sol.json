@@ -2,191 +2,84 @@
  "task_id": "2026-07-07",
  "model": "gpt-6.2-sol",
  "chart": {
-  "chart_type": "line",
-  "chart_config": {
-   "title": "About half of recent UFC bouts went to a decision",
-   "intro": "Share of recorded UFC bouts by outcome, pooled over five years ending in each year shown.",
-   "notes": "Based on 8,474 bouts dated 1994–2025. Partial 2026 data is excluded. KO/TKO includes doctor stoppages. All recorded outcomes count toward the denominator, including overturns and other outcomes outside the three series shown.",
-   "source_name": "TidyTuesday · fightr / UFCStats",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07",
-   "aria_description": "Decisions increased from 13.3% in 1994–1998 to 49.7% in 2021–2025. In the latest period, KO/TKO accounted for 31.7% and submissions for 17.4%.",
-   "x_grid_format": "0",
-   "y_grid_format": "0%",
-   "tooltip_x_format": "0",
-   "tooltip_number_format": "0.0%",
-   "custom_range_y": [
-    0,
-    60
+  "chart_type": "stacked_column",
+  "data": {
+   "Outcome": [
+    "Decision",
+    "KO/TKO",
+    "Submission",
+    "Other"
    ],
-   "custom_ticks_y": [
-    0,
-    10,
-    20,
-    30,
-    40,
-    50,
-    60
+   "1994–99": [
+    15.62,
+    45.09,
+    37.95,
+    1.34
    ],
-   "custom_ticks_x": [
-    1998,
-    2005,
-    2010,
-    2015,
-    2020,
-    2025
+   "2000–04": [
+    32.84,
+    43.78,
+    20.9,
+    2.48
    ],
-   "show_tooltips": true,
-   "label_colors": true,
-   "lines": [
-    {
-     "column": "Decision",
-     "color": "#12655F",
-     "direct_label": true,
-     "width": "style2"
-    },
-    {
-     "column": "KO/TKO",
-     "color": "#AC481F",
-     "direct_label": true
-    },
-    {
-     "column": "Submission",
-     "color": "#61549A",
-     "direct_label": true
-    }
+   "2005–09": [
+    35.16,
+    37.48,
+    26.75,
+    0.61
+   ],
+   "2010–14": [
+    47.95,
+    30.9,
+    19.41,
+    1.74
+   ],
+   "2015–19": [
+    49.69,
+    31.41,
+    17.7,
+    1.2
+   ],
+   "2020–25": [
+    49.64,
+    31.51,
+    17.47,
+    1.38
    ]
   },
-  "data": {
-   "Year": [
-    1998,
-    1999,
-    2000,
-    2001,
-    2002,
-    2003,
-    2004,
-    2005,
-    2006,
-    2007,
-    2008,
-    2009,
-    2010,
-    2011,
-    2012,
-    2013,
-    2014,
-    2015,
-    2016,
-    2017,
-    2018,
-    2019,
-    2020,
-    2021,
-    2022,
-    2023,
-    2024,
-    2025
+  "chart_config": {
+   "title": "About half of UFC bouts now end in a decision",
+   "intro": "Judges decided 16% of recorded UFC bouts in 1994–99 and 50% in 2020–25. Over the same span, submissions fell from 38% to 17%.",
+   "notes": "Each column shows the share of bouts in its period. The chart covers 8,474 bouts from 1994 through 2025. KO/TKO includes doctor stoppages. Other includes overturned outcomes, disqualifications and bouts recorded as “Could Not Continue” or “Other.”",
+   "source_name": "TidyTuesday · fightr (UFCStats)",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07",
+   "aria_description": "Columns show the share of bouts by outcome across six periods. Decisions rose from 16% in 1994–99 to about half in both periods since 2015. Submissions fell from 38% to 17%, and KO/TKO fell from 45% to 32%.",
+   "color_category": {
+    "Decision": "#255C91",
+    "KO/TKO": "#B44433",
+    "Submission": "#DDA945",
+    "Other": "#ADB6BE"
+   },
+   "show_color_key": true,
+   "show_value_labels": "hover",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "custom_range_y": [
+    0,
+    100
    ],
-   "Decision": [
-    13.33,
-    18.13,
-    25,
-    29.02,
-    30.73,
-    31.22,
-    32.84,
-    28.88,
-    30.57,
-    32.91,
-    32.48,
-    35.16,
-    39.48,
-    42.89,
-    44.66,
-    46.82,
-    47.95,
-    47.53,
-    47.95,
-    48.4,
-    48.71,
-    49.69,
-    50.23,
-    50.23,
-    49.74,
-    49.58,
-    49.72,
-    49.67
-   ],
-   "KO/TKO": [
-    41.67,
-    46.63,
-    45.41,
-    40.93,
-    46.34,
-    47.06,
-    43.78,
-    46.55,
-    42.86,
-    37.18,
-    38.54,
-    37.48,
-    34.27,
-    33.16,
-    32.82,
-    31.71,
-    30.9,
-    31.8,
-    31.65,
-    31.83,
-    31.54,
-    31.41,
-    30.98,
-    31.52,
-    31.85,
-    31.58,
-    31.33,
-    31.68
-   ],
-   "Submission": [
-    43.33,
-    33.68,
-    28.57,
-    27.98,
-    20.98,
-    19.46,
-    20.9,
-    22.41,
-    25.71,
-    29.06,
-    28.5,
-    26.74,
-    25.75,
-    23.25,
-    21.45,
-    19.87,
-    19.41,
-    18.72,
-    18.62,
-    18.12,
-    18.42,
-    17.7,
-    17.58,
-    16.8,
-    17.16,
-    17.32,
-    17.44,
-    17.37
-   ]
+   "sort_values": false,
+   "get_the_data": true
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}'); print(list(p.glob('*'))); print(Path.cwd()); print(list(Path('/').iterdir()))",
-  "import pandas as pd\np='{data}/'\nfor f in ['ufc_fights','ufcstats_data']:\n d=pd.read_csv(p+f+'.csv');print(f,d.shape,list(d)[:35]);print(d.iloc[:1,:14].to_string(index=False));\n for c in d:\n  if c.lower() in ['method','date','outcome','result','event_date','win_by']:print(c,d[c].value_counts().head(25).to_dict(), d[c].min() if not d[c].isna().any() else '')\ns=open(p+'readme.md').read(); i=s.find('### `ufc_fights'); print(s[i:i+2600])",
-  "import pandas as pd\np='{data}/ufc_fights.csv'; d=pd.read_csv(p); print(d.fight_url.duplicated().sum(),d.date.min(),d.date.max());print(pd.crosstab(d.method,d.f1_result));d['year']=pd.to_datetime(d.date).dt.year;d=d[d.year<2026].drop_duplicates('fight_url').copy();d['method']=d.method.replace({'Decision - Unanimous':'Decision','Decision - Split':'Decision','Decision - Majority':'Decision',\"TKO - Doctor's Stoppage\":'KO/TKO'}); t=pd.crosstab(d.year,d.method); n=t.sum(axis=1).rolling(5).sum(); s=t[['Decision','KO/TKO','Submission']].rolling(5).sum().div(n,axis=0).dropna().round(4);print(s.to_dict('list'));print(s.index.tolist());print(n.dropna().astype(int).tolist());print(len(d));print(d[d.year<1998].year.value_counts())"
+  "from pathlib import Path\np=Path('{data}'); print(list(p.glob('*'))); print((p/'readme.md').read_text()[:13000])",
+  "import pandas as pd\np='{data}/ufc_fights.csv'; d=pd.read_csv(p); print(d.date.min(),d.date.max(),d.fight_url.duplicated().sum()); print(d.method.value_counts(dropna=False)); print(d.groupby(d.date.str[:4]).size().to_string())",
+  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{repo}/benchmarks'); d=pd.read_csv(base/'data/2026-07-07/ufc_fights.csv'); y=pd.to_datetime(d.date).dt.year; d=d[y.between(1994,2025)].copy(); d['Period']=pd.cut(y,[1993,1999,2004,2009,2014,2019,2025],labels=['1994–99','2000–04','2005–09','2010–14','2015–19','2020–25']); d['Outcome']=d.method.replace({r'^Decision.*':'Decision',r\"^TKO - Doctor's Stoppage$\":'KO/TKO'},regex=True).where(lambda s:s.isin(['Decision','KO/TKO','Submission']),'Other'); t=pd.crosstab(d.Outcome,d.Period).reindex(['Decision','KO/TKO','Submission','Other']); print(t); print(t.sum()); s=t.div(t.sum())*100; print(s.round(2).to_dict('list')); out=base/'runs/2026-07-07/gpt-6.2-sol'; out.mkdir(parents=True,exist_ok=True); s.round(4).to_csv(out/'ufc-bout-outcomes.csv'); print(out)"
  ],
- "reply": "[Open the Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nDecisions rose from **13.3%** of recorded UFC bouts in 1994–1998 to **49.7%** in 2021–2025. In the latest period, **31.7%** ended by KO/TKO and **17.4%** by submission.\n\nThe chart pools bouts into rolling five-year windows and uses all recorded outcomes as the denominator. KO/TKO includes doctor stoppages. The analysis excludes partial 2026 data.",
- "seconds": 36.0,
+ "reply": "Created a Datawrapper chart showing how **8,474 UFC bouts ended from 1994 through 2025**. The share decided by judges rose from 16% in 1994–99 to 50% in 2020–25, while submissions fell from 38% to 17%.\n\nI grouped the bouts into six periods and excluded 2026 because the dataset ends in June.\n\n[Open the Datawrapper draft](https://app.datawrapper.de/edit/fake1/visualize#refine) · [View the chart data]({out}/ufc-bout-outcomes.csv)",
+ "seconds": 22.7,
  "cost_usd": null,
- "input_tokens": 97154,
- "output_tokens": 1523
+ "input_tokens": 102975,
+ "output_tokens": 1235
 }

@@ -5,93 +5,110 @@
   "chart_type": "bar",
   "data": [
    {
-    "Pair": "Germany — Poland",
-    "City links": 344
+    "Country pair": "Germany — Poland",
+    "City links": 344,
+    "Series": "Top pair"
    },
    {
-    "Pair": "Japan — United States of America",
-    "City links": 213
+    "Country pair": "Japan — United States of America",
+    "City links": 213,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Mexico — United States of America",
-    "City links": 150
+    "Country pair": "Mexico — United States of America",
+    "City links": 150,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Germany — United States of America",
-    "City links": 150
+    "Country pair": "Germany — United States of America",
+    "City links": 150,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "China — Japan",
-    "City links": 139
+    "Country pair": "China — Japan",
+    "City links": 139,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Germany — Hungary",
-    "City links": 129
+    "Country pair": "Germany — Hungary",
+    "City links": 129,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "China — United States of America",
-    "City links": 110
+    "Country pair": "China — United States of America",
+    "City links": 110,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Hungary — Romania",
-    "City links": 106
+    "Country pair": "Hungary — Romania",
+    "City links": 106,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Czechia — Germany",
-    "City links": 98
+    "Country pair": "Czechia — Germany",
+    "City links": 98,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Hungary — Poland",
-    "City links": 92
+    "Country pair": "Hungary — Poland",
+    "City links": 92,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Czechia — Poland",
-    "City links": 79
+    "Country pair": "Czechia — Poland",
+    "City links": 79,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Germany — United Kingdom",
-    "City links": 74
+    "Country pair": "Germany — United Kingdom",
+    "City links": 74,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "Lithuania — Poland",
-    "City links": 70
+    "Country pair": "France — Germany",
+    "City links": 70,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "France — Germany",
-    "City links": 70
+    "Country pair": "Lithuania — Poland",
+    "City links": 70,
+    "Series": "Other pairs"
    },
    {
-    "Pair": "China — Russia",
-    "City links": 68
+    "Country pair": "China — Russia",
+    "City links": 68,
+    "Series": "Other pairs"
    }
   ],
   "chart_config": {
-   "title": "Germany and Poland lead in twin-city links",
-   "intro": "Among international country pairs, Germany and Poland have the most recorded city-to-city links: 344. Top 15 pairs by number of links.",
-   "notes": "Each link represents a pair of cities and is counted once; within-country links are excluded. These counts show recorded connections, not their causes or effects.",
-   "source_name": "TidyTuesday: Twinned Cities (curated from bothness/twin-cities)",
+   "title": "Germany and Poland lead the twin-city network",
+   "intro": "They share 344 city links, 61% more than the next pair, Japan and the United States. Top 15 international country pairs; 9,558 cross-border links connect cities in 191 countries.",
+   "notes": "Each link is one city-to-city tie. Links between cities in the same country are excluded. Ties are grouped by country pair, regardless of direction.",
+   "source_name": "TidyTuesday, using the twin-cities dataset curated by bothness",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-05-12",
-   "label_column": "Pair",
+   "aria_description": "Horizontal bar chart ranking the 15 country pairs with the most twin-city links. Germany and Poland lead with 344 links, followed by Japan and the United States with 213. Mexico and the United States and Germany and the United States tie at 150.",
+   "label_column": "Country pair",
    "bar_column": "City links",
-   "sort_bars": false,
-   "reverse_order": true,
    "show_value_labels": true,
-   "base_color": "#2C6E8F",
-   "custom_range": [
-    0,
-    ""
-   ],
-   "aria_description": "Horizontal bar chart of the 15 international country pairs with the most twin-city links. Germany–Poland leads with 344, followed by Japan–United States with 213. Counts are recorded city-to-city links."
+   "value_label_format": "0,0",
+   "reverse_order": true,
+   "sort_bars": false,
+   "color_column": "Series",
+   "color_category": {
+    "Top pair": "#C84B31",
+    "Other pairs": "#8AA6A6"
+   },
+   "show_color_key": false
   }
  },
  "code": [
-  "import pandas as pd\nbase='{data}'\nfor f in ['readme.md','cities.csv','links.csv']:\n p=f'{base}/{f}'\n try:\n  if f.endswith('.csv'):\n   d=pd.read_csv(p)\n   print('\\nFILE',f,'shape',d.shape,'columns',d.columns.tolist())\n   print(d.head(8).to_string(index=False))\n   print(d.dtypes.to_string())\n  else:\n   print('\\nFILE',f)\n   print(open(p).read())\n except Exception as e: print(type(e).__name__,e)",
-  "import pandas as pd, numpy as np\nbase='{data}'\nc=pd.read_csv(base+'/cities.csv'); e=pd.read_csv(base+'/links.csv')\nprint('missing city ids source/target',(~e.source.isin(c.id)).sum(),(~e.target.isin(c.id)).sum())\n# degrees\nedges=pd.concat([e[['source','target']].rename(columns={'source':'id'}),e[['target','source']].rename(columns={'target':'id','source':'neighbor'})])\n# reconstruct neighbor properly\nedges=pd.DataFrame({'id':list(e.source)+list(e.target),'neighbor':list(e.target)+list(e.source)})\ndeg=edges.groupby('id').size().rename('links').reset_index().merge(c,on='id',how='left')\nprint('\\nTop city degree')\nprint(deg.sort_values('links',ascending=False).head(20)[['name','country','links']].to_string(index=False))\n# country country pairs, one edge per input row\nm=e.merge(c[['id','country']],left_on='source',right_on='id').rename(columns={'country':'country_a'}).drop(columns='id').merge(c[['id','country']],left_on='target',right_on='id').rename(columns={'country':'country_b'}).drop(columns='id')\nprint('\\nlink rows',len(e),'matched',len(m),'within-country',sum(m.country_a==m.country_b),'international',sum(m.country_a!=m.country_b))\npairs=m[m.country_a!=m.country_b].copy()\npairs['pair']=pairs.apply(lambda r:' ↔ '.join(sorted([r.country_a,r.country_b])),axis=1)\nprint('\\nTop country pairs')\nprint(pairs.groupby('pair').size().sort_values(ascending=False).head(25).to_string())\n# country overall total unique links incident, international only\ncountry_counts=pd.concat([m[['country_a']].rename(columns={'country_a':'country'}),m[['country_b']].rename(columns={'country_b':'country'})]).country.value_counts()\nprint('\\nCountries by incident edges')\nprint(country_counts.head(15).to_string())\n# components of city network\nadj={i:set() for i in c.id}\nfor a,b in zip(e.source,e.target):\n if a in adj and b in adj: adj[a].add(b);adj[b].add(a)\nseen=set(); sizes=[]\nfor node in adj:\n if node not in seen:\n  stack=[node]; seen.add(node); n=0\n  while stack:\n   x=stack.pop();n+=1\n   for y in adj[x]-seen: seen.add(y);stack.append(y)\n  sizes.append(n)\nprint('components',len(sizes),'largest',sorted(sizes,reverse=True)[:10],'cities',len(c))",
-  "import pandas as pd\nbase='{data}'\nc=pd.read_csv(base+'/cities.csv'); e=pd.read_csv(base+'/links.csv')\nm=e.merge(c[['id','country']],left_on='source',right_on='id').rename(columns={'country':'country_a'}).drop(columns='id').merge(c[['id','country']],left_on='target',right_on='id').rename(columns={'country':'country_b'}).drop(columns='id')\np=m[m.country_a!=m.country_b].copy()\np['Pair']=p.apply(lambda r:' — '.join(sorted([r.country_a,r.country_b])),axis=1)\nout=p.groupby('Pair').size().rename('City links').sort_values(ascending=False).head(15).reset_index()\nprint(out.to_json(orient='records',force_ascii=False))"
+  "from pathlib import Path\nbase=Path('{data}')\nfor name in ['readme.md','cities.csv','links.csv']:\n    p=base/name\n    print('\\n---', name, 'exists=',p.exists(),'---')\n    if p.exists():\n        if p.suffix=='.csv':\n            import pandas as pd\n            df=pd.read_csv(p)\n            print(df.shape)\n            print(df.head(8).to_string(index=False))\n            print(df.dtypes.to_string())\n        else: print(p.read_text())",
+  "import pandas as pd, numpy as np\nfrom pathlib import Path\nbase=Path('{data}')\ncities=pd.read_csv(base/'cities.csv')\nlinks=pd.read_csv(base/'links.csv')\nprint('duplicates cities',cities.id.duplicated().sum(),'duplicate edges',links.duplicated().sum(),'reverse duplicates',len(links.merge(links.rename(columns={'source':'target','target':'source'}),on=['source','target'])))\nprint('unique ids',cities.id.nunique(),'endpoint misses',(~links.source.isin(cities.id)).sum(),(~links.target.isin(cities.id)).sum())\n# degrees\nfrom collections import Counter\nD=Counter(links.source)+Counter(links.target)\ncities['links']=cities.id.map(D).fillna(0).astype(int)\nprint('\\nTop cities')\nprint(cities.nlargest(20,'links')[['name','country','links']].to_string(index=False))\nprint('\\nDegree summary',cities.links.describe(percentiles=[.5,.75,.9,.95,.99]).to_string())\n# country pairs counts\nm=links.merge(cities[['id','country','countrycd']],left_on='source',right_on='id').drop(columns='id').rename(columns={'country':'source_country','countrycd':'source_cd'})\nm=m.merge(cities[['id','country','countrycd']],left_on='target',right_on='id').drop(columns='id').rename(columns={'country':'target_country','countrycd':'target_cd'})\nm['pair']=m.apply(lambda r: tuple(sorted([r.source_country,r.target_country])),axis=1)\npairs=m.groupby('pair').size().sort_values(ascending=False)\nprint('\\nCountry pairs, n',len(pairs),'total',pairs.sum())\nprint(pairs.head(30).to_string())\nprint('\\nwithin country links',sum(m.source_country==m.target_country), 'cross',sum(m.source_country!=m.target_country))\n# # connected countries via links\nimport networkx as nx\nG=nx.Graph()\nG.add_nodes_from(cities.country.dropna().unique())\nG.add_edges_from((r.source_country,r.target_country) for r in m.itertuples() if pd.notna(r.source_country) and pd.notna(r.target_country))\ncomps=sorted(nx.connected_components(G),key=len,reverse=True)\nprint('countries',len(G),'components',[(len(c),sorted(c)[:8]) for c in comps[:10]])",
+  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nc=pd.read_csv(base/'cities.csv'); l=pd.read_csv(base/'links.csv')\nx=l.merge(c[['id','country']],left_on='source',right_on='id').drop(columns='id').rename(columns={'country':'country_a'})\nx=x.merge(c[['id','country']],left_on='target',right_on='id').drop(columns='id').rename(columns={'country':'country_b'})\nx=x[x.country_a.ne(x.country_b)].copy()\nx['pair']=x.apply(lambda r:' — '.join(sorted([r.country_a,r.country_b])),axis=1)\nrank=x.groupby('pair').size().sort_values(ascending=False)\nprint('Cross-country links:',len(x),'country pairs:',len(rank),'countries:',pd.concat([x.country_a,x.country_b]).nunique())\nprint(rank.head(20).to_string())\nprint('within-country excluded:',len(l)-len(x))\nprint('Coverage share top pair:',round(100*rank.iloc[0]/len(x),1),'top 10:',round(100*rank.head(10).sum()/len(x),1))"
  ],
- "reply": "Created the Datawrapper bar chart: [Open the chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt ranks the 15 most connected international country pairs. Germany–Poland leads with 344 city links. The chart is saved as a draft and has not been published.",
- "seconds": 36.3,
+ "reply": "Created a Datawrapper bar chart ranking the 15 country pairs with the most cross-border twin-city links. Germany–Poland leads with 344 links, 61% more than Japan–United States, the runner-up.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine) — it’s saved as a draft and hasn’t been published.",
+ "seconds": 61.5,
  "cost_usd": null,
- "input_tokens": 89342,
- "output_tokens": 2686
+ "input_tokens": 146517,
+ "output_tokens": 4446
 }

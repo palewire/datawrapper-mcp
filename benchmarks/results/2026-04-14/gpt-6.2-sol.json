@@ -3,49 +3,56 @@
  "model": "gpt-6.2-sol",
  "chart": {
   "chart_type": "bar",
-  "data": [
-   {
-    "Standardized field": "Age",
-    "Logbook labels with varying values": 3
-   },
-   {
-    "Standardized field": "Wandering albatross plumage phase",
-    "Logbook labels with varying values": 1
-   },
-   {
-    "Standardized field": "Scientific name",
-    "Logbook labels with varying values": 0
-   },
-   {
-    "Standardized field": "Other plumage phase",
-    "Logbook labels with varying values": 0
-   },
-   {
-    "Standardized field": "Sex",
-    "Logbook labels with varying values": 0
-   }
-  ],
+  "data": {
+   "Logbook label → standardized value": [
+    "Subantarctic skua AD → juvenile",
+    "Antarctic fulmar → subadult",
+    "Arctic / Common tern → adult",
+    "Wandering albatross sensu lato → white patch on wing"
+   ],
+   "Records": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "Difference": [
+    "Conflicting age code",
+    "Age code absent",
+    "Age code absent",
+    "Plumage code absent"
+   ]
+  },
   "chart_config": {
-   "title": "Four seabird logbook labels vary across standardized records",
-   "intro": "Of 321 distinct logbook labels, three had varying age entries and one had a varying wandering albatross plumage phase. “Subantarctic skua AD” was coded adult in six rows and juvenile in two.",
-   "notes": "Counts are distinct logbook labels with more than one recorded state for a field. Blank versus filled counts as variation and accounts for three of the four labels. The 691 rows with no birds recorded are excluded.",
+   "title": "Five seabird records differ from the codes in their logbook labels",
+   "intro": "Among 48,328 entries with a logbook label, two skua records say AD (adult) but are coded juvenile. Three other records have an age or plumage value with no corresponding code in the label. Bar lengths count records.",
+   "notes": "Compared visible codes with age, both plumage fields and sex. Other plumage and sex matched the codes throughout. Each exact label mapped consistently to a scientific-name value or blank. The 410 blank scientific names were all for labels marked unidentified. The audit excludes 691 no-bird entries.",
    "source_name": "Te Papa Tongarewa via TidyTuesday",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
+   "bar_column": "Records",
    "block_labels": true,
    "show_value_labels": true,
-   "sort_bars": false,
-   "base_color": "#24777C",
-   "aria_description": "Bar chart of five standardized fields. Three logbook labels vary in age, one varies in wandering albatross plumage phase, and zero vary in scientific name, other plumage phase, or sex."
+   "value_label_format": "0",
+   "color_column": "Difference",
+   "color_category": {
+    "Conflicting age code": "#A43F29",
+    "Age code absent": "#286E79",
+    "Plumage code absent": "#286E79"
+   },
+   "show_color_key": false,
+   "aria_description": "Four bars show five records with age or plumage differences. Two Subantarctic skua entries labeled AD are coded juvenile. One entry each for Antarctic fulmar, Arctic / Common tern and Wandering albatross sensu lato has a standardized age or plumage value without a corresponding code in the label."
   }
  },
  "code": [
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print((p/'readme.md').read_text()[-10000:]); d=pd.read_csv(p/'birds.csv',low_memory=False); print(d.shape);print(d.columns.tolist())",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); t=(p/'readme.md').read_text(); print(t[:6800]);d=pd.read_csv(p/'birds.csv'); cols=d.columns[[2,3,5,6,7,8]];print(d[cols].nunique());print(d.groupby(cols[0])[list(cols[1:])].nunique(dropna=False).gt(1).sum()); print(d[cols].drop_duplicates().head(65).to_string(index=False))",
-  "import pandas as pd\np='{data}/';d=pd.read_csv(p+'birds.csv'); c='species_common_name'; f=['species_scientific_name','age','wan_plumage_phase','plumage_phase','sex'];g=d.groupby(c);print(d[c].isna().sum());print(g[f].nunique().gt(1).sum());print(g[f].nunique(dropna=False).loc[lambda x:x.gt(1).any(axis=1)]); print(d[d[c].isin(g[f].nunique(dropna=False).loc[lambda x:x.gt(1).any(axis=1)].index)].groupby([c]+f,dropna=False).size().to_string());print(d[f].isna().sum());print('\\n'.join(l.split('|')[1:4].__str__() for l in open(p+'readme.md') if l.startswith(tuple('|'+x for x in [c]+f))))"
+  "from pathlib import Path\np=Path('{data}'); print(list(p.glob('*'))); print((p/'readme.md').read_text()[-8500:])",
+  "import pandas as pd\np='{data}/'; d=pd.read_csv(p+'birds.csv'); c=list(d.columns[1:7]);print(d.shape,d.columns); print('\\n'.join(x for x in open(p+'readme.md') if any('|'+k in x for k in ['species_','age ','wan_plumage','plumage_phase','sex ']))); print(d[c].nunique()); print(d[c].drop_duplicates().head(45).to_string(index=False))",
+  "import pandas as pd\np='{data}/';d=pd.read_csv(p+'birds.csv',dtype=str); n=d.columns[2]; f=[d.columns[3],*d.columns[5:9]]; a=d[d[n].notna()];print(len(a));print(a[f].count()); print(a.groupby(n)[f].nunique(dropna=False).gt(1).sum()); g=a.groupby([n,*f],dropna=False).size().reset_index(name='rows');print(g[g[f[1:]].notna().any(axis=1)].to_string(index=False,max_rows=150));print(g[g[f[0]].isna()][[n,'rows']].to_string(index=False))",
+  "import pandas as pd,glob,re\nx=pd.read_csv(glob.glob('{data}/birds.csv')[0],dtype=str); n=x.columns[2]; f=list(x.columns[5:9]); d=x.dropna(subset=[n]); q=d.groupby(n)[f].nunique(dropna=False);print(d[d[n].isin(q[q.gt(1).any(axis=1)].index)].groupby([n,*f],dropna=False).size());print(d[d.iloc[:,3].isna()][n].value_counts());print(sorted({t for s in d[n].unique() for t in s.split() if re.search(r'\\d|^[A-Z]{1,6}$',t)})); print(d[d[f[1]].notna()].groupby([n,f[1]]).size().to_string())",
+  "import pandas as pd,glob\np=glob.glob('{data}/birds.csv')[0];d=pd.read_csv(p,dtype=str).dropna(subset=['species_common_name']); maps={'age':dict(AD='adult',ADF='adult',IMM='immature',JUV='juvenile',SUBAD='subadult'),'wan_plumage_phase':dict(PL1='all brown',PL2='brown plumage breaking',PL3='white patch on wing',PL4='wing patch breaking',PL5='white',PL6='white'),'plumage_phase':dict(DRK='dark',INT='intermediate',LGHT='light',WHITE='white'),'sex':dict(ADF='female',M='male')}; print('rows and labels',len(d),d.species_common_name.nunique());\nfor f,m in maps.items():\n e=d.species_common_name.str.extract(r'\\b('+'|'.join(m)+r')\\b',expand=False).map(m); z=d[e.fillna('')!=d[f].fillna('')]; print(f,len(z),z.groupby(['species_common_name',f],dropna=False).size().to_string());\ns=d.species_scientific_name;print('scientific',s.isna().sum(),s.str.contains(r' / |\\bsp\\b',regex=True,na=False).sum());print('royal phase',d[d.species_common_name.str.contains('royal albatross',case=False)&d.wan_plumage_phase.notna()].shape[0])"
  ],
- "reply": "[Open the Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\n**The same logbook label didn’t always yield the same standardized fields.** Among 321 distinct labels, three varied in age and one varied in wandering albatross plumage phase. Scientific name, other plumage phase, and sex were consistent within each label.\n\nThe clearest discrepancy was **“Subantarctic skua AD”**. Six rows were coded adult and two were coded juvenile. The other three labels varied between a blank and a filled value.\n\nThe chart treats blanks as a distinct state and excludes 691 rows marked as having no birds recorded. It measures consistency across repeated labels. A consistently coded label can still contain a transcription or classification error.",
- "seconds": 23.8,
+ "reply": "I created a Datawrapper bar chart showing the five exceptions among 48,328 seabird records with logbook labels. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nTwo **Subantarctic skua AD** records say adult in the logbook label but are coded juvenile. Three other records have a standardized age or plumage value without a corresponding code in the label. The other plumage and sex fields agreed with the visible codes throughout.\n\nFor scientific names, I checked whether identical logbook labels had consistent mappings. All 321 labels did, and the 410 rows with blank scientific names were all labeled unidentified.",
+ "seconds": 30.8,
  "cost_usd": null,
- "input_tokens": 84761,
- "output_tokens": 1043
+ "input_tokens": 124006,
+ "output_tokens": 1727
 }

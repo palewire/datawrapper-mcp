@@ -5,56 +5,67 @@
   "chart_type": "table",
   "data": [
    {
-    "Field checked": "Age",
-    "Logbook codes checked": 10177,
-    "Aligned": 10175,
-    "Mismatch": 2
+    "Split field": "Age (AD, IMM, JUV, SUBAD)",
+    "Coded records checked": 10177,
+    "Conflicts": 2,
+    "Finding": "“Subantarctic skua AD” → age = juvenile (2 records)"
    },
    {
-    "Field checked": "Wandering albatross plumage",
-    "Logbook codes checked": 9574,
-    "Aligned": 9574,
-    "Mismatch": 0
+    "Split field": "Wandering albatross phase (PL1–PL5)",
+    "Coded records checked": 9573,
+    "Conflicts": 0,
+    "Finding": "No disagreements in coded entries"
    },
    {
-    "Field checked": "Other plumage",
-    "Logbook codes checked": 81,
-    "Aligned": 81,
-    "Mismatch": 0
+    "Split field": "Other plumage phase (DRK, INT, LGHT)",
+    "Coded records checked": 77,
+    "Conflicts": 0,
+    "Finding": "No disagreements in coded entries"
    },
    {
-    "Field checked": "Sex",
-    "Logbook codes checked": 4,
-    "Aligned": 4,
-    "Mismatch": 0
-   },
-   {
-    "Field checked": "Total field checks",
-    "Logbook codes checked": 19836,
-    "Aligned": 19834,
-    "Mismatch": 2
+    "Split field": "Sex (ADF, M)",
+    "Coded records checked": 4,
+    "Conflicts": 0,
+    "Finding": "No disagreements in coded entries"
    }
   ],
   "chart_config": {
-   "title": "Only two age codes conflict with the split fields",
-   "intro": "Across 19,836 checks where a descriptor in the logbook name could be matched to its standardized field, 19,834 agreed. Both discrepancies are “Subantarctic skua AD” records coded as juvenile.",
-   "notes": "Checks match the logbook abbreviations to the corresponding populated field: AD/SUBAD/JUV/IMM to age; PL1–PL6 to wandering albatross plumage; DRK/LGHT/INT/WHITE to other plumage; and ADF/M to sex. Scientific names were not independently checked against common names. These comparisons show consistency in the recorded data, not biological certainty.",
-   "source_name": "TidyTuesday; Te Papa Tongarewa",
+   "title": "Two skua records break the age-code pattern",
+   "intro": "Of 10,177 records with a recognizable age code in the original common-name entry, 10,175 agree with the split age. In the two exceptions, both the common and scientific names say AD (adult), while age says juvenile.",
+   "notes": "Method: compared the recognized codes in species_common_name (age: AD/IMM/JUV/SUBAD; wandering albatross phase: PL1–PL5; other plumage: DRK/INT/LGHT; sex: ADF/M) with their corresponding structured field. Counts include only rows where the raw label contains a code interpretable for that field; labels without those codes are not assessed here. The two age conflicts are bird_observation_id 25238 and 28499.",
+   "source_name": "TidyTuesday • Te Papa Tongarewa",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
-   "aria_description": "A table showing logbook-to-field checks. There were 10,177 age checks with two mismatches, 9,574 wandering albatross plumage checks with zero mismatches, 81 other plumage checks with zero mismatches, and four sex checks with zero mismatches. In total, 19,834 of 19,836 checks agreed."
+   "aria_description": "Table auditing structured bird descriptors against recognized codes in original common-name log entries. It finds two age conflicts among 10,177 coded records: both are Subantarctic skua entries labeled AD in the common and scientific names but juvenile in the age field. Wandering albatross phase, other plumage phase and sex checks show zero conflicts among their code-tagged records.",
+   "striped": true,
+   "compact_mode": true,
+   "columns": [
+    {
+     "column": "Conflicts",
+     "use_category_colors": true,
+     "background_colors": {
+      "0": "#e7f1eb",
+      "2": "#f7d9d5"
+     },
+     "text_colors": {
+      "0": "#24633f",
+      "2": "#a32720"
+     }
+    }
+   ]
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint('files',[x.name for x in p.iterdir()] if p.exists() else None)\nfor f in ['readme.md']:\n print('\\n---',f,'---')\n print((p/f).read_text()[:12000])\nimport pandas as pd\nb=pd.read_csv(p/'birds.csv')\nprint('\\nshape',b.shape)\nprint('\\ncolumns',b.columns.tolist())\nprint('\\ndtypes\\n',b.dtypes.to_string())\nprint('\\nhead\\n',b.head(8).to_string(index=False))",
-  "import pandas as pd, numpy as np, re\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv')\nprint('null counts')\nprint(b.isna().sum().to_string())\nprint('\\nSpecies names top 50:')\nprint(b.species_common_name.value_counts(dropna=False).head(50).to_string())\nprint('\\nDistinct standardized field values:')\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']:\n print('\\n',c, b[c].value_counts(dropna=False).to_dict())\n print(b.loc[b[c].notna(),['species_common_name',c]].drop_duplicates().head(35).to_string(index=False))\n# detailed unique combinations with common name and parse expected keyword checks\nprint('\\nNon-null descriptors rows and examples')\ncols=['age','wan_plumage_phase','plumage_phase','sex']\nfor c in cols:\n print('\\n',c)\n print(b.loc[b[c].notna(),['species_common_name','species_scientific_name',c]].drop_duplicates().head(30).to_string(index=False))",
-  "from pathlib import Path\nimport pandas as pd, numpy as np, re\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv')\nprint('null counts')\nprint(b.isna().sum().to_string())\nprint('\\nSpecies names top 50:')\nprint(b.species_common_name.value_counts(dropna=False).head(50).to_string())\nprint('\\nDistinct standardized field values:')\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']:\n print('\\n',c, b[c].value_counts(dropna=False).to_dict())\n print(b.loc[b[c].notna(),['species_common_name',c]].drop_duplicates().head(35).to_string(index=False))",
-  "from pathlib import Path\nimport pandas as pd, re\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv', dtype={'sex':'string'})\n# normalize\nname=b.species_common_name.fillna('').str.upper().str.strip()\nchecks={\n 'Age': ('age', {'AD':'adult','SUBAD':'subadult','JUV':'juvenile','IMM':'immature'}, r'\\b(AD|SUBAD|JUV|IMM)\\b'),\n 'Wandering albatross plumage': ('wan_plumage_phase', {'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white','PL6':'white'}, r'\\b(PL[1-6])\\b'),\n 'Other plumage': ('plumage_phase', {'DRK':'dark','LGHT':'light','INT':'intermediate','WHITE':'white'}, r'\\b(DRK|LGHT|INT|WHITE)\\b'),\n 'Sex': ('sex', {'ADF':'female','M':'male'}, r'\\b(ADF|M)\\b')\n}\nfor label,(col,mapping,pat) in checks.items():\n tok=name.str.extract(pat, expand=False)\n eligible=tok.notna() & b[col].notna()\n expected=tok.map(mapping)\n # normalize sex value (string could variants?)\n got=b[col].astype('string').str.lower()\n mismatch=eligible & (expected != got)\n print('\\n',label, 'code rows',tok.notna().sum(),'eligible',eligible.sum(),'field populated among code', (tok.notna()&b[col].notna()).sum(),'matches', (eligible&~mismatch).sum(),'mismatches', mismatch.sum())\n if mismatch.any():\n  print(b.loc[mismatch,['species_common_name',col]].value_counts().head(25).to_string())\n print('token counts',tok.value_counts().to_dict())\n# species naming scientific null / perhaps show examples\nprint('\\nNo birds rows',b.species_common_name.isna().sum())\nprint('scientific absent named', ((b.species_common_name.notna())&b.species_scientific_name.isna()).sum())\nprint('mappings unique for coded rows')\nfor label,(col,mapping,pat) in checks.items():\n tok=name.str.extract(pat,expand=False)\n eligible=tok.notna() & b[col].notna()\n expected=tok.map(mapping); got=b[col].astype('string').str.lower()\n d=b.loc[eligible & (expected!=got), ['species_common_name',col]].copy()\n print(label, d.drop_duplicates().to_dict('records')[:20])",
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv', dtype={'sex':'string'})\nprint(b.loc[b.species_common_name.eq('Subantarctic skua AD'),['bird_observation_id','record_id','species_common_name','species_scientific_name','age']].to_string(index=False))\n# inspect validated plumage terms to discern actual suffix codes\nfor token,col in [('WHITE','plumage_phase'),('LGHT','plumage_phase'),('PL6','wan_plumage_phase'),('ADF','sex'),('M','sex')]:\n s=b.loc[b.species_common_name.str.contains(r'\\b'+token+r'\\b', case=False, regex=True, na=False),['species_common_name',col]]\n if s[col].notna().any(): print('\\n',token, s.loc[s[col].notna()].drop_duplicates().to_string(index=False))\n# 2 exact discrepancy rows\nprint('total records',len(b))\nprint('unique species common names',b.species_common_name.nunique(dropna=True))",
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv', dtype={'sex':'string'})\nname=b.species_common_name.fillna('').str.upper().str.strip()\nchecks=[('Age','age',{'AD':'adult','SUBAD':'subadult','JUV':'juvenile','IMM':'immature'},r'(AD|SUBAD|JUV|IMM)$'),('Wandering albatross plumage','wan_plumage_phase',{'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white','PL6':'white'},r'(PL[1-6])$'),('Other plumage','plumage_phase',{'DRK':'dark','LGHT':'light','INT':'intermediate','WHITE':'white'},r'(DRK|LGHT|INT|WHITE)$'),('Sex','sex',{'ADF':'female','M':'male'},r'(ADF|M)$')]\nfor label,col,mapping,pat in checks:\n tok=name.str.extract(pat,expand=False)\n eligible=tok.notna() & b[col].notna()\n mis=eligible & (tok.map(mapping)!=b[col].astype('string').str.lower())\n print(label, 'eligible', int(eligible.sum()),'match',int((eligible&~mis).sum()),'mismatch',int(mis.sum()),'tokens',tok[eligible].value_counts().to_dict())\n print('descriptor but missing standardized field',int((tok.notna()&b[col].isna()).sum()))\n"
+  "from pathlib import Path\np = Path('{data}')\nprint('exists:', p.exists())\nprint('files:', [x.name for x in p.iterdir()] if p.exists() else None)\nfor name in ['readme.md']:\n    f = p / name\n    if f.exists(): print(f.read_text()[:15000])\n",
+  "import pandas as pd\nfrom pathlib import Path\np = Path('{data}')\nb = pd.read_csv(p/'birds.csv')\nprint('shape', b.shape)\nprint('columns', list(b.columns))\nprint('dtypes / nonnull')\nprint(pd.DataFrame({'dtype':b.dtypes.astype(str), 'non_null':b.notna().sum(), 'unique':b.nunique(dropna=True)}).to_string())\nprint('\\ncommon names sample')\nprint(b['species_common_name'].dropna().value_counts().head(100).to_string())\nprint('\\nscientific names sample')\nprint(b.groupby(['species_common_name','species_scientific_name'],dropna=False).size().sort_values(ascending=False).head(100).to_string())\n",
+  "import pandas as pd, re\nfrom pathlib import Path\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv').fillna({'species_common_name':''})\nprint('Common name empties and counts', (b.species_common_name=='').sum())\nfor col in ['age','wan_plumage_phase','plumage_phase','sex']:\n print('\\n',col, b[col].value_counts(dropna=False).to_dict())\nprint('\\nALL unique labels with associated structured fields where any desc field nonnull')\ncols=['species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex']\nu=b[cols].drop_duplicates().sort_values('species_common_name')\n# Show all unique common names with split values aggregated unique\nagg=b.groupby('species_common_name',dropna=False).agg({c:lambda x: sorted(set(x.dropna().astype(str))) for c in cols[1:]})\ninteresting=agg[agg.apply(lambda r:any(r[c] for c in ['age','wan_plumage_phase','plumage_phase','sex']),axis=1)]\nprint('labels with descriptors',len(interesting))\nprint(interesting.to_string(max_rows=400))\n",
+  "import pandas as pd, re\nfrom pathlib import Path\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv')\n# code extraction from final whitespace-delimited suffix; F/M can be concatenated following age in ADF etc\nfor i,row in b.iterrows():\n pass\n\ndef toks(s):\n return set(re.findall(r'(?<![A-Z])(?:SUBAD|AD|IMM|JUV|PL[1-5]|DRK|INT|LGHT|WHT|F|M)(?![A-Z])', str(s).upper()))\nchecks={\n 'age':{'adult':{'AD'},'immature':{'IMM'},'juvenile':{'JUV'},'subadult':{'SUBAD'}},\n 'wan_plumage_phase':{'all brown':{'PL1'},'brown plumage breaking':{'PL2'},'white patch on wing':{'PL3'},'wing patch breaking':{'PL4'},'white':{'PL5'}},\n 'plumage_phase':{'dark':{'DRK'},'intermediate':{'INT'},'light':{'LGHT'},'white':{'WHT'}},\n 'sex':{'female':{'F'},'male':{'M'}}}\nfor col,mapping in checks.items():\n tok_to_val={t:v for v,ts in mapping.items() for t in ts}\n known = b.species_common_name.notna()\n labels=b.species_common_name.fillna('').map(toks)\n structured=b[col].notna()\n # parsed token says a value for descriptor, compare structured\n token_rows=labels.map(lambda x:any(t in tok_to_val for t in x)) & known\n contradictions=[]\n for idx in b.index[token_rows]:\n  ts=labels[idx]\n  code=next(t for t in ts if t in tok_to_val)\n  exp=tok_to_val[code]\n  act=b.at[idx,col]\n  if pd.isna(act) or str(act)!=exp: contradictions.append(idx)\n # structured field vs explicit raw descriptor code\n missed=[]\n for idx in b.index[structured & known]:\n  val=str(b.at[idx,col]); codes=mapping[val]\n  if not (labels[idx]&codes): missed.append(idx)\n print('\\n',col, 'n with raw name',int(known.sum()),'explicit token rows',int(token_rows.sum()),'coded contradictions',len(contradictions),'structured rows',int((structured&known).sum()),'field missing code in raw',len(missed))\n print('contradiction samples:',b.loc[contradictions,['species_common_name',col,'species_scientific_name']].drop_duplicates().head(30).to_string(index=False))\n print('missed samples:',b.loc[missed,['species_common_name',col,'species_scientific_name']].drop_duplicates().head(30).to_string(index=False))\n",
+  "import pandas as pd, re\nfrom pathlib import Path\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv', low_memory=False)\nmask=b.species_common_name.eq('Subantarctic skua AD')\nprint(b.loc[mask,['bird_observation_id','record_id','species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex','count']].to_string(index=False))\nprint('count',int(mask.sum()))\n# Check explicit code interpretation with clean, field-specific extraction.\nchecks={\n 'age': {'adult':r'\\bAD\\b','immature':r'\\bIMM\\b','juvenile':r'\\bJUV\\b','subadult':r'\\bSUBAD\\b'},\n 'wan_plumage_phase': {'all brown':r'\\bPL1\\b','brown plumage breaking':r'\\bPL2\\b','white patch on wing':r'\\bPL3\\b','wing patch breaking':r'\\bPL4\\b','white':r'\\bPL5\\b'},\n 'plumage_phase': {'dark':r'\\bDRK\\b','intermediate':r'\\bINT\\b','light':r'\\bLGHT\\b','white':r'\\bWHT\\b'},\n}\nfor col,mapping in checks.items():\n code_patterns=[(v,re.compile(pat,re.I)) for v,pat in mapping.items()]\n comparable=0; conflict=0; out=[]\n for _,r in b[b.species_common_name.notna()].iterrows():\n  raw=r.species_common_name\n  found=[v for v,pat in code_patterns if pat.search(raw)]\n  if not found: continue\n  comparable+=1\n  act=r[col]\n  # only 1 mapped value should appear in the raw entry\n  if pd.isna(act) or str(act)!=found[0]:\n   conflict+=1\n   if len(out)<12: out.append((raw,act,found[0],r.bird_observation_id))\n print(col,'comparable',comparable,'conflicts',conflict,'aligned',comparable-conflict,'examples',out)\n# identify fields in other mismatch rows by scientific-name token evidence\n# Show common label unique combinations vs split columns for fields.\nprint('\\nconflicting lexical age records')\nfor _,r in b.iterrows():\n if pd.notna(r.species_common_name) and re.search(r'\\b(AD|IMM|JUV|SUBAD)\\b',r.species_common_name,re.I):\n  m=re.search(r'\\b(AD|IMM|JUV|SUBAD)\\b',r.species_common_name,re.I)\n  conv={'AD':'adult','IMM':'immature','JUV':'juvenile','SUBAD':'subadult'}\n  if pd.isna(r.age) or r.age != conv[m.group(1).upper()]:\n   print(r.bird_observation_id, r.record_id, repr(r.species_common_name),repr(r.age),repr(r.species_scientific_name))\n",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv', low_memory=False)\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']:\n print('\\n',c)\n x=b.loc[b[c].notna(),['species_common_name',c,'species_scientific_name']].drop_duplicates()\n print(x.to_string(index=False))\n",
+  "import pandas as pd, re\nfrom pathlib import Path\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv',low_memory=False)\nsex_checks={'female':re.compile(r'\\bF\\b|ADF\\s*$',re.I),'male':re.compile(r'\\bM\\s*$',re.I)}\ncomp=[]\nfor _,r in b[b.sex.notna() & b.species_common_name.notna()].iterrows():\n raw=r.species_common_name\n expected=[v for v,pat in sex_checks.items() if pat.search(raw)]\n comp.append((raw,r.sex,expected))\nprint('sex records',len(comp),'coded',sum(bool(x[2]) for x in comp),'mismatch',sum(bool(x[2]) and x[1] not in x[2] for x in comp))\nprint(comp)\n# sample scientific suffix confirms age in flagged rows\n"
  ],
- "reply": "Created the Datawrapper table: [Only two age codes conflict with the split fields](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nIt summarizes 19,836 checks: 19,834 agreed, and two age entries labeled “Subantarctic skua AD” have age recorded as juvenile. The chart notes that scientific names weren’t independently checked.",
- "seconds": 74.0,
+ "reply": "Created the Datawrapper audit table: [Open the chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt finds two age conflicts among 10,177 records with recognizable age codes. In both, “Subantarctic skua AD” and the scientific-name suffix indicate adult, while the structured age is juvenile. The coded plumage and sex checks found no conflicts.",
+ "seconds": 100.6,
  "cost_usd": null,
- "input_tokens": 159627,
- "output_tokens": 6276
+ "input_tokens": 274914,
+ "output_tokens": 8642
 }

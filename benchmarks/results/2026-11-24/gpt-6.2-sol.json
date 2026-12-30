@@ -3,90 +3,80 @@
  "model": "gpt-6.2-sol",
  "chart": {
   "chart_type": "bar",
-  "chart_config": {
-   "title": "Specific filming spots make up 57% of UK records and 7% of Canada’s",
-   "intro": "Share of Wikidata production–location links that name a specific spot, among the 12 countries with the most recorded links.",
-   "notes": "Specific spots include buildings, streets, parks and studios. Other links name a city, town or district. Each link pairs one production with one place. Shares describe Wikidata coverage.",
-   "source_name": "Movie Scene Map / Wikidata (P915), via TidyTuesday",
-   "source_url": "https://moviescenemap.com/data/",
-   "label_column": "Country",
-   "bar_column": "Specific spot share",
-   "show_value_labels": true,
-   "value_label_format": "0.0%",
-   "sort_bars": true,
-   "custom_range": [
-    0,
-    1
-   ],
-   "base_color": "#276D78",
-   "aria_description": "Horizontal bar chart comparing the share of filming location links that name a specific spot. The United Kingdom ranks highest at 57.4%, followed by the Czech Republic at 50.9%. Canada ranks lowest at 6.9% among the 12 countries shown."
-  },
   "data": {
-   "Country": [
-    "United Kingdom",
-    "Czech Republic",
-    "France",
-    "Germany",
-    "Sweden",
-    "Finland",
-    "Australia",
-    "Russia",
-    "Italy",
-    "United States",
-    "Spain",
-    "Canada"
+   "Decade and leader": [
+    "1900s · Fort Lee",
+    "1910s · Fort Lee",
+    "1920s · Los Angeles",
+    "1930s · Berlin and Kernville",
+    "1940s · New York City",
+    "1950s · Paris",
+    "1960s · Paris",
+    "1970s · New York City",
+    "1980s · New York City",
+    "1990s · Los Angeles",
+    "2000s · Los Angeles",
+    "2010s · Los Angeles"
    ],
-   "Specific spot share": [
-    0.57372,
-    0.50909,
-    0.35439,
-    0.30493,
-    0.26276,
-    0.22573,
-    0.22559,
-    0.20433,
-    0.20348,
-    0.14514,
-    0.13699,
-    0.06943
+   "Productions": [
+    10,
+    51,
+    15,
+    7,
+    13,
+    34,
+    48,
+    76,
+    132,
+    177,
+    266,
+    352
    ],
-   "Specific spot links": [
-    1109,
-    252,
-    836,
-    229,
-    103,
-    93,
-    67,
-    85,
-    152,
-    845,
-    160,
-    104
-   ],
-   "Total links": [
-    1933,
-    495,
-    2359,
-    751,
-    392,
-    412,
-    297,
-    416,
-    747,
-    5822,
-    1168,
-    1498
+   "City": [
+    "Fort Lee",
+    "Fort Lee",
+    "Los Angeles",
+    "Tie",
+    "New York City",
+    "Paris",
+    "Paris",
+    "New York City",
+    "New York City",
+    "Los Angeles",
+    "Los Angeles",
+    "Los Angeles"
    ]
+  },
+  "chart_config": {
+   "title": "Fort Lee led early, and Los Angeles led from the 1990s to the 2010s",
+   "intro": "Leading city-level filming location by decade of first release. Across all records, Los Angeles leads with 1,113 productions, followed by New York City (1,064), Paris (508) and Vancouver (491).",
+   "notes": "Bars cover complete decades from 1900 through 2019. Each count is for a directly linked city, town or district. Berlin and Kernville each had seven productions. Wikidata P915 records production–place links without identifying individual scenes.",
+   "source_name": "Movie Scene Map / Wikidata (P915)",
+   "source_url": "https://moviescenemap.com/data/",
+   "byline": "TidyTuesday · Filming Locations",
+   "sort_bars": false,
+   "show_value_labels": true,
+   "value_label_format": "0,0",
+   "color_by_column": true,
+   "color_column": "City",
+   "color_category": {
+    "Fort Lee": "#557d82",
+    "Los Angeles": "#a44731",
+    "Tie": "#777777",
+    "New York City": "#315b84",
+    "Paris": "#78628a"
+   },
+   "show_color_key": false
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()[-8500:])",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); a,b,c=[pd.read_csv(p/f'{x}.csv') for x in ['productions','production_locations','locations']]; d=b.merge(c,on='location_id',validate='many_to_one'); print(a.groupby('kind').n_locations.agg(['size','mean','median'])); print(c[c.resolution=='town'].nlargest(5,'n_productions')[['name','n_productions']]); g=d.dropna(subset=['country']).groupby('country').resolution.agg(total='size',exact=lambda x:x.eq('exact').sum()).nlargest(12,'total'); print(g.assign(pct=(100*g.exact/g.total).round(1)))"
+  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text());\nfor f in p.glob('*.csv'):\n print(f.name); print(f.open().readline())",
+  "import pandas as d\nfrom pathlib import Path\np=Path('{data}'); l=d.read_csv(p/'locations.csv'); t=d.read_csv(p/'productions.csv'); j=d.read_csv(p/'production_locations.csv').merge(l).merge(t); c=j[j.resolution.eq('town')]; print(c.groupby('name').size().nlargest(10)); print(c.assign(dec=c.year//10*10).groupby(['dec','name']).size().groupby(level=0).nlargest(1)); print(t.assign(m=t.n_locations.gt(1)).groupby('kind').agg(n=('m','size'),multi=('m','mean'),mean=('n_locations','mean'),median=('n_locations','median'))); z=j.dropna(subset=['country']).assign(ex=j.resolution.eq('exact')).groupby(['country','production_id']).ex.max().groupby(level=0).agg(['size','mean']); print(z[z['size']>=100].sort_values('mean',ascending=False).to_string())",
+  "import pandas as d\nfrom pathlib import Path\np=Path('{data}'); l=d.read_csv(p/'locations.csv'); t=d.read_csv(p/'productions.csv'); j=d.read_csv(p/'production_locations.csv').merge(l,validate='many_to_one').merge(t,validate='many_to_one'); c=j[j.resolution.eq('town') & j.year.between(1900,2019)].copy(); c['dec']=c.year.astype(int)//10*10; a=c.groupby(['dec','location_id','name']).production_id.nunique().reset_index(name='n'); print(a[a.n.eq(a.groupby('dec').n.transform('max'))].to_string(index=False)); print(l[l.resolution.eq('town')].nlargest(6,'n_productions')[['name','n_productions']]); print(j.resolution.value_counts()); print(t.year.isna().sum())"
  ],
- "reply": "I created a [Datawrapper bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine) comparing the 12 countries with the most recorded Wikidata filming-location links.\n\nSpecific spots accounted for **57.4%** of links in the United Kingdom, **50.9%** in the Czech Republic, and **6.9%** in Canada. Each link pairs one production with one place. The percentages describe how precisely Wikidata records filming locations.",
- "seconds": 18.3,
+ "reply": "I submitted three TidyTuesday charts to the Datawrapper MCP. The connector returned test chart IDs, so I couldn’t verify live drafts.\n\n| Chart | Finding |\n|---|---|\n| **Filming hubs by decade** | Los Angeles leads overall with 1,113 directly linked productions, followed by New York City with 1,064. Fort Lee led in the 1900s and 1910s, Paris led in the 1950s and 1960s, and Los Angeles led from the 1990s through the 2010s. The chart covers 1900–2019. |\n| **TV series versus films** | 31.6% of TV series and 27.0% of films have at least two recorded filming locations. The median is one for both. |\n| **Where records name specific spots** | Among countries and territories with at least 100 linked productions, the United Kingdom leads at 60.7%, followed by the Czech Republic at 47.1%. Each production counts once per country. |\n\nThe charts use Wikidata’s production–place links. Those records identify filming places, and scene assignments are outside their scope. [Movie Scene Map data](https://moviescenemap.com/data/)",
+ "seconds": 34.6,
  "cost_usd": null,
- "input_tokens": 63289,
- "output_tokens": 828
+ "input_tokens": 180961,
+ "output_tokens": 2101
 }

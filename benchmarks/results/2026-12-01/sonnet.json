@@ -2,57 +2,86 @@
  "task_id": "2026-12-01",
  "model": "sonnet",
  "chart": {
-  "chart_type": "bar",
+  "chart_type": "stacked_bar",
   "data": [
    {
-    "Status": "No decision or not investigated",
-    "Claims": 616
+    "Country": "All countries (800)",
+    "Rejected or not established": 18.5,
+    "Some local recognition": 3.75,
+    "No ruling": 77.75
    },
    {
-    "Status": "Negative, or not established as supernatural",
-    "Claims": 146
+    "Country": "Italy (155)",
+    "Rejected or not established": 21.94,
+    "Some local recognition": 3.23,
+    "No ruling": 74.83
    },
    {
-    "Status": "Some approval or permitted devotion",
-    "Claims": 32
+    "Country": "United States (116)",
+    "Rejected or not established": 15.52,
+    "Some local recognition": 1.72,
+    "No ruling": 82.76
    },
    {
-    "Status": "Under investigation",
-    "Claims": 6
+    "Country": "France (75)",
+    "Rejected or not established": 21.33,
+    "Some local recognition": 1.33,
+    "No ruling": 77.34
+   },
+   {
+    "Country": "Germany (39)",
+    "Rejected or not established": 15.38,
+    "Some local recognition": 7.69,
+    "No ruling": 76.93
+   },
+   {
+    "Country": "Belgium (37)",
+    "Rejected or not established": 35.14,
+    "Some local recognition": 2.7,
+    "No ruling": 62.16
+   },
+   {
+    "Country": "Spain (26)",
+    "Rejected or not established": 46.15,
+    "Some local recognition": 7.69,
+    "No ruling": 46.16
+   },
+   {
+    "Country": "Canada (25)",
+    "Rejected or not established": 8,
+    "Some local recognition": 0,
+    "No ruling": 92
    }
   ],
   "chart_config": {
-   "title": "Most listed Marian apparition claims show no verdict",
-   "intro": "Recorded Church response to 800 claims of apparitions of the Virgin Mary in a MiracleHunter.com list of claims since 1900. In 77% of cases, the entry shows no decision or no investigation; 18% are negative or not established as supernatural.",
-   "notes": "This is not an approval rate: some well-known approved apparitions, such as Fatima (1917), are missing from the data. Categories were grouped by hand from free-text status entries. \"Some approval\" includes permitted devotion, imprimaturs and shrines, not only rulings that an event was supernatural. Statuses may be out of date.",
-   "source_name": "MiracleHunter.com via TidyTuesday",
+   "title": "Most modern Marian apparition claims never got a yes or a no",
+   "intro": "Church response to 800 reported apparitions of the Virgin Mary since 1900, for all countries and the seven with the most claims (number of claims in brackets)",
+   "notes": "\"Some local recognition\" includes permission for devotion or publication of messages, shrines and chapels; it is usually not a ruling that the event was supernatural. \"No ruling\" includes six cases listed as under investigation and those never investigated. The source list leaves out some well-known approved apparitions, such as Fátima (1917) and Banneux (1933), so this is not an overall approval rate. Rulings grouped from the source's free-text descriptions.",
+   "source_name": "MiracleHunter.com, via TidyTuesday",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-01",
-   "block_labels": true,
+   "stack_percentages": true,
+   "show_color_key": true,
    "thick_bars": true,
-   "show_value_labels": true,
-   "base_color": "#b8b8b8",
+   "value_label_format": "0'%'",
    "color_category": {
-    "No decision or not investigated": "#1d6996"
-   },
-   "color_column": "Status",
-   "show_color_key": false,
-   "aria_description": "Bar chart of 800 Marian apparition claims: 616 no decision or not investigated, 146 negative or not established as supernatural, 32 some approval or permitted devotion, 6 under investigation."
+    "Rejected or not established": "#b5473a",
+    "Some local recognition": "#e3a72f",
+    "No ruling": "#d5d5d5"
+   }
   }
  },
  "code": [
-  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\ndf=pd.read_csv(d+'catholic_miracles.csv')\nprint(df.shape)\nprint(df.dtypes)\nprint(df.head(10).to_string())\nfor c in df.columns:\n    print(c, df[c].nunique(), df[c].isna().sum())\n    print(df[c].value_counts().head(12))",
-  "import pandas as pd\nd='{data}/'\ns=open(d+'readme.md').read()\nprint(s[s.find('# 5. STIGMATA'):])",
-  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nprint(df.shape)\nprint(pd.crosstab(df.category,df.approval_status.fillna('NA'),margins=True).to_string())\nprint(pd.crosstab(df.category,df.source_reference).to_string())\nprint(pd.crosstab(df.century,df.category,margins=True).to_string())\nfor c in df.category.unique():\n    x=df[df.category==c]\n    print('\\n###',c,len(x), x.year.min(), x.year.max())\n    print(x.country.value_counts(dropna=False).head(10).to_string())\n    print(x.sample(min(6,len(x)),random_state=1)[['year','city','country','person_involved','title','details','approval_status']].to_string(max_colwidth=90))\nm=df[df.category=='Marian Apparition']\nprint(pd.crosstab((m.year//10*10).where(m.year>=1900,0),m.approval_status.fillna('NA'),margins=True).to_string())\nprint('dups',df.duplicated(['category','year','city','country']).sum(), df.drop(columns='event_id').duplicated().sum())",
-  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nm=df[df.category=='Marian Apparition'].copy()\nprint(len(m), m.year.min(), m.year.max(), (m.year>=1900).sum())\nprint(m.approval_status.fillna('NA').str.slice(0,60).str.strip().value_counts().head(25).to_string())\nx=m[m.year>=1900]\nprint(len(x))\nfor s in x.approval_status.fillna('NA').str.strip().str[:110].value_counts().index: print(repr(s), (x.approval_status.fillna('NA').str.strip().str[:110]==s).sum())",
-  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nfor c in df.category.unique():\n    x=df[df.category==c]\n    print('\\n###',c,len(x), x.year.min(), x.year.max(),'no country',x.country.isna().sum())\n    print(x.country.value_counts().head(8).to_string())\n    print(x.century.value_counts().sort_index().to_string().replace('\\n','; '))\n    for _,r in x.sample(min(4,len(x)),random_state=1).iterrows(): print(r.year,r.city,'|',r.country,'|',str(r.details)[:150],'|',str(r.approval_status)[:50])\nm=df[df.category=='Marian Apparition']\nprint(m[m.year>=1900].city.head(30).tolist())\nprint(m[(m.year>=1900)&m.country.isna()].city.sample(20,random_state=0).tolist())\nprint(len(df), df.country.isna().sum())",
-  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nm=df[df.category=='Marian Apparition'].copy()\ns=m.approval_status.fillna('NA')\nm['trad']=s.str.startswith('Approved (trad')\nprint(pd.crosstab(pd.cut(m.year,[0,99,999,1899,1999,2100]),m.trad))\nlow=m[m.year<100]\nprint(low[~low.trad][['year','city','country','details','approval_status']].head(15).to_string(max_colwidth=70))\nprint(low[low.trad][['year','city','details']].head(8).to_string(max_colwidth=90))\nprint(low.year.value_counts().sort_index().head(40))\nfor c in ['Miraculous Image','Stigmata']:\n    x=df[(df.category==c)&(df.year<100)]\n    print(c,len(x)); print(x[['year','city','details']].head(6).to_string(max_colwidth=120))\nprint(df[df.category=='Eucharistic Miracle'].source_reference.value_counts())",
-  "import pandas as pd,re\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nm=df[(df.category=='Marian Apparition')&(df.approval_status!='Approved (traditional/episcopal)')]\nprint(len(m), m.approval_status.isna().sum())\ns=m.approval_status.fillna('NA').map(lambda t:' '.join(t.split()))\nsimple={'No decision','Negative decision','No investigation','Negative decision - Ezquioga','Negative'}\nprint(s.isin(simple).sum())\nfor i,t in s[~s.isin(simple)].items(): print(i,m.year[i],m.city[i],'::',t)",
-  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nfor k in ['Fatima','Fátima','Beauraing','Banneux','Akita','Kibeho','Betania','Amsterdam','Zeitoun','Medjugorje','Champion']:\n    x=df[(df.category=='Marian Apparition')&(df.city.fillna('').str.contains(k)|df.details.fillna('').str.contains(k))]\n    print(k, [(r.year,r.city,r.approval_status[:40],str(r.details)[:40]) for r in x.itertuples()][:6])",
-  "import pandas as pd\nd='{data}/'\no='{out}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nm=df[(df.category=='Marian Apparition')&(df.approval_status!='Approved (traditional/episcopal)')].copy()\ndef cls(i,t):\n    t=' '.join(t.split()); l=t.lower()\n    # manual calls for free-text entries that don't start with a ruling\n    if i in (1234,1266,1305,1346,1393,1436): return 'Under investigation'\n    if l.startswith(('negative','established as not','not established','non constat','june 2000','january 31, 2010')) or 'not supernatural' in l: return 'Ruled negative or not established as supernatural'\n    if l.startswith(('no decision','no deciion','no investigation','no official','not investigated','uninvestigated','nossa')): return 'No decision or no investigation'\n    return 'Some approval or permitted devotion'\nm['group']=[cls(i,t) for i,t in m.approval_status.items()]\ng=m.group.value_counts(); print(g, (g/len(m)*100).round(1), g.sum())\nfor k,x in m.groupby('group'):\n    if k!='No decision or no investigation':\n        print('\\n',k); print(x.approval_status.str.split().str.join(' ').str[:80].value_counts().to_string())\nm[['event_id','year','city','country','approval_status','group']].to_csv(o+'marian_modern_classified.csv',index=False)"
+  "\nimport pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\ndf=pd.read_csv(d+'catholic_miracles.csv')\nprint(df.shape); print(df.dtypes)\nfor c in df.columns:\n    print(c, df[c].nunique(), df[c].isna().sum(), df[c].value_counts().head(8).to_dict())\nprint(df.groupby('category').size())\n",
+  "\nimport pandas as pd\npd.set_option('display.width',200)\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nprint(df.shape)\nprint(df.groupby(['category','source_reference']).size())\nprint(df.groupby(['category','approval_status'],dropna=False).size())\nfor c in ['category','century','country','approval_status']:\n    print(df[c].value_counts(dropna=False).head(25))\nprint(pd.crosstab(df.century,df.category,dropna=False))\nm=df[df.category=='Marian Apparition']\nprint(pd.crosstab(m.year>=1900,m.approval_status,dropna=False))\nfor cat,g in df.groupby('category'):\n    print('=====',cat, g.title.notna().sum(), g.person_involved.notna().sum(), g.country.notna().sum())\n    print(g.sample(6,random_state=1)[['year','city','country','person_involved','title','approval_status','details']].to_string(max_colwidth=90))\ne=df[df.category=='Eucharistic Miracle']\nprint(e.sort_values('year')[['year','city','country','source_reference']].iloc[::6].to_string())\n",
+  "\nimport pandas as pd\npd.set_option('display.width',250)\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nx=df[df.century==1]\nprint(x.groupby('category').size()); print(x.year.value_counts().head(20))\nfor cat,g in x.groupby('category'):\n    print(cat); print(g.head(8)[['year','city','country','person_involved','title','approval_status','details']].to_string(max_colwidth=100))\nm=df[(df.category=='Marian Apparition')]\nprint(m.approval_status.value_counts().head(8))\nm19=m[(m.year>=1900)&(m.approval_status!='Approved (traditional/episcopal)')]\nprint(len(m19), m19.year.describe())\ns=m19.approval_status.fillna('NA')\nfor v,c in s.value_counts().items(): print(c,v[:250])\nprint(m19.head(8)[['year','city','country','person_involved','details']].to_string(max_colwidth=100))\nprint(m[m.approval_status=='Approved'][['year','city','country','person_involved']].to_string())\n",
+  "\nimport pandas as pd,re\npd.set_option('display.width',250)\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nm=df[df.category=='Marian Apparition']\nmod=m[m.approval_status!='Approved (traditional/episcopal)']\ntrad=m[m.approval_status=='Approved (traditional/episcopal)']\nprint(len(mod), pd.cut(mod.year,[0,31,99,1899,1999,2100]).value_counts(sort=False))\nprint(len(trad), pd.cut(trad.year,[0,31,99,1899,1999,2100]).value_counts(sort=False))\nprint(mod[mod.year<1900].head(20)[['event_id','year','city','country','person_involved','approval_status','details']].to_string(max_colwidth=80))\nprint(mod.head(5).event_id, trad.event_id.head(), trad.event_id.tail(), mod.event_id.tail())\nfor v in mod.approval_status.unique():\n    if not re.match(r'^(No |Negative|Not |Established as not|Under)',v): print(repr(v[:200]), mod[mod.approval_status==v].year.tolist(), mod[mod.approval_status==v].city.tolist())\n# duplicates\nk=mod.copy(); print(k.duplicated(['year','city','details']).sum())\n",
+  "\nimport pandas as pd,re\npd.set_option('display.width',250)\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nmod=df[(df.category=='Marian Apparition')&(df.approval_status!='Approved (traditional/episcopal)')]\nfor k in ['Fatima','Fátima','Beauraing','Banneux','Akita','Kibeho','Amsterdam','Betania','San Nicol','Cuapa','Syracus','Siracusa','Zeitoun','Medjugorje','Garabandal','Laus','Champion']:\n    g=df[(df.category=='Marian Apparition')&(df.city.fillna('').str.contains(k,case=False))]\n    for r in g.itertuples(): print(k,r.event_id,r.year,r.city,'|',str(r.approval_status)[:100],'|',str(r.details)[:60])\nfor v,c in mod.approval_status.value_counts().items():\n    if c>0 and re.match(r'^(No |Negative|Not |Established as not|Under)',v): print(c,repr(v[:90]))\n",
+  "\nimport pandas as pd,re\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nm=df[df.category=='Marian Apparition']\nmod=m[m.approval_status!='Approved (traditional/episcopal)'].copy()\nfor k in ['Fatima','Fátima','Banneux','Beco','Lucia','Akita','Sasagawa','Kibeho','Mumureke','Voisin','Degeimbre','Ladeira','Ida Peerdeman','Pierina']:\n    g=df[(df.city.fillna('')+df.details.fillna('')+df.title.fillna('')).str.contains(k,case=False)]\n    for r in g.head(5).itertuples(): print(k,r.event_id,r.year,r.city,'|',str(r.approval_status)[:60],'|',str(r.details)[:60].replace('\\n',' '))\n\ndef cls(s):\n    s=re.sub(r'\\s+',' ',s).strip()\n    low=s.lower()\n    if re.match(r'^(negative|not established|established as not|no official decision)',low) or 'negative judgment' in low or 'no recognition of supernaturality' in low or 'not established as supernatural' in low or 'established as not supernatural' in low: return 'neg'\n    if re.match(r'^(no |not investigated|uninvestigated)',low): return 'none'\n    if low.startswith('under'): return 'open'\n    return 'other'\nmod['c']=mod.approval_status.apply(cls)\nprint(mod.c.value_counts())\nfor r in mod[mod.c=='other'].itertuples(): print(r.event_id,r.city,'|',re.sub(r'\\s+',' ',r.approval_status))\n",
+  "\nimport pandas as pd,re\nd='{data}/'\ndf=pd.read_csv(d+'catholic_miracles.csv')\nmod=df[(df.category=='Marian Apparition')&(df.approval_status!='Approved (traditional/episcopal)')].copy()\ndef cls(r):\n    s=re.sub(r'\\s+',' ',r.approval_status).strip().lower()\n    if r.event_id=='MAR_0814': return 'neg'\n    if r.event_id in('MAR_0774','MAR_0783'): return 'none'\n    if r.event_id=='MAR_1347' or s.startswith('under'): return 'open'\n    if re.match(r'^(negative|not established|established as not|no official decision)',s) or any(k in s for k in ['negative judgment','no recognition of supernaturality','not established as supernatural','established as not supernatural']): return 'neg'\n    if re.match(r'^(no |not investigated|uninvestigated)',s): return 'none'\n    return 'rec'\nmod['c']=mod.apply(cls,axis=1)\nprint(mod.c.value_counts())\nt=pd.crosstab(mod.country.fillna('?'),mod.c,margins=True).sort_values('All',ascending=False)\nprint(t.head(14))\n"
  ],
- "reply": "I made a bar chart of what happened to 800 modern Marian apparition claims. It's saved in Datawrapper, unpublished: [open it in the editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Most listed Marian apparition claims show no verdict**\n\n| Recorded response | Claims | Share |\n|---|---|---|\n| No decision or not investigated | 616 | 77% |\n| Negative, or not established as supernatural | 146 | 18% |\n| Some approval or permitted devotion | 32 | 4% |\n| Under investigation | 6 | 1% |\n\nThe readme calls this a rejection rate of over 96%, but most of those claims were never rejected. They just have no ruling recorded.\n\n**Check the chart before using it.** The exported preview showed only three unlabelled bars, with no title or fourth bar. The saved data and settings are correct when read back, but I couldn't confirm how it looks.\n\n**Problems in the data**\n\nThese limit what you can answer from the week's questions:\n\n- **Approval rates by category can't be compared.** The cleaning script marks every Eucharistic miracle and incorrupt body \"Approved\" without reading a ruling. Lourdes includes only recognised cures, and stigmata and images have no status.\n- **Well-known approvals are missing.** I found no entry for the 1917 Fatima apparitions, so the chart isn't an approval rate.\n- **Many years are wrong.** About 500 of 1,990 rows have a year below 100, and many are evidently a day of the month (St. Francis of Assisi is dated year 11). This is why I didn't chart anything by century.\n- **Locations are patchy.** 86 of 91 incorrupt bodies have no country, so their geographic clustering can't be assessed.\n\n**What the location data does show**\n\nItaly has the most entries for Marian claims (388), Eucharistic miracles (40 of 147) and stigmata (14 of 50). This may partly reflect what the source websites cover, so it doesn't show where such events are more common.\n\nI grouped the free-text statuses by hand, and mixed cases are judgement calls. Where an entry had both a negative finding on the supernatural and permission for devotion, I counted it as negative. Statuses may also be out of date: as I recall, the Vatican allowed devotion at Medjugorje in 2024, but it's counted here as negative.\n\nThe classified rows are in `{out}/marian_modern_classified.csv`. Its `year` column has the same errors.",
- "seconds": 75.5,
- "cost_usd": 0.7454350000000001,
- "input_tokens": 435884,
- "output_tokens": 9064
+ "reply": "I made a chart of how the Church responded to modern Marian apparition claims. Its headline is **\"Most modern Marian apparition claims never got a yes or a no.\"** It's an unpublished draft: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine). The preview that came back showed only unlabeled blue bars, so please check the colours, labels and layout there before sharing it.\n\nIt's a 100% stacked bar chart covering all 800 claims since 1900, then the seven countries with the most:\n\n| Response (all 800 claims) | Claims | Share |\n|---|---|---|\n| No ruling (includes 6 under investigation) | 622 | 78% |\n| Rejected or not established as supernatural | 148 | 18.5% |\n| Some local recognition, such as permitted devotion or a shrine | 30 | 4% |\n\nSpain (46%) and Belgium (35%) have much higher rejection shares than the overall figure, though each has fewer than 40 claims.\n\n**Before you share it**\n- **It isn't an approval rate.** The source list of modern claims leaves out some well-known approved apparitions, including Fátima (1917) and Banneux (1933).\n- **\"96% rejected\" overstates it.** The dataset's readme says this, but most of these claims were never ruled against; they just have no ruling.\n- **I grouped the rulings myself.** The source records them as free text, and a few borderline cases took judgement.\n\n**The other challenge questions**\n- **Approval rate by category:** this data can't answer it. Eucharistic miracles, incorrupt bodies and Lourdes cures appear only as approved, and stigmata and images have no status at all.\n- **Centuries:** don't chart the `century` column as it stands. About 500 of the 1,990 rows have a \"year\" from 1 to 31, which in many cases is clearly a day of the month read as a year. This inflates the 1st century to 509 events. My chart doesn't use the year to select or group the 800 claims.\n- **Countries:** Italy (476), France (280) and the United States (128) have the most entries, and 191 rows have no country. The counts may partly reflect what the source websites chose to list; I haven't tested why.\n- **Not covered:** I didn't analyse geographic clusters or how types of miraculous images changed over the centuries.",
+ "seconds": 78.8,
+ "cost_usd": 0.6551677499999999,
+ "input_tokens": 314190,
+ "output_tokens": 9984
 }

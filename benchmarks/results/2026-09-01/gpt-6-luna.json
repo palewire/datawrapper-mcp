@@ -2,76 +2,317 @@
  "task_id": "2026-09-01",
  "model": "gpt-6-luna",
  "chart": {
-  "chart_type": "dot_plot",
+  "chart_type": "scatter",
   "data": [
    {
-    "Landmark type": "Ruins",
-    "25th percentile": 1177,
-    "Median": 1294,
-    "75th percentile": 1409
+    "name": "Konopiště Castle",
+    "country": "Czech Republic",
+    "category": "castle",
+    "sitelinks": 35,
+    "pageviews": 825
    },
    {
-    "Landmark type": "Castles",
-    "25th percentile": 1200,
-    "Median": 1350,
-    "75th percentile": 1568
+    "name": "Castle of Almansa",
+    "country": "Spain",
+    "category": "castle",
+    "sitelinks": 20,
+    "pageviews": 1503
    },
    {
-    "Landmark type": "Fortresses",
-    "25th percentile": 1544,
-    "Median": 1667,
-    "75th percentile": 1828
+    "name": "Navahrudak Castle",
+    "country": "Belarus",
+    "category": "ruin",
+    "sitelinks": 21,
+    "pageviews": 2042
    },
    {
-    "Landmark type": "Palaces",
-    "25th percentile": 1554,
-    "Median": 1716,
-    "75th percentile": 1824
+    "name": "Qasr Mshatta",
+    "country": "Jordan",
+    "category": "ruin",
+    "sitelinks": 21,
+    "pageviews": 2062
+   },
+   {
+    "name": "Fort Thüngen",
+    "country": "Luxembourg",
+    "category": "fortress",
+    "sitelinks": 22,
+    "pageviews": 2084
+   },
+   {
+    "name": "Melilla la Vieja",
+    "country": "Spain",
+    "category": "fortress",
+    "sitelinks": 53,
+    "pageviews": 2090
+   },
+   {
+    "name": "Ruzhany Palace",
+    "country": "Belarus",
+    "category": "ruin",
+    "sitelinks": 23,
+    "pageviews": 2150
+   },
+   {
+    "name": "Lida Castle",
+    "country": "Belarus",
+    "category": "castle",
+    "sitelinks": 24,
+    "pageviews": 2223
+   },
+   {
+    "name": "Yeni-Kale",
+    "country": "Ukraine",
+    "category": "ruin",
+    "sitelinks": 28,
+    "pageviews": 2696
+   },
+   {
+    "name": "Veliki Tabor Castle",
+    "country": "Croatia",
+    "category": "castle",
+    "sitelinks": 21,
+    "pageviews": 2935
+   },
+   {
+    "name": "Menshikov Palace (Saint Petersburg)",
+    "country": "Russia",
+    "category": "palace",
+    "sitelinks": 21,
+    "pageviews": 2944
+   },
+   {
+    "name": "Palazzo Rosso",
+    "country": "Italy",
+    "category": "palace",
+    "sitelinks": 23,
+    "pageviews": 2957
+   },
+   {
+    "name": "Staszic Palace",
+    "country": "Poland",
+    "category": "palace",
+    "sitelinks": 20,
+    "pageviews": 2970
+   },
+   {
+    "name": "Kreva Castle",
+    "country": "Belarus",
+    "category": "ruin",
+    "sitelinks": 24,
+    "pageviews": 3258
+   },
+   {
+    "name": "Pskov Krom",
+    "country": "Russia",
+    "category": "fortress",
+    "sitelinks": 20,
+    "pageviews": 3415
+   },
+   {
+    "name": "Vadstena Castle",
+    "country": "Sweden",
+    "category": "castle",
+    "sitelinks": 22,
+    "pageviews": 3855
+   },
+   {
+    "name": "Khertvisi",
+    "country": "Georgia",
+    "category": "ruin",
+    "sitelinks": 21,
+    "pageviews": 3857
+   },
+   {
+    "name": "Litomyšl Chateau",
+    "country": "Czech Republic",
+    "category": "palace",
+    "sitelinks": 28,
+    "pageviews": 3900
+   },
+   {
+    "name": "Český Šternberk Castle",
+    "country": "Czech Republic",
+    "category": "castle",
+    "sitelinks": 21,
+    "pageviews": 3992
+   },
+   {
+    "name": "Qasr al-Hayr al-Sharqi",
+    "country": "Syria",
+    "category": "castle",
+    "sitelinks": 20,
+    "pageviews": 3993
+   },
+   {
+    "name": "Castillo de San Pedro de la Roca",
+    "country": "Cuba",
+    "category": "castle",
+    "sitelinks": 36,
+    "pageviews": 4045
+   },
+   {
+    "name": "Koporye",
+    "country": "Russia",
+    "category": "fortress",
+    "sitelinks": 26,
+    "pageviews": 4049
+   },
+   {
+    "name": "Hasht Behesht Palace",
+    "country": "Iran",
+    "category": "palace",
+    "sitelinks": 26,
+    "pageviews": 4105
+   },
+   {
+    "name": "Saint Elisabeth Fortress",
+    "country": "Ukraine",
+    "category": "fortress",
+    "sitelinks": 33,
+    "pageviews": 4207
+   },
+   {
+    "name": "Museo Civico di Storia Naturale di Milano",
+    "country": "Italy",
+    "category": "palace",
+    "sitelinks": 20,
+    "pageviews": 4234
+   },
+   {
+    "name": "Nyköping Castle",
+    "country": "Sweden",
+    "category": "castle",
+    "sitelinks": 20,
+    "pageviews": 4264
+   },
+   {
+    "name": "Qasr al-Hayr al-Gharbi",
+    "country": "Syria",
+    "category": "ruin",
+    "sitelinks": 23,
+    "pageviews": 4401
+   },
+   {
+    "name": "Haapsalu Castle",
+    "country": "Estonia",
+    "category": "ruin",
+    "sitelinks": 31,
+    "pageviews": 4595
+   },
+   {
+    "name": "Będzin Castle",
+    "country": "Poland",
+    "category": "castle",
+    "sitelinks": 24,
+    "pageviews": 4640
+   },
+   {
+    "name": "Poznań Fortress",
+    "country": "Poland",
+    "category": "fortress",
+    "sitelinks": 24,
+    "pageviews": 4721
+   },
+   {
+    "name": "Kroměříž Castle",
+    "country": "Czech Republic",
+    "category": "castle",
+    "sitelinks": 35,
+    "pageviews": 4740
+   },
+   {
+    "name": "Old Grodno Castle",
+    "country": "Belarus",
+    "category": "castle",
+    "sitelinks": 20,
+    "pageviews": 4876
+   },
+   {
+    "name": "Château de Foix",
+    "country": "France",
+    "category": "castle",
+    "sitelinks": 21,
+    "pageviews": 4923
+   },
+   {
+    "name": "Babak Castle",
+    "country": "Iran",
+    "category": "ruin",
+    "sitelinks": 21,
+    "pageviews": 4984
    }
   ],
   "chart_config": {
-   "title": "When were castles, fortresses and palaces founded?",
-   "intro": "Among landmarks with a recorded founding year, median dates are later for palaces (1716) and fortresses (1667) than for castles (1350) and ruins (1294). Each row shows the 25th percentile, median and 75th percentile.",
-   "notes": "Founding years are sometimes estimates. Years are missing for 2,183 of 5,793 landmarks (38%). These are descriptive differences in this dataset.",
-   "source_name": "Castlemap via TidyTuesday",
-   "source_url": "https://thecastlemap.com/data/",
-   "aria_description": "Dot plot comparing the 25th percentile, median and 75th percentile of founding year for ruins, castles, fortresses and palaces. Ruins median 1294; castles 1350; fortresses 1667; palaces 1716. Founding years are absent for 38 percent of listed landmarks.",
-   "label_column": "Landmark type",
-   "category_order": [
-    "25th percentile",
-    "Median",
-    "75th percentile"
+   "title": "Many language editions, few readers",
+   "intro": "Of 5,793 landmarks, 34 have Wikipedia articles in 20+ languages but drew fewer than 5,000 views in the past year. Melilla la Vieja stands out: 53 language editions, 2,090 views.",
+   "notes": "Selection: at least 20 Wikipedia language editions and fewer than 5,000 pageviews in the trailing 365 days. Data accessed 31 July 2026. Hover over a point for the landmark and country.",
+   "source_name": "TidyTuesday / Castlemap (Wikidata, Wikipedia)",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-09-01/world_castles.csv",
+   "aria_description": "Scatter plot of 34 castles, fortresses, palaces and ruins with Wikipedia articles in at least 20 languages and fewer than 5,000 pageviews in a year. Melilla la Vieja has the most language editions, 53, but 2,090 pageviews. Konopiště Castle has 35 editions and the fewest views, 825.",
+   "x_column": "sitelinks",
+   "y_column": "pageviews",
+   "x_format": "0",
+   "y_format": "0,0",
+   "x_range": [
+    15,
+    60
    ],
+   "y_range": [
+    0,
+    5500
+   ],
+   "x_grid_lines": "off",
+   "y_grid_lines": "on",
+   "color_by_column": true,
+   "color_column": "category",
    "color_category": {
-    "25th percentile": "#9AB6C8",
-    "Median": "#315A70",
-    "75th percentile": "#9AB6C8"
+    "castle": "#4C78A8",
+    "fortress": "#F58518",
+    "palace": "#B279A2",
+    "ruin": "#54A24B"
    },
+   "category_labels": {
+    "castle": "Castle",
+    "fortress": "Fortress",
+    "palace": "Palace",
+    "ruin": "Ruin"
+   },
+   "category_order": [
+    "castle",
+    "fortress",
+    "palace",
+    "ruin"
+   ],
    "show_color_key": true,
-   "axis_label_format": "0",
-   "custom_range": [
-    1000,
-    1900
+   "opacity": 0.8,
+   "outlines": true,
+   "color_outline": "#FFFFFF",
+   "label_column": "name",
+   "auto_labels": false,
+   "add_labels": [
+    "Konopiště Castle",
+    "Castle of Almansa",
+    "Melilla la Vieja"
    ],
-   "custom_grid_lines": [
-    1000,
-    1200,
-    1400,
-    1600,
-    1800
-   ],
-   "value_label_visibility": "hover",
-   "base_color": "#315A70"
+   "highlight_labeled": true,
+   "tooltip_enabled": true,
+   "tooltip_title": "{{name}}",
+   "tooltip_body": "{{country}} · {{category}}<br>{{sitelinks}} language editions · {{pageviews}} pageviews in the past year",
+   "plot_height_mode": "ratio",
+   "plot_height_ratio": 0.65
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint((p/'readme.md').read_text())\nimport pandas as pd\nf=p/'world_castles.csv'\ndf=pd.read_csv(f)\nprint('\\nshape',df.shape)\nprint(df.dtypes)\nprint(df.head(5).to_string())",
-  "import pandas as pd, numpy as np\npd.set_option('display.max_rows',100)\np='{data}/world_castles.csv'\ndf=pd.read_csv(p)\nprint('missing\\n',df.isna().sum().to_string())\nprint('\\ncategories\\n',df.category.value_counts().to_string())\nprint('\\ntop countries counts\\n',df.country.value_counts().head(20).to_string())\nprint('\\ncategory year stats (year available)\\n',df.dropna(subset=['year']).groupby('category').year.agg(['count','median','mean']).sort_values('median').to_string())\nprint('\\ncountry category cross top10\\n',pd.crosstab(df.country,df.category).assign(total=df.country.value_counts()).sort_values('total',ascending=False).head(12).to_string())\nprint('\\nsitelinks and views corr',df[['sitelinks','pageviews']].corr(method='spearman').iloc[0,1])\nprint('\\nhigh sitelinks lowest views\\n',df.sort_values(['sitelinks','pageviews'],ascending=[False,True])[['name','country','category','sitelinks','pageviews','fame_rank']].head(20).to_string(index=False))\nprint('\\ncategory median founded year quantiles\\n',df.dropna(subset=['year']).groupby('category').year.quantile([.1,.25,.5,.75,.9]).unstack().to_string())",
-  "import pandas as pd\np='{data}/world_castles.csv'\ndf=pd.read_csv(p)\nvalid=df.dropna(subset=['year'])\nout=valid.groupby('category').year.agg(q1=lambda x:x.quantile(.25), median='median', q3=lambda x:x.quantile(.75), n='count')\nout=out.loc[['ruin','castle','fortress','palace']]\nprint(out.round(0).astype(int).to_string())\nprint('valid',len(valid),'total',len(df),'missing',len(df)-len(valid),'pct_missing',round((len(df)-len(valid))/len(df)*100,1))"
+  "import os\nbase='{data}'\nprint(os.path.exists(base), os.listdir(base) if os.path.exists(base) else 'path unavailable')",
+  "import pandas as pd, os\nbase='{data}'\nprint(open(os.path.join(base,'readme.md')).read())\ndf=pd.read_csv(os.path.join(base,'world_castles.csv'))\nprint('\\nshape',df.shape)\nprint(df.dtypes)\nprint(df.head(5).to_string())",
+  "import pandas as pd, numpy as np, os\nbase='{data}'\ndf=pd.read_csv(os.path.join(base,'world_castles.csv'))\nprint('missing year',df.year.isna().sum(),'pageviews',df.pageviews.isna().sum(),'sitelinks',df.sitelinks.isna().sum())\nprint('\\ncategory counts\\n',df.category.value_counts().to_string())\nprint('\\ntop countries\\n',df.country.value_counts().head(15).to_string())\nprint('\\nyear quantiles per category')\nprint(df.groupby('category').year.agg(['count','median','mean','min','max']).round(1).to_string())\nprint('\\nTop sitelinks-low readers candidate (sitelinks>=20 sorted lowest views)')\nprint(df[df.sitelinks>=20].sort_values('pageviews').head(20)[['name','category','country','sitelinks','pageviews','fame_rank']].to_string(index=False))\nprint('\\nHigh language low relative view candidates, ratios')\ndf['views_per_link']=df.pageviews/(df.sitelinks.clip(lower=1))\nprint(df[df.sitelinks>=20].sort_values('views_per_link').head(20)[['name','category','country','sitelinks','pageviews','views_per_link','fame_rank']].to_string(index=False))",
+  "import pandas as pd, os\np='{data}/world_castles.csv'\ndf=pd.read_csv(p)\nprint('sitelinks min/max',df.sitelinks.min(),df.sitelinks.max(),'pageviews min/max',df.pageviews.min(),df.pageviews.max(),'zero views',(df.pageviews==0).sum(),'negative',(df.pageviews<0).sum())\nprint('threshold counts sitelinks >=20 and pageviews <=5000:',((df.sitelinks>=20)&(df.pageviews<=5000)).sum())\nprint('selected labels')\nprint(df[df.name.isin(['Konopiště Castle','Melilla la Vieja','Castle of Almansa','Great Wall of China','Palace of Versailles','Château de Montsoreau'])][['name','sitelinks','pageviews','category']].to_string(index=False))",
+  "import pandas as pd, json, os\np='{data}/world_castles.csv'\ndf=pd.read_csv(p)\nsub=df[(df.sitelinks>=20)&(df.pageviews<5000)].copy().sort_values(['pageviews','sitelinks'])\nsub=sub[['name','country','category','sitelinks','pageviews']]\nprint('n=',len(sub))\nprint(sub.to_json(orient='records',force_ascii=False))"
  ],
- "reply": "Created a Datawrapper dot plot comparing founding year distributions across ruins, castles, fortresses and palaces. It shows the 25th percentile, median and 75th percentile for each type, with the missing-date caveat included.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nAmong landmarks with a recorded date, the median is 1716 for palaces and 1667 for fortresses. The chart is saved as a draft and has not been published.",
- "seconds": 39.4,
+ "reply": "Created the Datawrapper scatterplot: [Many language editions, few readers](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt shows 34 landmarks with Wikipedia articles in 20 or more languages and fewer than 5,000 pageviews in the past year. Melilla la Vieja has the most language editions in this group (53); Konopiště Castle has the fewest views (825). Hover over points for landmark and country details. The chart is a draft and has not been published.",
+ "seconds": 72.6,
  "cost_usd": null,
- "input_tokens": 151637,
- "output_tokens": 3205
+ "input_tokens": 189406,
+ "output_tokens": 6594
 }

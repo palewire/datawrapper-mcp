@@ -5,50 +5,53 @@
   "chart_type": "grouped_bar",
   "data": [
    {
-    "Exam": "Academic",
-    "Writing": 33,
-    "Listening": 3,
-    "Speaking": 4,
-    "Reading": 0
+    "Section": "Writing",
+    "Academic": 32,
+    "General Training": 11
    },
    {
-    "Exam": "General Training",
-    "Writing": 11,
-    "Listening": 25,
-    "Speaking": 4,
-    "Reading": 0
+    "Section": "Listening",
+    "Academic": 3,
+    "General Training": 24
+   },
+   {
+    "Section": "Speaking",
+    "Academic": 4,
+    "General Training": 4
+   },
+   {
+    "Section": "Reading",
+    "Academic": 0,
+    "General Training": 0
    }
   ],
   "chart_config": {
-   "title": "The lowest-scoring IELTS section differs by exam type",
-   "intro": "Number of first-language groups whose lowest mean score was in each section, 2024–2025",
-   "notes": "Each exam type includes 40 reported first-language groups, weighted equally regardless of the number of test takers. Lowest sections are determined from unrounded mean scores. These comparisons are descriptive and do not establish causes.",
+   "title": "The lowest-scoring IELTS section depends on the test",
+   "intro": "Number of first-language groups whose mean score was lowest in each section, 2024–2025",
+   "notes": "Each test includes 39 named first-language groups; the groups differ between tests. “Other” is excluded. Lowest section is determined from unrounded mean band scores. Groups are counted equally, not weighted by test-taker numbers.",
    "source_name": "IELTS test statistics via TidyTuesday",
-   "source_url": "https://ielts.org/researchers/our-research/test-statistics",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-08-18",
    "show_value_labels": true,
    "show_color_key": true,
    "custom_range": [
     0,
-    40
+    39
    ],
    "color_category": {
-    "Writing": "#c25a36",
-    "Listening": "#287e8c",
-    "Speaking": "#8997a0",
-    "Reading": "#c4cdd0"
+    "Academic": "#315f86",
+    "General Training": "#df8b42"
    },
-   "aria_description": "Among 40 first-language groups taking Academic IELTS, writing was the lowest mean section for 33, speaking for 4, and listening for 3. Among 40 groups taking General Training, listening was lowest for 25, writing for 11, and speaking for 4. Reading was lowest for none in either exam."
+   "aria_description": "Among 39 first-language groups, writing is the lowest-scoring section for 32 Academic groups and 11 General Training groups. Listening is lowest for 3 Academic groups and 24 General Training groups. Speaking is lowest for 4 groups in each test, and reading for none."
   }
  },
  "code": [
-  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read()[:25000])",
-  "import pandas as pd, os\np='{data}'\nfor f in ['performance_by_first_language.csv','performance_by_nationality.csv']:\n d=pd.read_csv(os.path.join(p,f)); print('\\n',f,d.shape); print(d.head(10).to_string(index=False)); print('years',d.year.unique(),'types',d.type.unique());\n x=d[(d.year=='2024-2025') & (d.part!='overall')].pivot_table(index=['type',d.columns[1]],columns='part',values='score'); print('writing lowest (ties allowed)',x.eq(x.min(axis=1),axis=0).sum()); print(x.groupby(level=0).size()); print(x.head())",
-  "import pandas as pd\np='{data}/performance_by_first_language.csv'\nd=pd.read_csv(p); x=d[d.part!='overall'].pivot(index=['year','type','language'],columns='part',values='score'); print(x.isna().sum()); print(x.idxmin(axis=1).groupby(level=['year','type']).value_counts().to_string()); print('ties',((x.eq(x.min(axis=1),axis=0)).sum(axis=1)>1).sum())",
-  "import pandas as pd\np='{data}/performance_by_first_language.csv'; d=pd.read_csv(p); x=d[(d.year=='2024-2025')&(d.part!='overall')].pivot(index=['type','language'],columns='part',values='score'); print(x.eq(x.min(axis=1),axis=0).groupby(level=0).sum()); print('ties',x[x.eq(x.min(axis=1),axis=0).sum(axis=1)>1])"
+  "import pandas as pd, os\np='{data}'\nprint(open(p+'/readme.md').read()[:18000])\nfor f in os.listdir(p):\n if f.endswith('.csv'):\n  d=pd.read_csv(p+'/'+f); print('\\n',f,d.shape, d.columns.tolist()); print(d.head(4).to_string(index=False))",
+  "import pandas as pd\np='{data}/performance_by_first_language.csv'\nd=pd.read_csv(p); d=d[(d.year=='2024-2025') & (d.part!='overall')]; t=d.pivot(index=['type','language'],columns='part',values='score'); print(t.groupby(level=0).size()); print(t.idxmin(axis=1).groupby(level=0).value_counts()); print(t.round(2).to_string())",
+  "import pandas as pd\np='{data}/performance_by_first_language.csv'\nd=pd.read_csv(p); d=d[(d.year=='2024-2025') & (d.part!='overall') & (d.language!='Other')]; t=d.pivot(index=['type','language'],columns='part',values='score'); print(t.idxmin(axis=1).groupby(level=0).value_counts()); print('exact ties:',t.apply(lambda r: (r==r.min()).sum(),axis=1).gt(1).sum())"
  ],
- "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nWriting was the lowest-scoring section for 33 of 40 reported Academic first-language groups; listening was lowest for 25 of 40 General Training groups. These are descriptive, unweighted group counts.",
- "seconds": 28.6,
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nWriting was the lowest-scoring section for 32 of 39 Academic language groups; listening was lowest for 24 of 39 General Training groups.",
+ "seconds": 21.5,
  "cost_usd": null,
- "input_tokens": 95060,
- "output_tokens": 1113
+ "input_tokens": 89167,
+ "output_tokens": 1026
 }

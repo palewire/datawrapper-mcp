@@ -12,7 +12,7 @@ from typing import Any
 
 import pandas as pd
 
-from .harnesses import HARNESSES, Harness, NotRunError, Server, Transcript
+from .harnesses import HARNESSES, ROOT, Harness, NotRunError, Server, Transcript
 from .models import Model
 from .results import ResultStore, RunResult
 from .tasks import DATA, Task
@@ -81,9 +81,11 @@ def to_result(
         >>> run.reply
         'Saved to {out}/a.csv'
     """
+    # Models sometimes retype a path, so the folders above are taken out too.
+    folders = ((out, "{out}"), (data, "{data}"), (ROOT, "{repo}"), (Path.home(), "~"))
 
     def hide(text: str) -> str:
-        for folder, name in ((out, "{out}"), (data, "{data}")):
+        for folder, name in folders:
             text = text.replace(str(folder), name)
         return text
 

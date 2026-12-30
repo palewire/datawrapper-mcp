@@ -5,97 +5,74 @@
   "chart_type": "dot_plot",
   "data": [
    {
-    "Age gap": "1 year",
-    "Younger fighter actually won": 51,
-    "Chance implied by betting odds": 50.9
+    "Age gap between fighters": "1 year (1,055 fights)",
+    "Older fighter actually won": 49,
+    "Chance implied by betting odds": 49.1
    },
    {
-    "Age gap": "2 years",
-    "Younger fighter actually won": 53.4,
-    "Chance implied by betting odds": 52
+    "Age gap between fighters": "2–3 years (1,881)",
+    "Older fighter actually won": 45,
+    "Chance implied by betting odds": 47.5
    },
    {
-    "Age gap": "3 years",
-    "Younger fighter actually won": 56.7,
-    "Chance implied by betting odds": 53.1
+    "Age gap between fighters": "4–5 years (1,426)",
+    "Older fighter actually won": 42.8,
+    "Chance implied by betting odds": 45.1
    },
    {
-    "Age gap": "4 years",
-    "Younger fighter actually won": 57.5,
-    "Chance implied by betting odds": 55
+    "Age gap between fighters": "6–7 years (981)",
+    "Older fighter actually won": 39.2,
+    "Chance implied by betting odds": 41.9
    },
    {
-    "Age gap": "5 years",
-    "Younger fighter actually won": 56.8,
-    "Chance implied by betting odds": 54.8
+    "Age gap between fighters": "8–9 years (571)",
+    "Older fighter actually won": 38,
+    "Chance implied by betting odds": 40.7
    },
    {
-    "Age gap": "6 years",
-    "Younger fighter actually won": 62.1,
-    "Chance implied by betting odds": 57.5
-   },
-   {
-    "Age gap": "7 years",
-    "Younger fighter actually won": 58.9,
-    "Chance implied by betting odds": 58.8
-   },
-   {
-    "Age gap": "8 years",
-    "Younger fighter actually won": 62.4,
-    "Chance implied by betting odds": 58.9
-   },
-   {
-    "Age gap": "9 years",
-    "Younger fighter actually won": 61.5,
-    "Chance implied by betting odds": 59.9
-   },
-   {
-    "Age gap": "10 or more",
-    "Younger fighter actually won": 70.4,
-    "Chance implied by betting odds": 63.6
+    "Age gap between fighters": "10+ years (486)",
+    "Older fighter actually won": 29.6,
+    "Chance implied by betting odds": 36.4
    }
   ],
   "chart_config": {
-   "title": "The wider the age gap, the more often the younger UFC fighter wins",
-   "intro": "Share of bouts won by the younger fighter, by age difference in years, compared with the average chance that betting odds gave them. UFC bouts, March 2010 to March 2026",
-   "notes": "Based on 6,400 bouts with a winner, betting odds and fighters of different ages in whole years. Each row has 231 to 1,055 bouts, so small differences may be chance. Implied chances are moneyline odds with the bookmaker's margin removed. An association, not proof that age causes the result.",
-   "source_name": "Ultimate UFC Dataset (mdabbert, Kaggle), via fightr and TidyTuesday",
+   "title": "In the UFC, the bigger the age gap, the worse for the older fighter",
+   "intro": "Share of fights won by the <b>older</b> fighter, compared with the chance that pre-fight betting odds gave them, by age gap in years",
+   "notes": "6,400 fights from 2010 to March 2026. Excludes draws, no contests, fighters of the same age and fights without odds. Implied chance is calculated from both fighters' odds, with the bookmaker's margin removed. Ages are in whole years.",
+   "source_name": "Ultimate UFC Dataset (Kaggle) via fightr / TidyTuesday",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07",
    "color_category": {
-    "Younger fighter actually won": "#c71e1d",
-    "Chance implied by betting odds": "#9a9a9a"
+    "Older fighter actually won": "#c71e1d",
+    "Chance implied by betting odds": "#a8a8a8"
    },
    "show_color_key": true,
    "highlight_range": true,
-   "sort_bars": false,
+   "show_value_labels": true,
+   "value_label_format": "0\"%\"",
+   "axis_label_format": "0\"%\"",
    "custom_range": [
-    50,
-    75
+    25,
+    52
    ],
    "range_extent": "custom",
    "custom_grid_lines": [
-    50,
-    55,
-    60,
-    65,
-    70,
-    75
+    30,
+    40,
+    50
    ],
-   "value_label_format": "0.0",
-   "axis_label_format": "0'%'",
-   "aria_description": "Dot plot of UFC bouts by age gap. The younger fighter won 51% of bouts with a one-year gap and 70% with a gap of ten years or more. Betting odds implied 51% and 64% respectively."
+   "sort_bars": false,
+   "aria_description": "Dot plot of how often the older UFC fighter won, by age gap. It falls from 49% at a one-year gap to 30% at ten or more years. Betting odds implied 49% and 36% for the same groups."
   }
  },
  "code": [
-  "\nimport pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\nfor f in ['ufc_athletes','ufc_fights','ufc_rankings_dataset','ufcstats_data','ultimate_ufc_dataset']:\n    x=pd.read_csv(d+f+'.csv',low_memory=False)\n    print(f,x.shape); print(x.head(3).T.to_string()[:4000])\n",
-  "\nimport pandas as pd\nd='{data}/'\nr=open(d+'readme.md').read(); print(r[r.find('### `ultimate'):][:6000])\nfor f in ['ufc_fights','ultimate_ufc_dataset','ufcstats_data','ufc_rankings_dataset']:\n    x=pd.read_csv(d+f+'.csv',low_memory=False)\n    print(f,x.shape); print(x.iloc[[0,len(x)//2,-1]].T.to_string()[:5000])\n    if 'date' in x: print(x.date.min(),x.date.max())\nx=pd.read_csv(d+'ufc_fights.csv')\nprint(x.method.value_counts()); print(x.f1_result.value_counts(dropna=False)); print(x.time_format.value_counts().head(8))\nx['y']=pd.to_datetime(x.date).dt.year\nprint(x.y.value_counts().sort_index())\nprint(x.fight_url.duplicated().sum())\n",
-  "\nimport pandas as pd\nd='{data}/'\nx=pd.read_csv(d+'ufc_fights.csv')\nprint(x.method.value_counts(dropna=False).to_string()); print(x.f1_result.value_counts(dropna=False).to_string()); print(x.time_format.value_counts().head(8).to_string())\nx['y']=pd.to_datetime(x.date).dt.year\nm=x.method.str.strip()\nx['g']=m.map(lambda s: 'KO/TKO' if isinstance(s,str) and ('KO' in s) else 'Submission' if s=='Submission' else 'Decision' if isinstance(s,str) and s.startswith('Decision') else 'Other')\nt=pd.crosstab(x.y,x.g); print(t.assign(n=t.sum(1)).to_string())\nprint((pd.crosstab(x.y,x.g,normalize='index')*100).round(1).to_string())\nprint(x.fight_url.duplicated().sum(), x.duplicated(['date','f1_name','f2_name']).sum())\n\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu['y']=u.date.str[:4].astype(int)\nfor c,a,b in [('age','r_age','b_age'),('reach','r_reach_cms','b_reach_cms'),('height','r_height_cms','b_height_cms')]:\n    df=u[[a,b,'winner','y']].dropna()\n    if c!='age': df=df[(df[a]>140)&(df[b]>140)]\n    diff=df[a]-df[b]\n    win_hi=((diff>0)&(df.winner=='Red'))|((diff<0)&(df.winner=='Blue'))\n    nz=diff!=0\n    print(c,nz.sum(),win_hi[nz].mean())\n    bins=pd.cut(diff.abs()[nz],[0,1,3,5,7,10,15,100])\n    print(win_hi[nz].groupby(bins).agg(['mean','size']))\nprint(u.winner.value_counts())\n",
-  "\nimport pandas as pd, numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nprint(u[['r_age','b_age']].describe()); print(u[['r_age','b_age']].isna().sum())\nprint(u.duplicated(['date','r_fighter','b_fighter']).sum())\nu=u[u.winner.isin(['Red','Blue'])].dropna(subset=['r_age','b_age']).copy()\ngap=u.r_age-u.b_age\nu=u[gap!=0]; gap=gap[gap!=0]\nu['gap']=gap.abs()\nu['yw']=((gap<0)==(u.winner=='Red'))\nu['yred']=gap<0\nprint(len(u), u.yw.mean())\ng=u.gap.clip(upper=10)\nprint(u.groupby(g).yw.agg(['mean','size','sum']))\nprint(u.groupby([g,'yred']).yw.mean().unstack())\n# market implied\np=lambda o: np.where(o<0,-o/(-o+100),100/(o+100))\npr,pb=p(u.r_odds),p(u.b_odds); u['imp']=np.where(u.yred,pr,pb)/(pr+pb)\nok=u.r_odds.notna()&u.b_odds.notna()\nprint(u[ok].groupby(g[ok])[['yw','imp']].mean(), ok.sum())\nu['y']=u.date.str[:4]\nprint(u.groupby('y').yw.agg(['mean','size']))\nprint(u.groupby('weight_class').yw.agg(['mean','size']))\n# check ages against dob\ns=pd.read_csv(d+'ufcstats_data.csv').drop_duplicates('name',keep=False)\ndob=dict(zip(s.name,pd.to_datetime(s.dob,errors='coerce')))\nfor c in 'rb':\n    a=(pd.to_datetime(u.date)-u[c+'_fighter'].map(dob)).dt.days//365.25\n    df=(u[c+'_age']-a).dropna(); print(df.value_counts().head(7), len(df))\n",
-  "\nimport pandas as pd, numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu=u[u.winner.isin(['Red','Blue'])&(u.r_age!=u.b_age)&u.r_odds.notna()&u.b_odds.notna()].copy()\nyred=u.r_age<u.b_age\np=lambda o: np.where(o<0,-o/(-o+100),100/(o+100))\npr,pb=p(u.r_odds),p(u.b_odds)\nu['imp']=np.where(yred,pr,pb)/(pr+pb)*100\nu['yw']=(yred==(u.winner=='Red'))*100\ng=(u.r_age-u.b_age).abs().clip(upper=10).astype(int)\nt=u.groupby(g)[['yw','imp']].mean().round(1)\nn=g.value_counts().sort_index()\nt.index=[f\"{i} year\" if i==1 else f\"{i} years\" if i<10 else \"10 or more\" for i in t.index]\nt.columns=['Younger fighter actually won','Chance implied by betting odds']\nt.index.name='Age gap'\nt.to_csv('{out}/age_gap.csv')\nprint(t.reset_index().to_dict('records')); print(n.tolist(), len(u), u.yw.mean(), u.imp.mean(), u.date.min(), u.date.max())\n"
+  "import pandas as pd, numpy as np\nd='{data}/'\nprint(open(d+'readme.md').read())\nfor f in ['ufc_athletes','ufc_fights','ufc_rankings_dataset','ufcstats_data','ultimate_ufc_dataset']:\n    x=pd.read_csv(d+f+'.csv',low_memory=False)\n    print(f,x.shape); print(x.head(3).T.to_string())",
+  "import pandas as pd, numpy as np\nd='{data}/'\nf=pd.read_csv(d+'ufc_fights.csv')\nf['date']=pd.to_datetime(f.date,errors='coerce'); f['y']=f.date.dt.year\nprint(f.date.min(),f.date.max(),len(f))\nprint(f.method.value_counts(dropna=False))\nprint(f.groupby('y').size().to_string())\ng=f.dropna(subset=['method']).copy()\ng['m']=g.method.str.strip().apply(lambda s:'KO' if ('KO' in s or \"Doctor\" in s) else 'Sub' if 'Submission' in s else 'Dec' if 'Decision' in s else 'Other')\nprint((pd.crosstab(g.y,g.m,normalize='index')*100).round(1).to_string())\nprint(f.f1_result.value_counts(dropna=False))\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nprint(u.shape,list(u.columns))\nprint(u.date.min(),u.date.max())\nfor c in ['reach_dif','age_dif','height_dif','r_age','b_age','r_reach_cms','b_reach_cms','r_odds','r_ev','winner','title_bout']:\n    if c in u: print(c,u[c].describe().to_string(),u[c].head().tolist())",
+  "import pandas as pd, numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nprint(u.winner.value_counts())\nprint(u[['r_fighter','b_fighter','r_age','b_age','age_dif','r_reach_cms','b_reach_cms','reach_dif','date']].head(8).to_string())\nfor a,b,c in [('r_age','b_age','age_dif'),('r_reach_cms','b_reach_cms','reach_dif')]:\n    print(c,'b-r',np.isclose(u[b]-u[a],u[c]).mean(),'r-b',np.isclose(u[a]-u[b],u[c]).mean())\n# verify ages against DOB\ns=pd.read_csv(d+'ufcstats_data.csv'); s=s.dropna(subset=['dob']).drop_duplicates('name',keep=False)\ndob=dict(zip(s.name,pd.to_datetime(s.dob)))\nu['date']=pd.to_datetime(u.date)\nfor c in 'rb':\n    u[c+'_age2']=(u.date-u[c+'_fighter'].map(dob)).dt.days/365.25\n    e=np.floor(u[c+'_age2'])-u[c+'_age']; print(c,e.notna().sum(), e.abs().le(1).mean() if False else (e.dropna().abs()<=1).mean(), e.dropna().value_counts().head(8).to_dict())\nprint(u.duplicated(['r_fighter','b_fighter','date']).sum(), u.groupby(u.date.dt.year).size().to_dict())\nw=u[u.winner.isin(['Red','Blue'])].copy()\nfor label,dif,y in [('age csv',w.r_age-w.b_age,w.winner),('age dob',np.floor(w.r_age2)-np.floor(w.b_age2),w.winner)]:\n    older_won=np.where(dif>0,w.winner=='Red',w.winner=='Blue')\n    g=pd.DataFrame({'g':dif.abs(),'w':older_won})[(dif!=0)&dif.notna()]\n    b=pd.cut(g.g,[0,1,3,5,7,9,30])\n    print(label,len(g),g.w.mean()); print(g.groupby(b).w.agg(['mean','size']))\n# odds baseline\ndef p(o): return np.where(o<0,-o/(-o+100),100/(o+100))\nw['pr']=p(w.r_odds); w['pb']=p(w.b_odds); w['q']=w.pr/(w.pr+w.pb)\nw['dif']=w.r_age-w.b_age\nm=w[(w.dif!=0)&w.r_odds.notna()&w.b_odds.notna()]\noq=np.where(m.dif>0,m.q,1-m.q); ow=np.where(m.dif>0,m.winner=='Red',m.winner=='Blue')\ng=pd.DataFrame({'g':m.dif.abs(),'w':ow,'q':oq})\nprint(g.groupby(pd.cut(g.g,[0,1,3,5,7,9,30]))[['w','q']].mean())\nfor wc,x in w[w.dif!=0].groupby('weight_class'):\n    gg=x[x.dif.abs()>=5]; print(wc,len(gg),np.where(gg.dif>0,gg.winner=='Red',gg.winner=='Blue').mean())",
+  "import pandas as pd, numpy as np\nd='{data}/'\nout='{out}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu['y']=pd.to_datetime(u.date).dt.year\nbad=~(np.isclose(u.age_dif,u.b_age-u.r_age))\nprint(u[bad].groupby('y').size(), u.groupby('y').size()); print(np.isclose(u.age_dif,u.r_age-u.b_age)[bad].mean())\nw=u[u.winner.isin(['Red','Blue'])&u.r_odds.notna()&u.b_odds.notna()].copy()\np=lambda o: np.where(o<0,-o/(-o+100),100/(o+100))\nw['q']=p(w.r_odds)/(p(w.r_odds)+p(w.b_odds))\nw['d']=w.r_age-w.b_age; w=w[w.d!=0]\nw['won']=np.where(w.d>0,w.winner=='Red',w.winner=='Blue')*1.0\nw['exp']=np.where(w.d>0,w.q,1-w.q)\nw['gap']=pd.cut(w.d.abs(),[0,1,3,5,7,9,30],labels=['1 year','2–3 years','4–5 years','6–7 years','8–9 years','10 or more'])\ng=w.groupby('gap',observed=True).agg(n=('won','size'),actual=('won','mean'),odds=('exp','mean'))\ng['z']=(g.actual-g.odds)/np.sqrt(g.odds*(1-g.odds)/g.n)\nprint(g); print(len(w), w.won.mean(), w.exp.mean())\nfor nm,x in [('10-17',w[w.y<=2017]),('18-26',w[w.y>=2018])]:\n    print(nm,x.groupby('gap',observed=True)[['won','exp']].mean())\nt=g.reset_index()[['gap','actual','odds','n']]\nt['actual']=(t.actual*100).round(1); t['odds']=(t.odds*100).round(1)\nt.to_csv(out+'age_gap.csv',index=False); print(t.to_dict('records'))"
  ],
- "reply": "I created a Datawrapper dot plot, **\"The wider the age gap, the more often the younger UFC fighter wins\"**. It's an unpublished draft: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine). The preview and PNG export showed only three plain bars rather than this chart, so **I haven't checked how it looks**. The saved data and settings are correct, but look it over in the editor before publishing.\n\n| Age gap | Younger fighter won | Chance implied by betting odds |\n|---|---|---|\n| 1 year | 51.0% | 50.9% |\n| 3 years | 56.7% | 53.1% |\n| 6 years | 62.1% | 57.5% |\n| 10 or more | 70.4% | 63.6% |\n\nThe chart shows every gap from 1 to 10 or more, using 6,400 bouts from March 2010 to March 2026.\n\n- **Age and odds:** across all these bouts, the younger fighter won 57.5% of the time, while the odds implied 55.1%. The odds leaned towards younger fighters too, but on average not as far as the results did. This is a look back at past bouts, not a tested betting strategy.\n- **Reach and height:** the longer-reach fighter and the taller fighter each won only about 52% of the time, so I built the chart around age.\n- **How fights end:** decisions have made up roughly 46–54% of bouts each year since 2010. Submissions were 65% in 1994 (only 31 bouts) and 18% in 2025.\n\n**Caveats to keep in mind**\n- **Other explanations:** age is tangled up with things like career mileage, past damage and which matchups get booked. None of this shows that age itself causes the result.\n- **Red corner:** red-corner fighters win more often (about 58% of all bouts with a winner). The younger fighter's win rate therefore differs by corner, though it rises with the age gap in both.\n- **Small differences:** the line isn't perfectly smooth (7 years is lower than 6), and wobbles of a few points may be chance.\n\nI didn't look at title-bout odds or at striking and takedown accuracy against peak ranking. The data behind the chart is saved as `age_gap.csv` in your `runs/2026-07-07/sonnet` folder.",
- "seconds": 52.4,
- "cost_usd": 0.46893074999999995,
- "input_tokens": 241349,
- "output_tokens": 6639
+ "reply": "I made a dot plot showing that **the older UFC fighter wins less often as the age gap grows, and does worse than the betting odds implied**. It's saved as an unpublished draft: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Title:** In the UFC, the bigger the age gap, the worse for the older fighter\n\n| Age gap | Fights | Older fighter actually won | Chance implied by odds |\n|---|---|---|---|\n| 1 year | 1,055 | 49.0% | 49.1% |\n| 2–3 years | 1,881 | 45.0% | 47.5% |\n| 4–5 years | 1,426 | 42.8% | 45.1% |\n| 6–7 years | 981 | 39.2% | 41.9% |\n| 8–9 years | 571 | 38.0% | 40.7% |\n| 10+ years | 486 | 29.6% | 36.4% |\n\n**Reading it:**\n- **Age gap:** at one year it's close to a coin flip. At ten or more years, the older fighter wins fewer than 3 in 10.\n- **Betting odds:** they account for much of the age effect, but not all of it. The shortfall is clearest at 10+ years, at about 7 points. The 2–3 point gaps in the middle groups are modest and could be partly chance.\n- **Cause:** this is an association, not proof that age itself decides fights. Older and younger fighters may differ in other ways.\n\n**A data problem to mention if you share your code:** don't use the `age_dif` column as it comes. In most rows up to early 2020 it is red age minus blue age, and in later rows it's blue minus red. I calculated the gap from `r_age` and `b_age` instead. Those ages agree with fighters' birth dates to within a year in over 99% of the rows I could check.\n\n**Still to check:** the image export returned only three plain bars, not the chart, so I haven't seen how it looks. Open the draft before publishing, especially the 1-year row, where the two dots (49.0% and 49.1%) sit almost on top of each other and their labels may collide.",
+ "seconds": 51.9,
+ "cost_usd": 0.44429775000000005,
+ "input_tokens": 204583,
+ "output_tokens": 6934
 }

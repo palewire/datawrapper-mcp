@@ -4,49 +4,61 @@
  "chart": {
   "chart_type": "bar",
   "data": {
-   "Language": [
-    "Arabic",
-    "Fulani",
-    "Mooré",
-    "Soninke",
-    "Gourmanché",
-    "Lozi",
-    "Bariba",
-    "Khwe",
-    "Mampruli",
-    "Portuguese",
-    "Swahili"
+   "Country": [
+    "Cameroon",
+    "Congo",
+    "Nigeria",
+    "Sudan",
+    "Burkina Faso",
+    "Ghana",
+    "Chad",
+    "Namibia",
+    "South Sudan",
+    "Angola",
+    "Mali",
+    "South Africa",
+    "Zambia"
    ],
-   "Countries listed": [
-    12,
-    10,
-    8,
-    8,
-    6,
-    6,
-    5,
-    5,
-    5,
-    5,
-    5
+   "Languages listed": [
+    95,
+    79,
+    73,
+    40,
+    36,
+    34,
+    24,
+    24,
+    23,
+    22,
+    22,
+    21,
+    21
    ]
   },
   "chart_config": {
-   "title": "Arabic and Fulani appear in the most country listings",
-   "intro": "Number of distinct African countries listed per language in the TidyTuesday dataset. Of 502 language names, 155 appear in more than one country and 11 appear in at least five.",
-   "notes": "The dataset draws on Wikipedia’s official status listings. Counts use distinct language–country pairs and reflect the coverage of the dataset.",
-   "source_name": "TidyTuesday · The Languages of Africa",
+   "title": "Cameroon leads the TidyTuesday dataset with 95 languages listed",
+   "intro": "The 13 country labels with the most distinct languages in the dataset, out of 51 represented.",
+   "notes": "Each language is counted once per country label. The source uses “Congo” as a single label. The dataset covers selected languages from Wikipedia and does not provide national totals.",
+   "source_name": "TidyTuesday · Wikipedia, Languages of Africa",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
-   "aria_description": "Horizontal bar chart of the 11 language names listed in at least five countries. Arabic leads with 12, followed by Fulani with 10 and Mooré and Soninke with eight each."
+   "show_value_labels": true,
+   "value_label_format": "0",
+   "sort_bars": false,
+   "label_alignment": "left",
+   "base_color": "#418478",
+   "color_category": {
+    "Cameroon": "#13594E"
+   },
+   "aria_description": "Horizontal bars rank 13 country labels by distinct languages listed. Cameroon leads with 95, followed by Congo with 79 and Nigeria with 73. The remaining labels have 21 to 40 languages listed."
   }
  },
  "code": [
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print((p/'readme.md').read_text()); d=pd.read_csv(p/'africa.csv'); print(d.shape); print(d.head().to_string())",
-  "import pandas as pd\nx=pd.read_csv('{data}/africa.csv'); print(x.nunique()); print(x.groupby('language').agg(n=('country','nunique'),s=('native_speakers','nunique')).sort_values('n',ascending=False).head(20)); print(x.groupby('country').language.nunique().nlargest(8)); y=x[['language','country']].drop_duplicates(); a=y.groupby('language').country.nunique(); print(a.value_counts().sort_index()); print(y[y.language.isin(a[a>=7].index)].groupby('language').country.agg(', '.join).to_string()); print(x.duplicated().sum())"
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print((p/'readme.md').read_text()); d=pd.read_csv(p/'africa.csv'); print(d.shape); print(d.head(12).to_string())",
+  "import pandas as pd\np='{data}/africa.csv'; d=pd.read_csv(p); a=d.groupby('country').language.nunique().sort_values(ascending=False); print(a.head(16)); print(len(a),d.language.nunique())"
  ],
- "reply": "Created a [Datawrapper bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine) ranking the 11 language names listed in at least five African countries in the TidyTuesday dataset.\n\nArabic appears in the most country listings (12), followed by Fulani (10), then Mooré and Soninke (8 each). Across the full dataset, 155 of 502 language names appear in more than one country.\n\nI counted each language–country pair once. The counts reflect coverage in Wikipedia’s official-status listings, which the dataset uses as its source.",
- "seconds": 18.0,
+ "reply": "I created a Datawrapper bar chart ranking the 13 country labels with the most distinct languages in the TidyTuesday dataset. **Cameroon leads with 95**, followed by “Congo” with 79 and Nigeria with 73. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nI counted each language once per country label and kept “Congo” as it appears in the source. The counts reflect the dataset’s selection of languages from Wikipedia. [Source data](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13)",
+ "seconds": 25.7,
  "cost_usd": null,
- "input_tokens": 61911,
- "output_tokens": 708
+ "input_tokens": 77486,
+ "output_tokens": 736
 }

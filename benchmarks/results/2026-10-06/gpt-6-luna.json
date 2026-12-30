@@ -5,58 +5,66 @@
   "chart_type": "grouped_bar",
   "data": [
    {
-    "Category": "Salad dressing",
-    "Avocado oil": 100.0,
-    "Olive oil": 0.0
-   },
-   {
     "Category": "Chips",
-    "Avocado oil": 92.9,
-    "Olive oil": 10.0
+    "Avocado-labeled": 92.9,
+    "Olive-labeled": 10.0
    },
    {
     "Category": "Mayonnaise",
-    "Avocado oil": 71.4,
-    "Olive oil": 0.0
+    "Avocado-labeled": 71.4,
+    "Olive-labeled": 0.0
+   },
+   {
+    "Category": "Salad dressing",
+    "Avocado-labeled": 100.0,
+    "Olive-labeled": 0.0
    }
   ],
   "chart_config": {
-   "title": "Avocado-oil lots often failed authenticity tests",
-   "intro": "In this 2026 processed-food sample, avocado-oil lots failed more often than olive-oil lots across chips, mayonnaise and salad dressings. Mayonnaise had the lowest avocado-oil failure share.",
-   "notes": "Share of tested lots whose fatty-acid and sterol profiles were inconsistent with the declared oil. Each product was tested in two lots, so lots are clustered within products. Avocado oil: salad dressing 12/12 failed, chips 26/28, mayonnaise 10/14. Olive oil: salad dressing 0/6, chips 1/10, mayonnaise 0/4. These are results for the products sampled, not estimates for the full market.",
-   "source_name": "Lopez-Alvarez et al., Applied Food Research (2026); TidyTuesday data",
-   "source_url": "https://doi.org/10.1016/j.afres.2026.102389",
-   "aria_description": "Grouped horizontal bar chart of processed-food lots that failed declared-oil authenticity tests, by category and oil type. Avocado oil lots failed in 100 percent of salad dressing lots, 92.9 percent of chip lots, and 71.4 percent of mayonnaise lots. Olive oil lots failed in zero percent of salad dressing and mayonnaise lots, and 10 percent of chip lots.",
+   "title": "Avocado-oil foods failed authenticity tests in every category",
+   "intro": "Share of tested lots whose chemical profile did not match the oil named on the label. Failure rates for avocado-labeled products were high across chips, mayonnaise and dressings; olive-labeled products rarely failed.",
+   "notes": "Failed lots: chips, avocado 26/28 and olive 1/10; mayonnaise, avocado 10/14 and olive 0/4; salad dressing, avocado 12/12 and olive 0/6. Each product was tested in two separately purchased lots, so lots are clustered by product. Authenticity was classified from fatty-acid and sterol profiles against Codex ranges, allowing 10% tolerance; more than two out-of-range markers counted as inconsistent.",
+   "source_name": "UC Davis research data, via TidyTuesday",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-06",
+   "aria_description": "Grouped horizontal bars show failure rates for avocado-labeled versus olive-labeled processed foods: chips, 92.9% versus 10%; mayonnaise, 71.4% versus 0%; salad dressing, 100% versus 0%. Rates are based on 28 and 10 chip lots, 14 and 4 mayonnaise lots, and 12 and 6 dressing lots, respectively.",
    "color_category": {
-    "Avocado oil": "#B94B32",
-    "Olive oil": "#567D62"
+    "Avocado-labeled": "#C65335",
+    "Olive-labeled": "#3B7A57"
    },
    "category_order": [
-    "Avocado oil",
-    "Olive oil"
+    "Avocado-labeled",
+    "Olive-labeled"
    ],
+   "show_value_labels": true,
+   "value_label_format": "0.[0]%",
    "custom_range": [
     0,
     100
    ],
-   "show_value_labels": true,
-   "value_label_format": "0.[0]%",
+   "custom_grid_lines": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "axis_label_format": "0'%'",
    "show_color_key": true,
    "thick_bars": true,
-   "rules": false,
-   "axis_label_format": "0'%'",
-   "show_category_labels": true,
+   "sort_bars": false,
+   "reverse_order": false,
    "get_the_data": true
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}')\nfor f in ['readme.md','avocado_oil_bottles.csv','avocado_oil_processed_foods.csv']:\n    q=p/f\n    print('\\n###',f, q.exists())\n    if q.exists() and f.endswith('.md'):\n        print(q.read_text()[:12000])\n    elif q.exists():\n        import pandas as pd\n        df=pd.read_csv(q)\n        print('shape',df.shape)\n        print('columns',df.columns.tolist())\n        print(df.head(8).to_string(index=False))\n",
-  "from pathlib import Path\nimport pandas as pd\nbase=Path('{data}')\nfor f in ['readme.md']:\n    text=(base/f).read_text()\n    idx=text.find('### `avocado_oil_processed_foods.csv`')\n    print(text[idx:])\nb=pd.read_csv(base/'avocado_oil_bottles.csv')\np=pd.read_csv(base/'avocado_oil_processed_foods.csv')\nprint('\\nBOTTLES RESULT COUNTS\\n',b['purity_result'].value_counts(dropna=False).to_string())\nprint('\\nBOTTLES BY CATEGORY / PRICE')\nprint(b.groupby('purity_result')['cost_per_fl_oz'].agg(['count','mean','median','min','max']).to_string())\nprint('\\nBOTTLE ROWS')\nprint(b[['sample_code','grade_labeled','cost_per_fl_oz','purity_result','adulterant','oxidized']].to_string(index=False))\nprint('\\nPROCESSED SHAPE/COLUMNS', p.shape,p.columns.tolist())\nprint(p.head(12).to_string(index=False))\nfor c in p.columns:\n print('\\n',c, p[c].value_counts(dropna=False).to_dict() if p[c].nunique(dropna=False)<30 else '')\n",
-  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\np=pd.read_csv(base/'avocado_oil_processed_foods.csv')\nprint('Total rows',len(p),'unique products',p.product_id.nunique())\nprint('\\nLot-level by oil, category:')\nprint(p.groupby(['oil_type','category'],dropna=False).agg(lots=('authentic','size'),authentic=('authentic','sum'),failure=('authentic',lambda x:(~x).sum()),fail_rate=('authentic',lambda x:round((~x).mean()*100,1))).to_string())\nprint('\\nProduct-level outcomes (any lot failed vs both authentic):')\ng=p.groupby(['product_id','oil_type','category']).agg(lots=('authentic','size'),all_authentic=('authentic','all'),any_fail=('authentic',lambda x:(~x).any()),authentic_lots=('authentic','sum')).reset_index()\nprint(g.groupby(['oil_type','category']).agg(products=('product_id','size'),products_any_fail=('any_fail','sum'),prod_fail_rate=('any_fail',lambda x:round(x.mean()*100,1)),both_lots_authentic=('all_authentic','sum')).to_string())\nprint('\\nRaw group counts')\nprint(pd.crosstab([p.oil_type,p.category],p.authentic,dropna=False).to_string())\nprint('\\nMismatch products')\nprint(p.groupby(['product_id','oil_type','category']).filter(lambda x:x.authentic.nunique()>1)[['sample_number','product_id','lot','category','oil_type','authentic','declared_oil']].to_string(index=False))\nprint('\\nBottle findings')\nb=pd.read_csv(base/'avocado_oil_bottles.csv')\nprint(b.groupby('purity_result').agg(n=('sample_code','size'),median_price=('cost_per_fl_oz','median'),mean_price=('cost_per_fl_oz','mean'),min_price=('cost_per_fl_oz','min'),max_price=('cost_per_fl_oz','max')).to_string())\n"
+  "import os\nbase='{data}'\nprint(os.path.exists(base), os.listdir(base) if os.path.exists(base) else 'missing')",
+  "import pandas as pd, os\nbase='{data}'\nfor f in ['readme.md','avocado_oil_bottles.csv','avocado_oil_processed_foods.csv']:\n p=os.path.join(base,f)\n print('\\n---',f,'---')\n if f.endswith('.md'):\n  print(open(p).read())\n else:\n  d=pd.read_csv(p)\n  print(d.shape)\n  print(d.dtypes.to_string())\n  print(d.head(8).to_string(index=False))",
+  "import pandas as pd, os\nbase='{data}'\nb=pd.read_csv(os.path.join(base,'avocado_oil_bottles.csv'))\np=pd.read_csv(os.path.join(base,'avocado_oil_processed_foods.csv'))\nprint('bottle shape',b.shape,'processed shape',p.shape)\nprint('\\nprocessed categories by oil, lot authenticity counts')\nprint(pd.crosstab([p.category,p.oil_type],p.authentic,dropna=False).to_string())\nprint('\\nproduct-level distinct statuses/counts')\nprint(p.groupby(['category','oil_type']).agg(lots=('sample_number','count'),products=('product_id','nunique'),auth_lot=('authentic','mean'),products_pass=('authentic',lambda s: s.groupby(p.loc[s.index,'product_id']).all().sum()),products_fail=('authentic',lambda s: (~s.groupby(p.loc[s.index,'product_id']).all()).sum())).to_string())\nprint('\\nraw categories')\nprint(p.groupby(['category','oil_type']).size())\nprint('\\nbottle purity')\nprint(b.purity_result.value_counts(dropna=False).to_string())\nprint('\\nreadme tail')\nprint(open(os.path.join(base,'readme.md')).read()[-6500:])",
+  "import os\np='{data}/readme.md'\ns=open(p).read()\nprint(s[:s.index('## Data Dictionary')])"
  ],
- "reply": "Created the Datawrapper chart: [Open the chart draft](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt compares lot-level authenticity failure rates across chips, mayonnaise and salad dressings for avocado and olive oil. In this sample, avocado-oil lots failed most often in dressings (12/12) and chips (26/28); mayonnaise had a lower rate (10/14). The notes include denominators and clarify that two lots came from each product.\n\nThe chart is a draft and has not been published.",
- "seconds": 38.2,
+ "reply": "Created a grouped bar chart comparing authenticity failure rates in avocado- and olive-labeled processed foods by category.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nAvocado-labeled products failed at high rates across all categories: 93% of chip lots, 71% of mayonnaise lots, and all salad dressing lots. Olive-labeled products had few failures. The chart notes the lot counts and that two lots were tested per product.",
+ "seconds": 37.9,
  "cost_usd": null,
- "input_tokens": 158147,
- "output_tokens": 3231
+ "input_tokens": 156049,
+ "output_tokens": 2861
 }

@@ -2,195 +2,104 @@
  "task_id": "2026-04-14",
  "model": "opus",
  "chart": {
-  "chart_type": "multiple_line",
+  "chart_type": "table",
   "data": [
    {
-    "Month": "2001-01",
-    "Cape petrel": 6.2,
-    "Buller's shearwater": 26.8,
-    "Prions": 7.4,
-    "Sooty shearwater": 15.4,
-    "Black-browed albatross": 5.9,
-    "Flesh-footed shearwater": 9.2
+    "Split column": "Scientific name",
+    "Entries filled in": 47918,
+    "Don't match": 0,
+    "What we found": "Each bird name in the log always gets the same scientific name. It is blank for 410 entries of birds nobody could identify."
    },
    {
-    "Month": "2001-02",
-    "Cape petrel": 9.4,
-    "Buller's shearwater": 33.4,
-    "Prions": 4.2,
-    "Sooty shearwater": 15.7,
-    "Black-browed albatross": 1.4,
-    "Flesh-footed shearwater": 16.4
+    "Split column": "Age",
+    "Entries filled in": 10182,
+    "Don't match": 4,
+    "What we found": "Two skuas logged as adults are filed as juveniles. A tern and a fulmar are given ages the log doesn't mention."
    },
    {
-    "Month": "2001-03",
-    "Cape petrel": 1.6,
-    "Buller's shearwater": 27.5,
-    "Prions": 5.7,
-    "Sooty shearwater": 9.6,
-    "Black-browed albatross": 5.5,
-    "Flesh-footed shearwater": 21.2
+    "Split column": "Wandering albatross plumage",
+    "Entries filled in": 9575,
+    "Don't match": 2,
+    "What we found": "One bird entry has a plumage phase the log doesn't mention. Another is logged as phase 6, but the column has only five phases."
    },
    {
-    "Month": "2001-04",
-    "Cape petrel": 5.3,
-    "Buller's shearwater": 26.1,
-    "Prions": 9.2,
-    "Sooty shearwater": 11.1,
-    "Black-browed albatross": 15.3,
-    "Flesh-footed shearwater": 20.8
+    "Split column": "Plumage of other species",
+    "Entries filled in": 81,
+    "Don't match": 0,
+    "What we found": "Every dark, intermediate, light and white bird is filed as logged."
    },
    {
-    "Month": "2001-05",
-    "Cape petrel": 16.1,
-    "Buller's shearwater": 18.2,
-    "Prions": 26.6,
-    "Sooty shearwater": 8.6,
-    "Black-browed albatross": 24.7,
-    "Flesh-footed shearwater": 2.2
-   },
-   {
-    "Month": "2001-06",
-    "Cape petrel": 41.5,
-    "Buller's shearwater": 0.3,
-    "Prions": 38.9,
-    "Sooty shearwater": 0.9,
-    "Black-browed albatross": 36.9,
-    "Flesh-footed shearwater": 0
-   },
-   {
-    "Month": "2001-07",
-    "Cape petrel": 57.2,
-    "Buller's shearwater": 0,
-    "Prions": 40.4,
-    "Sooty shearwater": 0.6,
-    "Black-browed albatross": 35.3,
-    "Flesh-footed shearwater": 0
-   },
-   {
-    "Month": "2001-08",
-    "Cape petrel": 57,
-    "Buller's shearwater": 0.2,
-    "Prions": 30,
-    "Sooty shearwater": 0.2,
-    "Black-browed albatross": 31.5,
-    "Flesh-footed shearwater": 0
-   },
-   {
-    "Month": "2001-09",
-    "Cape petrel": 68.4,
-    "Buller's shearwater": 8.4,
-    "Prions": 28.1,
-    "Sooty shearwater": 6.1,
-    "Black-browed albatross": 17,
-    "Flesh-footed shearwater": 0.2
-   },
-   {
-    "Month": "2001-10",
-    "Cape petrel": 39.1,
-    "Buller's shearwater": 21.5,
-    "Prions": 13.7,
-    "Sooty shearwater": 32.6,
-    "Black-browed albatross": 29,
-    "Flesh-footed shearwater": 7.4
-   },
-   {
-    "Month": "2001-11",
-    "Cape petrel": 33.1,
-    "Buller's shearwater": 16.7,
-    "Prions": 19.7,
-    "Sooty shearwater": 30.7,
-    "Black-browed albatross": 18.9,
-    "Flesh-footed shearwater": 9
-   },
-   {
-    "Month": "2001-12",
-    "Cape petrel": 5.7,
-    "Buller's shearwater": 32.4,
-    "Prions": 13.1,
-    "Sooty shearwater": 15.2,
-    "Black-browed albatross": 3.9,
-    "Flesh-footed shearwater": 16.9
+    "Split column": "Sex",
+    "Entries filled in": 4,
+    "Don't match": 0,
+    "What we found": "Three female frigatebird entries and one male, all filed as logged."
    }
   ],
   "chart_config": {
-   "title": "As shearwaters vanish from New Zealand’s winter seas, cape petrels move in",
-   "intro": "Share of 10-minute ship counts that recorded each bird, by month, for six commonly seen seabirds: three <b style=\"color:#1b6d9c\">most frequent in the colder months</b> and three <b style=\"color:#b85c00\">all but absent in winter</b>",
-   "notes": "Based on 7,060 full counts made in 1969 and 1975–1988 between 30°S and 50°S, 160°E and 175°W, with all years combined. Ship positions and observers varied from month to month, which can affect the shares. Prions combines all prion species, most of which were logged as unidentified. Black-browed albatross includes the Campbell form. Winter is June to August.",
+   "title": "Only six of 48,328 seabird log entries don't match their split columns",
+   "intro": "Observers near New Zealand wrote species, age, sex and plumage as one log entry, such as “Arctic skua AD DRK” for a dark adult. Museum staff later split each entry into columns. This table compares the two for sightings from 1969 to 1990.",
+   "notes": "Leaves out 691 counts when no birds were seen. Columns are blank where the log gives no detail, and no detail in the log was left out of the age, plumage or sex columns. The wandering albatross column also holds 14 entries for royal albatrosses, including the phase 6 bird; the other 13 match their log codes.",
    "source_name": "Te Papa Tongarewa, via TidyTuesday",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
-   "aria_description": "Six small line charts of the share of ship counts recording each seabird by month near New Zealand. Cape petrels rise from under 10% in January to March to 68% in September; prions and black-browed albatrosses peak at about 40% and 37% in winter. Buller's, sooty and flesh-footed shearwaters are recorded in under 1% of counts from June to August.",
-   "grid_layout": "fixedCount",
-   "grid_column": 2,
-   "grid_column_mobile": 2,
-   "grid_row_height": 140,
-   "color_category": {
-    "Cape petrel": "#1b6d9c",
-    "Prions": "#1b6d9c",
-    "Black-browed albatross": "#1b6d9c",
-    "Buller's shearwater": "#d9730d",
-    "Sooty shearwater": "#d9730d",
-    "Flesh-footed shearwater": "#d9730d"
-   },
-   "area_fill": {
-    "enabled": true,
-    "use_line_color": true,
-    "opacity": 0.25
-   },
-   "custom_range_y": [
-    0,
-    80
-   ],
-   "custom_ticks_y": [
-    0,
-    20,
-    40,
-    60
-   ],
-   "y_grid_format": "0%",
-   "y_grid_labels": "outside",
-   "x_grid_format": "MMM",
-   "custom_ticks_x": [
-    "2001-01",
-    "2001-04",
-    "2001-07",
-    "2001-10"
-   ],
-   "x_grid_label_all": true,
-   "tooltip_x_format": "MMMM",
-   "tooltip_number_format": "0.0%",
-   "range_annotations": [
+   "aria_description": "Table comparing seabird log entries with five split columns. Scientific name: 47,918 filled in, 0 don't match. Age: 10,182 filled in, 4 don't match. Wandering albatross plumage: 9,575 filled in, 2 don't match. Plumage of other species: 81 filled in, 0 don't match. Sex: 4 filled in, 0 don't match.",
+   "mobile_fallback": true,
+   "sort_table": false,
+   "columns": [
     {
-     "type": "x",
-     "x0": "2001-06",
-     "x1": "2001-08",
-     "color": "#989898",
-     "opacity": 18
-    }
-   ],
-   "text_annotations": [
+     "column": "Split column",
+     "width": 0.2,
+     "style": {
+      "bold": true
+     },
+     "alignment_vertical": "top"
+    },
     {
-     "x": "2001-07",
-     "y": 80,
-     "text": "Winter",
-     "align": "tc",
-     "size": 12,
-     "color": "#666666"
+     "column": "Entries filled in",
+     "width": 0.2,
+     "format": "0,0",
+     "alignment_vertical": "top",
+     "bar": {
+      "style": "slim",
+      "color": "#7fa8b8"
+     }
+    },
+    {
+     "column": "Don't match",
+     "width": 0.14,
+     "format": "0",
+     "alignment": "right",
+     "alignment_vertical": "top",
+     "style": {
+      "bold": true
+     },
+     "text_colors": {
+      "0": "#767676",
+      "2": "#c71e1d",
+      "4": "#c71e1d"
+     }
+    },
+    {
+     "column": "What we found",
+     "width": 0.46,
+     "alignment_vertical": "top"
     }
    ]
   }
  },
  "code": [
-  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read()[:9000])\nfor f in ['birds','ships','sea_states','beaufort_scale']:\n    x=pd.read_csv(d+f+'.csv',low_memory=False);print(f,x.shape);print(x.head(3).T.to_string());print(x.isna().sum().to_string())\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nprint(b.species_common_name.value_counts().head(50).to_string())",
-  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False);s=pd.read_csv(d+'ships.csv')\nprint(s.describe().T.to_string())\nfor c in ['hemisphere','activity','observer','ship_name','precipitation','census_method','season']:\n    if c in s: print(s[c].value_counts(dropna=False).head(15).to_string())\ns['date']=pd.to_datetime(s.date)\nprint(s.columns.tolist(), s.record_id.duplicated().sum())\nprint(pd.crosstab(s.date.dt.year,s.date.dt.month).to_string())\ns['lb']=(s.latitude//5)*5\nprint(pd.crosstab(s.lb,s.date.dt.month).to_string())\nprint(b.groupby('species_scientific_name')['count'].agg(['size','sum','median','max']).sort_values('size',ascending=False).head(45).to_string())\nprint(b['count'].describe(percentiles=[.5,.9,.99]))\n",
-  "import pandas as pd\nd='{data}/'\nr=open(d+'readme.md').read();print(r[r.find('|sex'):][:9000])\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nprint(b.species_common_name.value_counts().head(60).to_string())\nprint(b.species_common_name[b.species_common_name.str.contains('sooty shear|grey petrel|storm|penguin|prion|dove',case=False,na=False)].value_counts().head(40).to_string())",
-  "import pandas as pd, re\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False);s=pd.read_csv(d+'ships.csv')\ns['date']=pd.to_datetime(s.date);s['m']=s.date.dt.month\ns['lon']=s.longitude.where(s.hemisphere!='W',360-s.longitude)\nprint(s[['date','lon']].isna().sum())\nb['sp']=b.species_common_name.str.replace(r' (AD|SUBAD|JUV|IMM|PL\\d|DRK|LGHT|INT|M|F|LT|DK)\\b.*$','',regex=True)\nnz=s[s.latitude.between(-50,-30)&s.lon.between(160,185)]\ntas=s[s.latitude.between(-50,-30)&s.lon.between(140,160)]\naln=s[s.latitude.between(-50,-30)&s.lon.between(140,185)]\nfor n,q in [('nz',nz),('tas',tas),('all',aln)]:\n    x=b.merge(q[['record_id','m']],on='record_id')\n    top=x.groupby('sp').record_id.nunique().sort_values(ascending=False).head(34)\n    t=x[x.sp.isin(top.index)].groupby(['sp','m']).record_id.nunique().unstack(fill_value=0)\n    den=q.groupby('m').record_id.nunique()\n    p=(t/den*100).round(1).loc[top.index];p['tot']=top\n    print(n,len(q),den.to_dict(),q.latitude.groupby(q.m).median().to_dict());print(p.to_string())\nprint(nz.groupby('m').date.apply(lambda z:z.dt.year.nunique()).to_dict(), nz.groupby('m').date.nunique().to_dict())\nx=b.merge(s,on='record_id')\nx['lb']=(x.latitude//5)*5\nden=s.assign(lb=(s.latitude//5)*5).groupby('lb').size();print(den)\n",
-  "import pandas as pd\nd='{data}/'\no='{out}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False);s=pd.read_csv(d+'ships.csv')\ns['date']=pd.to_datetime(s.date);s['m']=s.date.dt.month\ns['lon']=s.longitude.where(s.hemisphere!='W',360-s.longitude)\nq=s[s.latitude.between(-50,-30)&s.lon.between(160,185)&(s.census_method=='full')].copy()\npat={'Cape petrel':'^Cape petrel','Prions':r'prion','Black-browed albatross':'black-browed',\"Buller's shearwater\":\"^Buller's shearwater\",'Sooty shearwater':'^Sooty shearwater','Flesh-footed shearwater':'^Flesh-footed'}\nfor k,p in pat.items():\n    m=b.species_common_name.str.contains(p,case=False,na=False)\n    print(k,b.species_common_name[m].unique())\n    q[k]=q.record_id.isin(b[m].record_id)*100.\nK=list(pat)\nt=q.groupby('m')[K].mean();print(len(q),q.date.min(),q.date.max());print(t.round(1).to_string());print(q.groupby('m').size().to_dict())\nprint((q[K]/100).sum())\nprint('day weighted');print(q.groupby(['m','date'])[K].mean().groupby('m').mean().round(1).to_string())\nq['win']=q.m.isin([6,7,8]);q['su']=q.m.isin([12,1,2])\nfor g in ['era','observer','lat']:\n    q['era']=pd.cut(q.date.dt.year,[1960,1979,1984,1990]).astype(str);q['lat']=pd.cut(q.latitude,[-51,-42,-37,-29]).astype(str)\n    w=q[q.win].groupby(g)[K].mean().round(1).assign(n=q[q.win].groupby(g).size()); u=q[q.su].groupby(g)[K].mean().round(1).assign(n=q[q.su].groupby(g).size())\n    print('winter\\n',w[w.n>40].to_string());print('summer\\n',u[u.n>40].to_string())\nprint(q[q.win][K].mean(),q[q.su][K].mean())\nr=t.round(1).reset_index();r['Month']=['2001-%02d'%m for m in r.m];r=r[['Month']+K];r.to_csv(o+'seasonal.csv',index=False);print(r.to_json(orient='records'))\n",
-  "import pandas as pd\nd='{data}/'\no='{out}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False);s=pd.read_csv(d+'ships.csv')\ns['m']=pd.to_datetime(s.date).dt.month\ns['lon']=s.longitude.where(s.hemisphere!='W',360-s.longitude)\nq=s[s.latitude.between(-50,-30)&s.lon.between(160,185)&(s.census_method=='full')].copy()\nq['f']=q.record_id.isin(b[b.species_common_name=='Flesh-footed shearwater'].record_id)*100.\nr=pd.read_csv(o+'seasonal.csv');f=q.groupby('m').f.mean().round(1).tolist();print(f, r['Flesh-footed shearwater'].tolist())\nr['Flesh-footed shearwater']=f\nr=r[['Month','Cape petrel',\"Buller's shearwater\",'Prions','Sooty shearwater','Black-browed albatross','Flesh-footed shearwater']];r.to_csv(o+'seasonal.csv',index=False)\nprint(sorted(pd.to_datetime(q.date).dt.year.unique()))"
+  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read()[:9000])\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nprint(b.shape);print(b.head(5).T.to_string());print(b.isna().sum())\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']: print(b[c].value_counts(dropna=False))\nprint(b.species_common_name.nunique())\npd.set_option('display.width',250)\ng=b.groupby(['species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex'],dropna=False).size().reset_index(name='n')\nprint(len(g));print(g.to_csv(index=False,sep='|'))\n",
+  "import pandas as pd\nd='{data}/'\nr=open(d+'readme.md').read(); i=r.find('|age  '); \nimport re\nprint(re.sub(' {2,}',' ',r[i:i+3500]))\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nprint(b.sex.value_counts(), b.species_common_name.nunique())\n",
+  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nv=b.species_common_name.value_counts()\ns=sorted(v.index)\nprint('|'.join(f'{x}:{v[x]}' for x in s)[:8900])\n",
+  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nv=b.species_common_name.value_counts()\ns=sorted(v.index)\nprint('|'.join(f'{x}:{v[x]}' for x in s)[8900:17800])\n",
+  "import pandas as pd,re\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nb['x']=b.species_common_name\nL=b[b.x.notna()].copy()\nrx=r'(?:\\s(ADF|ADM|AD|SUBAD|IMM|JUV))?(?:\\s(M|F))?(?:\\s(DRK|LGHT|INT|WHITE))?(?:\\s(PL\\d))?$'\ne=L.x.str.extract(rx); e.columns=['a','s','p','w']\nL['base']=L.x.str.replace(rx,'',regex=True)\nL=pd.concat([L,e],axis=1)\nfor k,c in [('a','age'),('p','plumage_phase'),('w','wan_plumage_phase'),('s','sex')]:\n    print(pd.crosstab(L[k].fillna('-'),L[c].fillna('-')))\nprint(L[L.x.str.contains(r'ADF|M$|PL6')][['x','age','sex','plumage_phase','wan_plumage_phase','species_scientific_name','species_abbreviation']].to_string())\n# leftovers with uppercase\nprint([z for z in L.base.unique() if re.search(r'[A-Z]{2,}',z)])\nprint(L[b.wan_plumage_phase.notna().reindex(L.index)].groupby(['base','w','wan_plumage_phase']).size())\nprint('nobird rows', b[b.x.isna()][['species_scientific_name','age','sex','plumage_phase','wan_plumage_phase']].notna().sum())\nL['sci']=L.species_scientific_name.fillna('NA')\nprint('bases',L.base.nunique(),'sci',L.sci.nunique())\nm=L.groupby('base').sci.nunique();print(m[m>1])\nm=L.groupby('sci').base.unique();print(m[m.str.len()>1].to_string())\nm=L.groupby('species_abbreviation').base.unique();print(m[m.str.len()>1].to_string())\nprint(L[L.a.isna()&L.p.isna()&L.w.isna()&L.s.isna()].shape,len(L))\n",
+  "import pandas as pd,re\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nb=b[b.species_common_name.notna()]\nrx=r'(?:\\s(ADF|AD|SUBAD|IMM|JUV))?(?:\\s(M|F))?(?:\\s(DRK|LGHT|INT|WHITE))?(?:\\s(PL\\d))?$'\nb['base']=b.species_common_name.str.replace(rx,'',regex=True)\ng=b.groupby(['base','species_scientific_name','species_abbreviation'],dropna=False).size()\nprint('\\n'.join('|'.join(map(str,k))+f'|{n}' for k,n in g.items()))\n",
+  "import pandas as pd,re\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nnone=b[b.species_common_name.isna()]\nprint(none[['species_scientific_name','species_abbreviation','age','sex','plumage_phase','wan_plumage_phase','count']].notna().sum())\nb=b[b.species_common_name.notna()].copy()\nC=['ADF','AD','SUBAD','IMM','JUV','M','DRK','LGHT','INT','WHITE','PL1','PL2','PL3','PL4','PL5','PL6','LIGHT']\ndef sp(s):\n    if pd.isna(s): return ('NA',())\n    t=s.split();c=[]\n    while t and t[-1] in C: c.insert(0,t.pop())\n    return ' '.join(t),tuple(c)\nfor col,k in [('species_common_name','c'),('species_scientific_name','s'),('species_abbreviation','a')]:\n    r=b[col].map(sp); b[k+'n']=r.str[0]; b[k+'c']=r.map(lambda z:' '.join(z[1]))\nam={'AD':'adult','ADF':'adult','SUBAD':'subadult','IMM':'immature','JUV':'juvenile'}\nwm={'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white'}\npm={'DRK':'dark','LGHT':'light','INT':'intermediate','WHITE':'white'}\nf=lambda m:(lambda s: next((m[x] for x in s.split() if x in m),'-'))\nb['ea']=b.cc.map(f(am));b['ew']=b.cc.map(f(wm));b['ep']=b.cc.map(f(pm))\nbad=b[b.ea!=b.age.fillna('-')]\nshow=['bird_observation_id','record_id','species_common_name','species_scientific_name','species_abbreviation','age','wan_plumage_phase','plumage_phase','sex','count']\nprint('AGE');print(bad[show].to_string())\nbw=b[b.ew!=b.wan_plumage_phase.fillna('-')];print('WAN',len(bw));print(bw[show].to_string())\nprint('PH',(b.ep!=b.plumage_phase.fillna('-')).sum())\nprint('roy');q=b[b.wan_plumage_phase.notna()&~b.cn.str.startswith('Wandering')];print(q.groupby(['cn','cc','wan_plumage_phase']).size())\nprint('wan PL crosstab');print(b[b.cc.str.contains('PL')].groupby(['cc','wan_plumage_phase'],dropna=False).size())\nx=b[(b.sc!=b.cc)];print('sci codes differ',len(x));print(x.groupby(['cn','cc','sn','sc']).size())\nx=b[(b.ac!=b.cc)];print('abbr codes differ',len(x));print(x.groupby(['cn','cc','an','ac']).size())\nprint('sci null');print(b[b.sn=='NA'].groupby(['cn','cc']).size(), (b.sn=='NA').sum())\nfor p,q in [('cn','sn'),('sn','cn'),('an','cn'),('cn','an'),('an','sn')]:\n    m=b.groupby(p)[q].unique();m=m[m.str.len()>1];print(p,q);print(m.to_string())\nprint(len(b),(b.cc!='').sum(), {c:b[c].notna().sum() for c in ['age','wan_plumage_phase','plumage_phase','sex']})\nprint(b[b.cn=='Black-browed albatross sensu lato'].shape)\n",
+  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nb=b[b.species_common_name.fillna('~')>'Southern g']\nprint(b.groupby(['species_common_name','species_scientific_name','species_abbreviation'],dropna=False).size().to_csv(sep='|'))\n",
+  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nb=b[b.species_common_name.notna()]\ns=pd.read_csv(d+'ships.csv',low_memory=False)\nprint(b.species_scientific_name.notna().sum(), b.species_scientific_name.str.contains(r'\\s(?:ADF|AD|SUBAD|IMM|JUV|M|DRK|LGHT|LIGHT|INT|WHITE|PL\\d)$',na=False).sum())\nprint(b[b.sex.notna()][['species_common_name','sex']])\nprint(b.bird_observation_id.duplicated().sum(), s.columns.tolist())\n"
  ],
- "reply": "I made a Datawrapper chart, \"As shearwaters vanish from New Zealand's winter seas, cape petrels move in\", but I haven't been able to see it rendered. Every preview and export came back as the same generic three-bar placeholder. The saved data and settings are correct when I read them back, but please check the layout, \"Winter\" label and shading in the editor. It isn't published.\n\n**Edit it here:** https://app.datawrapper.de/edit/fake1/visualize#refine\n\n**What it shows:** six small line charts give the share of 10-minute ship counts that recorded each bird, by month, with June to August shaded as winter.\n\n| Bird | Dec–Feb | Jun–Aug |\n|---|---|---|\n| Cape petrel | 7% | 54% (peaks at 68% in September) |\n| Prions | 9% | 36% |\n| Black-browed albatross | 3% | 34% |\n| Buller's shearwater | 32% | 0.1% |\n| Sooty shearwater | 15% | 0.5% |\n| Flesh-footed shearwater | 15% | 0% |\n\n**Choices I made**\n- **Share of counts, not number of birds:** flock sizes are rough estimates, and `99999` stands for \"over 100,000\", so a few entries would swamp any total.\n- **Waters near New Zealand only:** I used the 7,060 full counts between 30–50°S and 160°E–175°W. The Antarctic trips happened only from December to March and would have distorted the seasons.\n- **Chosen for contrast:** I picked these six because they are common and strongly seasonal. Others, such as the wandering albatross, are seen all year.\n\n**How solid the pattern is:** the winter–summer contrast holds across time periods and the main observers. By latitude it is weaker in the far south (42–50°S), where cape petrels are also common in summer (45% of counts). Ship positions and observers changed from month to month, so these are sighting rates, not population estimates. The chart note says so.\n\n**The logbook question:** I didn't fully check whether the log entries match the split columns. I did see that some birds appear under several names, such as \"Black-browed albatross sensu lato\" and \"Black-browed mollymawk\", so I grouped those.\n\nThe charted data is in `seasonal.csv` in your `runs/2026-04-14/opus` folder.",
- "seconds": 89.5,
- "cost_usd": 0.8949635,
- "input_tokens": 385060,
- "output_tokens": 10108
+ "reply": "I made a Datawrapper table answering the question. The split columns almost always match the log: only six of 48,328 entries don't. It's a draft and isn't published. The preview I got back was a placeholder image, so I haven't seen the finished table. Check the layout before you share it.\n\n**[Edit the chart](https://app.datawrapper.de/edit/fake1/visualize#refine)**: \"Only six of 48,328 seabird log entries don't match their split columns\"\n\nI pulled the codes out of each log entry (such as `AD`, `JUV`, `DRK`, `PL3`) and compared them with the split columns.\n\n| Split column | Entries filled in | Don't match |\n|---|---|---|\n| Scientific name | 47,918 | 0 |\n| Age | 10,182 | 4 |\n| Wandering albatross plumage | 9,575 | 2 |\n| Plumage of other species | 81 | 0 |\n| Sex | 4 | 0 |\n\n**The six that don't match:**\n- **Wrong age:** two entries logged as \"Subantarctic skua AD\" (adult) are filed as juvenile.\n- **Detail the log doesn't give:** one Arctic / Common tern is filed as adult, one Antarctic fulmar as subadult, and one wandering albatross as \"white patch on wing\".\n- **Code outside the scale:** one royal albatross is logged as `PL6` but filed as \"white\". The column has only five phases, and \"white\" is also used for `PL5`.\n\n**What I didn't count as mismatches:**\n- **Royal albatrosses:** 13 more of them are in the plumage column meant for wandering albatrosses. Their phases match the log, so the chart mentions them only in a note. Counting them would bring the total to 19.\n- **Codes in the scientific names:** 19,817 of these names still have the log code attached, such as \"Morus serrator AD\". Strip the codes before grouping by species. This isn't on the chart.\n- **Shared abbreviation:** great-winged and grey-faced petrels both use `PTEMACGOU`, so that column can't tell them apart. This isn't on the chart either.\n\nI left out 691 counts where no birds were seen. The check shows whether the columns agree with the log, not whether the observers identified the birds correctly.",
+ "seconds": 99.3,
+ "cost_usd": 0.7666922500000001,
+ "input_tokens": 310765,
+ "output_tokens": 10641
 }

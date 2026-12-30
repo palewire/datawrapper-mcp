@@ -2,1523 +2,1434 @@
  "task_id": "2026-05-12",
  "model": "opus",
  "chart": {
-  "chart_type": "symbol_map",
+  "chart_type": "choropleth_map",
   "data": [
    {
-    "City": "Aarhus",
-    "Lat": 56.16,
-    "Lon": 10.21,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Adana",
-    "Lat": 37.0,
-    "Lon": 35.31,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Addis Ababa",
-    "Lat": 9.03,
-    "Lon": 38.74,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Alexandria",
-    "Lat": 31.2,
-    "Lon": 29.89,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Almaty",
-    "Lat": 43.24,
-    "Lon": 76.92,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Antwerp",
-    "Lat": 51.22,
-    "Lon": 4.4,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Aqaba",
-    "Lat": 29.53,
-    "Lon": 35.01,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Astana",
-    "Lat": 51.13,
-    "Lon": 71.43,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Baku",
-    "Lat": 40.37,
-    "Lon": 49.84,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Bangkok",
-    "Lat": 13.75,
-    "Lon": 100.52,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Bethlehem",
-    "Lat": 31.7,
-    "Lon": 35.21,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Bishkek",
-    "Lat": 42.87,
-    "Lon": 74.57,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
-   },
-   {
-    "City": "Bizerte",
-    "Lat": 37.27,
-    "Lon": 9.87,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "AFG",
+    "Country": "Afghanistan",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Tehran → Kabul"
    },
    {
-    "City": "Bordeaux",
-    "Lat": 44.84,
-    "Lon": -0.58,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "ALB",
+    "Country": "Albania",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Zagreb → Tirana"
    },
    {
-    "City": "Budapest",
-    "Lat": 47.5,
-    "Lon": 19.04,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "DZA",
+    "Country": "Algeria",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Barcelona → Algiers"
    },
    {
-    "City": "Cape Town",
-    "Lat": -33.93,
-    "Lon": 18.42,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "AND",
+    "Country": "Andorra",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo → Mexico City → Andorra la Vella"
    },
    {
-    "City": "Chengdu",
-    "Lat": 30.66,
-    "Lon": 104.06,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "AGO",
+    "Country": "Angola",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro → Luanda"
    },
    {
-    "City": "Colombo",
-    "Lat": 6.92,
-    "Lon": 79.83,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "ATG",
+    "Country": "Antigua and Barbuda",
+    "Steps": "4+",
+    "Distance": "4 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai → Manila → Jersey City → Saint John's"
    },
    {
-    "City": "Constanța",
-    "Lat": 44.17,
-    "Lon": 28.64,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "ARG",
+    "Country": "Argentina",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Buenos Aires"
    },
    {
-    "City": "Daegu",
-    "Lat": 35.87,
-    "Lon": 128.6,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "ARM",
+    "Country": "Armenia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Yerevan"
    },
    {
-    "City": "Daugavpils",
-    "Lat": 55.87,
-    "Lon": 26.52,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "AUS",
+    "Country": "Australia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Bangkok → Brisbane"
    },
    {
-    "City": "Debrecen",
-    "Lat": 47.53,
-    "Lon": 21.64,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "AUT",
+    "Country": "Austria",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Graz"
    },
    {
-    "City": "Dresden",
-    "Lat": 51.05,
-    "Lon": 13.74,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "AZE",
+    "Country": "Azerbaijan",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Baku"
    },
    {
-    "City": "Dushanbe",
-    "Lat": 38.57,
-    "Lon": 68.79,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BHS",
+    "Country": "Bahamas",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Quebec City → Albany → Nassau"
    },
    {
-    "City": "Edinburgh",
-    "Lat": 55.95,
-    "Lon": -3.19,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BHR",
+    "Country": "Bahrain",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Manama"
    },
    {
-    "City": "Gdańsk",
-    "Lat": 54.35,
-    "Lon": 18.65,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BGD",
+    "Country": "Bangladesh",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Jeddah → Chittagong"
    },
    {
-    "City": "Genoa",
-    "Lat": 44.41,
-    "Lon": 8.93,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BRB",
+    "Country": "Barbados",
+    "Steps": "4+",
+    "Distance": "6 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Minsk → Sendai → Tokushima → Dandong → Wilmington → Bridgetown"
    },
    {
-    "City": "Gothenburg",
-    "Lat": 57.71,
-    "Lon": 11.97,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BLR",
+    "Country": "Belarus",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Minsk"
    },
    {
-    "City": "Graz",
-    "Lat": 47.07,
-    "Lon": 15.44,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BEL",
+    "Country": "Belgium",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Antwerp"
    },
    {
-    "City": "Guadalajara",
-    "Lat": 20.68,
-    "Lon": -103.35,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BLZ",
+    "Country": "Belize",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Daegu → Taipei → Belmopan"
    },
    {
-    "City": "Haifa",
-    "Lat": 32.82,
-    "Lon": 35.0,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BEN",
+    "Country": "Benin",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Maribor → Ningbo → Cotonou"
    },
    {
-    "City": "Haiphong",
-    "Lat": 20.8,
-    "Lon": 106.67,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BOL",
+    "Country": "Bolivia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo → La Paz"
    },
    {
-    "City": "Hamburg",
-    "Lat": 53.55,
-    "Lon": 10.0,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BIH",
+    "Country": "Bosnia and Herzegovina",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Zagreb → Sarajevo"
    },
    {
-    "City": "Ho Chi Minh City",
-    "Lat": 10.78,
-    "Lon": 106.7,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BWA",
+    "Country": "Botswana",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Havana → Windhoek → Gaborone"
    },
    {
-    "City": "Isfahan",
-    "Lat": 32.65,
-    "Lon": 51.67,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BRA",
+    "Country": "Brazil",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro"
    },
    {
-    "City": "Jeddah",
-    "Lat": 21.54,
-    "Lon": 39.17,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BRN",
+    "Country": "Brunei",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Maribor → Nanjing → Bandar Seri Begawan"
    },
    {
-    "City": "Khartoum",
-    "Lat": 15.6,
-    "Lon": 32.53,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BGR",
+    "Country": "Bulgaria",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Sofia"
    },
    {
-    "City": "Kotka",
-    "Lat": 60.47,
-    "Lon": 26.95,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BFA",
+    "Country": "Burkina Faso",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Bordeaux → Ouagadougou"
    },
    {
-    "City": "Košice",
-    "Lat": 48.72,
-    "Lon": 21.25,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "BDI",
+    "Country": "Burundi",
+    "Steps": "4+",
+    "Distance": "4 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Genoa → Columbus → Hefei → Bujumbura"
    },
    {
-    "City": "Krasnoyarsk",
-    "Lat": 56.01,
-    "Lon": 92.87,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CPV",
+    "Country": "Cabo Verde",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro → Praia"
    },
    {
-    "City": "Le Havre",
-    "Lat": 49.49,
-    "Lon": 0.11,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "KHM",
+    "Country": "Cambodia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Ho Chi Minh City → Phnom Penh"
    },
    {
-    "City": "Limassol",
-    "Lat": 34.67,
-    "Lon": 33.04,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CMR",
+    "Country": "Cameroon",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Antwerp → Durban → Douala"
    },
    {
-    "City": "Los Angeles",
-    "Lat": 34.05,
-    "Lon": -118.24,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CAN",
+    "Country": "Canada",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Quebec City"
    },
    {
-    "City": "Lyon",
-    "Lat": 45.76,
-    "Lon": 4.84,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CAF",
+    "Country": "Central African Republic",
+    "Steps": "4+",
+    "Distance": "4 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Chengdu → Linz → Dodoma → Bangui"
    },
    {
-    "City": "Manama",
-    "Lat": 26.22,
-    "Lon": 50.58,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "TCD",
+    "Country": "Chad",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Istanbul → N'Djamena"
    },
    {
-    "City": "Manchester",
-    "Lat": 53.47,
-    "Lon": -2.23,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CHL",
+    "Country": "Chile",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Buenos Aires → Santiago"
    },
    {
-    "City": "Maribor",
-    "Lat": 46.55,
-    "Lon": 15.63,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CHN",
+    "Country": "China",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Shanghai"
    },
    {
-    "City": "Mikkeli",
-    "Lat": 61.69,
-    "Lon": 27.27,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "COL",
+    "Country": "Colombia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro → Cali"
    },
    {
-    "City": "Minsk",
-    "Lat": 53.9,
-    "Lon": 27.56,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "COG",
+    "Country": "Congo",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Dresden → Brazzaville"
    },
    {
-    "City": "Montevideo",
-    "Lat": -34.87,
-    "Lon": -56.17,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CRI",
+    "Country": "Costa Rica",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro → San José"
    },
    {
-    "City": "Mumbai",
-    "Lat": 19.08,
-    "Lon": 72.88,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "HRV",
+    "Country": "Croatia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Zagreb"
    },
    {
-    "City": "Nampo",
-    "Lat": 38.73,
-    "Lon": 125.4,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CUB",
+    "Country": "Cuba",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Havana"
    },
    {
-    "City": "Netanya",
-    "Lat": 32.33,
-    "Lon": 34.86,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CUW",
+    "Country": "Curaçao",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Antwerp → Paramaribo → Willemstad"
    },
    {
-    "City": "Osaka",
-    "Lat": 34.69,
-    "Lon": 135.5,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CYP",
+    "Country": "Cyprus",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Limassol"
    },
    {
-    "City": "Osh",
-    "Lat": 40.53,
-    "Lon": 72.78,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CZE",
+    "Country": "Czechia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Hamburg → Prague"
    },
    {
-    "City": "Oslo",
-    "Lat": 59.91,
-    "Lon": 10.74,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "CIV",
+    "Country": "Côte d'Ivoire",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Hamburg → São Paulo → Abidjan"
    },
    {
-    "City": "Paris",
-    "Lat": 48.86,
-    "Lon": 2.35,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "COD",
+    "Country": "DR Congo",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Incheon → Kinshasa"
    },
    {
-    "City": "Piraeus",
-    "Lat": 37.94,
-    "Lon": 23.65,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "DNK",
+    "Country": "Denmark",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Aarhus"
    },
    {
-    "City": "Plovdiv",
-    "Lat": 42.14,
-    "Lon": 24.74,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "DJI",
+    "Country": "Djibouti",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Khartoum → Djibouti"
    },
    {
-    "City": "Porto Alegre",
-    "Lat": -30.03,
-    "Lon": -51.23,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "DOM",
+    "Country": "Dominican Republic",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo → Santo Domingo"
    },
    {
-    "City": "Qingdao",
-    "Lat": 36.12,
-    "Lon": 120.4,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "ECU",
+    "Country": "Ecuador",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Haifa → Guayaquil"
    },
    {
-    "City": "Quebec City",
-    "Lat": 46.82,
-    "Lon": -71.22,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "EGY",
+    "Country": "Egypt",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Alexandria"
    },
    {
-    "City": "Riga",
-    "Lat": 56.95,
-    "Lon": 24.11,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "SLV",
+    "Country": "El Salvador",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo → Mexico City → San Salvador"
    },
    {
-    "City": "Rishon LeZion",
-    "Lat": 31.95,
-    "Lon": 34.8,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GNQ",
+    "Country": "Equatorial Guinea",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Guadalajara → Malabo"
    },
    {
-    "City": "Rotterdam",
-    "Lat": 51.92,
-    "Lon": 4.48,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "ERI",
+    "Country": "Eritrea",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Khartoum → Asmara"
    },
    {
-    "City": "Santiago de Cuba",
-    "Lat": 20.02,
-    "Lon": -75.83,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "EST",
+    "Country": "Estonia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Kotka → Tallinn"
    },
    {
-    "City": "Sevastopol",
-    "Lat": 44.6,
-    "Lon": 33.52,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "ETH",
+    "Country": "Ethiopia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Addis Ababa"
    },
    {
-    "City": "Shanghai",
-    "Lat": 31.23,
-    "Lon": 121.47,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "FIN",
+    "Country": "Finland",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Turku"
    },
    {
-    "City": "Sofia",
-    "Lat": 42.7,
-    "Lon": 23.32,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "PYF",
+    "Country": "French Polynesia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Nice → Papeete"
    },
    {
-    "City": "St. Petersburg",
-    "Lat": 27.77,
-    "Lon": -82.64,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "FRA",
+    "Country": "France",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Lyon"
    },
    {
-    "City": "Tampere",
-    "Lat": 61.5,
-    "Lon": 23.76,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GAB",
+    "Country": "Gabon",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Nice → Libreville"
    },
    {
-    "City": "Tashkent",
-    "Lat": 41.31,
-    "Lon": 69.28,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GMB",
+    "Country": "Gambia",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Bordeaux → Bamako → Banjul"
    },
    {
-    "City": "Tbilisi",
-    "Lat": 41.72,
-    "Lon": 44.79,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GEO",
+    "Country": "Georgia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Tbilisi"
    },
    {
-    "City": "Tehran",
-    "Lat": 35.69,
-    "Lon": 51.39,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "DEU",
+    "Country": "Germany",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Hamburg"
    },
    {
-    "City": "Thessaloniki",
-    "Lat": 40.64,
-    "Lon": 22.94,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GHA",
+    "Country": "Ghana",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Johannesburg → Accra"
    },
    {
-    "City": "Turin",
-    "Lat": 45.08,
-    "Lon": 7.68,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GIB",
+    "Country": "Gibraltar",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Cape Town → Funchal → Gibraltar"
    },
    {
-    "City": "Turku",
-    "Lat": 60.45,
-    "Lon": 22.27,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GRC",
+    "Country": "Greece",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Thessaloniki"
    },
    {
-    "City": "Ulaanbaatar",
-    "Lat": 47.92,
-    "Lon": 106.91,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GRL",
+    "Country": "Greenland",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Oslo → Nuuk"
    },
    {
-    "City": "Varna",
-    "Lat": 43.21,
-    "Lon": 27.91,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GTM",
+    "Country": "Guatemala",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Turin → Quetzaltenango"
    },
    {
-    "City": "Venice",
-    "Lat": 45.44,
-    "Lon": 12.33,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GIN",
+    "Country": "Guinea",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Gdańsk → Cleveland → Conakry"
    },
    {
-    "City": "Wenzhou",
-    "Lat": 28.0,
-    "Lon": 120.66,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GNB",
+    "Country": "Guinea-Bissau",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro → Bissau"
    },
    {
-    "City": "Xi'an",
-    "Lat": 34.26,
-    "Lon": 108.94,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "GUY",
+    "Country": "Guyana",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Lyon → St. Louis → Georgetown"
    },
    {
-    "City": "Zagreb",
-    "Lat": 45.81,
-    "Lon": 15.98,
-    "Twin": "Saint Petersburg only",
-    "Size": 1,
-    "Note": "Twinned with Saint Petersburg"
+    "ISO3": "HTI",
+    "Country": "Haiti",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo → Port-au-Prince"
    },
    {
-    "City": "Adelaide",
-    "Lat": -34.93,
-    "Lon": 138.6,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "HND",
+    "Country": "Honduras",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Guadalajara → Tegucigalpa"
    },
    {
-    "City": "Ahmedabad",
-    "Lat": 23.02,
-    "Lon": 72.58,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "HKG",
+    "Country": "Hong Kong",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Barcelona → Dubai → Hong Kong"
    },
    {
-    "City": "Almada",
-    "Lat": 38.68,
-    "Lon": -9.16,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "HUN",
+    "Country": "Hungary",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Budapest"
    },
    {
-    "City": "Amsterdam",
-    "Lat": 52.37,
-    "Lon": 4.88,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "ISL",
+    "Country": "Iceland",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Oslo → Reykjavík"
    },
    {
-    "City": "Asunción",
-    "Lat": -25.3,
-    "Lon": -57.63,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "IND",
+    "Country": "India",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai"
    },
    {
-    "City": "Athens",
-    "Lat": 37.98,
-    "Lon": 23.73,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "IDN",
+    "Country": "Indonesia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai → Jakarta"
    },
    {
-    "City": "Atlanta",
-    "Lat": 33.76,
-    "Lon": -84.39,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "IRN",
+    "Country": "Iran",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Tehran"
    },
    {
-    "City": "Barranquilla",
-    "Lat": 10.98,
-    "Lon": -74.8,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "IRQ",
+    "Country": "Iraq",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Tehran → Baghdad"
    },
    {
-    "City": "Batangas City",
-    "Lat": 13.75,
-    "Lon": 121.05,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "IRL",
+    "Country": "Ireland",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Barcelona → Dublin"
    },
    {
-    "City": "Beirut",
-    "Lat": 33.89,
-    "Lon": 35.51,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "ISR",
+    "Country": "Israel",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Haifa"
    },
    {
-    "City": "Bissau",
-    "Lat": 11.86,
-    "Lon": -15.6,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "ITA",
+    "Country": "Italy",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Turin"
    },
    {
-    "City": "Braga",
-    "Lat": 41.53,
-    "Lon": -8.42,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "JAM",
+    "Country": "Jamaica",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Santiago de Cuba → Montego Bay"
    },
    {
-    "City": "Bucharest",
-    "Lat": 44.41,
-    "Lon": 26.1,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "JPN",
+    "Country": "Japan",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Osaka"
    },
    {
-    "City": "Cabo Frio",
-    "Lat": -22.88,
-    "Lon": -42.02,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "JOR",
+    "Country": "Jordan",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Aqaba"
    },
    {
-    "City": "Cali",
-    "Lat": 3.44,
-    "Lon": -76.52,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "KAZ",
+    "Country": "Kazakhstan",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Astana"
    },
    {
-    "City": "Caracas",
-    "Lat": 10.5,
-    "Lon": -66.93,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "KEN",
+    "Country": "Kenya",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro → Nairobi"
    },
    {
-    "City": "Cebu City",
-    "Lat": 10.29,
-    "Lon": 123.9,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "XKX",
+    "Country": "Kosovo",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Zagreb → Prizren"
    },
    {
-    "City": "Coimbra",
-    "Lat": 40.21,
-    "Lon": -8.43,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "KWT",
+    "Country": "Kuwait",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Tehran → Kuwait City"
    },
    {
-    "City": "Cologne",
-    "Lat": 50.94,
-    "Lon": 6.96,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "KGZ",
+    "Country": "Kyrgyzstan",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Bishkek"
    },
    {
-    "City": "Cusco",
-    "Lat": -13.52,
-    "Lon": -71.98,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LAO",
+    "Country": "Laos",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Chengdu → Luang Prabang"
    },
    {
-    "City": "Dubai",
-    "Lat": 25.27,
-    "Lon": 55.31,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LVA",
+    "Country": "Latvia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Riga"
    },
    {
-    "City": "Durban",
-    "Lat": -29.86,
-    "Lon": 31.02,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LBN",
+    "Country": "Lebanon",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Buenos Aires → Beirut"
    },
    {
-    "City": "Espinho",
-    "Lat": 41.01,
-    "Lon": -8.64,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LSO",
+    "Country": "Lesotho",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Chengdu → Koblenz → Maseru"
    },
    {
-    "City": "Fátima",
-    "Lat": 39.63,
-    "Lon": -8.67,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LBR",
+    "Country": "Liberia",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Buenos Aires → Newark → Monrovia"
    },
    {
-    "City": "Guimarães",
-    "Lat": 41.44,
-    "Lon": -8.29,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LBY",
+    "Country": "Libya",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Tashkent → Tripoli"
    },
    {
-    "City": "Hamilton",
-    "Lat": 43.26,
-    "Lon": -79.87,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LIE",
+    "Country": "Liechtenstein",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo → La Paz → Vaduz"
    },
    {
-    "City": "Hebron",
-    "Lat": 31.54,
-    "Lon": 35.1,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LTU",
+    "Country": "Lithuania",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Astana → Vilnius"
    },
    {
-    "City": "Ile Ife",
-    "Lat": 7.47,
-    "Lon": 4.57,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LUX",
+    "Country": "Luxembourg",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rotterdam → Esch-sur-Alzette"
    },
    {
-    "City": "Iquique",
-    "Lat": -20.21,
-    "Lon": -70.15,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MAC",
+    "Country": "Macao",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro → Macau"
    },
    {
-    "City": "Jerusalem",
-    "Lat": 31.78,
-    "Lon": 35.23,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MDG",
+    "Country": "Madagascar",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Yerevan → Antananarivo"
    },
    {
-    "City": "Jounieh",
-    "Lat": 33.97,
-    "Lon": 35.62,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MWI",
+    "Country": "Malawi",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Busan → Kaohsiung → Blantyre"
    },
    {
-    "City": "Kaohsiung",
-    "Lat": 22.62,
-    "Lon": 120.3,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MYS",
+    "Country": "Malaysia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Isfahan → Kuala Lumpur"
    },
    {
-    "City": "Kobe",
-    "Lat": 34.69,
-    "Lon": 135.2,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MDV",
+    "Country": "Maldives",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Colombo → Malé"
    },
    {
-    "City": "La Paz",
-    "Lat": -16.5,
-    "Lon": -68.13,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MLI",
+    "Country": "Mali",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Bordeaux → Bamako"
    },
    {
-    "City": "Lagos",
-    "Lat": 6.45,
-    "Lon": 3.4,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MLT",
+    "Country": "Malta",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Santiago de Cuba → Palermo → Valletta"
    },
    {
-    "City": "Lahore",
-    "Lat": 31.55,
-    "Lon": 74.34,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MHL",
+    "Country": "Marshall Islands",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai → Honolulu → Majuro"
    },
    {
-    "City": "Lamego",
-    "Lat": 41.1,
-    "Lon": -7.81,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MRT",
+    "Country": "Mauritania",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Casablanca → Nouadhibou"
    },
    {
-    "City": "Lisbon",
-    "Lat": 38.71,
-    "Lon": -9.14,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MUS",
+    "Country": "Mauritius",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai → Karachi → Port Louis"
    },
    {
-    "City": "Liverpool",
-    "Lat": 53.41,
-    "Lon": -2.99,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MEX",
+    "Country": "Mexico",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Guadalajara"
    },
    {
-    "City": "Luanda",
-    "Lat": -8.84,
-    "Lon": 13.23,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MDA",
+    "Country": "Moldova",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Yerevan → Chișinău"
    },
    {
-    "City": "M'banza-Kongo",
-    "Lat": -6.27,
-    "Lon": 14.25,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MNG",
+    "Country": "Mongolia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Ulaanbaatar"
    },
    {
-    "City": "Macau",
-    "Lat": 22.19,
-    "Lon": 113.54,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MNE",
+    "Country": "Montenegro",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Zagreb → Podgorica"
    },
    {
-    "City": "Madrid",
-    "Lat": 40.42,
-    "Lon": -3.7,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MAR",
+    "Country": "Morocco",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Casablanca"
    },
    {
-    "City": "Managua",
-    "Lat": 12.15,
-    "Lon": -86.27,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MOZ",
+    "Country": "Mozambique",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Chengdu → Maputo"
    },
    {
-    "City": "Manaus",
-    "Lat": -3.12,
-    "Lon": -60.02,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MMR",
+    "Country": "Myanmar",
+    "Steps": "4+",
+    "Distance": "4 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai → Honolulu → Haikou → Yangon"
    },
    {
-    "City": "Maputo",
-    "Lat": -25.92,
-    "Lon": 32.58,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NCY",
+    "Country": "Northern Cyprus",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Istanbul → Nicosia"
    },
    {
-    "City": "Medellín",
-    "Lat": 6.24,
-    "Lon": -75.57,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NAM",
+    "Country": "Namibia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Havana → Windhoek"
    },
    {
-    "City": "Mexico City",
-    "Lat": 19.42,
-    "Lon": -99.15,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NPL",
+    "Country": "Nepal",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Chengdu → Kathmandu"
    },
    {
-    "City": "Miami",
-    "Lat": 25.78,
-    "Lon": -80.22,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NLD",
+    "Country": "Netherlands",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Rotterdam"
    },
    {
-    "City": "Miami Beach",
-    "Lat": 25.81,
-    "Lon": -80.13,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NCL",
+    "Country": "New Caledonia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Nice → Nouméa"
    },
    {
-    "City": "Nairobi",
-    "Lat": -1.29,
-    "Lon": 36.82,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NZL",
+    "Country": "New Zealand",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Hamburg → Auckland"
    },
    {
-    "City": "Nantes",
-    "Lat": 47.22,
-    "Lon": -1.55,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NIC",
+    "Country": "Nicaragua",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Buenos Aires → Managua"
    },
    {
-    "City": "Naples",
-    "Lat": 40.84,
-    "Lon": 14.25,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NER",
+    "Country": "Niger",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Isfahan → Dakar → Niamey"
    },
    {
-    "City": "Natal",
-    "Lat": -5.8,
-    "Lon": -35.21,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NGA",
+    "Country": "Nigeria",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Istanbul → Lagos"
    },
    {
-    "City": "Newark",
-    "Lat": 40.74,
-    "Lon": -74.17,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PRK",
+    "Country": "North Korea",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Nampo"
    },
    {
-    "City": "Niterói",
-    "Lat": -22.88,
-    "Lon": -43.1,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "MKD",
+    "Country": "North Macedonia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Zagreb → Skopje"
    },
    {
-    "City": "Oklahoma City",
-    "Lat": 35.48,
-    "Lon": -97.54,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "NOR",
+    "Country": "Norway",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Oslo"
    },
    {
-    "City": "Olhão",
-    "Lat": 37.03,
-    "Lon": -7.84,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "OMN",
+    "Country": "Oman",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Sofia → Salalah"
    },
    {
-    "City": "Oyo",
-    "Lat": 7.83,
-    "Lon": 3.93,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PAK",
+    "Country": "Pakistan",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai → Karachi"
    },
    {
-    "City": "Petah Tikva",
-    "Lat": 32.08,
-    "Lon": 34.88,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PSE",
+    "Country": "Palestine",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Bethlehem"
    },
    {
-    "City": "Porto",
-    "Lat": 41.15,
-    "Lon": -8.61,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PAN",
+    "Country": "Panama",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Incheon → Panama City"
    },
    {
-    "City": "Praia",
-    "Lat": 14.92,
-    "Lon": -23.51,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PNG",
+    "Country": "Papua New Guinea",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Maribor → Jinan → Port Moresby"
    },
    {
-    "City": "Puerto Varas",
-    "Lat": -41.32,
-    "Lon": -72.98,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PRY",
+    "Country": "Paraguay",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Rio de Janeiro → Asunción"
    },
    {
-    "City": "Póvoa de Varzim",
-    "Lat": 41.39,
-    "Lon": -8.76,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PER",
+    "Country": "Peru",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Qingdao → Callao"
    },
    {
-    "City": "Ra'anana",
-    "Lat": 32.18,
-    "Lon": 34.87,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PHL",
+    "Country": "Philippines",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai → Manila"
    },
    {
-    "City": "Ramat Gan",
-    "Lat": 32.07,
-    "Lon": 34.82,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "POL",
+    "Country": "Poland",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Gdańsk"
    },
    {
-    "City": "Richardson",
-    "Lat": 32.97,
-    "Lon": -96.72,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PRT",
+    "Country": "Portugal",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Santiago de Cuba → Lisbon"
    },
    {
-    "City": "Rufisque",
-    "Lat": 14.71,
-    "Lon": -17.27,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "PRI",
+    "Country": "Puerto Rico",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mumbai → Honolulu → San Juan"
    },
    {
-    "City": "Samarkand",
-    "Lat": 39.65,
-    "Lon": 66.98,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "ROU",
+    "Country": "Romania",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Constanța"
    },
    {
-    "City": "San José",
-    "Lat": 9.93,
-    "Lon": -84.08,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "RUS",
+    "Country": "Russia",
+    "Steps": "Start",
+    "Distance": "Starting point",
+    "Path": "Saint Petersburg"
    },
    {
-    "City": "Santa Maria da Feira",
-    "Lat": 40.93,
-    "Lon": -8.53,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "RWA",
+    "Country": "Rwanda",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Chengdu → Kigali"
    },
    {
-    "City": "Santo Domingo",
-    "Lat": 18.48,
-    "Lon": -69.89,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "LCA",
+    "Country": "Saint Lucia",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Daegu → Taipei → Castries"
    },
    {
-    "City": "Santo Tirso",
-    "Lat": 41.34,
-    "Lon": -8.48,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "WSM",
+    "Country": "Samoa",
+    "Steps": "4+",
+    "Distance": "4 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Mar del Plata → Cancun → Compton → Apia"
    },
    {
-    "City": "Seoul",
-    "Lat": 37.56,
-    "Lon": 126.99,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "SMR",
+    "Country": "San Marino",
+    "Steps": "4+",
+    "Distance": "4 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Zagreb → Balakovo → Scranton → San Marino"
    },
    {
-    "City": "Sétif",
-    "Lat": 36.19,
-    "Lon": 5.41,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "SAU",
+    "Country": "Saudi Arabia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Jeddah"
    },
    {
-    "City": "Tel Aviv",
-    "Lat": 32.08,
-    "Lon": 34.78,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "SEN",
+    "Country": "Senegal",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Isfahan → Dakar"
    },
    {
-    "City": "Teresópolis",
-    "Lat": -22.41,
-    "Lon": -42.97,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "SRB",
+    "Country": "Serbia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Budapest → Subotica"
    },
    {
-    "City": "Tunis",
-    "Lat": 36.8,
-    "Lon": 10.18,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "SYC",
+    "Country": "Seychelles",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Astana → Hanoi → Victoria"
    },
    {
-    "City": "Vila Nova de Gaia",
-    "Lat": 41.13,
-    "Lon": -8.62,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "SLE",
+    "Country": "Sierra Leone",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Thessaloniki → Hartford → Freetown"
    },
    {
-    "City": "Viña del Mar",
-    "Lat": -33.02,
-    "Lon": -71.55,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "SGP",
+    "Country": "Singapore",
+    "Steps": "4+",
+    "Distance": "4 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Nampo → Tianjin → Pyongyang → Singapore"
    },
    {
-    "City": "Warsaw",
-    "Lat": 52.23,
-    "Lon": 21.01,
-    "Twin": "Rio de Janeiro only",
-    "Size": 1,
-    "Note": "Twinned with Rio de Janeiro"
+    "ISO3": "SVK",
+    "Country": "Slovakia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Košice"
    },
    {
-    "City": "Barcelona",
-    "Lat": 41.38,
-    "Lon": 2.18,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+    "ISO3": "SVN",
+    "Country": "Slovenia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Maribor"
    },
    {
-    "City": "Beijing",
-    "Lat": 39.9,
-    "Lon": 116.41,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Buenos Aires",
-    "Lat": -34.6,
-    "Lon": -58.38,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Busan",
-    "Lat": 35.18,
-    "Lon": 129.07,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Casablanca",
-    "Lat": 33.6,
-    "Lon": -7.62,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Havana",
-    "Lat": 23.14,
-    "Lon": -82.36,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Incheon",
-    "Lat": 37.46,
-    "Lon": 126.65,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Istanbul",
-    "Lat": 41.01,
-    "Lon": 28.96,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Johannesburg",
-    "Lat": -26.2,
-    "Lon": 28.04,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Mar del Plata",
-    "Lat": -38.0,
-    "Lon": -57.55,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Nice",
-    "Lat": 43.7,
-    "Lon": 7.27,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Yerevan",
-    "Lat": 40.18,
-    "Lon": 44.51,
-    "Twin": "Both",
-    "Size": 1,
-    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
-   },
-   {
-    "City": "Saint Petersburg",
-    "Lat": 59.95,
-    "Lon": 30.32,
-    "Twin": "Hub SP",
-    "Size": 6,
-    "Note": "96 twin cities, including Rio de Janeiro"
-   },
-   {
-    "City": "Rio de Janeiro",
-    "Lat": -22.91,
-    "Lon": -43.21,
-    "Twin": "Hub Rio",
-    "Size": 6,
-    "Note": "94 twin cities, including Saint Petersburg"
+    "ISO3": "SOM",
+    "Country": "Somalia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Almaty → Mogadishu"
+   },
+   {
+    "ISO3": "SOL",
+    "Country": "Somaliland",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Khartoum → Hargeisa"
+   },
+   {
+    "ISO3": "ZAF",
+    "Country": "South Africa",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Johannesburg"
+   },
+   {
+    "ISO3": "KOR",
+    "Country": "South Korea",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Busan"
+   },
+   {
+    "ISO3": "ESP",
+    "Country": "Spain",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Barcelona"
+   },
+   {
+    "ISO3": "LKA",
+    "Country": "Sri Lanka",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Colombo"
+   },
+   {
+    "ISO3": "VCT",
+    "Country": "St. Vincent and the Grenadines",
+    "Steps": "4+",
+    "Distance": "4 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Santiago de Cuba → Lisbon → São Tomé → Kingstown"
+   },
+   {
+    "ISO3": "SDN",
+    "Country": "Sudan",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Khartoum"
+   },
+   {
+    "ISO3": "SUR",
+    "Country": "Suriname",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Antwerp → Paramaribo"
+   },
+   {
+    "ISO3": "SWE",
+    "Country": "Sweden",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Gothenburg"
+   },
+   {
+    "ISO3": "CHE",
+    "Country": "Switzerland",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Bangkok → Lausanne"
+   },
+   {
+    "ISO3": "SYR",
+    "Country": "Syria",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Buenos Aires → Damascus"
+   },
+   {
+    "ISO3": "STP",
+    "Country": "São Tomé and Principe",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Santiago de Cuba → Lisbon → São Tomé"
+   },
+   {
+    "ISO3": "TWN",
+    "Country": "Taiwan",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Daegu → Taipei"
+   },
+   {
+    "ISO3": "TJK",
+    "Country": "Tajikistan",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Dushanbe"
+   },
+   {
+    "ISO3": "TZA",
+    "Country": "Tanzania",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Hamburg → Dar es Salaam"
+   },
+   {
+    "ISO3": "THA",
+    "Country": "Thailand",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Bangkok"
+   },
+   {
+    "ISO3": "TLS",
+    "Country": "Timor-Leste",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Santiago de Cuba → Lisbon → Dili"
+   },
+   {
+    "ISO3": "TGO",
+    "Country": "Togo",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Daegu → Taipei → Lomé"
+   },
+   {
+    "ISO3": "TTO",
+    "Country": "Trinidad and Tobago",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Daegu → Atlanta → Port of Spain"
+   },
+   {
+    "ISO3": "TUN",
+    "Country": "Tunisia",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Bizerte"
+   },
+   {
+    "ISO3": "TUR",
+    "Country": "Turkey",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Istanbul"
+   },
+   {
+    "ISO3": "TKM",
+    "Country": "Turkmenistan",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Bishkek → Ashgabat"
+   },
+   {
+    "ISO3": "UGA",
+    "Country": "Uganda",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Chengdu → Kigali → Kampala"
+   },
+   {
+    "ISO3": "UKR",
+    "Country": "Ukraine",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Thessaloniki → Dnipro"
+   },
+   {
+    "ISO3": "ARE",
+    "Country": "United Arab Emirates",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Barcelona → Dubai"
+   },
+   {
+    "ISO3": "GBR",
+    "Country": "United Kingdom",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Edinburgh"
+   },
+   {
+    "ISO3": "USA",
+    "Country": "United States",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Los Angeles"
+   },
+   {
+    "ISO3": "URY",
+    "Country": "Uruguay",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo"
+   },
+   {
+    "ISO3": "UZB",
+    "Country": "Uzbekistan",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Tashkent"
+   },
+   {
+    "ISO3": "VUT",
+    "Country": "Vanuatu",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Shanghai → Port Vila"
+   },
+   {
+    "ISO3": "VEN",
+    "Country": "Venezuela",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo → Caracas"
+   },
+   {
+    "ISO3": "VNM",
+    "Country": "Vietnam",
+    "Steps": "1",
+    "Distance": "1 link from Saint Petersburg",
+    "Path": "Saint Petersburg → Ho Chi Minh City"
+   },
+   {
+    "ISO3": "ESH",
+    "Country": "Western Sahara",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Wenzhou → Prato → Bir Lehlou"
+   },
+   {
+    "ISO3": "YEM",
+    "Country": "Yemen",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Tehran → Sanaa"
+   },
+   {
+    "ISO3": "ZMB",
+    "Country": "Zambia",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Los Angeles → Lusaka"
+   },
+   {
+    "ISO3": "ZWE",
+    "Country": "Zimbabwe",
+    "Steps": "2",
+    "Distance": "2 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Minsk → Harare"
+   },
+   {
+    "ISO3": "SWZ",
+    "Country": "Eswatini",
+    "Steps": "3",
+    "Distance": "3 links from Saint Petersburg",
+    "Path": "Saint Petersburg → Montevideo → Melilla → Mbabane"
    }
   ],
   "chart_config": {
-   "title": "The two most twinned cities have mostly different twins",
-   "intro": "Saint Petersburg has 96 twin cities and Rio de Janeiro has 94, well ahead of third-placed Istanbul with 65. The two are twinned with each other but share only 12 other twins.",
-   "notes": "Counts cover links between cities only, not towns or villages. The data does not show when a link was agreed or whether it is still active.",
-   "source_name": "Wikidata via bothness/twin-cities and TidyTuesday",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-05-12",
-   "aria_description": "World map of 176 cities twinned with Saint Petersburg, Rio de Janeiro or both. Saint Petersburg's twins are mostly in Europe and Asia. Rio's are spread across Portugal, the Americas, Africa and Asia. Twelve cities, including Istanbul, Beijing, Barcelona and Buenos Aires, are twinned with both.",
+   "title": "From Saint Petersburg, twin-city links reach 190 other countries, most in two steps or fewer",
+   "intro": "Fewest twin-city links needed to get from Saint Petersburg to any city in each country or territory. With 96 twins, the Russian city is the most connected in the data, just ahead of Rio de Janeiro (94).",
+   "notes": "Counts in the key cover all 191 countries and territories in the data; some are too small to see. Grey areas have no cities in the data. Covers links between cities only, not towns or villages, and may include agreements since suspended.",
+   "source_name": "Wikidata, via bothness/twin-cities and TidyTuesday",
+   "source_url": "https://bothness.github.io/twin-cities/",
+   "aria_description": "World map coloured by the fewest twin-city links from Saint Petersburg, Russia. 59 countries and territories are one link away, 87 are two, 35 are three and 9 are four or more. Barbados is furthest, at six links.",
    "basemap": "world-2019",
-   "latitude_column": "Lat",
-   "longitude_column": "Lon",
-   "size_column": "Size",
-   "color_column": "Twin",
-   "max_size": 10,
-   "symbol_opacity": 0.85,
-   "symbol_stroke": {
-    "color": "#ffffff",
-    "opacity": 0.9
-   },
-   "size_legend": {
-    "enabled": false
-   },
+   "basemap_key": "DW_STATE_CODE",
+   "key_column": "ISO3",
+   "value_column": "Steps",
    "color_scale": {
     "category_colors": {
-     "Saint Petersburg only": "#1f77b4",
-     "Rio de Janeiro only": "#e67e22",
-     "Both": "#222222",
-     "Hub SP": "#1f77b4",
-     "Hub Rio": "#e67e22"
+     "1": "#1d4f7c",
+     "2": "#5aa3c4",
+     "3": "#b5dcc3",
+     "Start": "#c7432b",
+     "4+": "#f2d470"
     },
     "category_order": [
-     "Saint Petersburg only",
-     "Rio de Janeiro only",
-     "Both",
-     "Hub SP",
-     "Hub Rio"
+     "Start",
+     "1",
+     "2",
+     "3",
+     "4+"
     ],
     "category_labels": {
-     "Saint Petersburg only": "Twinned with Saint Petersburg",
-     "Rio de Janeiro only": "Twinned with Rio de Janeiro",
-     "Both": "Twinned with both"
-    },
-    "exclude_from_key": [
-     "Hub SP",
-     "Hub Rio"
-    ]
+     "1": "1 link (59)",
+     "2": "2 links (87)",
+     "3": "3 links (35)",
+     "Start": "Start: Russia",
+     "4+": "4 or more (9)"
+    }
    },
    "color_legend": {
-    "enabled": true,
-    "position": "above",
-    "show_title": false
+    "show_title": false,
+    "position": "above"
    },
-   "tooltip_enabled": true,
-   "tooltip_title": "{{ city }}",
-   "tooltip_body": "{{ note }}",
-   "zoomable": true,
+   "tooltip_title": "{{ country }}",
+   "tooltip_body": "<b>{{ distance }}</b><br>{{ path }}",
    "text_annotations": [
     {
-     "text": "Saint Petersburg",
-     "x": 30.32,
-     "y": 59.95,
-     "align": "bc",
-     "dy": -10,
-     "bold": true,
-     "color": "#155a8a",
-     "size": 14
-    },
-    {
-     "text": "Rio de Janeiro",
-     "x": -43.21,
-     "y": -22.91,
-     "align": "tl",
-     "dx": 10,
-     "dy": 6,
-     "bold": true,
-     "color": "#a8540a",
-     "size": 14
+     "text": "<b>Barbados is furthest, at 6 links:</b> Saint Petersburg → Minsk → Sendai → Tokushima → Dandong → Wilmington → Bridgetown",
+     "x": -59.5,
+     "y": 13.2,
+     "dx": -90,
+     "dy": 60,
+     "align": "tr",
+     "width": 24,
+     "size": 12,
+     "show_mobile": false,
+     "connector_line": {
+      "type": "straight"
+     }
     }
-   ]
+   ],
+   "place_labels": [
+    {
+     "text": "Saint Petersburg",
+     "longitude": 30.32,
+     "latitude": 59.95,
+     "align": "mr",
+     "inverted": true
+    }
+   ],
+   "tooltip_enabled": true,
+   "transformations": {
+    "column_format": {
+     "ISO3": {
+      "type": "text"
+     },
+     "Steps": {
+      "type": "text"
+     }
+    }
+   }
   }
  },
  "code": [
-  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\nfor f in ['cities','links']:\n    x=pd.read_csv(d+f+'.csv');print(x.shape);print(x.head(8).to_string());print(x.isna().sum());print(x.describe(include='all').to_string())",
-  "import pandas as pd, collections\nd='{data}/'\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv')\nprint(c.id.duplicated().sum(), c.duplicated(['name','country']).sum(), c.duplicated(['lng','lat']).sum())\nprint(c[c.duplicated(['lng','lat'],keep=False)].sort_values('lng').to_string())\nprint('self',(l.source==l.target).sum())\np=l.apply(lambda r:tuple(sorted(r)),axis=1);print('dup',p.duplicated().sum())\nl=pd.DataFrame(p.drop_duplicates().tolist(),columns=['a','b']);l=l[l.a!=l.b]\nm=c.set_index('id');print('missing',(~l.a.isin(m.index)).sum(),(~l.b.isin(m.index)).sum())\nfor s in 'ab':\n    for k in ['name','country','continent']: l[s+k]=l[s].map(m[k])\ndeg=pd.concat([l.a,l.b]).value_counts();c['deg']=c.id.map(deg).fillna(0)\nprint(c.sort_values('deg',ascending=False).head(30).to_string());print(c.deg.describe())\nprint('domestic',(l.acountry==l.bcountry).sum())\ncp=l.apply(lambda r:tuple(sorted([r.acountry,r.bcountry])),axis=1).value_counts();print(cp.head(40))\nprint(l.apply(lambda r:tuple(sorted([r.acontinent,r.bcontinent])),axis=1).value_counts())\nimport collections\ndef comps(E,N):\n    g=collections.defaultdict(set)\n    for a,b in E:g[a].add(b);g[b].add(a)\n    seen=set();o=[]\n    for n in N:\n        if n in seen: continue\n        s=[n];seen.add(n);k=[]\n        while s:\n            x=s.pop();k.append(x)\n            for y in g[x]:\n                if y not in seen:seen.add(y);s.append(y)\n        o.append(k)\n    return sorted(o,key=len,reverse=True)\ncc=comps(zip(l.acountry,l.bcountry),c.country.unique());print([len(x) for x in cc],cc[1:])\nk=comps(zip(l.a,l.b),c.id);print(len(k),[len(x) for x in k][:20]);big=set(m.loc[k[0]].country);print(set(c.country)-big)\n# top partner by country\nE=pd.concat([l[['acountry','bcountry']].set_axis(['x','y'],axis=1),l[['bcountry','acountry']].set_axis(['x','y'],axis=1)])\nE=E[E.x!=E.y]\nt=E.groupby(['x','y']).size().reset_index(name='n');tot=t.groupby('x').n.sum()\nt['tot']=t.x.map(tot);t['sh']=t.n/t.tot\ntop=t.sort_values('n',ascending=False).drop_duplicates('x');print(top.head(70).to_string());print(top[top.tot>=20].y.value_counts())\nnc=E.groupby('x').y.nunique().sort_values(ascending=False);print(nc.head(20))\nprint(c.country.value_counts().head(200).to_string())",
-  "import pandas as pd\nd='{data}/'\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv');m=c.set_index('id')\nE=pd.concat([l,l.rename(columns={'source':'target','target':'source'})[['source','target']]])\nE['cont']=E.target.map(m.continent);E['ctry']=E.target.map(m.country);E['nm']=E.target.map(m.name)\ndeg=E.source.value_counts()\nt=E.groupby(['source','cont']).size().unstack(fill_value=0).loc[deg.index[:25]]\nt['deg']=deg;t['nctry']=E.groupby('source').ctry.nunique()\nt['dom']=E[E.ctry==E.source.map(m.country)].groupby('source').size()\nt.insert(0,'name',m.name.reindex(t.index));print(t.to_string())\nA=set(E[E.source=='Q656'].target);B=set(E[E.source=='Q8678'].target)\nprint(len(A),len(B),[(m.name[x],m.country[x]) for x in A&B], 'Q656' in B)\nfor S in (A,B):print(sorted((m.country[x],m.name[x]) for x in S));print(m.loc[list(S)].country.value_counts().head(12))\nprint((deg<=2).mean(),(deg==1).mean(),(deg>=50).sum())\nprint(c[c.name.isin(['Kyiv','Kiev','Paris','London','New York City','New York','Rome','Berlin','Tokyo','Los Angeles'])].assign(d=lambda x:x.id.map(deg)).to_string())\ncap=c.assign(d=c.id.map(deg)).sort_values('d',ascending=False).drop_duplicates('continent');print(cap)",
-  "import pandas as pd,json\nd='{data}/'\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv');m=c.set_index('id')\ndef tw(i): return set(l[l.source==i].target)|set(l[l.target==i].source)\nA,B=tw('Q656'),tw('Q8678')\nrows=[]\nfor i in (A|B)-{'Q656','Q8678'}:\n    g='Both' if i in A&B else 'Saint Petersburg only' if i in A else 'Rio de Janeiro only'\n    rows.append(dict(City=m.name[i],Lat=round(m.lat[i],2),Lon=round(m.lng[i],2),Twin=g,Size=1))\no={'Saint Petersburg only':0,'Rio de Janeiro only':1,'Both':2}\nrows.sort(key=lambda r:(o[r['Twin']],r['City']))\nx=pd.DataFrame(rows);x['City']=[m.name[i] if 0 else n for i,n in zip(x.index,x.City)]\nx.to_csv('{out}/twins.csv',index=False)\nprint(x.Twin.value_counts(),len(x))\nprint(json.dumps({k:x[k].tolist() for k in ['City','Lat','Lon','Twin']},ensure_ascii=False,separators=(',',':')))",
-  "import pandas as pd\no='{out}/'\nx=pd.read_csv(o+'twins.csv')\nx['Note']=x.Twin.map({'Both':'Twinned with both Saint Petersburg and Rio de Janeiro','Saint Petersburg only':'Twinned with Saint Petersburg','Rio de Janeiro only':'Twinned with Rio de Janeiro'})\nh=pd.DataFrame([dict(City='Saint Petersburg',Lat=59.95,Lon=30.32,Twin='Hub SP',Size=6,Note='96 twin cities, including Rio de Janeiro'),dict(City='Rio de Janeiro',Lat=-22.91,Lon=-43.21,Twin='Hub Rio',Size=6,Note='94 twin cities, including Saint Petersburg')])\nx=pd.concat([x,h]);x.to_csv(o+'twins_map.csv',index=False);print(x.Twin.value_counts(),x.isna().sum().sum())"
+  "d='{data}/'\nprint(open(d+'readme.md').read())\nimport pandas as pd\nfor f in ['cities','links']:\n    x=pd.read_csv(d+f+'.csv');print(x.shape);print(x.head(8).to_string());print(x.isna().sum(),x.nunique(),x.duplicated().sum())",
+  "d='{data}/'\nimport pandas as pd\nfrom collections import defaultdict,Counter,deque\nc=pd.read_csv(d+'cities.csv',keep_default_na=False,na_values=['']);l=pd.read_csv(d+'links.csv')\nC=c.set_index('id')\nprint(c[c.countrycd.isna()|(c.countrycd=='NA')].to_string()); print(c.country.value_counts().to_string())\nprint('selfloops',(l.source==l.target).sum(),'missing',(~l.source.isin(C.index)).sum(),(~l.target.isin(C.index)).sum())\np={tuple(sorted(x)) for x in l.values};print('uniq pairs',len(p))\np=[x for x in p if x[0] in C.index and x[1] in C.index and x[0]!=x[1]]\ndef comps(edges,nodes):\n    g=defaultdict(set)\n    for a,b in edges:g[a].add(b);g[b].add(a)\n    seen=set();out=[]\n    for n in nodes:\n        if n in seen: continue\n        q=deque([n]);seen.add(n);k=[]\n        while q:\n            u=q.popleft();k.append(u)\n            for v in g[u]:\n                if v not in seen:seen.add(v);q.append(v)\n        out.append(k)\n    return g,sorted(out,key=len,reverse=True)\ng,cc=comps(p,C.index);print('city comps',len(cc),[len(k) for k in cc[:10]], Counter(len(k) for k in cc))\nmain=set(cc[0]);mc=set(C.loc[list(main)].country);print(len(mc),set(c.country)-mc)\nce=Counter(tuple(sorted((C.country[a],C.country[b]))) for a,b in p)\n_,k2=comps([e for e in ce if e[0]!=e[1]],c.country.unique());print('country comps',[len(k) for k in k2],k2[1:])\ndeg=pd.Series({k:len(v) for k,v in g.items()})\nt=C.assign(deg=deg,nc=pd.Series({k:len({C.country[v] for v in vs}) for k,vs in g.items()}))\nprint(t.sort_values('deg',ascending=False).head(30).to_string())\nprint(ce.most_common(40)); print('domestic',sum(v for k,v in ce.items() if k[0]==k[1]))\nct=Counter()\nfor (a,b),v in ce.items():\n    if a!=b: ct[a]+=v;ct[b]+=v\nprint(ct.most_common(25))\nprint(t.deg.describe())",
+  "d='{data}/'\nimport pandas as pd\nfrom collections import defaultdict,Counter,deque\nc=pd.read_csv(d+'cities.csv',keep_default_na=False,na_values=['']);l=pd.read_csv(d+'links.csv')\nC=c.set_index('id');g=defaultdict(set)\nfor a,b in l.values:g[a].add(b);g[b].add(a)\ndef hops(s):\n    D={s:0};P={};q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in sorted(g[u]):\n            if v not in D:D[v]=D[u]+1;P[v]=u;q.append(v)\n    return D,P\nfor s in ['Q656','Q8678','Q406','Q8686']:\n    D,P=hops(s);x=pd.Series(D);h=x.groupby(C.country.reindex(x.index)).min()\n    print(C.name[s] if 0 else C.loc[s,'name'],h.value_counts().sort_index().to_dict(),x.value_counts().sort_index().to_dict())\n    if s in('Q656','Q8678'):\n        for k in (2,3,4,5):print(k,list(h[h==k].index))\n        for k in h[h>=3].index:\n            t=min((i for i in D if C.country[i]==k),key=lambda i:D[i]);path=[t]\n            while path[-1]!=s:path.append(P[path[-1]])\n            print(' > '.join(C.loc[i,'name']+' ('+C.country[i]+')' for i in path[::-1]))\nprint([C.loc[v,'name']+'/'+C.country[v] for v in g['Q656']])\nprint(c.drop_duplicates('country')[['country','countrycd']].values.tolist())\nprint(c[c.duplicated(['name','country'],keep=False)].sort_values('name').head(40).to_string())",
+  "d='{data}/'\no='{out}/'\nimport pandas as pd,json\nfrom collections import defaultdict,deque\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv')\nC=c.set_index('id');g=defaultdict(set)\nfor a,b in l.values:g[a].add(b);g[b].add(a)\ns='Q656';D={s:0};P={};q=deque([s])\nwhile q:\n    u=q.popleft()\n    for v in sorted(g[u]):\n        if v not in D:D[v]=D[u]+1;P[v]=u;q.append(v)\nR=[]\nfor k,gr in c.groupby('country'):\n    t=min((i for i in gr.id if i in D),key=lambda i:(D[i],-len(g[i])))\n    path=[t]\n    while path[-1]!=s:path.append(P[path[-1]])\n    n=[C.loc[i,'name'] for i in path[::-1]]\n    code=[x for x in gr.countrycd.unique() if x]\n    R.append(dict(Country=k,Code=code[0].replace('CN-TW','TW') if code else '',Links=D[t],Path=' → '.join(n)))\nR=pd.DataFrame(R);R.to_csv(o+'hops.csv',index=False)\nprint(R.Links.value_counts());print(R[~R.Code.str.fullmatch('[A-Z]{2}')|R.Code.duplicated(keep=False)])\nprint(R[['Country','Code']].values.tolist()[:0], sorted(R.Code))\nprint(R[R.Links.isin([0,4,6])].to_string())\nprint(sorted([len(g[i]) for i in c.id])[-3:], c.name[c.country=='Barbados'].tolist(), len(g[c.id[c.country=='Barbados'].iloc[0]]))",
+  "o='{out}/'\nimport pandas as pd\nm=\"AD AND AE ARE AF AFG AG ATG AL ALB AM ARM AO AGO AR ARG AT AUT AU AUS AZ AZE BA BIH BB BRB BD BGD BE BEL BF BFA BG BGR BH BHR BI BDI BJ BEN BN BRN BO BOL BR BRA BS BHS BW BWA BY BLR BZ BLZ CA CAN CD COD CF CAF CG COG CH CHE CI CIV CL CHL CM CMR CN CHN CO COL CR CRI CU CUB CV CPV CW CUW CY CYP CZ CZE DE DEU DJ DJI DK DNK DO DOM DZ DZA EC ECU EE EST EG EGY EH ESH ER ERI ES ESP ET ETH FI FIN FR FRA GA GAB GB GBR GE GEO GH GHA GI GIB GL GRL GM GMB GN GIN GQ GNQ GR GRC GT GTM GW GNB GY GUY HK HKG HN HND HR HRV HT HTI HU HUN ID IDN IE IRL IL ISR IN IND IQ IRQ IR IRN IS ISL IT ITA JM JAM JO JOR JP JPN KE KEN KG KGZ KH KHM KP PRK KR KOR KW KWT KZ KAZ LA LAO LB LBN LC LCA LI LIE LK LKA LR LBR LS LSO LT LTU LU LUX LV LVA LY LBY MA MAR MD MDA ME MNE MG MDG MH MHL MK MKD ML MLI MM MMR MN MNG MO MAC MR MRT MT MLT MU MUS MV MDV MW MWI MX MEX MY MYS MZ MOZ NA NAM NC NCL NE NER NG NGA NI NIC NL NLD NO NOR NP NPL NZ NZL OM OMN PA PAN PE PER PF PYF PG PNG PH PHL PK PAK PL POL PR PRI PS PSE PT PRT PY PRY RO ROU RS SRB RU RUS RW RWA SA SAU SC SYC SD SDN SE SWE SG SGP SI SVN SK SVK SL SLE SM SMR SN SEN SO SOM SR SUR ST STP SV SLV SY SYR SZ SWZ TD TCD TG TGO TH THA TJ TJK TL TLS TM TKM TN TUN TR TUR TT TTO TW TWN TZ TZA UA UKR UG UGA US USA UY URY UZ UZB VC VCT VE VEN VN VNM VU VUT WS WSM XC NCY XK XKX XS SOL YE YEM ZA ZAF ZM ZMB ZW ZWE\".split()\nm=dict(zip(m[::2],m[1::2]))\nR=pd.read_csv(o+'hops.csv',keep_default_na=False)\nR['ISO3']=R.Code.map(m);print(R[R.ISO3.isna()])\nf={'Bosnia and Herz.':'Bosnia and Herzegovina','Dominican Rep.':'Dominican Republic','N. Cyprus':'Northern Cyprus','Dem. Rep. Congo':'DR Congo','Eq. Guinea':'Equatorial Guinea','Central African Rep.':'Central African Republic','Marshall Is.':'Marshall Islands','W. Sahara':'Western Sahara','Fr. Polynesia':'French Polynesia','Antigua and Barb.':'Antigua and Barbuda','St. Vin. and Gren.':'St. Vincent and the Grenadines','eSwatini':'Eswatini','United States of America':'United States'}\nR['Country']=R.Country.replace(f)\nR['Steps']=R.Links.map(lambda n:'Start' if n==0 else '4+' if n>=4 else str(n))\nR['Distance']=R.Links.map(lambda n:'Starting point' if n==0 else f\"{n} link{'s' if n>1 else ''} from Saint Petersburg\")\nR=R[['ISO3','Country','Steps','Distance','Path']];R.to_csv(o+'map.csv',index=False);print(R.Steps.value_counts());print(set('BTN KIR TUV NRU PLW FSM TON COM SSD DMA GRD KNA FJI SLB QAT MCO VAT'.split())-set(R.ISO3))"
  ],
- "reply": "I made a Datawrapper world map, but I haven't seen it drawn. Both the preview and the PNG export came back as the same generic three-bar image. The settings saved correctly as a symbol map, so **open it before you share it**. Check that the world base map (`world-2019`) loads, the Europe dots are readable and the two city labels sit well. It isn't published.\n\n**\"The two most twinned cities have mostly different twins\"**: [open in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nThe map shows every city twinned with Saint Petersburg (blue), Rio de Janeiro (orange) or both (black):\n- **Far ahead of the rest:** Saint Petersburg has 96 twins and Rio has 94. Istanbul is third with 65, and the median city has 2.\n- **Little overlap:** they are twinned with each other but share only 12 other twins, including Istanbul, Beijing, Barcelona and Buenos Aires.\n- **Different reach:** 78 of Saint Petersburg's 96 twins are in Europe or Asia. Rio's are more spread out, and Portugal has the most of any country, with 14.\n\n**The other questions in the brief**\n- **Is every country connected?** Yes, all 191 countries link up in a single chain if you can move freely between cities within a country. Going only from city to city, there are 364 separate groups, though the largest has 4,553 of the 5,470 cities and includes every country.\n- **Which countries are most connected?** Germany and Poland, with 344 links, then Japan and the US with 213.\n\nI didn't chart the country pairs because they depend heavily on what counts as a \"city\". Germany has 1,086 in the data and France only 71, which probably understates links like France–Germany.\n\nThe data also doesn't say when links were agreed or whether they are still active, and the chart notes say so. The data behind the map is saved as `twins_map.csv` in your `opus` run folder.",
- "seconds": 80.5,
- "cost_usd": 0.7312002499999999,
- "input_tokens": 336168,
- "output_tokens": 8377
+ "reply": "I made a world map in Datawrapper that shades each country by how many twin-city links separate it from Saint Petersburg, the most connected city. **I haven't seen it drawn.** Every preview and export returned the same generic three-bar image. The settings saved correctly, but look at the map before you use it. It isn't published.\n\n**Edit link:** https://app.datawrapper.de/edit/fake1/visualize#refine\n\n**Title:** \"From Saint Petersburg, twin-city links reach 190 other countries, most in two steps or fewer\"\n\n## The three questions\n- **Is every country connected?** Yes, all 191 countries and territories in the data connect through city-to-city links. From Saint Petersburg, 59 are one link away, 87 are two, 35 are three and 9 are four or more.\n    - Barbados is the furthest, at six links: Saint Petersburg → Minsk → Sendai → Tokushima → Dandong → Wilmington → Bridgetown.\n    - Not every city is connected: 4,553 of the 5,470 are in the main network, and the rest sit in 363 small separate clusters.\n- **Which city is the most connected?** Saint Petersburg has 96 twins, just ahead of Rio de Janeiro with 94. Istanbul is third with 65.\n- **Which countries are most connected to each other?** This one isn't on the map. Germany and Poland lead with 344 links, followed by Japan and the US with 213. Germany–US and Mexico–US tie at 150.\n\n## What to check\n- **Map drawing:** make sure the countries are coloured in, especially small territories, Kosovo, Northern Cyprus and Somaliland.\n- **Labels:** the Barbados note should sit over the Pacific, and the white \"Saint Petersburg\" label should be readable against Russia.\n- **Hover text:** pointing at a country should show one shortest route to it; there may be others of equal length.\n\n## Limits of the data\n- **Missing countries:** some, such as Qatar, Fiji and Bhutan, have no cities in the data. They should appear grey, and the chart note explains this.\n- **Suspended links:** the data doesn't say whether a link is still active, so some may have been suspended. That matters most for Russian cities, and the chart note mentions it in general terms.",
+ "seconds": 86.1,
+ "cost_usd": 0.73800725,
+ "input_tokens": 318598,
+ "output_tokens": 9296
 }

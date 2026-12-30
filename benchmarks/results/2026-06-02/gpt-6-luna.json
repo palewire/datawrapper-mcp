@@ -5,95 +5,101 @@
   "chart_type": "dot_plot",
   "data": [
    {
-    "Country": "Spain",
-    "First year recorded": 1970
+    "Country": "Spain (present by 1970)",
+    "First recorded year": 1970
    },
    {
     "Country": "Belgium",
-    "First year recorded": 1978
+    "First recorded year": 1978
    },
    {
     "Country": "Norway",
-    "First year recorded": 1978
+    "First recorded year": 1978
    },
    {
     "Country": "Sweden",
-    "First year recorded": 1980
+    "First recorded year": 1980
    },
    {
     "Country": "Denmark",
-    "First year recorded": 1984
+    "First recorded year": 1984
    },
    {
     "Country": "Finland",
-    "First year recorded": 1991
+    "First recorded year": 1991
    },
    {
     "Country": "Greece",
-    "First year recorded": 1993
+    "First recorded year": 1993
    },
    {
     "Country": "Netherlands",
-    "First year recorded": 2001
-   },
-   {
-    "Country": "Hungary",
-    "First year recorded": 2002
+    "First recorded year": 2001
    },
    {
     "Country": "Estonia",
-    "First year recorded": 2002
+    "First recorded year": 2002
    },
    {
     "Country": "France",
-    "First year recorded": 2002
+    "First recorded year": 2002
+   },
+   {
+    "Country": "Hungary",
+    "First recorded year": 2002
    },
    {
     "Country": "Slovenia",
-    "First year recorded": 2003
+    "First recorded year": 2003
    },
    {
     "Country": "United Kingdom",
-    "First year recorded": 2003
+    "First recorded year": 2003
    },
    {
     "Country": "Lithuania",
-    "First year recorded": 2006
+    "First recorded year": 2006
    },
    {
     "Country": "Poland",
-    "First year recorded": 2010
+    "First recorded year": 2010
    },
    {
     "Country": "Italy",
-    "First year recorded": 2013
+    "First recorded year": 2013
    },
    {
     "Country": "Ireland",
-    "First year recorded": 2016
+    "First recorded year": 2016
    },
    {
     "Country": "Austria",
-    "First year recorded": 2017
+    "First recorded year": 2017
    },
    {
     "Country": "Czechia",
-    "First year recorded": 2018
+    "First recorded year": 2018
    },
    {
     "Country": "Slovakia",
-    "First year recorded": 2022
+    "First recorded year": 2022
    }
   ],
   "chart_config": {
-   "title": "Spain is the earliest country with co-parent leave in the EPLP record",
-   "intro": "First year with a positive co-parent leave duration, by country. The dataset starts in 1970, so this shows the earliest year observed—not necessarily the policy’s actual introduction.",
-   "notes": "Germany has no positive co-parent leave duration recorded through 2024. Two countries first show a positive duration in 1978: Belgium and Norway.\n\nSource: S. Spitzer et al., “The European Parenting Leave Policies (EPLP) Dataset”. Zenodo, Nov. 19, 2025. doi: 10.5281/zenodo.17648712.",
-   "source_name": "European Parenting Leave Policies (EPLP) Dataset",
+   "title": "Belgium and Norway: first recorded co-parent leave in 1978",
+   "intro": "First year with a positive co-parent leave duration in the 1970–2024 dataset. Spain already had leave recorded in 1970, so its introduction date falls outside the observable record.",
+   "notes": "Germany records no co-parent leave duration through 2024. Duration is measured in weeks. Source: S. Spitzer et al., “The European Parenting Leave Policies (EPLP) Dataset”. Zenodo, Nov. 19, 2025.",
+   "source_name": "S. Spitzer et al., The European Parenting Leave Policies (EPLP) Dataset",
    "source_url": "https://doi.org/10.5281/zenodo.17648712",
-   "base_color": "#2369a1",
+   "aria_description": "Dot plot showing first recorded year with positive co-parent leave duration for 20 European countries. Spain is already positive in 1970; Belgium and Norway are next, both in 1978; Slovakia is latest, in 2022.",
+   "label_column": "Country",
+   "sort_bars": false,
+   "reverse_order": false,
+   "show_value_labels": true,
+   "value_label_visibility": "always",
+   "value_label_format": "0",
    "custom_range": [
-    1968,
+    1970,
     2024
    ],
    "custom_grid_lines": [
@@ -104,20 +110,23 @@
     2010,
     2020
    ],
-   "show_value_labels": true,
-   "value_label_visibility": "always",
-   "sort_bars": false,
-   "aria_description": "Dot plot showing the earliest year with positive recorded co-parent leave duration in 20 European countries. Spain is first in 1970, Belgium and Norway tie in 1978, and Slovakia is latest in 2022. Germany has no positive duration through 2024."
+   "axis_label_format": "0",
+   "base_color": "#147d92",
+   "highlight_range": false,
+   "show_color_key": false
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}')\nprint('exists', p.exists())\nprint((p/'readme.md').read_text()[:12000])\nimport pandas as pd\nf=p/'eplp.csv'\ndf=pd.read_csv(f)\nprint('\\nshape',df.shape)\nprint('columns',df.columns.tolist())\nprint(df.head(8).to_string(index=False))",
-  "import pandas as pd, numpy as np\npd.set_option('display.max_rows',100)\n# co-parent leave starts by country\nstarts=(df[df.co_ld.notna() & (df.co_ld>0)].groupby('country').year.min().sort_values().rename('first_year').reset_index())\nprint('countries',df.country.nunique(), sorted(df.country.unique()))\nprint(starts.to_string(index=False))\nprint('\\nmax co_ld initial/latest by country')\nrows=[]\nfor c,g in df.groupby('country'):\n    g=g.sort_values('year')\n    pos=g[g.co_ld.fillna(0)>0]\n    rows.append([c, int(g.year.min()), int(g.year.max()), int(pos.year.min()) if len(pos) else None, g.loc[g.year.idxmin(),'co_ld'],g.loc[g.year.idxmax(),'co_ld'],g.co_ld.max()])\nprint(pd.DataFrame(rows,columns=['country','from','to','first_positive','start','latest','max']).sort_values('first_positive',na_position='last').to_string(index=False))\nprint('\\nvalue ranges/special codes:')\nfor col in ['mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab','co_ld','jp_ld_m','jp_ld_co','par1_ld','par2_ld','par3_ld']:\n print(col,df[col].min(),df[col].max(),df[col].isna().sum(), sorted(df[col].dropna().unique())[:20])",
-  "import pandas as pd, numpy as np\nfrom pathlib import Path\ndf=pd.read_csv('{data}/eplp.csv')\nstarts=(df[df.co_ld.notna() & (df.co_ld>0)].groupby('country').year.min().sort_values().rename('first_year').reset_index())\nprint('countries',df.country.nunique(), sorted(df.country.unique()))\nprint(starts.to_string(index=False))\nprint('\\nfirst, latest, max co_ld by country')\nrows=[]\nfor c,g in df.groupby('country'):\n    g=g.sort_values('year'); pos=g[g.co_ld.fillna(0)>0]\n    rows.append([c, int(g.year.min()), int(g.year.max()), int(pos.year.min()) if len(pos) else None, g.iloc[0].co_ld,g.iloc[-1].co_ld,g.co_ld.max()])\nprint(pd.DataFrame(rows,columns=['country','from','to','first_positive','initial','latest','max']).sort_values('first_positive',na_position='last').to_string(index=False))\nprint('\\nvalue ranges/special codes:')\nfor col in ['mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab','co_ld','jp_ld_m','jp_ld_co','par1_ld','par2_ld','par3_ld']:\n print(col,df[col].min(),df[col].max(),df[col].isna().sum(), sorted(df[col].dropna().unique())[:20])"
+  "from pathlib import Path\nbase=Path('{data}')\nprint('exists', base.exists())\nprint('files', [p.name for p in base.iterdir()] if base.exists() else None)\nfor name in ['readme.md']:\n p=base/name\n if p.exists(): print('\\n---',name,'---\\n',p.read_text()[:20000])\n",
+  "import pandas as pd, numpy as np\nfrom pathlib import Path\np=Path('{data}/eplp.csv')\ndf=pd.read_csv(p)\nprint(df.shape)\nprint(df.dtypes.to_string())\nprint(df[['country','year','mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab','co_ld','jp_ld_m','jp_ld_co','par1_ld','par2_ld','par3_ld']].head(18).to_string(index=False))\nprint('countries',sorted(df.country.dropna().unique()))\nprint('years',df.year.min(),df.year.max(),df.year.nunique())\nprint('co values',df.co_ld.value_counts(dropna=False).head(25).to_string())\n",
+  "import pandas as pd, numpy as np\nfrom pathlib import Path\ndf=pd.read_csv('{data}/eplp.csv')\nfor col in ['co_ld','par1_ld','par2_ld','par3_ld','jp_ld_m','jp_ld_co']:\n print('\\n',col)\n rows=[]\n for c,g in df.groupby('country'):\n  g=g.sort_values('year'); s=g[col]\n  pos=g.loc[s.gt(0), 'year']\n  if col=='co_ld' and len(pos): rows.append((c,int(pos.min()),float(g.loc[g.year.eq(pos.min()),col].iloc[0]),int(g.year.iloc[-1]),float(s.iloc[-1]),float(s.min()),float(s.max())))\n  if col!='co_ld':\n   dif=s.diff(); downs=g.loc[dif.lt(-1e-9), ['year',col]].copy()\n   if len(downs): rows.append((c,[(int(r.year),round(float(r[col]),2)) for r in downs.itertuples()],round(float(s.iloc[0]),2),round(float(s.iloc[-1]),2),round(float(s.min()),2),round(float(s.max()),2)))\n print(rows)\n# co_leave decreases events\nprint('\\nco duration down events')\nfor c,g in df.groupby('country'):\n g=g.sort_values('year'); d=g.co_ld.diff()\n if d.lt(-1e-9).any():\n  print(c,[(int(g.iloc[i].year),round(float(g.iloc[i-1].co_ld),2),round(float(g.iloc[i].co_ld),2)) for i in np.where(d.lt(-1e-9))[0]])\n",
+  "import pandas as pd, numpy as np\np='{data}/eplp.csv'; df=pd.read_csv(p)\nfor col in ['par1_ld','par2_ld','par3_ld','jp_ld_m','jp_ld_co']:\n print('\\n'+col)\n rows=[]\n for c,g in df.groupby('country'):\n  g=g.sort_values('year'); s=g[col]; d=s.diff()\n  downs=g.loc[d.lt(-1e-9), ['year',col]]\n  if len(downs):\n   rows.append((c,[(int(r[0]),round(float(r[1]),2)) for r in downs.itertuples(index=False,name=None)],round(float(s.iloc[0]),2),round(float(s.iloc[-1]),2),round(float(s.min()),2),round(float(s.max()),2)))\n print(rows)\nprint('\\nCO onsets transitions')\nfor c,g in df.groupby('country'):\n g=g.sort_values('year'); d=g.co_ld.fillna(0).gt(0); trans=d & ~d.shift(fill_value=False)\n # transitions after initial year\n print(c, [int(y) for y in g.loc[trans,'year'] if y!=g.year.min()], 'initial_positive', bool(d.iloc[0]))\n",
+  "import pandas as pd, numpy as np\np='{data}/eplp.csv'; df=pd.read_csv(p)\n# Distinct non-zero co leave adoption dates observed within span\nprint('CO ADOPTIONS')\nfor c,g in df.groupby('country'):\n g=g.sort_values('year'); s=g.co_ld.fillna(0); mask=s.gt(0)&~s.shift(fill_value=0).gt(0)\n ys=g.loc[mask,'year'].tolist()\n if ys: print(c, int(ys[0]), round(float(g.loc[g.year.eq(ys[0]),'co_ld'].iloc[0]),2))\n# Historical peak and most recent par1 values, excluding starts without a positive value\nprint('\\nPAR1 max to 2024')\nfor c,g in df.groupby('country'):\n g=g.sort_values('year'); peak_i=g.par1_ld.idxmax(); peak=g.loc[peak_i]\n last=g.iloc[-1]\n if peak.par1_ld-last.par1_ld>10:\n  print(c, int(peak.year), round(float(peak.par1_ld),1), int(last.year),round(float(last.par1_ld),1),'delta',round(float(last.par1_ld-peak.par1_ld),1))\nprint('\\nMajor declines all transition records, longest to current')\nfor c in ['HU','EE','NO','CZ','SK','AT','LT','DK','SE','DE']:\n g=df[df.country.eq(c)].sort_values('year')\n if len(g):\n  peak=g.loc[g.par1_ld.idxmax()]\n  print(c,'peak',int(peak.year),round(float(peak.par1_ld),1),'2024',round(float(g.iloc[-1].par1_ld),1),'d',round(float(g.iloc[-1].par1_ld-peak.par1_ld),1))\nprint('missing/neg par1',df.par1_ld.isna().sum(),(df.par1_ld<0).sum(),sorted(df.loc[df.par1_ld<0,'par1_ld'].unique()))\n",
+  "import pandas as pd\np='{data}/eplp.csv'; df=pd.read_csv(p)\nnames={'AT':'Austria','BE':'Belgium','CZ':'Czechia','DE':'Germany','DK':'Denmark','EE':'Estonia','ES':'Spain','FI':'Finland','FR':'France','GR':'Greece','HU':'Hungary','IE':'Ireland','IT':'Italy','LT':'Lithuania','NL':'Netherlands','NO':'Norway','PL':'Poland','SE':'Sweden','SI':'Slovenia','SK':'Slovakia','UK':'United Kingdom'}\n# first year with positive co-parent leave, ordered chronologically and alphabetically for ties\nadopt=[]\nfor c,g in df.groupby('country'):\n g=g.sort_values('year'); s=g.co_ld.fillna(0); first=g.loc[s.gt(0),'year']\n if len(first):\n  year=int(first.iloc[0]); label=names[c]+(' — present by 1970' if c=='ES' else '')\n  adopt.append({'Country':label,'First recorded year':year})\nadopt.sort(key=lambda r:(r['First recorded year'],r['Country']))\nprint('ADOPTION CHART DATA')\nprint(adopt)\n# historical max par1 duration vs last year\nrows=[]\nfor c,g in df.groupby('country'):\n g=g.sort_values('year'); peak=float(g.par1_ld.max()); latest=float(g.iloc[-1].par1_ld)\n if peak-latest>1e-8:\n  rows.append({'Country':names[c],'Historical maximum':round(peak,1),'2024':round(latest,1),'Decline':round(peak-latest,1)})\nrows.sort(key=lambda r:-r['Decline'])\nprint('DECLINE CHART DATA')\nprint(rows)\n"
  ],
- "reply": "Created the Datawrapper dot plot: [Open the chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nSpain has the earliest positive co-parent leave duration in the dataset, in 1970; Belgium and Norway follow in 1978. The chart notes that 1970 is the dataset’s first observation, so it may not be the policy’s actual start year. Germany has no positive duration recorded through 2024. The EPLP dataset citation is included in the chart notes.",
- "seconds": 44.4,
+ "reply": "Created two unpublished Datawrapper drafts:\n\n- [First recorded co-parent leave](https://app.datawrapper.de/edit/fake1/visualize#refine): Belgium and Norway are earliest in the observed record, both in 1978. Spain already had leave recorded in 1970, so its introduction date is unknown.\n- [Paid parental leave duration declines](https://app.datawrapper.de/edit/fake2/visualize#refine): Nine countries had a shorter longest paid parental leave option in 2024 than their historical peak. Hungary fell from 150.5 weeks in 1970 to 10.9 weeks in 2024.\n\nBoth charts cite the EPLP dataset and DOI.",
+ "seconds": 125.9,
  "cost_usd": null,
- "input_tokens": 145645,
- "output_tokens": 3707
+ "input_tokens": 485870,
+ "output_tokens": 10605
 }

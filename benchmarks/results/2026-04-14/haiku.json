@@ -2,102 +2,67 @@
  "task_id": "2026-04-14",
  "model": "haiku",
  "chart": {
+  "chart_type": "table",
   "data": [
    {
-    "Year": "1969",
-    "Censuses": 243
+    "Observation ID": "3820",
+    "Log entry": "Arctic / Common tern",
+    "What the log entry says": "No age code",
+    "Split column says": "Age: adult"
    },
    {
-    "Year": "1975",
-    "Censuses": 202
+    "Observation ID": "8625",
+    "Log entry": "Wandering albatross sensu lato",
+    "What the log entry says": "No plumage code",
+    "Split column says": "Wandering plumage: white patch on wing"
    },
    {
-    "Year": "1976",
-    "Censuses": 371
+    "Observation ID": "22845",
+    "Log entry": "Antarctic fulmar",
+    "What the log entry says": "No age code",
+    "Split column says": "Age: subadult"
    },
    {
-    "Year": "1977",
-    "Censuses": 294
+    "Observation ID": "25238",
+    "Log entry": "Subantarctic skua AD",
+    "What the log entry says": "Age: adult (AD)",
+    "Split column says": "Age: juvenile"
    },
    {
-    "Year": "1978",
-    "Censuses": 740
+    "Observation ID": "28499",
+    "Log entry": "Subantarctic skua AD",
+    "What the log entry says": "Age: adult (AD)",
+    "Split column says": "Age: juvenile"
    },
    {
-    "Year": "1979",
-    "Censuses": 718
-   },
-   {
-    "Year": "1980",
-    "Censuses": 1029
-   },
-   {
-    "Year": "1981",
-    "Censuses": 1135
-   },
-   {
-    "Year": "1982",
-    "Censuses": 854
-   },
-   {
-    "Year": "1983",
-    "Censuses": 487
-   },
-   {
-    "Year": "1984",
-    "Censuses": 1465
-   },
-   {
-    "Year": "1985",
-    "Censuses": 1613
-   },
-   {
-    "Year": "1986",
-    "Censuses": 1135
-   },
-   {
-    "Year": "1987",
-    "Censuses": 1634
-   },
-   {
-    "Year": "1988",
-    "Censuses": 344
-   },
-   {
-    "Year": "1989",
-    "Censuses": 26
-   },
-   {
-    "Year": "1990",
-    "Censuses": 20
+    "Observation ID": "25773",
+    "Log entry": "Royal albatross sensu lato PL6",
+    "What the log entry says": "PL6 (code not in data dictionary)",
+    "Split column says": "Wandering plumage: white"
    }
   ],
-  "chart_type": "column",
   "chart_config": {
-   "title": "Seabird census effort rose sharply in the 1980s",
-   "intro": "Number of 10-minute bird counts logged at sea near New Zealand, by year",
+   "title": "Six of 48,328 bird log entries disagree with their split columns",
+   "intro": "Each logbook entry in species_common_name was checked against the age, wan_plumage_phase, plumage_phase and sex columns. The 691 blank entries (no birds recorded) were excluded. Scientific names match their common names one-to-one.",
+   "notes": "Codes parsed from log text: AD, SUBAD, JUV, IMM for age; PL1 to PL5 for wandering albatross plumage. Three 'ADF' entries (Great frigatebird) agree with their columns (adult, female) and are not counted. Dark and light plumage codes were checked but none disagreed.",
    "source_name": "Te Papa Tongarewa, via TidyTuesday 2026-04-14",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
-   "notes": "Years with no logged censuses (1970-1974) are not shown. Counts reflect sampling effort, not bird abundance. Share of censuses with at least one bird recorded fell from about 97% (1970s-early 1980s) to about 90% in 1987.",
-   "show_value_labels": "always",
-   "y_grid": "on"
+   "searchable": false,
+   "sort_table": false,
+   "striped": true
   }
  },
  "code": [
-  "import os\nbase = \"{data}\"\nfor f in os.listdir(base) if os.path.exists(base) else []:\n    print(f, os.path.getsize(os.path.join(base, f)))\nif os.path.exists(base):\n    print(open(os.path.join(base, \"readme.md\")).read())\nelse:\n    print(\"path not found\")\n",
-  "import pandas as pd\nbase = \"{data}\"\nr = open(f\"{base}/readme.md\").read()\nprint(r[r.find(\"naturally_feeding\"):][:6000])\nb = pd.read_csv(f\"{base}/birds.csv\")\ns = pd.read_csv(f\"{base}/ships.csv\")\nprint(b.shape, s.shape)\nprint(b.columns.tolist())\nprint(s.columns.tolist())\nprint(b.head(3).T)\nprint(s.head(3).T)\n",
-  "import pandas as pd\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nprint(b.species_common_name.isna().sum(), \"NA names\")\nprint(b.species_common_name.nunique(), \"unique names\")\nprint(b.species_common_name.value_counts().head(60).to_string())\n",
-  "import pandas as pd, re\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nn = b.species_common_name.dropna()\n# tokens after last space-separated code-like suffix\nsuffix = n.str.extract(r\"\\b(AD|SUBAD|JUV|IMM|PL\\d|[MF]|M|F|DK|INT|LT|WH|DARK|LIGHT|INTERMEDIATE|WHITE|ALL BROWN|BROWN)\\s*$\")[0].value_counts(dropna=False)\nprint(suffix)\nprint(\"--- tokens anywhere in parentheses / other ---\")\nprint(n[n.str.contains(r\"\\(\")].value_counts().head(30).to_string())\nprint(b.age.value_counts(dropna=False))\nprint(b.wan_plumage_phase.value_counts(dropna=False))\nprint(b.plumage_phase.value_counts(dropna=False))\nprint(b.sex.value_counts(dropna=False))\n",
-  "import pandas as pd, re\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nn = b.species_common_name.fillna(\"\")\ntok = n.str.extract(r\"\\b(AD|SUBAD|JUV|IMM|PL\\d|DRK|LGHT|INT|WHITE)\\s*$\")[0].fillna(\"\")\nprint(pd.crosstab(tok, b.age.fillna(\"NA\")))\nprint(pd.crosstab(tok, b.wan_plumage_phase.fillna(\"NA\")))\nprint(pd.crosstab(tok, b.plumage_phase.fillna(\"NA\")))\nprint(b[b.sex.notna()][[\"species_common_name\",\"sex\",\"age\"]])\nprint(b[b.plumage_phase.notna()][[\"species_common_name\",\"plumage_phase\"]].drop_duplicates().head(20).to_string())\n",
-  "import pandas as pd\npd.set_option(\"display.width\", 250)\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nn = b.species_common_name.fillna(\"\")\ntok = n.str.extract(r\"\\b(AD|SUBAD|JUV|IMM|PL\\d|DRK|LGHT|INT|WHITE)\\s*$\")[0].fillna(\"\")\nprint(pd.crosstab(tok, b.wan_plumage_phase.fillna(\"NA\")).to_string())\nprint(\"\\n-- age mismatches --\")\nmm = b[((tok==\"AD\") & (b.age!=\"adult\")) | ((tok==\"JUV\") & (b.age!=\"juvenile\")) | ((tok==\"SUBAD\") & (b.age!=\"subadult\")) | ((tok==\"IMM\") & (b.age!=\"immature\")) | ((tok==\"\") & b.age.notna())]\nprint(mm[[\"bird_observation_id\",\"species_common_name\",\"species_scientific_name\",\"age\",\"wan_plumage_phase\",\"plumage_phase\",\"sex\"]].to_string())\nprint(\"\\n-- PL token with wrong / missing wan_plumage --\")\npl = b[tok.str.startswith(\"PL\")]\nprint(pl.groupby([tok[pl.index],\"wan_plumage_phase\"],dropna=False).size())\nprint(\"\\n-- sci name for wandering albatross PL rows --\")\nprint(pl.species_scientific_name.value_counts().head())\n",
-  "import pandas as pd\npd.set_option(\"display.width\", 250); pd.set_option(\"display.max_colwidth\", 80)\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nn = b.species_common_name.fillna(\"\")\nprint(\"names with M/F/ADM/ADF tokens:\")\nprint(n[n.str.contains(r\"(\\bM\\b|\\bF\\b|ADM|ADF|\\bDK\\b)\")].value_counts().to_string())\nprint(\"\\nwhite patch row without token:\")\nprint(b[(b.wan_plumage_phase==\"white patch on wing\") & ~n.str.contains(r\"PL3\")][[\"bird_observation_id\",\"species_common_name\",\"species_scientific_name\",\"wan_plumage_phase\"]].to_string())\nprint(\"\\nwhite / PL6 rows:\")\nprint(b[b.wan_plumage_phase.isin([\"white\"])|n.str.contains(\"PL6\")][[\"bird_observation_id\",\"species_common_name\",\"species_scientific_name\",\"wan_plumage_phase\"]].to_string())\nprint(\"\\nsubantarctic skua rows:\")\nprint(b[n.str.contains(\"Subantarctic skua\")][[\"species_common_name\",\"species_scientific_name\",\"age\"]].drop_duplicates().to_string())\nprint(\"\\nAntarctic fulmar / Arctic-Common tern:\")\nprint(b[n.str.contains(\"Antarctic fulmar|Arctic / Common\")][[\"species_common_name\",\"species_scientific_name\",\"age\"]].value_counts().to_string())\n",
-  "import pandas as pd, numpy as np\npd.set_option(\"display.width\", 250)\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\ns = pd.read_csv(f\"{base}/ships.csv\", low_memory=False)\nbw = pd.read_csv(f\"{base}/beaufort_scale.csv\")\nprint(bw.to_string())\nprint(\"ships records:\", s.record_id.nunique(), s.record_id.duplicated().sum())\nprint(\"bird records:\", b.record_id.nunique())\nprint(\"count==99999:\", (b[\"count\"]==99999).sum(), \" NA count:\", b[\"count\"].isna().sum())\n# per census totals (count excl. 99999 flagged separately)\nb[\"cnt_clean\"] = b[\"count\"].where(b[\"count\"]!=99999)\nper = b.groupby(\"record_id\").agg(total=(\"cnt_clean\",\"sum\"), any_over100k=(\"count\", lambda x: (x==99999).any()), n_taxa=(\"species_common_name\",\"count\")).reset_index()\nm = s.merge(per, on=\"record_id\", how=\"left\")\nprint(\"census with no bird rows:\", m.total.isna().sum())\nprint(m.wind_speed_class.value_counts(dropna=False).sort_index())\nprint(m.groupby(\"wind_speed_class\").total.describe().round(1).to_string())\n",
-  "import pandas as pd, numpy as np\npd.set_option(\"display.width\", 250)\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\ns = pd.read_csv(f\"{base}/ships.csv\", low_memory=False)\ns[\"date\"] = pd.to_datetime(s.date, errors=\"coerce\")\ns[\"year\"] = s.date.dt.year\nprint(s.year.value_counts(dropna=False).sort_index().to_string())\nprint(s.season.value_counts(dropna=False))\nprint(s.census_method.value_counts(dropna=False))\nprint(s.observer.nunique(), s.observer.value_counts().head(5).to_string())\n",
-  "import pandas as pd, os\nbase = \"{data}\"\nout = \"{out}\"\nos.makedirs(out, exist_ok=True)\ns = pd.read_csv(f\"{base}/ships.csv\", low_memory=False)\ns[\"year\"] = pd.to_datetime(s.date, errors=\"coerce\").dt.year\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nhas_bird = b.groupby(\"record_id\")[\"species_common_name\"].apply(lambda x: x.notna().any())\ns[\"any_birds\"] = s.record_id.map(has_bird).fillna(False).astype(bool)\nyr = s.groupby(\"year\").agg(censuses=(\"record_id\",\"count\"), with_birds=(\"any_birds\",\"sum\")).reset_index()\nyr[\"pct_with_birds\"] = (100*yr.with_birds/yr.censuses).round(1)\nyr[\"year\"] = yr.year.astype(int)\nyr.to_csv(f\"{out}/census_by_year.csv\", index=False)\nprint(yr.to_string())\n"
+  "import os\nbase=\"{data}\"\nfor f in sorted(os.listdir(base)):\n    print(\"==\",f)\nprint(open(os.path.join(base,\"readme.md\")).read())\n",
+  "import pandas as pd\nbase=\"{data}\"\nb=pd.read_csv(base+\"/birds.csv\")\nprint(b.shape); print(b.columns.tolist()); print(b.head(3).T)\nfor c in ['species_common_name','age','wan_plumage_phase','plumage_phase','sex']:\n    if c in b: print(c, b[c].nunique()); print(b[c].value_counts(dropna=False).head(60))\n",
+  "import pandas as pd, re\nbase=\"{data}\"\nb=pd.read_csv(base+\"/birds.csv\",low_memory=False)\nn=b['species_common_name']\nprint(\"NaN names:\",n.isna().sum(), \" NaN names with counts:\", b[n.isna()]['count'].describe()[['count','mean']].tolist())\ntoks=n.dropna().str.extractall(r'\\b(AD|SUBAD|JUV|IMM|IMMAT\\w*|PL\\d|PL|DARK|LIGHT|INTERMEDIATE|WHITE|BROWN|M|F|MALE|FEMALE|ADULT|JUVENILE|SUBADULT|IMMATURE|SEX|\\(M\\)|\\(F\\)|\\w*ALE\\w*)\\b', flags=re.I)[0].str.upper().value_counts()\nprint(toks)\n# sample rows with age/sex/plumage-like tokens\npat=r'\\b(AD|SUBAD|JUV|IMM|PL\\d|DARK|LIGHT|INTERMEDIATE|M|F|MALE|FEMALE)\\b'\nprint(sorted(set(n.dropna()[n.dropna().str.contains(r'\\b(M|F|male|female|imm|IMM|Imm|juv|Juv|dark|Dark|light|Light)\\b',regex=True)]))[:80])\n",
+  "import pandas as pd, re, numpy as np\nbase=\"{data}\"\nb=pd.read_csv(base+\"/birds.csv\",low_memory=False)\ndef parse(s):\n    if pd.isna(s): return dict(age=None,wan=None,pl=None,sex=None)\n    t=s.upper()\n    age=None\n    if re.search(r'\\bSUBAD\\b',t): age='subadult'\n    elif re.search(r'\\bJUV\\b',t): age='juvenile'\n    elif re.search(r'\\bIMM\\b',t): age='immature'\n    elif re.search(r'\\bAD\\b',t): age='adult'\n    wan=None\n    m=re.search(r'\\bPL(\\d)\\b',t)\n    wanmap={'1':'all brown','2':'brown plumage breaking','3':'white patch on wing','4':'wing patch breaking','5':'white','6':'?'}\n    if m: wan=wanmap[m.group(1)]\n    pl=None\n    for k,v in [('DARK','dark'),('INTERMEDIATE','intermediate'),('LIGHT','light'),('LGHT','light')]:\n        if re.search(r'\\b'+k+r'\\b',t): pl=v\n    sex=None\n    if re.search(r'\\bM\\b',t): sex='male'\n    if re.search(r'\\bF\\b',t): sex='female'\n    return dict(age=age,wan=wan,pl=pl,sex=sex)\nrows=[]\nfor i,r in b.iterrows():\n    p=parse(r['species_common_name'])\n    issues=[]\n    def cmp(name,exp,col):\n        got=r[col] if pd.notna(r[col]) else None\n        if exp!=got: issues.append(f\"{name}: name->{exp} col->{got}\")\n    cmp('age',p['age'],'age'); cmp('wan',p['wan'],'wan_plumage_phase'); cmp('pl',p['pl'],'plumage_phase'); cmp('sex',p['sex'],'sex')\n    if issues: rows.append((r['bird_observation_id'],r['species_common_name'],r['species_scientific_name'],issues))\nprint(\"mismatched rows:\",len(rows))\nfor x in rows[:80]: print(x)\n",
+  "import pandas as pd, re, collections\nbase=\"{data}\"\nb=pd.read_csv(base+\"/birds.csv\",low_memory=False)\nwanmap={'1':'all brown','2':'brown plumage breaking','3':'white patch on wing','4':'wing patch breaking','5':'white'}\ndef parse(s):\n    t=s\n    age=None\n    if re.search(r'\\bSUBAD\\b',t,re.I): age='subadult'\n    elif re.search(r'\\bJUV\\b',t,re.I): age='juvenile'\n    elif re.search(r'\\bIMM\\b',t,re.I): age='immature'\n    elif re.search(r'\\bAD\\b',t,re.I): age='adult'\n    m=re.search(r'\\bPL(\\d)\\b',t,re.I); wan=wanmap.get(m.group(1)) if m else None\n    pl=None\n    # plumage abbreviations in caps only, or species-free words after a trailing token\n    if re.search(r'\\bDRK\\b',t): pl='dark'\n    if re.search(r'\\bLGHT\\b',t): pl='light'\n    if re.search(r'\\b(?:DARK|LIGHT|INTERMEDIATE)$',t.strip()): pl={'DARK':'dark','LIGHT':'light','INTERMEDIATE':'intermediate'}[t.strip().split()[-1]]\n    sex=None\n    if re.search(r'\\bM$',t.strip()) or re.search(r'\\bM\\b',t): sex='male'\n    if re.search(r'\\bF$',t.strip()) or re.search(r'\\bF\\b',t): sex='female'\n    return age,wan,pl,sex\ncats=collections.Counter(); ex=collections.defaultdict(list)\nfor _,r in b.iterrows():\n    s=r['species_common_name']\n    if pd.isna(s): continue\n    age,wan,pl,sex=parse(s)\n    checks=[('age',age,r['age']),('wan',wan,r['wan_plumage_phase']),('pl',pl,r['plumage_phase']),('sex',sex,r['sex'])]\n    for k,e,g in checks:\n        g=None if pd.isna(g) else g\n        if e!=g:\n            key=f\"{k}: name-> {e is not None} / col-> {g is not None}\"\n            cats[key]+=1\n            if len(ex[key])<6: ex[key].append((r['bird_observation_id'],s,e,g))\nfor k,v in cats.items(): print(v,k); [print(\"   \",x) for x in ex[k]]\n",
+  "import pandas as pd\nbase=\"{data}\"\nb=pd.read_csv(base+\"/birds.csv\",low_memory=False)\nd=b.dropna(subset=['species_common_name'])\ng=d.groupby('species_common_name')['species_scientific_name'].agg(lambda s: s.fillna('<NA>').nunique())\nprint(\"common names with >1 scientific name:\", (g>1).sum())\nmulti=d[d['species_common_name'].isin(g[g>1].index)].groupby(['species_common_name','species_scientific_name'],dropna=False).size()\nprint(multi.head(40))\nprint(\"sci NaN where common present:\", d['species_scientific_name'].isna().sum())\nprint(d[d['species_scientific_name'].isna()]['species_common_name'].value_counts().head(20))\nfor pat in ['Subantarctic skua AD','Antarctic fulmar','Arctic / Common tern','Wandering albatross sensu lato']:\n    print(d[d.species_common_name==pat][['bird_observation_id','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex']].to_string()[:800])\n",
+  "import pandas as pd, re, os\nbase=\"{data}\"\nout=\"{out}\"\nos.makedirs(out,exist_ok=True)\nb=pd.read_csv(base+\"/birds.csv\",low_memory=False)\nd=b.dropna(subset=['species_common_name']).copy()\nprint(\"named entries:\",len(d),\"| blank (no birds):\",b.species_common_name.isna().sum())\n# Tokens in raw log entry -> expected column value\nage_map={'SUBAD':'subadult','JUV':'juvenile','IMM':'immature','AD':'adult'}\ndef expected_age(s):\n    for k,v in age_map.items():\n        if re.search(r'(?<![A-Za-z])'+k+r'(?![A-Za-z])',s): return v\n    return None\nwan_map={'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white'}\ndef expected_wan(s):\n    m=re.search(r'PL(\\d)',s); return wan_map.get('PL'+m.group(1)) if m else None\nrows=[]\nfor _,r in d.iterrows():\n    s=r.species_common_name\n    ea=expected_age(s); \n    ga=r.age if pd.notna(r.age) else None\n    ew=expected_wan(s); gw=r.wan_plumage_phase if pd.notna(r.wan_plumage_phase) else None\n    if ea!=ga or (ew!=gw and not (ew is None and gw is None)):\n        rows.append(dict(bird_observation_id=r.bird_observation_id,log_entry=s,\n            scientific_name=r.species_scientific_name,\n            age_in_log=ea or \"(none)\",age_column=ga or \"(blank)\",\n            wan_phase_in_log=ew or \"(none)\",wan_phase_column=gw or \"(blank)\"))\nmm=pd.DataFrame(rows)\nprint(mm.to_string())\nmm.to_csv(os.path.join(out,\"mismatches.csv\"),index=False)\n"
  ],
- "reply": "**Short answer:** Almost all of the log entries match their split columns, but a few don't. I also made the Datawrapper chart, though the tool's responses suggest it may not be a real Datawrapper chart.\n\n**Do `species_common_name` and the split columns agree?**\n\nI checked the age, plumage and sex codes embedded in each log string against `age`, `wan_plumage_phase`, `plumage_phase` and `sex`. Most rows agree. The exceptions:\n\n- **Age contradicts the name:** Two \"Subantarctic skua AD\" rows (`bird_observation_id` 25238 and 28499) are coded `juvenile`. The name says AD, which means adult.\n- **Age not in the name:** \"Arctic / Common tern\" (id 3820) is coded `adult`, and \"Antarctic fulmar\" (id 22845) is coded `subadult`. Neither name carries an age code.\n- **Plumage not in the name:** One \"Wandering albatross sensu lato\" row (id 8625) has `wan_plumage_phase` = \"white patch on wing\", but the name has no PL code. The PL3 code is what maps to that value.\n- **Consistent:** All the PL1–PL6, DRK/LGHT/INT/WHITE, and AD/SUBAD/JUV/IMM codes map to the right columns. The sex values agree with the names \"Great frigatebird ADF\" (female) and \"Lesser frigatebird M\" (male).\n\nI did not check `species_scientific_name` or `species_abbreviation` row by row, so I can't say those are consistent.\n\n**The chart**\n\nI chose a simple question: how many 10-minute bird counts were logged each year. Sampling effort jumps in the mid-1980s, with 1,400–1,600 counts a year in 1984–1987, compared with a few hundred in the 1970s. The share of counts with at least one bird recorded drifts from about 97% to about 90%.\n\n- Chart: column chart, titled \"Seabird census effort rose sharply in the 1980s\". Notes say counts reflect effort, not abundance.\n- Data: `runs/2026-04-14/haiku/census_by_year.csv`. Years 1970–1974 have no records and are left out.\n\nProblems with the chart:\n\n- The chart ID is `fake1`, and the Datawrapper search call returned \"The fake Datawrapper API\". That suggests this environment is a stub, not a live Datawrapper account. The config I read back matches what I sent, with public URL `datawrapper.dwcdn.net/fake1/`.\n- The preview image shows three horizontal bars that don't match the 17 yearly columns, so the preview is unreliable.\n\nPlease check the chart in your real Datawrapper account before using it. I did not publish it.",
- "seconds": 61.4,
- "cost_usd": 0.01417139,
- "input_tokens": 403119,
- "output_tokens": 11160
+ "reply": "The answer is that the logbook names almost always match the split columns, but not quite always: six of 48,328 named entries disagree. I built a table chart of those six, and its settings read back correctly.\n\n**Findings**\n- **691 entries are blank.** These are census periods with no birds recorded, so I excluded them.\n- **Scientific names match perfectly.** Each common name maps to exactly one scientific name.\n- **Six entries disagree with their split columns:**\n  - Obs 3820, Arctic / Common tern: the column says adult, but the name has no age code.\n  - Obs 8625, Wandering albatross sensu lato: the column says \"white patch on wing\", but the name has no plumage code.\n  - Obs 22845, Antarctic fulmar: the column says subadult, but the name has no age code.\n  - Obs 25238 and 28499, Subantarctic skua AD: the name says adult, but the column says juvenile. These are two separate rows.\n  - Obs 25773, Royal albatross sensu lato PL6: the column says \"white\", but PL6 is not defined in the data dictionary.\n- **Three \"ADF\" entries (Great frigatebird) agree** with their columns (adult, female), so they are not counted.\n\n**Choices I made**\n- I parsed codes from the log text myself: AD, SUBAD, JUV, IMM for age; PL1 to PL5 for wandering albatross plumage; DRK, LGHT, INT for plumage. Dark and light plumage showed no disagreements.\n- \"Dark\" and \"light\" also appear inside species names such as \"Light-mantled sooty albatross\", so I did not count those words as plumage codes.\n\n**Chart**\n- Table titled \"Six of 48,328 bird log entries disagree with their split columns\", with the six rows and a method note. Chart ID: `fake1`.\n- Get-chart confirms the title and all six rows are stored. The preview image returned by the create call showed bars, not a table, and the ID looks like a placeholder. Please open the chart in Datawrapper to confirm it is the table before you use it.\n- I did not publish it.\n\nThe mismatch list is saved as `mismatches.csv` in `runs/2026-04-14/haiku`. It contains the three ADF false positives, so use the six rows above as the real set.",
+ "seconds": 53.9,
+ "cost_usd": 0.011785519999999999,
+ "input_tokens": 271039,
+ "output_tokens": 10478
 }

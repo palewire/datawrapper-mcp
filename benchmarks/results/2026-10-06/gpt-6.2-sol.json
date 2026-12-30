@@ -6,49 +6,51 @@
   "data": [
    {
     "Food": "Salad dressing",
-    "Avocado oil": 1,
+    "Avocado oil": 100,
     "Olive oil": 0
    },
    {
     "Food": "Chips",
-    "Avocado oil": 0.928571,
-    "Olive oil": 0.1
+    "Avocado oil": 92.8571,
+    "Olive oil": 10
    },
    {
     "Food": "Mayonnaise",
-    "Avocado oil": 0.714286,
+    "Avocado oil": 71.4286,
     "Olive oil": 0
    }
   ],
   "chart_config": {
-   "title": "Avocado oil failed authenticity tests more often in every food category",
-   "intro": "Share of tested lots that failed oil authenticity testing in a 2026 UC Davis study, by food category and declared oil type.",
-   "notes": "Failures out of lots tested (avocado oil vs. olive oil): salad dressing 12/12 vs. 0/6, chips 26/28 vs. 1/10, mayonnaise 10/14 vs. 0/4. Each product contributed two lots.",
-   "source_name": "UC Davis researchers via TidyTuesday",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-06",
+   "title": "Nearly 9 in 10 avocado-oil food lots failed authenticity testing",
+   "intro": "Share of lots whose chemical profiles were inconsistent with the oil on the label in a 2026 UC Davis study. Overall, 48 of 54 avocado-oil lots and 1 of 20 olive-oil lots failed.",
+   "notes": "Lots failed / tested (avocado oil, olive oil) • Salad dressing (12/12, 0/6), chips (26/28, 1/10), mayonnaise (10/14, 0/4). Researchers sampled two lots per product. Rates describe the tested lots.",
+   "source_name": "UC Davis, Lopez-Alvarez et al. (2026) · TidyTuesday",
+   "source_url": "https://doi.org/10.1016/j.afres.2026.102389",
    "show_color_key": true,
    "show_value_labels": true,
    "value_label_format": "0%",
-   "axis_label_format": "0%",
    "custom_range": [
     0,
-    1
+    100
    ],
-   "sort_bars": false,
    "color_category": {
-    "Avocado oil": "#9C4025",
-    "Olive oil": "#305F70"
+    "Avocado oil": "#376438",
+    "Olive oil": "#8A621F"
    },
-   "aria_description": "Avocado oil failure rates were 100% in salad dressing, 93% in chips, and 71% in mayonnaise. Olive oil failure rates were 0%, 10%, and 0%, respectively."
+   "sort_bars": false,
+   "get_the_data": true,
+   "aria_description": "Avocado-oil lot failure rates were 100 percent for salad dressing, 93 percent for chips, and 71 percent for mayonnaise. Olive-oil rates were zero, 10, and zero percent, respectively."
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}')\nfor f in p.glob('*'):\n print(f.name, f.read_text()[:4500])\nprint(p.exists(),Path.cwd())",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); d=pd.read_csv(p/'avocado_oil_processed_foods.csv');print(d.groupby(['oil_type','category']).authentic.agg(['size','count','sum'])); print(d.groupby(['oil_type','product_id']).authentic.all().groupby(level=0).agg(['size','sum']));print((p/'readme.md').read_text()[4500:6800])"
+  "from pathlib import Path\np=Path('{data}'); print(list(p.glob('*')))\nfor f in p.glob('*'): print(f.name,f.read_text()[:4500])\nimport os\nprint(os.getcwd(),os.listdir())",
+  "from pathlib import Path\nimport pandas as pd,numpy as np\np=Path.cwd().parents[2]/'data/2026-10-06'; print((p/'readme.md').read_text()[5000:]); a,b=[pd.read_csv(p/f'avocado_oil_{x}.csv') for x in ['bottles','processed_foods']];print(b.groupby(['category','oil_type']).authentic.agg(['sum','count']));print(b.groupby('oil_type').authentic.agg(['sum','count']));print(a.groupby('purity_result').cost_per_fl_oz.agg(['count','min','median','max'])); cols=['c16_1_palmitoleic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','campesterol_pct','delta7_stigmasterol_pct'];print(a.groupby('purity_result')[cols].agg(['min','max']).to_string()); d=a[a.purity_result!='suspected'].reset_index(); x=d[cols[:4]].to_numpy(); y=d.purity_result.to_numpy(); pred=[]\nfor i in range(len(y)):\n m=np.arange(len(y))!=i; z=x[m]; center=np.array([z[y[m]==k].mean(0) for k in ['pure','adulterated']]); pred.append(['pure','adulterated'][np.argmin((((center-x[i])/z.std(0))**2).sum(1))]);\nprint(pd.crosstab(y,pred)); print(a.groupby(['purity_result','oxidized'],dropna=False).size())",
+  "from pathlib import Path\nimport pandas as pd\np=Path.cwd().parents[2]/'data/2026-10-06';a,b=[pd.read_csv(p/f'avocado_oil_{x}.csv') for x in ['bottles','processed_foods']];print(b.groupby(['oil_type','category']).authentic.agg(['sum','count']));print(b.groupby('oil_type').authentic.agg(['sum','count'])); print(b.groupby(['oil_type','product_id']).authentic.all().groupby(level=0).agg(['sum','count']));print(a.groupby('purity_result').cost_per_fl_oz.agg(['count','min','median','max']));print(a.groupby('purity_result')[['c16_1_palmitoleic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','campesterol_pct','delta7_stigmasterol_pct','c18_0_stearic_pct']].agg(['min','max']).to_string()); print(a.groupby(['purity_result','oxidized'],dropna=False).size())",
+  "from pathlib import Path\nimport pandas as pd,numpy as np\np=Path.cwd().parents[2]/'data/2026-10-06'; a=pd.read_csv(p/'avocado_oil_bottles.csv'); d=a[a.purity_result!='suspected']; x=d[['c16_1_palmitoleic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','campesterol_pct']].to_numpy(); y=d.purity_result.to_numpy(); labels=np.array(['pure','adulterated']); pred=[]\nfor i in range(len(y)):\n m=np.arange(len(y))!=i; z=x[m]; centers=np.array([z[y[m]==k].mean(0) for k in labels]); pred.append(labels[np.argmin((((centers-x[i])/z.std(0))**2).sum(1))])\nprint(pd.crosstab(y,pred)); print(np.corrcoef(d.cost_per_fl_oz,y=='pure')[0,1])"
  ],
- "reply": "[Open the Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nI used tested lots as the unit of comparison. In the 2026 UC Davis sample, lots labeled with avocado oil failed authenticity testing more often than those labeled with olive oil in every food category.\n\n| Food | Avocado oil | Olive oil |\n|---|---:|---:|\n| Salad dressing | 100% (12 of 12) | 0% (0 of 6) |\n| Chips | 93% (26 of 28) | 10% (1 of 10) |\n| Mayonnaise | 71% (10 of 14) | 0% (0 of 4) |\n\nMayonnaise had the lowest failure rate among avocado oil lots, though 10 of 14 still failed. The study measured differences across the sampled products. Why mayonnaise fared better and whether regulation contributed to the gap between oils remain open questions.",
- "seconds": 17.0,
+ "reply": "I created a Datawrapper grouped bar chart comparing authenticity failure rates by food category and declared oil. The connector returned the placeholder ID `fake1`, so the preview is available in the tool result, but I couldn’t verify a live editor link.\n\n| Food | Avocado-oil lots that failed | Olive-oil lots that failed |\n|---|---:|---:|\n| Salad dressing | 100% (12/12) | 0% (0/6) |\n| Chips | 93% (26/28) | 10% (1/10) |\n| Mayonnaise | 71% (10/14) | 0% (0/4) |\n| **Overall** | **89% (48/54)** | **5% (1/20)** |\n\nMayonnaise fared best among the avocado-oil foods, though 10 of 14 lots still failed. The study sampled two lots per product and doesn’t establish why mayonnaise fared better or how much of the gap between oils is attributable to regulation. [2026 UC Davis study](https://doi.org/10.1016/j.afres.2026.102389)\n\n- **Classifier.** A standardized nearest-centroid model using palmitoleic, linoleic and linolenic acids plus campesterol correctly classified all 19 bottles with definitive labels in leave-one-out testing. I excluded the three suspected bottles. All three confirmed adulterated bottles contained soybean oil, and the researchers used chemical profiles to assign the labels, so this result shows separation within the dataset. Performance on new samples remains untested.\n- **Chemical markers.** The soybean samples had 54.4–55.4% linoleic acid, 8.2–9.8% linolenic acid and 20.3–23.3% campesterol. The suspected sunflower/safflower samples had linoleic acid within the observed pure-oil range, but had low palmitoleic acid (0.6–2.0%), elevated stearic acid (2.1–2.8%) and elevated delta-7-stigmasterol (4.0–4.3%).\n- **Price.** Pure bottles had a higher median price than confirmed adulterated bottles ($0.76 vs. $0.49 per fluid ounce), but the price ranges overlapped and the association was weak (*r* = 0.28 across the 19 definitively classified bottles). The cheapest pure bottle cost $0.25 per fluid ounce.",
+ "seconds": 32.9,
  "cost_usd": null,
- "input_tokens": 81193,
- "output_tokens": 825
+ "input_tokens": 178201,
+ "output_tokens": 2015
 }

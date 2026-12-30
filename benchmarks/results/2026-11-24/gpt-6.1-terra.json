@@ -5,43 +5,38 @@
   "chart_type": "stacked_bar",
   "data": [
    {
-    "Production": "Films (10,694)",
-    "1 recorded place": 7809,
-    "2 recorded places": 1542,
-    "3 or more recorded places": 1343
+    "Production type": "TV series (1,440)",
+    "1 place": 68.4,
+    "2 places": 17.0,
+    "3 or more places": 14.6
    },
    {
-    "Production": "TV series (1,440)",
-    "1 recorded place": 985,
-    "2 recorded places": 245,
-    "3 or more recorded places": 210
+    "Production type": "Films (10,694)",
+    "1 place": 73.0,
+    "2 places": 14.4,
+    "3 or more places": 12.6
    }
   ],
   "chart_config": {
-   "title": "Most films and TV series have one recorded filming place",
-   "intro": "Share of productions by number of places recorded in Wikidata",
-   "notes": "Includes only productions with at least one Wikidata filming-location (P915) statement. Records are incomplete and may differ in coverage by production type; a place can be a whole town or a specific site. These records do not identify scenes.",
-   "source_name": "Movie Scene Map / Wikidata, via TidyTuesday",
+   "title": "TV series are slightly more likely to have multiple filming places recorded",
+   "intro": "Share of productions by number of Wikidata filming locations. In this dataset, 31.6% of TV series and 27.0% of films have two or more places listed.",
+   "source_name": "Movie Scene Map / Wikidata, via TidyTuesday (24 Nov 2026)",
    "source_url": "https://moviescenemap.com/data/",
-   "stack_percentages": true,
+   "notes": "Includes only films and series with at least one Wikidata P915 filming location. Records may be incomplete and mix specific spots with cities or districts; counts reflect documented places, not necessarily all places filmed. A location record does not identify a scene. Percentages rounded to one decimal.",
    "show_color_key": true,
    "show_value_labels": true,
-   "color_category": {
-    "1 recorded place": "#246a73",
-    "2 recorded places": "#e2a340",
-    "3 or more recorded places": "#c55a4a"
-   },
-   "aria_description": "About 73% of 10,694 films and 68% of 1,440 TV series have one recorded place. About 14% of films and 17% of series have two; about 13% of films and 15% of series have three or more."
+   "value_label_format": "0.0%",
+   "thick_bars": true,
+   "aria_description": "Among 1,440 television series, 68.4% have one place recorded, 17.0% two and 14.6% three or more. Among 10,694 films, the corresponding shares are 73.0%, 14.4% and 12.6%."
   }
  },
  "code": [
-  "import os\np='{data}'\nprint(open(p+'/readme.md').read()[:30000])\n",
-  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'productions.csv'); print(d.groupby('kind').n_locations.describe(percentiles=[.5,.75,.9,.95]).to_string()); print(pd.crosstab(d.kind, pd.cut(d.n_locations,[0,1,2,4,9,1000])).to_string()); print(d.groupby('kind').year.agg(['min','median','max','count']).to_string())\n",
-  "import pandas as pd\np='{data}/'\nl=pd.read_csv(p+'locations.csv'); print(l[l.category.eq('city')].nlargest(20,'n_productions')[['name','country','n_productions']].to_string(index=False))\n"
+  "from pathlib import Path\np=Path('{data}')\nprint((p/'readme.md').read_text()[:30000])\nimport pandas as pd\nfor f in ['locations.csv','production_locations.csv','productions.csv']:\n d=pd.read_csv(p/f)\n print('\\n',f,d.shape, d.columns.tolist())\n print(d.head(3).to_string(index=False))",
+  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'productions.csv')\nprint(d.groupby('kind').n_locations.agg(['size','mean','median', 'max']))\nfor k,g in d.groupby('kind'):\n print(k, [(str(a),int(((g.n_locations==a) if a<3 else (g.n_locations>=3)).sum()),round(100*((g.n_locations==a) if a<3 else (g.n_locations>=3)).mean(),1)) for a in [1,2,3]])\nprint(d.groupby('kind').year.agg(['min','median','max']))"
  ],
- "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine), comparing recorded filming places for films and TV series. It remains unpublished.",
- "seconds": 24.9,
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIn the dataset, 31.6% of TV series and 27.0% of films have multiple filming places recorded.",
+ "seconds": 21.1,
  "cost_usd": null,
- "input_tokens": 99196,
- "output_tokens": 931
+ "input_tokens": 87983,
+ "output_tokens": 957
 }

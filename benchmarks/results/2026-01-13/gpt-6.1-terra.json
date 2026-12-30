@@ -50,26 +50,30 @@
    }
   ],
   "chart_config": {
-   "title": "Arabic and Fulani span the most listed countries",
-   "intro": "Number of distinct country names associated with each language in the dataset; all languages listed in at least five countries.",
-   "notes": "Selected languages only. Country names were extracted from Wikipedia's official-status descriptions, not from a complete survey of where languages are spoken. Duplicate language–country pairs are counted once. Name matching can misidentify countries (for example, Guinea within Guinea-Bissau), so counts are approximate.",
-   "source_name": "TidyTuesday / Wikipedia, Languages of Africa",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
+   "title": "African languages cross national borders",
+   "intro": "Arabic appears in 12 countries in this dataset, followed by Fulani in 10. Languages shown are associated with at least five countries.",
    "label_column": "Language",
    "bar_column": "Countries",
+   "base_color": "#187f79",
    "show_value_labels": true,
-   "base_color": "#287b78",
+   "custom_range": [
+    0,
+    12
+   ],
    "sort_bars": false,
-   "aria_description": "Arabic is associated with 12 distinct country names and Fulani with 10. Mooré and Soninke have 8 each; Gourmanché and Lozi have 6; five other languages have 5 each. These are approximate counts from extracted official-status descriptions."
+   "notes": "Counts are distinct countries listed for each language in the dataset. Countries were extracted from Wikipedia’s official-status column; they do not represent every country where a language is spoken. Automated extraction can misidentify country names. Duplicate language–country pairs were removed.",
+   "source_name": "TidyTuesday, 13 January 2026; Wikipedia, Languages of Africa",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
+   "aria_description": "Horizontal bar chart of languages associated with at least five countries in the dataset. Arabic leads with 12 countries, followed by Fulani with 10, Mooré and Soninke with 8 each, Gourmanché and Lozi with 6 each, and five languages with 5 each."
   }
  },
  "code": [
-  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read())\ndf=pd.read_csv(p+'africa.csv')\nprint('\\nSHAPE',df.shape,'\\nCOLUMNS',df.columns.tolist())\nprint(df.head(12).to_string())\nprint(df.info())",
-  "import pandas as pd\nx=pd.read_csv('{data}/africa.csv')\ny=x.drop_duplicates(['language','country'])\nprint('languages',x.language.nunique(),'pairs',len(y),'duplicates',len(x)-len(y))\nprint('\\nCOUNTRIES\\n',y.groupby('country').language.nunique().sort_values(ascending=False).head(25).to_string())\nprint('\\nLANGUAGES\\n',y.groupby('language').country.nunique().sort_values(ascending=False).head(25).to_string())\nfor l in y.groupby('language').country.nunique().sort_values(ascending=False).head(12).index:\n print(l,':',', '.join(y.loc[y.language==l,'country'].sort_values()))\nprint('\\nCountry names',sorted(y.country.unique()))"
+  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read())\ndf=pd.read_csv(p+'africa.csv')\nprint('\\nSHAPE',df.shape,'\\nCOLUMNS',df.columns.tolist())\nprint(df.head(12).to_string(index=False))\nprint(df.dtypes.to_string())",
+  "import pandas as pd\np='{data}/africa.csv'\ndf=pd.read_csv(p)\nx=df.drop_duplicates(['language','country'])\ng=x.groupby('language').agg(countries=('country','nunique'),family=('family','first'), places=('country',lambda s:', '.join(sorted(s)))).sort_values('countries',ascending=False)\nprint('unique pairs',len(x),'languages',x.language.nunique(),'duplicate pairs',len(df)-len(x))\nprint(g.head(25).to_string())\nprint('max',g.countries.max()); print('conflicting language data',df.groupby('language').native_speakers.nunique().gt(1).sum())"
  ],
- "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It compares languages by the number of country names listed in the dataset, with notes on its limitations.",
- "seconds": 19.9,
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It shows languages associated with the most countries in the dataset, with notes on its limitations.",
+ "seconds": 19.6,
  "cost_usd": null,
- "input_tokens": 59829,
- "output_tokens": 965
+ "input_tokens": 58653,
+ "output_tokens": 944
 }
