@@ -15,8 +15,10 @@ EMPTY :=
 SPACE := $(EMPTY) $(EMPTY)
 ENV_FILE_ESCAPED := $(subst $(SPACE),\$(SPACE),$(ENV_FILE))
 RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run $(if $(wildcard $(ENV_FILE_ESCAPED)),,--no-env-file)
+# Also installs the documentation tools.
+RUN_DOCS = $(RUN) --group docs
 
-.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test model-check install install-all install-dev install-test install-test-extras check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
+.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test model-check install install-all install-dev install-test install-test-extras install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -53,11 +55,14 @@ install-test: ## Install dependencies for tests
 install-test-extras: ## Install optional test utilities
 	$(UV) sync --group test --group test-extras --locked $(if $(UV_PYTHON),--python $(UV_PYTHON))
 
+install-docs: ## Install dependencies for documentation
+	$(UV) sync --group docs --locked $(if $(UV_PYTHON),--python $(UV_PYTHON))
+
 all: verify ## Run the complete verification suite
 
 check: diff-check lint format-check type-check dependency-check workflow-check suppression-check ## Run fast, non-mutating code checks
 
-verify: check test manifest-check build ## Run all local CI checks
+verify: check test manifest-check build docs-check ## Run all local CI checks
 
 diff-check: ## Check the diff for whitespace errors
 	git diff --check
@@ -139,10 +144,24 @@ docker-clean: ## Remove the saved Docker image tarball
 update-schema-snapshot: ## Regenerate the golden MCP tool/resource schema snapshot
 	$(RUN) python scripts/update_schema_snapshot.py
 
+docs: ## Build HTML documentation
+	$(RUN_DOCS) sphinx-build -M html docs docs/_build
+
+docs-check: ## Build documentation and fail on warnings
+	$(RUN_DOCS) sphinx-build -M html docs docs/_build -W --keep-going -E
+
+linkcheck: ## Check documentation links and fail on warnings
+	$(RUN_DOCS) sphinx-build -M linkcheck docs docs/_build -W --keep-going
+
+build-docs: docs ## Build HTML documentation
+
+serve-docs: ## Serve documentation with live reload
+	$(RUN_DOCS) sphinx-autobuild -b html docs docs/_build/html
+
 hooks: ## Run all pre-commit hooks (may modify files)
 	$(RUN) pre-commit run --all-files
 
 clean: docker-clean ## Remove generated files and caches
-	rm -rf build dist .coverage htmlcov .pytest_cache .ruff_cache .ty
+	rm -rf build dist docs/_build .coverage htmlcov .pytest_cache .ruff_cache .ty
 	find . -maxdepth 1 -type d -name "*.egg-info" -prune -exec rm -rf {} +
 	find . -path ./.venv -prune -o -type d -name __pycache__ -prune -exec rm -rf {} +

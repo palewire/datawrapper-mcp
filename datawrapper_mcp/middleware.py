@@ -80,7 +80,7 @@ class BearerTokenMiddleware(Middleware):
             The tool's result.
 
         Raises:
-            ToolError: If an HTTP call to a tool that uses Datawrapper carries
+            fastmcp.exceptions.ToolError: If an HTTP call to a tool that uses Datawrapper carries
                 no token.
 
         Examples:
@@ -122,8 +122,8 @@ class ErrorHandlingMiddleware(Middleware):
             The tool's result.
 
         Raises:
-            CancelledError: If the call was cancelled. It is passed on as is.
-            ToolError: If the tool raises any other unhandled exception.
+            asyncio.CancelledError: If the call was cancelled. It is passed on as is.
+            fastmcp.exceptions.ToolError: If the tool raises any other unhandled exception.
         """
         try:
             return cast("ToolResult", await call_next(context))

@@ -2,6 +2,8 @@
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/?q=datawrapper)
 [![Docker Hub](https://img.shields.io/docker/v/palewire/datawrapper-mcp?label=Docker%20Hub)](https://hub.docker.com/r/palewire/datawrapper-mcp)
 
+**[Read the documentation](https://palewi.re/docs/datawrapper-mcp/)**
+
 A Model Context Protocol (MCP) server and app for creating Datawrapper charts using AI assistants. Built on the [datawrapper Python library](https://github.com/chekos/datawrapper).
 
 <!-- mcp-name: io.github.palewire/datawrapper-mcp -->

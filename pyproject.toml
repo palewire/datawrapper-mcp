@@ -52,6 +52,14 @@ dev = [
     "vulture",
     "zizmor",
 ]
+docs = [
+    "sphinx",
+    "sphinx-autobuild",
+    "sphinxcontrib-mermaid",
+    "sphinx_copybutton",
+    "myst-parser",
+    "sphinx-palewire-theme>=0.2.0",
+]
 test = [
     "httpx",
     "pytest>=7.0.0",
@@ -63,6 +71,7 @@ test = [
 ]
 
 [project.urls]
+Documentation = "https://palewi.re/docs/datawrapper-mcp/"
 Maintainer = "https://github.com/palewire/"
 Source = "https://github.com/palewire/datawrapper-mcp/"
 Issues = "https://github.com/palewire/datawrapper-mcp/issues/"
