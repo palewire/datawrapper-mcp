@@ -2,85 +2,88 @@
  "task_id": "2026-08-18",
  "model": "gpt-6.2-sol",
  "chart": {
-  "chart_type": "stacked_bar",
-  "data": {
-   "Exam and reporting period": [
-    "Academic · 2022–23",
-    "Academic · 2023–24",
-    "Academic · 2024–25",
-    "General Training · 2022–23",
-    "General Training · 2023–24",
-    "General Training · 2024–25"
-   ],
-   "Writing": [
-    29,
-    29,
-    33,
-    11,
-    9,
-    11
-   ],
-   "Reading": [
-    3,
-    7,
-    0,
-    19,
-    28,
-    0
-   ],
-   "Listening": [
-    0,
-    0,
-    3,
-    0,
-    0,
-    25
-   ],
-   "Speaking": [
-    3,
-    4,
-    4,
-    1,
-    3,
-    4
-   ],
-   "Tie": [
-    5,
-    0,
-    0,
-    9,
-    0,
-    0
-   ]
-  },
+  "chart_type": "dot_plot",
   "chart_config": {
-   "title": "Writing was most often the lowest-scoring section on IELTS Academic",
-   "intro": "Number of first-language groups in which each section had the lowest mean band score, out of 40 per exam version and reporting period. In General Training, reading led this count in the first two periods, and listening led in 2024–25.",
-   "notes": "Each first-language group counts once per exam version and period. Ties use the published score precision. Counts describe language groups, with no weighting by number of test takers.",
-   "source_name": "IELTS Test Statistics via TidyTuesday",
+   "title": "Doctor registration led for high IELTS scores",
+   "intro": "Share scoring band 7 or higher overall, by reason for taking IELTS, 2024–25. Doctor registration led both test versions in all three cohorts from 2022–23 to 2024–25.",
+   "notes": "Shares sum reported percentages for bands 7 through 9. *Nonmedical registration. Short and long refer to higher education courses of three months or less and three months or more, respectively. Candidates in each group may differ in other ways.",
+   "source_name": "IELTS test statistics via TidyTuesday",
    "source_url": "https://ielts.org/researchers/our-research/test-statistics",
+   "aria_description": "Dot plot comparing the share reaching band 7 or higher for 11 reasons in 2024–25. Doctor registration leads with 69.3% in Academic and 57.4% in General Training. For short higher education courses the shares were 23.6% and 17.8%.",
    "show_color_key": true,
+   "highlight_range": true,
    "show_value_labels": true,
+   "value_label_format": "0.0%",
+   "axis_label_format": "0%",
+   "range_extent": "custom",
+   "custom_range": [
+    0,
+    80
+   ],
+   "custom_grid_lines": [
+    0,
+    20,
+    40,
+    60,
+    80
+   ],
    "sort_bars": false,
-   "thick_bars": true,
    "color_category": {
-    "Writing": "#6D3B85",
-    "Reading": "#176A73",
-    "Listening": "#255EA5",
-    "Speaking": "#A34D20",
-    "Tie": "#666D76"
+    "Academic": "#007D78",
+    "General Training": "#A44812"
    },
-   "aria_description": "Six stacked bars show counts out of 40 first-language groups. Writing had the lowest mean score in 29, 29 and 33 Academic groups across the three periods. For General Training, reading was lowest in 19 groups in 2022–23 and 28 in 2023–24, and listening was lowest in 25 groups in 2024–25. Tied sections are counted separately."
+   "get_the_data": true
+  },
+  "data": {
+   "Reason": [
+    "Doctor registration",
+    "Professional registration*",
+    "Dentist registration",
+    "Nurse registration",
+    "Immigration",
+    "Employment",
+    "Other education",
+    "Other",
+    "Long course",
+    "Personal reasons",
+    "Short course"
+   ],
+   "Academic": [
+    69.3,
+    57.7,
+    49.3,
+    44.3,
+    43.3,
+    39.1,
+    31.4,
+    28.9,
+    26.3,
+    23.6,
+    23.6
+   ],
+   "General Training": [
+    57.4,
+    44.8,
+    51.4,
+    31.7,
+    41.5,
+    24.4,
+    26.4,
+    31.4,
+    22.1,
+    28.6,
+    17.8
+   ]
   }
  },
  "code": [
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\nprint(list(p.glob('*')))\nprint((p/'readme.md').read_text()[:7500])\nd=pd.read_csv(p/'performance_by_first_language.csv');print(d.head().to_string());print(d.shape)",
-  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'performance_by_first_language.csv'); w=d[d.part!='overall'].pivot(index=['year','type','language'],columns='part',values='score'); print(w.groupby(level=[0,1]).size()); print(w.idxmin(axis=1).groupby(level=[0,1]).value_counts());print(w.isna().sum());print(w[w.eq(w.min(axis=1),axis=0).sum(axis=1)>1])",
-  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'performance_by_first_language.csv'); w=d[d.part!='overall'].pivot(index=['year','type','language'],columns='part',values='score'); m=w.eq(w.min(axis=1),axis=0); c=m.idxmax(axis=1).where(m.sum(axis=1)==1,'Tied'); print(pd.crosstab([c.index.get_level_values(0),c.index.get_level_values(1)],c.values))"
+  "from pathlib import Path\np=Path('{data}'); print(p.exists()); print(Path.cwd()); print(list(Path.cwd().iterdir()));\nif p.exists():\n print((p/'readme.md').read_text());\n for f in p.glob('*.csv'): print(f.name, f.read_text().splitlines()[:3])",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}')\nfor f in sorted(p.glob('*.csv')):\n d=pd.read_csv(f); g=d.columns[1]; print(f.name,d.shape,'null',d.isna().sum().sum(),'duplicate keys',d.duplicated(list(d.columns.drop('score' if 'score' in d else 'percent'))).sum())\n if 'score' in d:\n  w=d.pivot(index=['year','type',g],columns='part',values='score'); s=w.drop(columns='overall'); lows=s.eq(s.min(axis=1),axis=0); print(lows.assign(Groups=1).groupby(level=[0,1]).sum()); print('exceptions',s[~lows.writing].round(2).to_string());\n  if g=='language':\n   for k,t in w.groupby(level=[0,1]): print(k,t.overall.nlargest(3).round(3).to_dict(), 'English',t.xs('English',level=g).overall.tolist())\n else:\n  d['high']=d.percent.where(pd.to_numeric(d.band,errors='coerce').ge(7),0); t=d.groupby(['year','type',g])[['percent','high']].sum(); print('total range',t.percent.min(),t.percent.max());\n  if g=='reason': print(t.unstack(g).high.round(3).to_string())\n  if g=='language': print(t.xs('English',level=g).round(3))",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); d=pd.read_csv(p/'demo_by_reasons.csv'); hi=d[pd.to_numeric(d.band,errors='coerce').ge(7)]; t=hi.groupby(['year','reason','type']).percent.sum().unstack()*100; w=t.loc['2024-2025'].sort_values('Academic',ascending=False).round(1); print(w.to_string()); assert hi.groupby(['year','reason','type']).size().eq(5).all(); print(t.xs('For registration as a doctor',level='reason')); print(t.xs('For higher education short course (three months or less)',level='reason'))\nfor file in ['performance_by_first_language','performance_by_nationality']:\n s=pd.read_csv(p/(file+'.csv')); print(s.groupby(['year','type','part']).score.median().unstack().round(2).to_string())"
  ],
- "reply": "Created a [Datawrapper draft](https://app.datawrapper.de/edit/fake1/visualize#refine) comparing which IELTS section had the lowest mean band score across 40 first-language groups per exam version and reporting period.\n\nWriting was the lowest-scoring section for 29, 29, and 33 of the 40 groups on IELTS Academic across the three periods. In General Training, reading was most often lowest in the first two periods, and listening was most often lowest in 2024–25.\n\nEach language group counts equally, and ties use the precision of the source scores.",
- "seconds": 21.7,
+ "reply": "[Open the Datawrapper draft](https://app.datawrapper.de/edit/QK7ra/visualize#refine)\n\nCandidates seeking doctor registration had the highest share reaching **band 7 or above** in both IELTS versions in all three cohorts. In 2024–25, **69.3%** reached that threshold in Academic and **57.4%** in General Training, compared with **23.6%** and **17.8%** among candidates taking IELTS for short higher education courses. The chart shows how scores varied by stated reason. The data cannot establish that the reason caused the difference.\n\nThe other questions yielded three findings:\n\n- **First language.** German speakers had the highest mean overall score among reported first-language groups in all six cohort and test-version combinations. English speakers ranked below them each time.\n- **Lowest-scoring section.** Writing had the lowest mean, including ties, in 95 of 120 Academic first-language group comparisons. In General Training, Reading was most often lowest in the first two cohorts, while Listening was most often lowest in 2024–25 as labeled in the supplied data.\n- **Change over time.** The share reaching band 7 or above fell from 74.0% to 69.3% for Academic candidates seeking doctor registration, while it rose from 16.0% to 23.6% for Academic candidates taking short courses.\n\nI checked all 22 plotted percentages against the source CSV, reviewed the narrow preview, and shortened labels that wrapped.",
+ "seconds": 51.7,
  "cost_usd": null,
- "input_tokens": 95936,
- "output_tokens": 1097
+ "input_tokens": 192700,
+ "output_tokens": 2071
 }

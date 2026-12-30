@@ -5,621 +5,278 @@
   "chart_type": "line",
   "data": [
    {
-    "Digits examined": 25000,
-    "0": 9.904,
-    "1": 10.076,
-    "2": 9.612,
-    "3": 9.964,
-    "4": 10.196,
-    "5": 10.268,
-    "6": 10.164,
-    "7": 9.92,
-    "8": 9.86,
-    "9": 10.036
+    "Prefix checkpoint": "10",
+    "Largest gap": 20.0,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 50000,
-    "0": 10.066,
-    "1": 10.11,
-    "2": 9.734,
-    "3": 9.894,
-    "4": 10.022,
-    "5": 10.104,
-    "6": 10.036,
-    "7": 9.954,
-    "8": 10.06,
-    "9": 10.02
+    "Prefix checkpoint": "14",
+    "Largest gap": 11.428571,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 75000,
-    "0": 9.9893,
-    "1": 10.1387,
-    "2": 9.8653,
-    "3": 10.0027,
-    "4": 9.9413,
-    "5": 10.056,
-    "6": 10.012,
-    "7": 10.0507,
-    "8": 9.9613,
-    "9": 9.9827
+    "Prefix checkpoint": "19",
+    "Largest gap": 10.0,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 100000,
-    "0": 9.999,
-    "1": 10.137,
-    "2": 9.908,
-    "3": 10.025,
-    "4": 9.971,
-    "5": 10.026,
-    "6": 10.029,
-    "7": 10.025,
-    "8": 9.978,
-    "9": 9.902
+    "Prefix checkpoint": "27",
+    "Largest gap": 12.222222,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 125000,
-    "0": 10.0312,
-    "1": 10.108,
-    "2": 9.9288,
-    "3": 9.9784,
-    "4": 9.928,
-    "5": 10.0912,
-    "6": 10.024,
-    "7": 10.0288,
-    "8": 9.9968,
-    "9": 9.8848
+    "Prefix checkpoint": "38",
+    "Largest gap": 7.368421,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 150000,
-    "0": 10.0513,
-    "1": 10.0687,
-    "2": 9.9973,
-    "3": 9.936,
-    "4": 9.968,
-    "5": 10.1167,
-    "6": 9.9707,
-    "7": 10.0393,
-    "8": 10.0013,
-    "9": 9.8507
+    "Prefix checkpoint": "54",
+    "Largest gap": 4.814815,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 175000,
-    "0": 10.08,
-    "1": 10.0646,
-    "2": 9.9526,
-    "3": 9.9714,
-    "4": 9.988,
-    "5": 10.0789,
-    "6": 9.9474,
-    "7": 10.0383,
-    "8": 9.9749,
-    "9": 9.904
+    "Prefix checkpoint": "76",
+    "Largest gap": 4.473684,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 200000,
-    "0": 10.052,
-    "1": 10.0315,
-    "2": 9.946,
-    "3": 10.005,
-    "4": 9.937,
-    "5": 10.0995,
-    "6": 9.949,
-    "7": 10.0815,
-    "8": 9.978,
-    "9": 9.9205
+    "Prefix checkpoint": "100",
+    "Largest gap": 4.0,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 225000,
-    "0": 10.0431,
-    "1": 10.0396,
-    "2": 9.9458,
-    "3": 10.0267,
-    "4": 9.9738,
-    "5": 10.0902,
-    "6": 9.956,
-    "7": 10.0604,
-    "8": 9.9782,
-    "9": 9.8862
+    "Prefix checkpoint": "107",
+    "Largest gap": 4.018692,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 250000,
-    "0": 10.022,
-    "1": 10.0076,
-    "2": 9.958,
-    "3": 10.044,
-    "4": 9.9764,
-    "5": 10.1124,
-    "6": 9.9428,
-    "7": 10.0584,
-    "8": 9.972,
-    "9": 9.9064
+    "Prefix checkpoint": "150",
+    "Largest gap": 3.333333,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 275000,
-    "0": 9.9753,
-    "1": 9.9898,
-    "2": 9.976,
-    "3": 10.0553,
-    "4": 9.9636,
-    "5": 10.1102,
-    "6": 9.9585,
-    "7": 10.0796,
-    "8": 9.9789,
-    "9": 9.9127
+    "Prefix checkpoint": "210",
+    "Largest gap": 3.809524,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 300000,
-    "0": 10.0003,
-    "1": 10.0113,
-    "2": 9.9597,
-    "3": 10.046,
-    "4": 9.948,
-    "5": 10.091,
-    "6": 9.9633,
-    "7": 10.0753,
-    "8": 9.9753,
-    "9": 9.9297
+    "Prefix checkpoint": "295",
+    "Largest gap": 3.898305,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 325000,
-    "0": 9.9858,
-    "1": 10.0142,
-    "2": 9.9428,
-    "3": 10.0474,
-    "4": 9.9505,
-    "5": 10.0871,
-    "6": 9.988,
-    "7": 10.088,
-    "8": 9.9609,
-    "9": 9.9354
+    "Prefix checkpoint": "414",
+    "Largest gap": 3.478261,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 350000,
-    "0": 9.98,
-    "1": 10.0046,
-    "2": 9.9391,
-    "3": 10.038,
-    "4": 9.9831,
-    "5": 10.0886,
-    "6": 9.9751,
-    "7": 10.0966,
-    "8": 9.9534,
-    "9": 9.9414
+    "Prefix checkpoint": "581",
+    "Largest gap": 1.738382,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 375000,
-    "0": 10.0021,
-    "1": 10.0099,
-    "2": 9.9429,
-    "3": 10.0184,
-    "4": 10.0035,
-    "5": 10.0749,
-    "6": 9.9613,
-    "7": 10.0909,
-    "8": 9.9571,
-    "9": 9.9389
+    "Prefix checkpoint": "816",
+    "Largest gap": 1.397059,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 400000,
-    "0": 10.0032,
-    "1": 10.0172,
-    "2": 9.9532,
-    "3": 10.0242,
-    "4": 10.0233,
-    "5": 10.0652,
-    "6": 9.965,
-    "7": 10.0695,
-    "8": 9.9535,
-    "9": 9.9255
+    "Prefix checkpoint": "1.0k",
+    "Largest gap": 1.6,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 425000,
-    "0": 9.9913,
-    "1": 10.0181,
-    "2": 9.9459,
-    "3": 10.0245,
-    "4": 10.0433,
-    "5": 10.0696,
-    "6": 9.9713,
-    "7": 10.0548,
-    "8": 9.9586,
-    "9": 9.9226
+    "Prefix checkpoint": "1.1k",
+    "Largest gap": 1.441048,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 450000,
-    "0": 9.9847,
-    "1": 10.0124,
-    "2": 9.9476,
-    "3": 10.0256,
-    "4": 10.0467,
-    "5": 10.07,
-    "6": 9.9718,
-    "7": 10.0444,
-    "8": 9.9738,
-    "9": 9.9231
+    "Prefix checkpoint": "1.6k",
+    "Largest gap": 0.896638,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 475000,
-    "0": 9.9857,
-    "1": 10.0105,
-    "2": 9.9425,
-    "3": 10.0069,
-    "4": 10.0469,
-    "5": 10.0552,
-    "6": 9.9697,
-    "7": 10.0514,
-    "8": 9.9888,
-    "9": 9.9423
+    "Prefix checkpoint": "2.3k",
+    "Largest gap": 1.140701,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 500000,
-    "0": 9.983,
-    "1": 9.9968,
-    "2": 9.9506,
-    "3": 10.0,
-    "4": 10.0714,
-    "5": 10.047,
-    "6": 9.9648,
-    "7": 10.046,
-    "8": 9.9822,
-    "9": 9.9582
+    "Prefix checkpoint": "3.2k",
+    "Largest gap": 1.176471,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 525000,
-    "0": 9.98,
-    "1": 9.9933,
-    "2": 9.9629,
-    "3": 10.0029,
-    "4": 10.0783,
-    "5": 10.0341,
-    "6": 9.9627,
-    "7": 10.0427,
-    "8": 9.9863,
-    "9": 9.957
+    "Prefix checkpoint": "4.4k",
+    "Largest gap": 0.892696,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 550000,
-    "0": 9.9787,
-    "1": 9.9864,
-    "2": 9.9475,
-    "3": 10.0018,
-    "4": 10.0691,
-    "5": 10.036,
-    "6": 9.9785,
-    "7": 10.0405,
-    "8": 9.9967,
-    "9": 9.9647
+    "Prefix checkpoint": "6.2k",
+    "Largest gap": 0.729434,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 575000,
-    "0": 9.9903,
-    "1": 9.9861,
-    "2": 9.9395,
-    "3": 10.0071,
-    "4": 10.0692,
-    "5": 10.0377,
-    "6": 9.9654,
-    "7": 10.0329,
-    "8": 9.9939,
-    "9": 9.9779
+    "Prefix checkpoint": "8.7k",
+    "Largest gap": 0.541624,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 600000,
-    "0": 10.0032,
-    "1": 9.979,
-    "2": 9.9378,
-    "3": 10.0083,
-    "4": 10.0792,
-    "5": 10.0295,
-    "6": 9.9602,
-    "7": 10.0243,
-    "8": 10.0025,
-    "9": 9.976
+    "Prefix checkpoint": "10.0k",
+    "Largest gap": 0.52,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 625000,
-    "0": 10.0085,
-    "1": 9.9797,
-    "2": 9.943,
-    "3": 10.0077,
-    "4": 10.081,
-    "5": 10.0274,
-    "6": 9.9539,
-    "7": 10.0226,
-    "8": 9.9994,
-    "9": 9.977
+    "Prefix checkpoint": "12.1k",
+    "Largest gap": 0.499423,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 650000,
-    "0": 10.0117,
-    "1": 9.9803,
-    "2": 9.9583,
-    "3": 10.0075,
-    "4": 10.0748,
-    "5": 10.0202,
-    "6": 9.9546,
-    "7": 10.0162,
-    "8": 10.0055,
-    "9": 9.9709
+    "Prefix checkpoint": "12.3k",
+    "Largest gap": 0.463598,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 675000,
-    "0": 10.0058,
-    "1": 9.9744,
-    "2": 9.9679,
-    "3": 10.0058,
-    "4": 10.075,
-    "5": 10.0335,
-    "6": 9.9422,
-    "7": 10.0031,
-    "8": 10.0104,
-    "9": 9.9821
+    "Prefix checkpoint": "17.2k",
+    "Largest gap": 0.389761,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 700000,
-    "0": 10.0053,
-    "1": 9.977,
-    "2": 9.9709,
-    "3": 9.999,
-    "4": 10.0859,
-    "5": 10.0259,
-    "6": 9.9396,
-    "7": 9.9966,
-    "8": 10.0197,
-    "9": 9.9803
+    "Prefix checkpoint": "24.1k",
+    "Largest gap": 0.372336,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 725000,
-    "0": 10.0054,
-    "1": 9.9841,
-    "2": 9.9772,
-    "3": 9.9908,
-    "4": 10.0829,
-    "5": 10.0236,
-    "6": 9.9412,
-    "7": 9.9953,
-    "8": 10.021,
-    "9": 9.9785
+    "Prefix checkpoint": "33.8k",
+    "Largest gap": 0.294935,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 750000,
-    "0": 10.008,
-    "1": 9.9804,
-    "2": 9.9737,
-    "3": 9.9887,
-    "4": 10.0725,
-    "5": 10.0267,
-    "6": 9.9537,
-    "7": 9.9948,
-    "8": 10.0167,
-    "9": 9.9848
+    "Prefix checkpoint": "47.5k",
+    "Largest gap": 0.298052,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 775000,
-    "0": 9.9972,
-    "1": 9.9845,
-    "2": 9.9797,
-    "3": 9.9955,
-    "4": 10.0688,
-    "5": 10.024,
-    "6": 9.9555,
-    "7": 9.9849,
-    "8": 10.0222,
-    "9": 9.9877
+    "Prefix checkpoint": "66.6k",
+    "Largest gap": 0.141424,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 800000,
-    "0": 9.9936,
-    "1": 9.9814,
-    "2": 9.984,
-    "3": 9.9952,
-    "4": 10.0559,
-    "5": 10.0372,
-    "6": 9.9562,
-    "7": 9.9855,
-    "8": 10.0209,
-    "9": 9.99
+    "Prefix checkpoint": "93.5k",
+    "Largest gap": 0.180736,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 825000,
-    "0": 9.9992,
-    "1": 9.9846,
-    "2": 9.9773,
-    "3": 10.0059,
-    "4": 10.052,
-    "5": 10.0362,
-    "6": 9.9515,
-    "7": 9.9856,
-    "8": 10.0149,
-    "9": 9.9927
+    "Prefix checkpoint": "100k",
+    "Largest gap": 0.137,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 850000,
-    "0": 10.0006,
-    "1": 9.9738,
-    "2": 9.984,
-    "3": 10.0153,
-    "4": 10.0429,
-    "5": 10.0229,
-    "6": 9.9478,
-    "7": 9.9907,
-    "8": 10.0186,
-    "9": 10.0034
+    "Prefix checkpoint": "131k",
+    "Largest gap": 0.113109,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 875000,
-    "0": 9.9944,
-    "1": 9.9791,
-    "2": 9.9887,
-    "3": 10.0114,
-    "4": 10.0415,
-    "5": 10.0198,
-    "6": 9.9521,
-    "7": 9.9875,
-    "8": 10.0171,
-    "9": 10.0083
+    "Prefix checkpoint": "184k",
+    "Largest gap": 0.091981,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 900000,
-    "0": 9.9994,
-    "1": 9.9753,
-    "2": 9.9902,
-    "3": 10.0078,
-    "4": 10.0367,
-    "5": 10.02,
-    "6": 9.9527,
-    "7": 9.985,
-    "8": 10.0238,
-    "9": 10.0091
+    "Prefix checkpoint": "258k",
+    "Largest gap": 0.12027,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 925000,
-    "0": 9.9914,
-    "1": 9.9912,
-    "2": 9.9964,
-    "3": 10.0182,
-    "4": 10.032,
-    "5": 10.0136,
-    "6": 9.9501,
-    "7": 9.9864,
-    "8": 10.0114,
-    "9": 10.0094
+    "Prefix checkpoint": "362k",
+    "Largest gap": 0.102597,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 950000,
-    "0": 9.9925,
-    "1": 9.9853,
-    "2": 9.9977,
-    "3": 10.0177,
-    "4": 10.0281,
-    "5": 10.0174,
-    "6": 9.9466,
-    "7": 9.9801,
-    "8": 10.0159,
-    "9": 10.0187
+    "Prefix checkpoint": "500k",
+    "Largest gap": 0.0714,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 975000,
-    "0": 9.9916,
-    "1": 9.9707,
-    "2": 10.0022,
-    "3": 10.023,
-    "4": 10.0329,
-    "5": 10.0279,
-    "6": 9.9441,
-    "7": 9.979,
-    "8": 10.0071,
-    "9": 10.0216
+    "Prefix checkpoint": "508k",
+    "Largest gap": 0.073796,
+    "Half-point threshold": 0.5
    },
    {
-    "Digits examined": 1000000,
-    "0": 9.9959,
-    "1": 9.9758,
-    "2": 10.0026,
-    "3": 10.0229,
-    "4": 10.023,
-    "5": 10.0359,
-    "6": 9.9548,
-    "7": 9.98,
-    "8": 9.9985,
-    "9": 10.0106
+    "Prefix checkpoint": "713k",
+    "Largest gap": 0.084517,
+    "Half-point threshold": 0.5
+   },
+   {
+    "Prefix checkpoint": "1m",
+    "Largest gap": 0.0452,
+    "Half-point threshold": 0.5
    }
   ],
   "chart_config": {
-   "title": "A million digits bring π’s digits close to 10% each",
-   "intro": "The running share of each decimal digit moves toward 10% as the sample grows. After one million digits, every digit falls between 9.95% and 10.04%. Each line is sampled every 25,000 digits; the dashed line marks 10%.",
-   "notes": "Share of each digit among the first N digits after the decimal point; the leading 3 is excluded. Final range: digit 6 = 9.9548%, digit 5 = 10.0359%. Vertical axis is zoomed to 9.5–10.3%.",
-   "source_name": "TidyTuesday · Eneko Pi (one-million)",
+   "title": "After 12,134 digits, every digit stays near 10%",
+   "intro": "Each point shows the largest gap between any digit’s share and 10% at that prefix (number of decimal digits read). By one million digits, the worst gap is just 0.045 percentage points. Checkpoints are log-spaced; the y-axis is logarithmic so early swings and later convergence both remain visible.",
+   "notes": "The dataset includes a leading 3 at position 1; this chart excludes it and analyzes the one million digits after the decimal. “Stays near 10%” means every digit’s cumulative share remains within ±0.5 percentage points of 10% at every later position. The first prefix meeting that permanent threshold is 12,134 digits. At one million digits, digit 6 is lowest (9.9548%) and digit 5 is highest (10.0359%). The threshold is a descriptive benchmark, not a statistical test.",
+   "source_name": "TidyTuesday · One Million Digits of Pi",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-03-24",
-   "aria_description": "Line chart of the cumulative percentage of each digit, 0 through 9, in the first one million decimal digits of pi. Ten lines oscillate around a 10 percent reference line and get closer together as more digits are counted. At one million digits, shares range from 9.9548 percent for digit 6 to 10.0359 percent for digit 5.",
-   "x_column": "Digits examined",
-   "x_grid_format": "0a",
-   "y_grid_format": "0.0%",
-   "tooltip_number_format": "0.00%",
-   "custom_range_y": [
-    9.5,
-    10.3
-   ],
+   "x_column": "Prefix checkpoint",
+   "x_grid_format": "auto",
+   "x_grid": "ticks",
    "y_grid": "on",
-   "x_grid": "off",
-   "interpolation": "linear",
-   "show_tooltips": true,
-   "range_annotations": [
-    {
-     "type": "y",
-     "y0": 10,
-     "display": "line",
-     "color": "#333333",
-     "opacity": 80,
-     "stroke_type": "dashed",
-     "stroke_width": 2
-    }
+   "y_grid_labels": "outside",
+   "y_grid_format": "0.[00]",
+   "scale_y": "log",
+   "custom_range_y": [
+    0.03,
+    25
+   ],
+   "custom_ticks_y": [
+    0.05,
+    0.1,
+    0.5,
+    1,
+    5,
+    10,
+    20
    ],
    "lines": [
     {
-     "column": "0",
-     "title": "0",
-     "color_key": true
+     "column": "Largest gap",
+     "title": "Largest gap from 10%",
+     "color": "#176B87",
+     "width": "style2",
+     "direct_label": true
     },
     {
-     "column": "1",
-     "title": "1",
-     "color_key": true
-    },
-    {
-     "column": "2",
-     "title": "2",
-     "color_key": true
-    },
-    {
-     "column": "3",
-     "title": "3",
-     "color_key": true
-    },
-    {
-     "column": "4",
-     "title": "4",
-     "color_key": true
-    },
-    {
-     "column": "5",
-     "title": "5",
-     "color_key": true
-    },
-    {
-     "column": "6",
-     "title": "6",
-     "color_key": true
-    },
-    {
-     "column": "7",
-     "title": "7",
-     "color_key": true
-    },
-    {
-     "column": "8",
-     "title": "8",
-     "color_key": true
-    },
-    {
-     "column": "9",
-     "title": "9",
-     "color_key": true
+     "column": "Half-point threshold",
+     "title": "0.5 percentage-point guide",
+     "color": "#777777",
+     "dash": "style1",
+     "width": "style3",
+     "direct_label": true
     }
-   ]
-  },
-  "folder": null
+   ],
+   "show_tooltips": true,
+   "tooltip_x_format": "auto",
+   "tooltip_number_format": "0.[000]",
+   "custom_ticks_x": []
+  }
  },
  "code": [
-  "from pathlib import Path\nbase=Path('{data}')\nprint('files', [p.name for p in base.iterdir()])\nfor p in base.iterdir():\n    if p.name.lower()=='readme.md':\n        print(p.read_text()[:12000])\n",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/pi_digits.csv')\ndf=pd.read_csv(p)\nprint(df.shape)\nprint(df.head(12).to_string(index=False))\nprint(df.tail(5).to_string(index=False))\nprint(df.dtypes.to_dict())\nprint(df['digit'].value_counts().sort_index().to_dict())\nprint(df['digit_position'].describe().to_dict())",
-  "import pandas as pd, numpy as np\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p)\nd=df.loc[df.digit_position.gt(1),'digit'].to_numpy()\ncs=np.zeros(10,dtype=np.int64)\nfor i,val in enumerate(d, start=1): cs[val]+=1\nfor n in [100,1000,10000,50000,100000,250000,500000,750000,1000000]:\n    counts=np.bincount(d[:n],minlength=10)\n    pct=counts/n*100\n    print(n, round(pct.min(),4),round(pct.max(),4), 'max dev pp',round(np.max(np.abs(pct-10)),4))\ncounts=np.bincount(d,minlength=10)\nprint('final counts',counts.tolist())\nprint('final pct', (counts/len(d)*100).round(5).tolist())\n# first prefix where all remain within +/-0.1 pp thereafter\ncums=np.stack([np.bincount(d[:i],minlength=10) for i in range(10000,len(d)+1,10000)])\nns=np.arange(10000,len(d)+1,10000)\npcts=cums/ns[:,None]*100\nmaxfuturedev=np.maximum.accumulate(np.max(np.abs(pcts-10),axis=1)[::-1])[::-1]\nix=np.where(maxfuturedev<=0.1)[0]\nprint('first sampled 10k prefix staying within 0.1pp',ns[ix[0]] if len(ix) else None)\nprint('range at 10k',pcts[0].round(4).tolist())",
-  "import pandas as pd, numpy as np, json\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p)\nd=df.loc[df.digit_position.gt(1),'digit'].to_numpy()\nstep=10000\npositions=np.arange(step, len(d)+1, step)\ncounts=np.zeros(10, dtype=int)\nprev=0\nrows=[]\nfor n in positions:\n    counts += np.bincount(d[prev:n], minlength=10)\n    row={'Digits examined':int(n)}\n    row.update({str(i):round(counts[i]/n*100,5) for i in range(10)})\n    rows.append(row)\n    prev=n\nprint(json.dumps(rows,separators=(',',':')))\nprint('rows',len(rows))",
-  "import pandas as pd, numpy as np, json\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p)\nd=df.loc[df.digit_position.gt(1),'digit'].to_numpy()\nstep=25000\npositions=np.arange(step,len(d)+1,step)\nrows=[]\nfor n in positions:\n c=np.bincount(d[:n],minlength=10)\n rows.append({'Digits examined':int(n),**{str(i):round(c[i]/n*100,4) for i in range(10)}})\nprint(json.dumps(rows,separators=(',',':')))\nprint('n=',len(rows))"
+  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint('files', [x.name for x in p.iterdir()] if p.exists() else [])\nfor f in ['readme.md','pi_digits.csv']:\n q=p/f\n print('\\n---',f, '---')\n if q.exists():\n  if f.endswith('.md'): print(q.read_text()[:12000])\n  else:\n   print(q.stat().st_size)\n   print(q.open().readline()[:500])",
+  "import pandas as pd, numpy as np\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p)\nprint(df.shape, df.head(12).to_dict('records'), df.tail(5).to_dict('records'))\nprint('positions',df.digit_position.min(),df.digit_position.max(),'unique consecutive',df.digit_position.is_monotonic_increasing,df.digit_position.nunique())\nprint('counts',df.digit.value_counts().sort_index().to_dict())\ncounts=np.bincount(df.digit, minlength=10)\nprint('pct',dict(enumerate(np.round(counts/len(df)*100,5))))\nprint('deviation pp',dict(enumerate(np.round((counts/len(df)-.1)*100,5))))\n# cumulative rates and abs deviation at meaningful prefix sizes\nx=df.digit.to_numpy()\ncum=np.zeros(10,dtype=int); rows=[]\nfor n in [10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000,200000,500000,1000000]:\n c=np.bincount(x[:n],minlength=10)\n rows.append((n, np.round(100*c/n,3), np.round((np.abs(c/n-.1).max()*100),3), np.round((np.abs(c/n-.1).max()*100 - np.abs(cum/n if n else cum-.1).max()*100) if False else 0,3)))\n print(n,'rates',np.round(100*c/n,3),'maxdev pp',round(np.abs(c/n-.1).max()*100,3),'within .5pp',bool(np.all(np.abs(c/n-.1)<=.005)))\n# stability definition: all rates within 0.5 percentage points for all prefix lengths from n onward?\ncc=np.zeros((len(x)+1,10),dtype=np.int64)\nfor d in range(10): cc[1:,d]=np.cumsum(x==d)\nrates=cc[1:]/np.arange(1,len(x)+1)[:,None]\nfor tol in [.01,.005,.0025,.001]:\n inside=np.all(np.abs(rates-.1)<=tol,axis=1)\n # earliest position from which all subsequent prefixes remain in band\n suffix=np.logical_and.accumulate(inside[::-1])[::-1]\n ix=np.where(suffix)[0]\n print('tol',tol*100,'pp', 'first permanent',int(ix[0]+1) if len(ix) else None, 'ever within first', np.where(inside)[0][0]+1 if inside.any() else None)\n",
+  "import pandas as pd, numpy as np\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p)\nx=df.loc[df.digit_position>1,'digit'].to_numpy()\nn=len(x); counts=np.bincount(x,minlength=10)\nprint('n',n,'counts',counts.tolist(),'shares',np.round(counts/n*100,5).tolist())\n# Collect 500 log-spaced cumulative checkpoints and 10k linear after that; plus end exactly\ncheckpoints=np.unique(np.concatenate([np.geomspace(10,n,250).astype(int), np.arange(1000,n+1,1000), [n]]))\ncums=np.vstack([np.bincount(x[:k],minlength=10) for k in checkpoints])\nprint('points',len(checkpoints),'begin',checkpoints[:15].tolist(),'tail',checkpoints[-5:].tolist())\n# Threshold stabilization check at every prefix length\ncumulative=np.cumsum(np.eye(10,dtype=np.int64)[x],axis=0)\nrates=cumulative/np.arange(1,n+1)[:,None]\nwithin=np.all(np.abs(rates-.1)<=.005,axis=1)\nsuffix=np.logical_and.accumulate(within[::-1])[::-1]\nprint('permanent 0.5pp from',int(np.flatnonzero(suffix)[0]+1),'ever begins',int(np.flatnonzero(within)[0]+1))\nfor k in [10000,20000,50000,100000,200000,500000,1000000]:\n cc=np.bincount(x[:k],minlength=10)\n print(k,'maxdev_pp',np.max(np.abs(cc/k-.1))*100, 'minmax',np.min(cc/k*100),np.max(cc/k*100))\n# For runs\nruns=[]; s=0\nfor i in range(1,n):\n if x[i]!=x[i-1]:\n  runs.append((s+1,i-s,int(x[s])))\n  s=i\nruns.append((s+1,n-s,int(x[s])))\nlong=sorted(runs,key=lambda r:r[1],reverse=True)[:12]\nprint('longest runs (1-based decimal position, len,digit)',long)\n",
+  "import pandas as pd, numpy as np, json\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p); x=df.loc[df.digit_position>1,'digit'].to_numpy(); n=len(x)\nks=np.unique(np.r_[np.geomspace(10,n,58).astype(int),12134,n]).astype(int)\nrows=[]\nfor k in ks:\n c=np.bincount(x[:k],minlength=10)\n rows.append({'Digits examined':int(k),'Largest gap':round(float(np.abs(c/k-.1).max()*100),6),'Half-point threshold':0.5})\nprint(json.dumps(rows,separators=(',',':')))\nprint('checkpoint count',len(rows),'12134 gap',next(r['Largest gap'] for r in rows if r['Digits examined']==12134),'end',rows[-1])",
+  "import pandas as pd, numpy as np\np='{data}/pi_digits.csv'; d=pd.read_csv(p); x=d.loc[d.digit_position>1,'digit'].to_numpy(); print(x[:12]); c=np.bincount(x[:10],minlength=10); print(c,c/10,np.abs(c/10-.1),np.abs(c/10-.1).max()*100)",
+  "import pandas as pd, numpy as np, json\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p); x=df.loc[df.digit_position>1,'digit'].to_numpy(); n=len(x)\nks=np.unique(np.r_[np.geomspace(10,n,45).astype(int),12134,n]).astype(int)\nrows=[]\nfor k in ks:\n c=np.bincount(x[:k],minlength=10)\n rows.append({'Prefix checkpoint':f'{k:,} digits','Largest gap':round(float(np.abs(c/k-.1).max()*100),6),'Half-point threshold':0.5})\nprint(json.dumps(rows,separators=(',',':')))\nprint(len(rows))",
+  "import pandas as pd, numpy as np, json\np='{data}/pi_digits.csv'; df=pd.read_csv(p); x=df.loc[df.digit_position>1,'digit'].to_numpy(); n=len(x)\nks=np.unique(np.r_[np.geomspace(10,n,40).astype(int),[100,1000,10000,12134,100000,n]]).astype(int)\nrows=[]\nfor k in ks:\n c=np.bincount(x[:k],minlength=10)\n rows.append({'Prefix checkpoint':f'{k:,} digits','Largest gap':round(float(np.abs(c/k-.1).max()*100),6),'Half-point threshold':0.5})\nprint(json.dumps(rows,separators=(',',':')))\nprint('ticks', [f'{k:,} digits' for k in [10,100,1000,10000,12134,100000,1000000]])",
+  "import pandas as pd, numpy as np, json\np='{data}/pi_digits.csv'; df=pd.read_csv(p); x=df.loc[df.digit_position>1,'digit'].to_numpy(); n=len(x)\nks=np.unique(np.r_[np.geomspace(10,n,40).astype(int),[100,1000,10000,12134,100000,n]]).astype(int)\nrows=[]\nfor k in ks:\n c=np.bincount(x[:k],minlength=10)\n rows.append({'Prefix checkpoint':f'{k} digits','Largest gap':round(float(np.abs(c/k-.1).max()*100),6),'Half-point threshold':0.5})\nprint(json.dumps(rows,separators=(',',':')))\nprint('ticks',json.dumps(['10 digits','1000 digits','10000 digits','100000 digits','1000000 digits']))",
+  "import pandas as pd, numpy as np\np='{data}/pi_digits.csv'; df=pd.read_csv(p); x=df.loc[df.digit_position>1,'digit'].to_numpy(); n=len(x)\nks=np.unique(np.r_[np.geomspace(10,n,40).astype(int),[100,1000,10000,12134,100000,n]]).astype(int)\ndef label(k):\n if k<1000:return str(k)\n if k<100000:return f'{k/1000:.1f}k'\n if k<n:return f'{k/1000:.0f}k'\n return '1m'\nlabels=[label(k) for k in ks]\nprint('n',len(ks),'duplicate labels',[v for v in set(labels) if labels.count(v)>1])\nprint(list(zip(ks,labels)))",
+  "import pandas as pd, numpy as np, json\np='~/Code/datawrapper-mcp/ .claude/worktrees/benchmarks-link/benchmarks/data/2026-03-24/pi_digits.csv'.replace('/ .claude','/.claude'); df=pd.read_csv(p); x=df.loc[df.digit_position>1,'digit'].to_numpy(); n=len(x)\nks=np.unique(np.r_[np.geomspace(10,n,40).astype(int),[100,1000,10000,12134,100000,n]]).astype(int)\ndef label(k):\n if k<1000:return str(k)\n if k<100000:return f'{k/1000:.1f}k'\n if k<n:return f'{k/1000:.0f}k'\n return '1m'\nrows=[]\nfor k in ks:\n c=np.bincount(x[:k],minlength=10)\n rows.append({'Prefix checkpoint':label(int(k)),'Largest gap':round(float(np.abs(c/k-.1).max()*100),6),'Half-point threshold':0.5})\nprint(json.dumps(rows,separators=(',',':')))",
+  "import pandas as pd,numpy as np\np='{data}/pi_digits.csv'; d=pd.read_csv(p); x=d.loc[d.digit_position>1,'digit'].to_numpy(); n=len(x)\nfor q in [34,35,36,37]:\n ks=np.unique(np.r_[np.geomspace(10,n,q).astype(int),[100,1000,10000,12134,100000,n]]).astype(int)\n print(q,len(ks),list(zip(range(0,len(ks),10),ks[::10])))",
+  "import pandas as pd,numpy as np\np='{data}/pi_digits.csv'; d=pd.read_csv(p); x=d.loc[d.digit_position>1,'digit'].to_numpy(); n=len(x)\nfor extras in [[100,1000,10000,12134,100000,500000,n],[100,1000,10000,12134,100000,250000,500000,n]]:\n ks=np.unique(np.r_[np.geomspace(10,n,35).astype(int),extras]).astype(int)\n print(len(ks),list(zip(range(0,len(ks),10),ks[::10])),ks[-1])",
+  "import pandas as pd, numpy as np, json\np='{data}/pi_digits.csv'; df=pd.read_csv(p); x=df.loc[df.digit_position>1,'digit'].to_numpy(); n=len(x)\nks=np.unique(np.r_[np.geomspace(10,n,35).astype(int),[100,1000,10000,12134,100000,500000,n]]).astype(int)\ndef label(k):\n if k<1000:return str(k)\n if k<100000:return f'{k/1000:.1f}k'\n if k<n:return f'{k/1000:.0f}k'\n return '1m'\nrows=[]\nfor k in ks:\n c=np.bincount(x[:k],minlength=10)\n rows.append({'Prefix checkpoint':label(int(k)),'Largest gap':round(float(np.abs(c/k-.1).max()*100),6),'Half-point threshold':0.5})\nprint(json.dumps(rows,separators=(',',':')))\nprint(len(rows))"
  ],
- "reply": "Created the Datawrapper chart as an unpublished draft: [Open the chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt tracks each digit’s cumulative share at 25,000 digit intervals, with a dashed 10% reference line. The leading 3 is excluded; among the first million decimal digits, shares range from 9.9548% for 6 to 10.0359% for 5. The vertical axis is zoomed to 9.5–10.3%, as noted on the chart.",
- "seconds": 106.2,
+ "reply": "Created and previewed the [Datawrapper chart](https://app.datawrapper.de/edit/jor8Z/visualize#refine). It tracks the largest gap from a 10% share as more decimal digits are counted, using log-spaced checkpoints.\n\nUsing a clear benchmark, every digit’s share stays within ±0.5 percentage points of 10% from digit **12,134** through digit one million. At one million digits, digit 6 is lowest at **9.9548%** and digit 5 is highest at **10.0359%**. The analysis excludes the dataset’s leading 3 and treats this threshold as descriptive, not a statistical test.",
+ "seconds": 324.2,
  "cost_usd": null,
- "input_tokens": 323956,
- "output_tokens": 11296
+ "input_tokens": 1205659,
+ "output_tokens": 32616
 }

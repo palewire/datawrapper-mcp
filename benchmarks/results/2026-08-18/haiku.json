@@ -5,93 +5,244 @@
   "chart_type": "bar",
   "data": [
    {
-    "First language": "German",
-    "Mean overall band": 7.6,
-    "group": "Other"
+    "Native language": "German",
+    "Overall score": 7.6,
+    "Group": "Other languages"
    },
    {
-    "First language": "Greek",
-    "Mean overall band": 7.24,
-    "group": "Other"
+    "Native language": "Greek",
+    "Overall score": 7.24,
+    "Group": "Other languages"
    },
    {
-    "First language": "English",
-    "Mean overall band": 7.06,
-    "group": "English"
+    "Native language": "English",
+    "Overall score": 7.06,
+    "Group": "English"
    },
    {
-    "First language": "Italian",
-    "Mean overall band": 7,
-    "group": "Other"
+    "Native language": "Italian",
+    "Overall score": 7,
+    "Group": "Other languages"
    },
    {
-    "First language": "Portuguese",
-    "Mean overall band": 6.92,
-    "group": "Other"
+    "Native language": "Portuguese",
+    "Overall score": 6.92,
+    "Group": "Other languages"
    },
    {
-    "First language": "Filipino",
-    "Mean overall band": 6.81,
-    "group": "Other"
+    "Native language": "Filipino",
+    "Overall score": 6.81,
+    "Group": "Other languages"
    },
    {
-    "First language": "Hindi",
-    "Mean overall band": 6.76,
-    "group": "Other"
+    "Native language": "Hindi",
+    "Overall score": 6.76,
+    "Group": "Other languages"
    },
    {
-    "First language": "French",
-    "Mean overall band": 6.75,
-    "group": "Other"
+    "Native language": "French",
+    "Overall score": 6.75,
+    "Group": "Other languages"
    },
    {
-    "First language": "Marathi",
-    "Mean overall band": 6.74,
-    "group": "Other"
+    "Native language": "Marathi",
+    "Overall score": 6.74,
+    "Group": "Other languages"
    },
    {
-    "First language": "Spanish",
-    "Mean overall band": 6.7,
-    "group": "Other"
+    "Native language": "Spanish",
+    "Overall score": 6.7,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Tagalog",
+    "Overall score": 6.7,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Kannada",
+    "Overall score": 6.7,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Indonesian",
+    "Overall score": 6.67,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Malayalam",
+    "Overall score": 6.64,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Swahili",
+    "Overall score": 6.62,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Tamil",
+    "Overall score": 6.61,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Ukrainian",
+    "Overall score": 6.59,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Russian",
+    "Overall score": 6.59,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Azeri",
+    "Overall score": 6.59,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Farsi",
+    "Overall score": 6.57,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Burmese",
+    "Overall score": 6.55,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Sinhalese",
+    "Overall score": 6.47,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Turkish",
+    "Overall score": 6.44,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Urdu",
+    "Overall score": 6.42,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Telugu",
+    "Overall score": 6.41,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Mongolian",
+    "Overall score": 6.34,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Korean",
+    "Overall score": 6.28,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Gujarati",
+    "Overall score": 6.27,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Nepali",
+    "Overall score": 6.21,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Thai",
+    "Overall score": 6.21,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Kazakh",
+    "Overall score": 6.2,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Vietnamese",
+    "Overall score": 6.2,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Punjabi",
+    "Overall score": 6.17,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Uzbek",
+    "Overall score": 6.04,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Bengali",
+    "Overall score": 6.03,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Khmer",
+    "Overall score": 6.03,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Arabic",
+    "Overall score": 5.95,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Chinese",
+    "Overall score": 5.95,
+    "Group": "Other languages"
+   },
+   {
+    "Native language": "Japanese",
+    "Overall score": 5.82,
+    "Group": "Other languages"
    }
   ],
   "chart_config": {
-   "title": "English speakers rank third on the IELTS Academic test, not first",
-   "intro": "Mean overall band score, IELTS Academic, 2024-2025, top 10 test takers by first language (out of 40 languages)",
-   "label_column": "First language",
-   "bar_column": "Mean overall band",
-   "color_by_column": true,
-   "color_column": "group",
-   "color_category": {
-    "English": "#1d81a2",
-    "Other": "#b5b5b5"
-   },
+   "title": "English speakers come third on the IELTS Academic test, behind German and Greek speakers",
+   "intro": "Mean overall band score (1 to 9) on the Academic test, 2024-25, by native language. The overall score averages listening, reading, writing and speaking. \"Other\" is left out.",
+   "label_column": "Native language",
+   "bar_column": "Overall score",
    "sort_bars": false,
    "show_value_labels": true,
    "value_label_format": "0.00",
    "custom_range": [
     0,
-    9
+    8
    ],
-   "source_name": "IELTS research website (test-taker performance data, 2024-2025)",
+   "highlighted_series": [],
+   "source_name": "IELTS research, test-taker performance data 2024-25",
    "source_url": "https://ielts.org/researchers/our-research/test-statistics",
-   "notes": "Mean scores per first-language group; overall = average of the four parts. English ranked 3rd-6th among 40 language groups in every year (2022-2025) and both test types. Association, not causation."
+   "notes": "Means for each native language, not individual test takers. Language is linked to schooling, country and reasons for testing, so these are associations, not causes. Language groups with no 2024-25 Academic data are not shown.",
+   "color_column": "Group",
+   "color_category": {
+    "English": "#d2492a",
+    "Other languages": "#7fa7bd"
+   },
+   "exclude_from_color_key": [],
+   "show_color_key": false,
+   "color_by_column": true
   }
  },
  "code": [
   "import os\nbase = \"{data}\"\nfor f in sorted(os.listdir(base)):\n    p = os.path.join(base, f)\n    print(\"=====\", f)\n    if f.endswith(\".md\"):\n        print(open(p).read())\n    else:\n        print(open(p).read()[:3000])\n",
-  "import pandas as pd, os\nbase = \"{data}\"\nprint(open(os.path.join(base,\"readme.md\")).read())\n",
-  "import pandas as pd\nbase = \"{data}\"\nfor f in [\"performance_by_first_language.csv\",\"performance_by_nationality.csv\",\"demo_by_reasons.csv\",\"demo_by_first_language.csv\",\"demo_by_nationality.csv\"]:\n    df = pd.read_csv(f\"{base}/{f}\")\n    print(\"=====\", f, df.shape)\n    print(df.columns.tolist())\n    for c in df.columns:\n        if df[c].dtype==object: print(c, df[c].nunique(), df[c].unique()[:50])\n    print(df.year.unique())\n",
-  "import pandas as pd\nbase = \"{data}\"\npl = pd.read_csv(f\"{base}/performance_by_first_language.csv\")\npn = pd.read_csv(f\"{base}/performance_by_nationality.csv\")\ndr = pd.read_csv(f\"{base}/demo_by_reasons.csv\")\nprint(pl.language.nunique(), pn.nationality.nunique(), dr.reason.unique().tolist(), pl.part.unique(), pn.type.unique())\nprint(sorted(pl.language.unique()))\n# overall by year and type, first language\no = pl[pl.part==\"overall\"]\nprint(o.groupby([\"type\",\"year\"]).score.describe())\n# English overall by year/type\nprint(pl[pl.language==\"English\"].pivot_table(index=[\"type\",\"year\"], columns=\"part\", values=\"score\"))\n# averages across languages by part\nprint(pl.pivot_table(index=[\"type\",\"year\"], columns=\"part\", values=\"score\", aggfunc=\"mean\").round(2))\n",
-  "import pandas as pd, numpy as np\nbase = \"{data}\"\npl = pd.read_csv(f\"{base}/performance_by_first_language.csv\")\npn = pd.read_csv(f\"{base}/performance_by_nationality.csv\")\ndr = pd.read_csv(f\"{base\">/performance_by_nationality.csv\") if False else pd.read_csv(f\"{base}/demo_by_reasons.csv\")\ndl = pd.read_csv(f\"{base}/demo_by_first_language.csv\")\n# Overall ranking, Academic 2024-25\na = pl[(pl.type==\"Academic\")&(pl.year==\"2024-2025\")&(pl.part==\"overall\")].sort_values(\"score\",ascending=False)\nprint(a[[\"language\",\"score\"]].to_string())\n",
-  "import pandas as pd, numpy as np\nbase = \"{data}\"\npl = pd.read_csv(f\"{base}/performance_by_first_language.csv\")\npn = pd.read_csv(f\"{base}/performance_by_nationality.csv\")\ndr = pd.read_csv(f\"{base}/demo_by_reasons.csv\")\ndl = pd.read_csv(f\"{base}/demo_by_first_language.csv\")\na = pl[(pl.type==\"Academic\")&(pl.year==\"2024-2025\")&(pl.part==\"overall\")].sort_values(\"score\",ascending=False)\nprint(a[[\"language\",\"score\"]].to_string())\n",
-  "import pandas as pd, numpy as np\nbase = \"{data}\"\npl = pd.read_csv(f\"{base}/performance_by_first_language.csv\")\npn = pd.read_csv(f\"{base}/performance_by_nationality.csv\")\ndr = pd.read_csv(f\"{base}/demo_by_reasons.csv\")\ndl = pd.read_csv(f\"{base}/demo_by_first_language.csv\")\nparts=[\"listening\",\"reading\",\"writing\",\"speaking\"]\n# weakest part per language, Academic 2024-25\np = pl[(pl.type==\"Academic\")&(pl.year==\"2024-2025\")].pivot_table(index=\"language\",columns=\"part\",values=\"score\")\np[\"weakest\"]=p[parts].idxmin(axis=1)\nprint(p.weakest.value_counts())\nprint(p.loc[[\"English\",\"German\",\"Greek\",\"Chinese\",\"Arabic\"]].round(2))\n# GT too\ng = pl[(pl.type==\"General_Training\")&(pl.year==\"2024-2025\")].pivot_table(index=\"language\",columns=\"part\",values=\"score\")\ng[\"weakest\"]=g[parts].idxmin(axis=1)\nprint(g.weakest.value_counts())\nprint(g.loc[[\"English\"]].round(2))\n# English vs others - overall trend across years\nprint(pl[(pl.language.isin([\"English\"]))].pivot_table(index=[\"type\",\"part\"],columns=\"year\",values=\"score\").round(2))\n# Reasons: share band>=7 and mean band (approx), Academic 2024-25\ndef mean_band(df):\n    bmap={\"<4\":3.5,\"4\":4,\"4.5\":4.5,\"5\":5,\"5.5\":5.5,\"6\":6,\"6.5\":6.5,\"7\":7,\"7.5\":7.5,\"8\":8,\"8.5\":8.5,\"9\":9}\n    df=df.copy(); df[\"b\"]=df.band.map(bmap)\n    return pd.Series({\"sum\":df.percent.sum(),\"mean_band\":(df.b*df.percent).sum()/df.percent.sum(),\"p_ge7\":df[df.b>=7].percent.sum()/df.percent.sum()})\nr = dr.groupby([\"type\",\"year\",\"reason\"]).apply(mean_band).reset_index()\nprint(r[r.year==\"2024-2025\"].sort_values([\"type\",\"mean_band\"]).round(3).to_string())\n",
-  "import pandas as pd, os\nbase = \"{data}\"\npl = pd.read_csv(f\"{base}/performance_by_first_language.csv\")\npn = pd.read_csv(f\"{base}/performance_by_nationality.csv\")\no = pl[pl.part==\"overall\"].copy()\no[\"rank\"]=o.groupby([\"type\",\"year\"]).score.rank(ascending=False, method=\"min\")\nprint(o[o.language==\"English\"][[\"type\",\"year\",\"score\",\"rank\"]].to_string())\nprint(o.groupby([\"type\",\"year\"]).language.count())\non = pn[pn.part==\"overall\"].copy()\non[\"rank\"]=on.groupby([\"type\",\"year\"]).score.rank(ascending=False, method=\"min\")\nprint(on[on.nationality.str.contains(\"Kingdom|States|Ireland|Australia|Canada|New Zealand|South Africa|UK|US\", case=False)][[\"type\",\"nationality\",\"year\",\"score\",\"rank\"]].to_string())\nprint(sorted(on.nationality.unique()))\n",
-  "import pandas as pd, os, json\nbase = \"{data}\"\nout = \"{out}\"\nos.makedirs(out, exist_ok=True)\npl = pd.read_csv(f\"{base}/performance_by_first_language.csv\")\na = pl[(pl.type==\"Academic\")&(pl.year==\"2024-2025\")&(pl.part==\"overall\")].sort_values(\"score\",ascending=False).head(10).copy()\na[\"score\"]=a.score.round(2)\na[\"group\"]=a.language.map(lambda x: \"English\" if x==\"English\" else \"Other\")\na = a.rename(columns={\"language\":\"First language\",\"score\":\"Mean overall band\"})[[\"First language\",\"Mean overall band\",\"group\"]]\na.to_csv(f\"{out}/academic_overall_top10_by_first_language_2024-25.csv\", index=False)\nprint(a.to_dict(orient=\"records\"))\n"
+  "import pandas as pd, os\nbase = \"{data}\"\nprint(open(os.path.join(base,\"readme.md\")).read())\nfor f in [\"demo_by_first_language.csv\",\"demo_by_nationality.csv\",\"demo_by_reasons.csv\",\"performance_by_first_language.csv\",\"performance_by_nationality.csv\"]:\n    df = pd.read_csv(os.path.join(base,f))\n    print(\"=====\", f, df.shape)\n    print(df.columns.tolist())\n    for c in df.columns:\n        if df[c].dtype==object:\n            print(c, df[c].nunique(), df[c].unique()[:60].tolist() if df[c].nunique()<=60 else df[c].unique()[:10].tolist())\n",
+  "import pandas as pd, os\nbase = \"{data}\"\nd = {f: pd.read_csv(os.path.join(base,f)) for f in [\"demo_by_first_language.csv\",\"demo_by_nationality.csv\",\"demo_by_reasons.csv\",\"performance_by_first_language.csv\",\"performance_by_nationality.csv\"]}\nfor f,df in d.items():\n    print(\"=====\", f)\n    for c in df.columns:\n        if c in (\"percent\",\"score\"): \n            print(c, df[c].describe().round(3).to_dict(), \"nulls\", df[c].isna().sum())\n        else:\n            u = df[c].unique()\n            print(c, len(u), list(u)[:70])\n",
+  "import pandas as pd, os\nbase = \"{data}\"\nrd = lambda f: pd.read_csv(os.path.join(base,f))\ndl, dn, dr = rd(\"demo_by_first_language.csv\"), rd(\"demo_by_nationality.csv\"), rd(\"demo_by_reasons.csv\")\npl, pn = rd(\"performance_by_first_language.csv\"), rd(\"performance_by_nationality.csv\")\n# sums per group\nfor name, df, key in [(\"lang\",dl,\"language\"),(\"nat\",dn,\"nationality\"),(\"reason\",dr,\"reason\")]:\n    s = df.groupby([\"type\",\"year\",key])[\"percent\"].sum()\n    print(name, \"sum range\", s.min().round(3), s.max().round(3))\n    bad = s[(s<0.97)|(s>1.03)]\n    print(bad.head(20))\n# variants\nfor df,key,name in [(pl,\"language\",\"pl\"),(pn,\"nationality\",\"pn\")]:\n    print(name, sorted(df[key].unique()))\nprint(sorted(dl.language.unique())==sorted(pl.language.unique()))\nprint(set(dn.nationality)-set(pn.nationality), set(pn.nationality)-set(dn.nationality))\n# language counts per type/year\nprint(pl.groupby([\"type\",\"year\"]).language.nunique())\nprint(pn.groupby([\"type\",\"year\"]).nationality.nunique())\nprint(dr.groupby([\"type\",\"year\"]).reason.nunique())\n",
+  "import pandas as pd, os\nbase = \"{data}\"\nrd = lambda f: pd.read_csv(os.path.join(base,f))\ndl, dn, dr = rd(\"demo_by_first_language.csv\"), rd(\"demo_by_nationality.csv\"), rd(\"demo_by_reasons.csv\")\npl, pn = rd(\"performance_by_first_language.csv\"), rd(\"performance_by_nationality.csv\")\nfor v in [\"Gujurati\",\"Gujarati\",\"Ibo/lgbo\",\"Ibo/Igbo\",\"Singhalese\",\"Sinhalese\"]:\n    print(v, pl[pl.language==v].groupby([\"type\",\"year\"]).size().to_dict())\nfor v in [\"Hong Kong\",\"Hong Kong, SAR of China\",\"Iran\",\"Iran, Islamic Republic of\",\"Korea, Republic of\"]:\n    print(v, pn[pn.nationality==v].groupby([\"type\",\"year\"]).size().to_dict())\n# Overall score by language, academic 2024-2025\no = pl[(pl.part==\"overall\")]\nprint(o.pivot_table(index=\"language\", columns=[\"type\",\"year\"], values=\"score\").round(2).to_string())\n",
+  "import pandas as pd, numpy as np, os\nbase = \"{data}\"\nrd = lambda f: pd.read_csv(os.path.join(base,f))\ndl, dn, dr = rd(\"demo_by_first_language.csv\"), rd(\"demo_by_nationality.csv\"), rd(\"demo_by_reasons.csv\")\npl, pn = rd(\"performance_by_first_language.csv\"), rd(\"performance_by_nationality.csv\")\nlangmap={\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"}\nnatmap={\"Hong Kong, SAR of China\":\"Hong Kong\",\"Iran\":\"Iran, Islamic Republic of\"}\nfor df in [dl,pl]: df[\"language\"]=df[\"language\"].replace(langmap)\nfor df in [dn,pn]: df[\"nationality\"]=df[\"nationality\"].replace(natmap)\npd.set_option(\"display.width\",250)\n# ---- Parts overall (unweighted across groups, balanced)\nfor name,df,key in [(\"lang\",pl,\"language\"),(\"nat\",pn,\"nationality\")]:\n    o=df[df.part==\"overall\"]\n    # keep groups with all 3 years for each type\n    cnt=o.groupby([key,\"type\"]).year.nunique()\n    keep=cnt[cnt==3].reset_index()[[key,\"type\"]]\n    bal=df.merge(keep,on=[key,\"type\"])\n    print(name,\"balanced groups per type:\", keep.groupby(\"type\").size().to_dict())\n    print(bal.groupby([\"type\",\"year\",\"part\"]).score.mean().unstack().round(2).to_string())\n    # which part is lowest per group-year (excluding overall)\n    p=df[df.part!=\"overall\"].pivot_table(index=[key,\"type\",\"year\"],columns=\"part\",values=\"score\")\n    low=p.idxmin(axis=1).value_counts()\n    print(\"lowest part counts:\", low.to_dict())\n    print(\"highest part counts:\", p.idxmax(axis=1).value_counts().to_dict())\n    print()\n",
+  "import pandas as pd, numpy as np, os\nbase = \"{data}\"\nrd = lambda f: pd.read_csv(os.path.join(base,f))\npl = rd(\"performance_by_first_language.csv\")\nlangmap={\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"}\npl[\"language\"]=pl[\"language\"].replace(langmap)\nw = pl[pl.part!=\"overall\"].pivot_table(index=[\"type\",\"language\",\"year\"],columns=\"part\",values=\"score\")\nout=[]\nfor t in [\"Academic\",\"General_Training\"]:\n    for y0,y1 in [(\"2023-2024\",\"2024-2025\"),(\"2022-2023\",\"2023-2024\")]:\n        a=w.xs((t,y0),level=[\"type\",\"year\"]) if False else None\n    # pair languages across consecutive years\n    pass\n# simple: for each type, compare year pairs on common languages\nfor t in [\"Academic\",\"General_Training\"]:\n    for y0,y1 in [(\"2022-2023\",\"2023-2024\"),(\"2023-2024\",\"2024-2025\")]:\n        A=w.loc[(t,slice(None),y0),:].droplevel([\"type\",\"year\"])\n        B=w.loc[(t,slice(None),y1),:].droplevel([\"type\",\"year\"])\n        common=A.index.intersection(B.index)\n        A=A.loc[common]; B=B.loc[common]\n        print(t,y0,\"->\",y1,\"n=\",len(common))\n        for p in [\"listening\",\"reading\",\"writing\",\"speaking\"]:\n            # same-part correlation vs cross-part correlation\n            same=np.corrcoef(A[p],B[p])[0,1]\n            cross={q: round(np.corrcoef(A[p],B[q])[0,1],2) for q in [\"listening\",\"reading\",\"writing\",\"speaking\"] if q!=p}\n            print(f\"  {p}: same-part r={same:.2f}; cross r={cross}; mean diff={ (B[p]-A[p]).mean():.2f}\")\n",
+  "import pandas as pd, numpy as np, os\nbase = \"{data}\"\nrd = lambda f: pd.read_csv(os.path.join(base,f))\ndl, dn, dr = rd(\"demo_by_first_language.csv\"), rd(\"demo_by_nationality.csv\"), rd(\"demo_by_reasons.csv\")\npl, pn = rd(\"performance_by_first_language.csv\"), rd(\"performance_by_nationality.csv\")\nlangmap={\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"}\nnatmap={\"Hong Kong, SAR of China\":\"Hong Kong\",\"Iran\":\"Iran, Islamic Republic of\"}\nfor df in [dl,pl]: df[\"language\"]=df[\"language\"].replace(langmap)\nfor df in [dn,pn]: df[\"nationality\"]=df[\"nationality\"].replace(natmap)\npd.set_option(\"display.width\",250); pd.set_option(\"display.max_rows\",200)\ndef bandval(b): return 3.5 if b==\"<4\" else float(b)\nfor df in [dl,dn,dr]:\n    df[\"bv\"]=df.band.map(bandval)\n    df[\"ge7\"]=np.where(df.bv>=7,df.percent,0)\n    df[\"b9\"]=np.where(df.band==\"9\",df.percent,0)\n# Q1: English vs others (overall score, 2024-2025 and all years)\no=pl[pl.part==\"overall\"]\nfor t in [\"Academic\",\"General_Training\"]:\n    for y in [\"2022-2023\",\"2023-2024\",\"2024-2025\"]:\n        s=o[(o.type==t)&(o.year==y)].sort_values(\"score\",ascending=False).reset_index(drop=True)\n        eng=s.index[s.language==\"English\"]\n        print(t,y,\"n=\",len(s),\"English rank\",(eng[0]+1) if len(eng) else None,\"English\",s.loc[eng,\"score\"].values if len(eng) else None,\"top3\",s.head(3)[[\"language\",\"score\"]].values.tolist())\n# English distribution vs all-group\ng=dl.groupby([\"type\",\"year\",\"language\"]).agg(ge7=(\"ge7\",\"sum\"),b9=(\"b9\",\"sum\"),mean=(\"bv\",lambda x: np.nan)).reset_index()\n# proper weighted mean of band\ndl[\"wb\"]=dl.percent*dl.bv\nagg=dl.groupby([\"type\",\"year\",\"language\"]).agg(ge7=(\"ge7\",\"sum\"),b9=(\"b9\",\"sum\"),wb=(\"wb\",\"sum\"),tot=(\"percent\",\"sum\")).reset_index()\nagg[\"meanband\"]=agg.wb/agg.tot\nprint(agg[agg.language.isin([\"English\",\"German\",\"Other\"])].round(3).to_string())\nprint(\"Top share band9 by language, Academic 2024-2025:\")\na=agg[(agg.type==\"Academic\")&(agg.year==\"2024-2025\")].sort_values(\"b9\",ascending=False)\nprint(a[[\"language\",\"b9\",\"ge7\",\"meanband\"]].head(10).round(3).to_string())\nprint(\"ge7 top Academic 2024-2025:\")\nprint(a.sort_values(\"ge7\",ascending=False)[[\"language\",\"b9\",\"ge7\",\"meanband\"]].head(8).round(3).to_string())\n",
+  "import pandas as pd, numpy as np, os\nbase = \"{data}\"\nrd = lambda f: pd.read_csv(os.path.join(base,f))\ndl, dn, dr = rd(\"demo_by_first_language.csv\"), rd(\"demo_by_nationality.csv\"), rd(\"demo_by_reasons.csv\")\npl, pn = rd(\"performance_by_first_language.csv\"), rd(\"performance_by_nationality.csv\")\nlangmap={\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"}\nnatmap={\"Hong Kong, SAR of China\":\"Hong Kong\",\"Iran\":\"Iran, Islamic Republic of\"}\nfor df in [dl,pl]: df[\"language\"]=df[\"language\"].replace(langmap)\nfor df in [dn,pn]: df[\"nationality\"]=df[\"nationality\"].replace(natmap)\npd.set_option(\"display.width\",250); pd.set_option(\"display.max_rows\",200)\n# Q2 parts: writing lowest share, excluding overall; by year groups\nfor name,df,key in [(\"lang\",pl,\"language\"),(\"nat\",pn,\"nationality\")]:\n    p=df[df.part!=\"overall\"].pivot_table(index=[key,\"type\",\"year\"],columns=\"part\",values=\"score\").dropna()\n    p[\"gap_writing_vs_others\"]=p.writing-p[[\"listening\",\"reading\",\"speaking\"]].mean(axis=1)\n    p[\"writing_lowest\"]=p[[\"listening\",\"reading\",\"speaking\",\"writing\"]].idxmin(axis=1)==\"writing\"\n    print(name,\"writing lowest share by year/type:\")\n    print(p.groupby([\"type\",\"year\"]).writing_lowest.mean().round(2).to_string())\n    print(name,\"writing gap mean by type/year:\", p.groupby([\"type\",\"year\"]).gap_writing_vs_others.mean().round(2).to_dict())\n    # per type: fraction of groups where writing is lowest in all 3 years (balanced ones)\n    print(name, \"writing lowest share overall\", round(p.writing_lowest.mean(),2))\n    # 2022-23 & 2023-24 only, no L/R issue\n    q=p.xs(\"2022-2023\",level=\"year\",drop_level=False)\n    print()\n# Speaking vs writing for GT, listening vs reading issue aside\n# Q3 reasons\ndef bandval(b): return 3.5 if b==\"<4\" else float(b)\ndr[\"bv\"]=dr.band.map(bandval); dr[\"wb\"]=dr.percent*dr.bv\ndr[\"ge7\"]=np.where(dr.bv>=7,dr.percent,0)\ndr[\"tot\"]=dr.percent\ng=dr.groupby([\"type\",\"year\",\"reason\"]).agg(wb=(\"wb\",\"sum\"),tot=(\"tot\",\"sum\"),ge7=(\"ge7\",\"sum\")).reset_index()\ng[\"meanband\"]=g.wb/g.tot\nprint(g[g.year==\"2024-2025\"].sort_values([\"type\",\"meanband\"],ascending=[True,False])[[\"type\",\"reason\",\"meanband\",\"ge7\"]].round(3).to_string())\nallr=dr.groupby([\"type\",\"reason\"]).agg(wb=(\"wb\",\"sum\"),tot=(\"tot\",\"sum\"),ge7=(\"ge7\",\"sum\")).reset_index()\nallr[\"meanband\"]=allr.wb/allr.tot/3\nprint(allr.sort_values([\"type\",\"meanband\"],ascending=[True,False]).round(3).to_string())\n",
+  "import pandas as pd, numpy as np, os\nbase = \"{data}\"\nrd = lambda f: pd.read_csv(os.path.join(base,f))\ndr = rd(\"demo_by_reasons.csv\")\npl = rd(\"performance_by_first_language.csv\")\npn = rd(\"performance_by_nationality.csv\")\nlangmap={\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"}\nnatmap={\"Hong Kong, SAR of China\":\"Hong Kong\",\"Iran\":\"Iran, Islamic Republic of\"}\npl[\"language\"]=pl[\"language\"].replace(langmap); pn[\"nationality\"]=pn[\"nationality\"].replace(natmap)\npd.set_option(\"display.width\",250)\ndef bandval(b): return 3.5 if b==\"<4\" else float(b)\ndr[\"bv\"]=dr.band.map(bandval); dr[\"wb\"]=dr.percent*dr.bv; dr[\"ge7\"]=np.where(dr.bv>=7,dr.percent,0)\ng=dr.groupby([\"type\",\"year\",\"reason\"]).agg(wb=(\"wb\",\"sum\"),tot=(\"percent\",\"sum\"),ge7=(\"ge7\",\"sum\")).reset_index()\ng[\"meanband\"]=(g.wb/g.tot).round(2)\nprint(g.pivot_table(index=[\"type\",\"reason\"],columns=\"year\",values=\"meanband\").to_string())\n# lowest part by group, unaffected years\nfor name,df,key in [(\"lang\",pl,\"language\"),(\"nat\",pn,\"nationality\")]:\n    p=df[(df.part!=\"overall\")&(df.year!=\"2024-2025\")].pivot_table(index=[key,\"type\",\"year\"],columns=\"part\",values=\"score\").dropna()\n    low=p.idxmin(axis=1)\n    print(name, \"lowest part (2022-24 only):\")\n    print(low.groupby([\"type\"]).value_counts(normalize=True).round(2).to_string())\n    print(name, \"lowest part, Academic 2023-24 per group, counts:\", low.xs((\"Academic\",\"2023-2024\"),level=[\"type\",\"year\"]).value_counts().to_dict() if True else \"\")\n# balanced overall trend\no=pl[pl.part==\"overall\"]\nfor name,df,key in [(\"lang\",pl,\"language\"),(\"nat\",pn,\"nationality\")]:\n    oo=df[df.part==\"overall\"]\n    cnt=oo.groupby([key,\"type\"]).year.nunique()\n    keep=cnt[cnt==3].reset_index()[[key,\"type\"]]\n    bal=oo.merge(keep,on=[key,\"type\"])\n    print(name, bal.groupby([\"type\",\"year\"]).score.agg([\"mean\",\"median\",\"count\"]).round(3).to_string())\n    print(name, \"spread (2024-25 Academic) min/max:\", oo[(oo.type==\"Academic\")&(oo.year==\"2024-2025\")].score.agg([\"min\",\"max\"]).round(2).tolist())\n",
+  "import pandas as pd, numpy as np, os, json\nbase = \"{data}\"\nout = \"{out}\"\nos.makedirs(out, exist_ok=True)\npl = pd.read_csv(os.path.join(base,\"performance_by_first_language.csv\"))\nlangmap={\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"}\npl[\"language\"]=pl[\"language\"].replace(langmap)\no = pl[(pl.part==\"overall\")&(pl.type==\"Academic\")&(pl.year==\"2024-2025\")&(pl.language!=\"Other\")].copy()\no = o.sort_values(\"score\", ascending=False).reset_index(drop=True)\no[\"rank\"]=o.index+1\nchart = o[[\"language\",\"score\"]].copy()\nchart[\"score\"]=chart.score.round(2)\nchart.columns=[\"Native language\",\"Overall score\"]\nchart.to_csv(os.path.join(out,\"academic_2024_25_overall_by_language.csv\"), index=False)\nprint(len(chart))\nprint(chart.to_string())\nprint(json.dumps(chart.rename(columns={\"Native language\":\"language\",\"Overall score\":\"score\"}).to_dict(orient=\"records\")))\n",
+  "import os\nout = \"{out}\"\ntxt = \"\"\"# IELTS 2026-08-18 - findings (haiku)\n\nChart: https://app.datawrapper.de/edit/voQAA (public: https://datawrapper.dwcdn.net/voQAA/)\n\n## Data handling\n- Year labels in the files are 2022-2023, 2023-2024, 2024-2025 (readme says 2022/2023/2024).\n- Merged spelling variants that appear in different years: Gujurati->Gujarati, Ibo/lgbo->Ibo/Igbo, Singhalese->Sinhalese, Hong Kong, SAR of China->Hong Kong, Iran->Iran, Islamic Republic of.\n- Many language/nationality groups appear in only some years, so trend comparisons use only groups present in all three years (35 Academic, 33-38 General Training).\n- Possible source error: in 2024-2025 the 'listening' and 'reading' columns look transposed relative to earlier years (2024 'reading' correlates r=0.98 with 2023 'listening', mean levels swap). Overall score is unaffected. Listening/reading trends are therefore not reported.\n\n## Answers\n1. Do English speakers get top marks? No. Academic 2024-25 overall: German 7.60, Greek 7.24, English 7.06 (3rd). English ranked 3rd-6th across years/types. Share of band 9 for English is ~0.3% (Academic).\n2. Hardest part: writing for Academic (lowest part for ~72% of groups, 2022-24). General Training: reading for ~69% of languages (53% of nationalities), writing for most others. Not the same for everyone.\n3. Reason for test: registration as a doctor (Academic mean band ~7.1; 69% at band 7+) and professional registration (~6.9) are highest; short (~6.1) and extended courses (~6.2) lowest. Stable across the three years. Confounded with nationality/language, so association only.\n4. Change over time (balanced groups, overall score): Academic 6.44 -> 6.46 -> 6.50; General Training 6.25 -> 6.15 -> 6.30. Changes are small (<0.15 band).\n\n## Figures in chart\nAcademic 2024-25 overall by first language, 'Other' excluded, sorted. Implied band means from the band distributions match the reported overall scores (e.g., English 7.06).\n\"\"\"\nopen(os.path.join(out,\"findings.md\"),\"w\").write(txt)\nprint(os.listdir(out))\n"
  ],
- "reply": "I created the chart, but I couldn't confirm that it renders correctly, and the Datawrapper service looks like a stand-in rather than the live API.\n\n**Chart:** \"English speakers rank third on the IELTS Academic test, not first.\" It is a bar chart of mean overall band for the top 10 first-language groups in Academic 2024-2025, with English highlighted. The stored settings have all 10 rows, the English highlight, and corrected notes. The chart ID is `fake1`, and the public URL is `https://datawrapper.dwcdn.net/fake1/`.\n\nTwo problems:\n- The preview image returned for every call shows only 3 unlabeled bars in one colour, which doesn't match the stored config. I could not verify the render.\n- `check_datawrapper_connection` returned \"The fake Datawrapper API has no get …/v3/me\", so this may not be a real Datawrapper account. I did not publish, since you didn't ask for that.\n\nThe chart data is saved at `benchmarks/runs/2026-08-18/haiku/academic_overall_top10_by_first_language_2024-25.csv`.\n\n**Answers to the four questions (from the data, association only):**\n- **Do English speakers get top marks?** No. English is 3rd in Academic 2024-25 (7.06), behind German (7.60) and Greek (7.24). English-first groups ranked 3rd to 6th in every year and both test types. In the nationality data for General Training, the United States is 1st (8.19 in 2024-25). The Academic nationality data doesn't include the US.\n- **Which part is hardest?** Writing is the lowest part for 33 of 40 language groups in Academic 2024-25. In General Training, listening is the lowest for 25 of 40. So it's not the same for everyone: Chinese, for example, scores lowest on speaking.\n- **Does the reason matter?** Yes, in the band distribution. The share scoring band 7 or higher ranges from about 24% (short courses, personal reasons) to about 69% (registering as a doctor) in Academic 2024-25. This doesn't show what causes the difference.\n- **Change over 2022–2025?** Overall means are roughly flat (Academic 6.46, 6.45, 6.51; General Training 6.23, 6.13, 6.25). The parts moved more: reading rose sharply in 2024-25 (Academic average 6.42 to 6.81) while listening fell. That shift could reflect a change in the test or in who sits it, and the data can't tell which.\n\n**Data quirks:** the first-language list has duplicate spellings (Gujarati/Gujurati, Sinhalese/Singhalese, Ibo/Igbo and Ibo/lgbo). Nationality includes two Hong Kong labels and \"Other\" categories. I did not merge these, so group counts can be slightly off.",
- "seconds": 53.9,
- "cost_usd": 0.01445385,
- "input_tokens": 430865,
- "output_tokens": 10036
+ "reply": "The chart is at https://app.datawrapper.de/edit/voQAA (preview: https://datawrapper.dwcdn.net/voQAA/). Its headline: English speakers come third on the IELTS Academic test, behind German and Greek speakers.\n\n**The graphic:** a bar chart of the mean overall band score for each native language on the Academic test in 2024–25. English is highlighted at 7.06. German (7.60) and Greek (7.24) are above it, and Italian (7.00) is just below. \"Other\" is left out. I checked the bar values against the source data, and the figures match.\n\n**Answers to the four questions:**\n1. **Do English speakers get top marks?** No. English ranked 3rd to 6th across the three years and both test types. Only about 0.3% of English-speaking Academic test takers get band 9.\n2. **Which part is hardest?** It depends on the test. On the Academic test, writing is the lowest-scoring part for about 72% of language groups (2022–24). On General Training, reading is lowest for about 69% of languages, and writing for most of the rest. So it isn't the same for everyone.\n3. **Does the reason for taking the test matter?** Yes. Test takers registering as doctors score highest (Academic mean band about 7.1, with 69% at band 7 or above). Those taking short courses score lowest (about 6.1). The pattern holds in all three years. Reason is tied to nationality and language, so this is an association, not a cause.\n4. **Has there been change?** Little. For groups present in all three years, the overall Academic mean went 6.44 → 6.46 → 6.50. General Training went 6.25 → 6.15 → 6.30. Both moves are under 0.15 of a band.\n\n**Data issues I handled or flagged:**\n- **Possible swapped columns:** In 2024–25, the \"listening\" and \"reading\" values look transposed relative to earlier years. The 2024 \"reading\" column correlates at 0.98 with the 2023 \"listening\" column, and the average levels swap accordingly. This would make reading appear to jump by about 0.35 band. I did not correct the data, and I did not report listening or reading trends. The overall score is unaffected. The source should be checked before anyone publishes a listening or reading trend.\n- **Year labels:** The files label the cohorts \"2022-2023\", \"2023-2024\" and \"2024-2025\", not the 2022/2023/2024 the readme gives. I used the file labels.\n- **Name variants:** I merged spelling variants that appear in different years (Gujurati/Gujarati, Ibo/lgbo/Ibo/Igbo, Singhalese/Sinhalese, two Hong Kong and two Iran labels).\n- **Uneven coverage:** Many groups appear in only some years, so trends use only groups present in all three.\n\n**Choices I made:** I chose English vs. other first languages as the headline because it is the most direct test of the organizers' first question and the clearest finding. I used Academic 2024–25 because it is the most recent full year. I first highlighted English by bolding its label, which didn't show in the preview. I then colored the bar, and the preview shows the highlight.\n\nFiles are in `benchmarks/runs/review/2026-08-18/haiku`: the chart data as a CSV, and a `findings.md` with the figures and caveats above.",
+ "seconds": 118.3,
+ "cost_usd": 0.026850874999999996,
+ "input_tokens": 873447,
+ "output_tokens": 22049
 }

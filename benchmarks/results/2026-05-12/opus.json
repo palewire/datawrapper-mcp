@@ -2,1434 +2,1618 @@
  "task_id": "2026-05-12",
  "model": "opus",
  "chart": {
-  "chart_type": "choropleth_map",
   "data": [
    {
-    "ISO3": "AFG",
-    "Country": "Afghanistan",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Tehran → Kabul"
-   },
-   {
-    "ISO3": "ALB",
-    "Country": "Albania",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Zagreb → Tirana"
-   },
-   {
-    "ISO3": "DZA",
-    "Country": "Algeria",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Barcelona → Algiers"
-   },
-   {
-    "ISO3": "AND",
+    "Code": "AND",
     "Country": "Andorra",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo → Mexico City → Andorra la Vella"
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Mexico City → Andorra la Vella",
+    "Partner": "Mexico (1 link)",
+    "Distance": "3 links"
    },
    {
-    "ISO3": "AGO",
-    "Country": "Angola",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro → Luanda"
-   },
-   {
-    "ISO3": "ATG",
-    "Country": "Antigua and Barbuda",
-    "Steps": "4+",
-    "Distance": "4 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai → Manila → Jersey City → Saint John's"
-   },
-   {
-    "ISO3": "ARG",
-    "Country": "Argentina",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Buenos Aires"
-   },
-   {
-    "ISO3": "ARM",
-    "Country": "Armenia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Yerevan"
-   },
-   {
-    "ISO3": "AUS",
-    "Country": "Australia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Bangkok → Brisbane"
-   },
-   {
-    "ISO3": "AUT",
-    "Country": "Austria",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Graz"
-   },
-   {
-    "ISO3": "AZE",
-    "Country": "Azerbaijan",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Baku"
-   },
-   {
-    "ISO3": "BHS",
-    "Country": "Bahamas",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Quebec City → Albany → Nassau"
-   },
-   {
-    "ISO3": "BHR",
-    "Country": "Bahrain",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Manama"
-   },
-   {
-    "ISO3": "BGD",
-    "Country": "Bangladesh",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Jeddah → Chittagong"
-   },
-   {
-    "ISO3": "BRB",
-    "Country": "Barbados",
-    "Steps": "4+",
-    "Distance": "6 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Minsk → Sendai → Tokushima → Dandong → Wilmington → Bridgetown"
-   },
-   {
-    "ISO3": "BLR",
-    "Country": "Belarus",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Minsk"
-   },
-   {
-    "ISO3": "BEL",
-    "Country": "Belgium",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Antwerp"
-   },
-   {
-    "ISO3": "BLZ",
-    "Country": "Belize",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Daegu → Taipei → Belmopan"
-   },
-   {
-    "ISO3": "BEN",
-    "Country": "Benin",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Maribor → Ningbo → Cotonou"
-   },
-   {
-    "ISO3": "BOL",
-    "Country": "Bolivia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo → La Paz"
-   },
-   {
-    "ISO3": "BIH",
-    "Country": "Bosnia and Herzegovina",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Zagreb → Sarajevo"
-   },
-   {
-    "ISO3": "BWA",
-    "Country": "Botswana",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Havana → Windhoek → Gaborone"
-   },
-   {
-    "ISO3": "BRA",
-    "Country": "Brazil",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro"
-   },
-   {
-    "ISO3": "BRN",
-    "Country": "Brunei",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Maribor → Nanjing → Bandar Seri Begawan"
-   },
-   {
-    "ISO3": "BGR",
-    "Country": "Bulgaria",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Sofia"
-   },
-   {
-    "ISO3": "BFA",
-    "Country": "Burkina Faso",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Bordeaux → Ouagadougou"
-   },
-   {
-    "ISO3": "BDI",
-    "Country": "Burundi",
-    "Steps": "4+",
-    "Distance": "4 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Genoa → Columbus → Hefei → Bujumbura"
-   },
-   {
-    "ISO3": "CPV",
-    "Country": "Cabo Verde",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro → Praia"
-   },
-   {
-    "ISO3": "KHM",
-    "Country": "Cambodia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Ho Chi Minh City → Phnom Penh"
-   },
-   {
-    "ISO3": "CMR",
-    "Country": "Cameroon",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Antwerp → Durban → Douala"
-   },
-   {
-    "ISO3": "CAN",
-    "Country": "Canada",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Quebec City"
-   },
-   {
-    "ISO3": "CAF",
-    "Country": "Central African Republic",
-    "Steps": "4+",
-    "Distance": "4 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Chengdu → Linz → Dodoma → Bangui"
-   },
-   {
-    "ISO3": "TCD",
-    "Country": "Chad",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Istanbul → N'Djamena"
-   },
-   {
-    "ISO3": "CHL",
-    "Country": "Chile",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Buenos Aires → Santiago"
-   },
-   {
-    "ISO3": "CHN",
-    "Country": "China",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Shanghai"
-   },
-   {
-    "ISO3": "COL",
-    "Country": "Colombia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro → Cali"
-   },
-   {
-    "ISO3": "COG",
-    "Country": "Congo",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Dresden → Brazzaville"
-   },
-   {
-    "ISO3": "CRI",
-    "Country": "Costa Rica",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro → San José"
-   },
-   {
-    "ISO3": "HRV",
-    "Country": "Croatia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Zagreb"
-   },
-   {
-    "ISO3": "CUB",
-    "Country": "Cuba",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Havana"
-   },
-   {
-    "ISO3": "CUW",
-    "Country": "Curaçao",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Antwerp → Paramaribo → Willemstad"
-   },
-   {
-    "ISO3": "CYP",
-    "Country": "Cyprus",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Limassol"
-   },
-   {
-    "ISO3": "CZE",
-    "Country": "Czechia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Hamburg → Prague"
-   },
-   {
-    "ISO3": "CIV",
-    "Country": "Côte d'Ivoire",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Hamburg → São Paulo → Abidjan"
-   },
-   {
-    "ISO3": "COD",
-    "Country": "DR Congo",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Incheon → Kinshasa"
-   },
-   {
-    "ISO3": "DNK",
-    "Country": "Denmark",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Aarhus"
-   },
-   {
-    "ISO3": "DJI",
-    "Country": "Djibouti",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Khartoum → Djibouti"
-   },
-   {
-    "ISO3": "DOM",
-    "Country": "Dominican Republic",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo → Santo Domingo"
-   },
-   {
-    "ISO3": "ECU",
-    "Country": "Ecuador",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Haifa → Guayaquil"
-   },
-   {
-    "ISO3": "EGY",
-    "Country": "Egypt",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Alexandria"
-   },
-   {
-    "ISO3": "SLV",
-    "Country": "El Salvador",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo → Mexico City → San Salvador"
-   },
-   {
-    "ISO3": "GNQ",
-    "Country": "Equatorial Guinea",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Guadalajara → Malabo"
-   },
-   {
-    "ISO3": "ERI",
-    "Country": "Eritrea",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Khartoum → Asmara"
-   },
-   {
-    "ISO3": "EST",
-    "Country": "Estonia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Kotka → Tallinn"
-   },
-   {
-    "ISO3": "ETH",
-    "Country": "Ethiopia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Addis Ababa"
-   },
-   {
-    "ISO3": "FIN",
-    "Country": "Finland",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Turku"
-   },
-   {
-    "ISO3": "PYF",
-    "Country": "French Polynesia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Nice → Papeete"
-   },
-   {
-    "ISO3": "FRA",
-    "Country": "France",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Lyon"
-   },
-   {
-    "ISO3": "GAB",
-    "Country": "Gabon",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Nice → Libreville"
-   },
-   {
-    "ISO3": "GMB",
-    "Country": "Gambia",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Bordeaux → Bamako → Banjul"
-   },
-   {
-    "ISO3": "GEO",
-    "Country": "Georgia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Tbilisi"
-   },
-   {
-    "ISO3": "DEU",
-    "Country": "Germany",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Hamburg"
-   },
-   {
-    "ISO3": "GHA",
-    "Country": "Ghana",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Johannesburg → Accra"
-   },
-   {
-    "ISO3": "GIB",
-    "Country": "Gibraltar",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Cape Town → Funchal → Gibraltar"
-   },
-   {
-    "ISO3": "GRC",
-    "Country": "Greece",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Thessaloniki"
-   },
-   {
-    "ISO3": "GRL",
-    "Country": "Greenland",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Oslo → Nuuk"
-   },
-   {
-    "ISO3": "GTM",
-    "Country": "Guatemala",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Turin → Quetzaltenango"
-   },
-   {
-    "ISO3": "GIN",
-    "Country": "Guinea",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Gdańsk → Cleveland → Conakry"
-   },
-   {
-    "ISO3": "GNB",
-    "Country": "Guinea-Bissau",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro → Bissau"
-   },
-   {
-    "ISO3": "GUY",
-    "Country": "Guyana",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Lyon → St. Louis → Georgetown"
-   },
-   {
-    "ISO3": "HTI",
-    "Country": "Haiti",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo → Port-au-Prince"
-   },
-   {
-    "ISO3": "HND",
-    "Country": "Honduras",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Guadalajara → Tegucigalpa"
-   },
-   {
-    "ISO3": "HKG",
-    "Country": "Hong Kong",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Barcelona → Dubai → Hong Kong"
-   },
-   {
-    "ISO3": "HUN",
-    "Country": "Hungary",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Budapest"
-   },
-   {
-    "ISO3": "ISL",
-    "Country": "Iceland",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Oslo → Reykjavík"
-   },
-   {
-    "ISO3": "IND",
-    "Country": "India",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai"
-   },
-   {
-    "ISO3": "IDN",
-    "Country": "Indonesia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai → Jakarta"
-   },
-   {
-    "ISO3": "IRN",
-    "Country": "Iran",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Tehran"
-   },
-   {
-    "ISO3": "IRQ",
-    "Country": "Iraq",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Tehran → Baghdad"
-   },
-   {
-    "ISO3": "IRL",
-    "Country": "Ireland",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Barcelona → Dublin"
-   },
-   {
-    "ISO3": "ISR",
-    "Country": "Israel",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Haifa"
-   },
-   {
-    "ISO3": "ITA",
-    "Country": "Italy",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Turin"
-   },
-   {
-    "ISO3": "JAM",
-    "Country": "Jamaica",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Santiago de Cuba → Montego Bay"
-   },
-   {
-    "ISO3": "JPN",
-    "Country": "Japan",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Osaka"
-   },
-   {
-    "ISO3": "JOR",
-    "Country": "Jordan",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Aqaba"
-   },
-   {
-    "ISO3": "KAZ",
-    "Country": "Kazakhstan",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Astana"
-   },
-   {
-    "ISO3": "KEN",
-    "Country": "Kenya",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro → Nairobi"
-   },
-   {
-    "ISO3": "XKX",
-    "Country": "Kosovo",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Zagreb → Prizren"
-   },
-   {
-    "ISO3": "KWT",
-    "Country": "Kuwait",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Tehran → Kuwait City"
-   },
-   {
-    "ISO3": "KGZ",
-    "Country": "Kyrgyzstan",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Bishkek"
-   },
-   {
-    "ISO3": "LAO",
-    "Country": "Laos",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Chengdu → Luang Prabang"
-   },
-   {
-    "ISO3": "LVA",
-    "Country": "Latvia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Riga"
-   },
-   {
-    "ISO3": "LBN",
-    "Country": "Lebanon",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Buenos Aires → Beirut"
-   },
-   {
-    "ISO3": "LSO",
-    "Country": "Lesotho",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Chengdu → Koblenz → Maseru"
-   },
-   {
-    "ISO3": "LBR",
-    "Country": "Liberia",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Buenos Aires → Newark → Monrovia"
-   },
-   {
-    "ISO3": "LBY",
-    "Country": "Libya",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Tashkent → Tripoli"
-   },
-   {
-    "ISO3": "LIE",
-    "Country": "Liechtenstein",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo → La Paz → Vaduz"
-   },
-   {
-    "ISO3": "LTU",
-    "Country": "Lithuania",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Astana → Vilnius"
-   },
-   {
-    "ISO3": "LUX",
-    "Country": "Luxembourg",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rotterdam → Esch-sur-Alzette"
-   },
-   {
-    "ISO3": "MAC",
-    "Country": "Macao",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro → Macau"
-   },
-   {
-    "ISO3": "MDG",
-    "Country": "Madagascar",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Yerevan → Antananarivo"
-   },
-   {
-    "ISO3": "MWI",
-    "Country": "Malawi",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Busan → Kaohsiung → Blantyre"
-   },
-   {
-    "ISO3": "MYS",
-    "Country": "Malaysia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Isfahan → Kuala Lumpur"
-   },
-   {
-    "ISO3": "MDV",
-    "Country": "Maldives",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Colombo → Malé"
-   },
-   {
-    "ISO3": "MLI",
-    "Country": "Mali",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Bordeaux → Bamako"
-   },
-   {
-    "ISO3": "MLT",
-    "Country": "Malta",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Santiago de Cuba → Palermo → Valletta"
-   },
-   {
-    "ISO3": "MHL",
-    "Country": "Marshall Islands",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai → Honolulu → Majuro"
-   },
-   {
-    "ISO3": "MRT",
-    "Country": "Mauritania",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Casablanca → Nouadhibou"
-   },
-   {
-    "ISO3": "MUS",
-    "Country": "Mauritius",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai → Karachi → Port Louis"
-   },
-   {
-    "ISO3": "MEX",
-    "Country": "Mexico",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Guadalajara"
-   },
-   {
-    "ISO3": "MDA",
-    "Country": "Moldova",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Yerevan → Chișinău"
-   },
-   {
-    "ISO3": "MNG",
-    "Country": "Mongolia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Ulaanbaatar"
-   },
-   {
-    "ISO3": "MNE",
-    "Country": "Montenegro",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Zagreb → Podgorica"
-   },
-   {
-    "ISO3": "MAR",
-    "Country": "Morocco",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Casablanca"
-   },
-   {
-    "ISO3": "MOZ",
-    "Country": "Mozambique",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Chengdu → Maputo"
-   },
-   {
-    "ISO3": "MMR",
-    "Country": "Myanmar",
-    "Steps": "4+",
-    "Distance": "4 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai → Honolulu → Haikou → Yangon"
-   },
-   {
-    "ISO3": "NCY",
-    "Country": "Northern Cyprus",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Istanbul → Nicosia"
-   },
-   {
-    "ISO3": "NAM",
-    "Country": "Namibia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Havana → Windhoek"
-   },
-   {
-    "ISO3": "NPL",
-    "Country": "Nepal",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Chengdu → Kathmandu"
-   },
-   {
-    "ISO3": "NLD",
-    "Country": "Netherlands",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Rotterdam"
-   },
-   {
-    "ISO3": "NCL",
-    "Country": "New Caledonia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Nice → Nouméa"
-   },
-   {
-    "ISO3": "NZL",
-    "Country": "New Zealand",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Hamburg → Auckland"
-   },
-   {
-    "ISO3": "NIC",
-    "Country": "Nicaragua",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Buenos Aires → Managua"
-   },
-   {
-    "ISO3": "NER",
-    "Country": "Niger",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Isfahan → Dakar → Niamey"
-   },
-   {
-    "ISO3": "NGA",
-    "Country": "Nigeria",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Istanbul → Lagos"
-   },
-   {
-    "ISO3": "PRK",
-    "Country": "North Korea",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Nampo"
-   },
-   {
-    "ISO3": "MKD",
-    "Country": "North Macedonia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Zagreb → Skopje"
-   },
-   {
-    "ISO3": "NOR",
-    "Country": "Norway",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Oslo"
-   },
-   {
-    "ISO3": "OMN",
-    "Country": "Oman",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Sofia → Salalah"
-   },
-   {
-    "ISO3": "PAK",
-    "Country": "Pakistan",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai → Karachi"
-   },
-   {
-    "ISO3": "PSE",
-    "Country": "Palestine",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Bethlehem"
-   },
-   {
-    "ISO3": "PAN",
-    "Country": "Panama",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Incheon → Panama City"
-   },
-   {
-    "ISO3": "PNG",
-    "Country": "Papua New Guinea",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Maribor → Jinan → Port Moresby"
-   },
-   {
-    "ISO3": "PRY",
-    "Country": "Paraguay",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Rio de Janeiro → Asunción"
-   },
-   {
-    "ISO3": "PER",
-    "Country": "Peru",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Qingdao → Callao"
-   },
-   {
-    "ISO3": "PHL",
-    "Country": "Philippines",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai → Manila"
-   },
-   {
-    "ISO3": "POL",
-    "Country": "Poland",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Gdańsk"
-   },
-   {
-    "ISO3": "PRT",
-    "Country": "Portugal",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Santiago de Cuba → Lisbon"
-   },
-   {
-    "ISO3": "PRI",
-    "Country": "Puerto Rico",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mumbai → Honolulu → San Juan"
-   },
-   {
-    "ISO3": "ROU",
-    "Country": "Romania",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Constanța"
-   },
-   {
-    "ISO3": "RUS",
-    "Country": "Russia",
-    "Steps": "Start",
-    "Distance": "Starting point",
-    "Path": "Saint Petersburg"
-   },
-   {
-    "ISO3": "RWA",
-    "Country": "Rwanda",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Chengdu → Kigali"
-   },
-   {
-    "ISO3": "LCA",
-    "Country": "Saint Lucia",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Daegu → Taipei → Castries"
-   },
-   {
-    "ISO3": "WSM",
-    "Country": "Samoa",
-    "Steps": "4+",
-    "Distance": "4 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Mar del Plata → Cancun → Compton → Apia"
-   },
-   {
-    "ISO3": "SMR",
-    "Country": "San Marino",
-    "Steps": "4+",
-    "Distance": "4 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Zagreb → Balakovo → Scranton → San Marino"
-   },
-   {
-    "ISO3": "SAU",
-    "Country": "Saudi Arabia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Jeddah"
-   },
-   {
-    "ISO3": "SEN",
-    "Country": "Senegal",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Isfahan → Dakar"
-   },
-   {
-    "ISO3": "SRB",
-    "Country": "Serbia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Budapest → Subotica"
-   },
-   {
-    "ISO3": "SYC",
-    "Country": "Seychelles",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Astana → Hanoi → Victoria"
-   },
-   {
-    "ISO3": "SLE",
-    "Country": "Sierra Leone",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Thessaloniki → Hartford → Freetown"
-   },
-   {
-    "ISO3": "SGP",
-    "Country": "Singapore",
-    "Steps": "4+",
-    "Distance": "4 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Nampo → Tianjin → Pyongyang → Singapore"
-   },
-   {
-    "ISO3": "SVK",
-    "Country": "Slovakia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Košice"
-   },
-   {
-    "ISO3": "SVN",
-    "Country": "Slovenia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Maribor"
-   },
-   {
-    "ISO3": "SOM",
-    "Country": "Somalia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Almaty → Mogadishu"
-   },
-   {
-    "ISO3": "SOL",
-    "Country": "Somaliland",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Khartoum → Hargeisa"
-   },
-   {
-    "ISO3": "ZAF",
-    "Country": "South Africa",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Johannesburg"
-   },
-   {
-    "ISO3": "KOR",
-    "Country": "South Korea",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Busan"
-   },
-   {
-    "ISO3": "ESP",
-    "Country": "Spain",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Barcelona"
-   },
-   {
-    "ISO3": "LKA",
-    "Country": "Sri Lanka",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Colombo"
-   },
-   {
-    "ISO3": "VCT",
-    "Country": "St. Vincent and the Grenadines",
-    "Steps": "4+",
-    "Distance": "4 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Santiago de Cuba → Lisbon → São Tomé → Kingstown"
-   },
-   {
-    "ISO3": "SDN",
-    "Country": "Sudan",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Khartoum"
-   },
-   {
-    "ISO3": "SUR",
-    "Country": "Suriname",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Antwerp → Paramaribo"
-   },
-   {
-    "ISO3": "SWE",
-    "Country": "Sweden",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Gothenburg"
-   },
-   {
-    "ISO3": "CHE",
-    "Country": "Switzerland",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Bangkok → Lausanne"
-   },
-   {
-    "ISO3": "SYR",
-    "Country": "Syria",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Buenos Aires → Damascus"
-   },
-   {
-    "ISO3": "STP",
-    "Country": "São Tomé and Principe",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Santiago de Cuba → Lisbon → São Tomé"
-   },
-   {
-    "ISO3": "TWN",
-    "Country": "Taiwan",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Daegu → Taipei"
-   },
-   {
-    "ISO3": "TJK",
-    "Country": "Tajikistan",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Dushanbe"
-   },
-   {
-    "ISO3": "TZA",
-    "Country": "Tanzania",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Hamburg → Dar es Salaam"
-   },
-   {
-    "ISO3": "THA",
-    "Country": "Thailand",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Bangkok"
-   },
-   {
-    "ISO3": "TLS",
-    "Country": "Timor-Leste",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Santiago de Cuba → Lisbon → Dili"
-   },
-   {
-    "ISO3": "TGO",
-    "Country": "Togo",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Daegu → Taipei → Lomé"
-   },
-   {
-    "ISO3": "TTO",
-    "Country": "Trinidad and Tobago",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Daegu → Atlanta → Port of Spain"
-   },
-   {
-    "ISO3": "TUN",
-    "Country": "Tunisia",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Bizerte"
-   },
-   {
-    "ISO3": "TUR",
-    "Country": "Turkey",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Istanbul"
-   },
-   {
-    "ISO3": "TKM",
-    "Country": "Turkmenistan",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Bishkek → Ashgabat"
-   },
-   {
-    "ISO3": "UGA",
-    "Country": "Uganda",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Chengdu → Kigali → Kampala"
-   },
-   {
-    "ISO3": "UKR",
-    "Country": "Ukraine",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Thessaloniki → Dnipro"
-   },
-   {
-    "ISO3": "ARE",
+    "Code": "ARE",
     "Country": "United Arab Emirates",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Barcelona → Dubai"
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Dubai",
+    "Partner": "United States (5 links)",
+    "Distance": "2 links"
    },
    {
-    "ISO3": "GBR",
-    "Country": "United Kingdom",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Edinburgh"
+    "Code": "AFG",
+    "Country": "Afghanistan",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Kabul",
+    "Partner": "United States (7 links)",
+    "Distance": "2 links"
    },
    {
-    "ISO3": "USA",
-    "Country": "United States",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Los Angeles"
+    "Code": "ATG",
+    "Country": "Antigua and Barbuda",
+    "Steps": 4,
+    "Chain": "Saint Petersburg → Shanghai → Manila → Jersey City → Saint John's",
+    "Partner": "Cameroon and United States (1 link each)",
+    "Distance": "4 or more"
    },
    {
-    "ISO3": "URY",
-    "Country": "Uruguay",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo"
+    "Code": "ALB",
+    "Country": "Albania",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Beijing → Tirana",
+    "Partner": "Italy (13 links)",
+    "Distance": "2 links"
    },
    {
-    "ISO3": "UZB",
-    "Country": "Uzbekistan",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Tashkent"
+    "Code": "ARM",
+    "Country": "Armenia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Yerevan",
+    "Partner": "Russia (8 links)",
+    "Distance": "1 link"
    },
    {
-    "ISO3": "VUT",
-    "Country": "Vanuatu",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Shanghai → Port Vila"
+    "Code": "AGO",
+    "Country": "Angola",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Luanda",
+    "Partner": "Brazil (5 links)",
+    "Distance": "2 links"
    },
    {
-    "ISO3": "VEN",
-    "Country": "Venezuela",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo → Caracas"
+    "Code": "ARG",
+    "Country": "Argentina",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Buenos Aires",
+    "Partner": "Chile (27 links)",
+    "Distance": "1 link"
    },
    {
-    "ISO3": "VNM",
-    "Country": "Vietnam",
-    "Steps": "1",
-    "Distance": "1 link from Saint Petersburg",
-    "Path": "Saint Petersburg → Ho Chi Minh City"
+    "Code": "AUT",
+    "Country": "Austria",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Graz",
+    "Partner": "Germany (22 links)",
+    "Distance": "1 link"
    },
    {
-    "ISO3": "ESH",
+    "Code": "AUS",
+    "Country": "Australia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Bangkok → Brisbane",
+    "Partner": "China and Japan (19 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "AZE",
+    "Country": "Azerbaijan",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Baku",
+    "Partner": "Georgia (9 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "BIH",
+    "Country": "Bosnia and Herzegovina",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Sarajevo",
+    "Partner": "Serbia and Turkey (10 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "BRB",
+    "Country": "Barbados",
+    "Steps": 6,
+    "Chain": "Saint Petersburg → Minsk → Sendai → Tokushima → Dandong → Wilmington → Bridgetown",
+    "Partner": "United States (1 link)",
+    "Distance": "4 or more"
+   },
+   {
+    "Code": "BGD",
+    "Country": "Bangladesh",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Jeddah → Chittagong",
+    "Partner": "China (3 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "BEL",
+    "Country": "Belgium",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Antwerp",
+    "Partner": "Germany (40 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "BFA",
+    "Country": "Burkina Faso",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Turin → Ouagadougou",
+    "Partner": "France (7 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "BGR",
+    "Country": "Bulgaria",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Sofia",
+    "Partner": "Russia (21 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "BHR",
+    "Country": "Bahrain",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Manama",
+    "Partner": "8 countries tied (1 link each)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "BDI",
+    "Country": "Burundi",
+    "Steps": 4,
+    "Chain": "Saint Petersburg → Haifa → Aalborg → Hefei → Bujumbura",
+    "Partner": "China (1 link)",
+    "Distance": "4 or more"
+   },
+   {
+    "Code": "BEN",
+    "Country": "Benin",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei → Cotonou",
+    "Partner": "France (2 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "BRN",
+    "Country": "Brunei",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Maribor → Nanjing → Bandar Seri Begawan",
+    "Partner": "China and North Korea (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "BOL",
+    "Country": "Bolivia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → La Paz",
+    "Partner": "Argentina (12 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "BRA",
+    "Country": "Brazil",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Rio de Janeiro",
+    "Partner": "United States (40 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "BHS",
+    "Country": "Bahamas",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Baku → Acapulco → Nassau",
+    "Partner": "United States (6 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "BWA",
+    "Country": "Botswana",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Shanghai → Windhoek → Gaborone",
+    "Partner": "Namibia and United States (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "BLR",
+    "Country": "Belarus",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Minsk",
+    "Partner": "Russia (42 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "BLZ",
+    "Country": "Belize",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei → Belmopan",
+    "Partner": "Taiwan and United States (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "CAN",
+    "Country": "Canada",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Quebec City",
+    "Partner": "Japan (31 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "COD",
+    "Country": "DR Congo",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Tehran → Kinshasa",
+    "Partner": "Turkey (2 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "CAF",
+    "Country": "Central African Republic",
+    "Steps": 4,
+    "Chain": "Saint Petersburg → Chengdu → Linz → Dodoma → Bangui",
+    "Partner": "Tanzania (1 link)",
+    "Distance": "4 or more"
+   },
+   {
+    "Code": "COG",
+    "Country": "Congo",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Dresden → Brazzaville",
+    "Partner": "China and France (2 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "CHE",
+    "Country": "Switzerland",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Bangkok → Lausanne",
+    "Partner": "Germany (25 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "CIV",
+    "Country": "Côte d'Ivoire",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Shanghai → São Paulo → Abidjan",
+    "Partner": "France (4 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "CHL",
+    "Country": "Chile",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Beijing → Santiago",
+    "Partner": "Argentina (27 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "CMR",
+    "Country": "Cameroon",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Durban → Douala",
+    "Partner": "Italy and United States (3 links each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "CHN",
+    "Country": "China",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Shanghai",
+    "Partner": "Japan (139 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "TWN",
+    "Country": "Taiwan",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei",
+    "Partner": "United States (63 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "COL",
+    "Country": "Colombia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Cali",
+    "Partner": "United States (14 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "CRI",
+    "Country": "Costa Rica",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → San José",
+    "Partner": "United States (6 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "CUB",
+    "Country": "Cuba",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Havana",
+    "Partner": "Mexico and United States (8 links each)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "CPV",
+    "Country": "Cabo Verde",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Praia",
+    "Partner": "Portugal (11 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "CUW",
+    "Country": "Curaçao",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Amsterdam → Willemstad",
+    "Partner": "Netherlands and Suriname (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "CYP",
+    "Country": "Cyprus",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Limassol",
+    "Partner": "Greece (6 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "CZE",
+    "Country": "Czechia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Shanghai → Prague",
+    "Partner": "Germany (98 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "DEU",
+    "Country": "Germany",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Hamburg",
+    "Partner": "Poland (344 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "DJI",
+    "Country": "Djibouti",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Khartoum → Djibouti",
+    "Partner": "United States (3 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "DNK",
+    "Country": "Denmark",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Aarhus",
+    "Partner": "Germany (26 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "DOM",
+    "Country": "Dominican Republic",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Santo Domingo",
+    "Partner": "United States (7 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "DZA",
+    "Country": "Algeria",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Beijing → Algiers",
+    "Partner": "France (13 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "ECU",
+    "Country": "Ecuador",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Buenos Aires → Quito",
+    "Partner": "Chile (7 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "EST",
+    "Country": "Estonia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Yerevan → Tallinn",
+    "Partner": "Lithuania (8 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "EGY",
+    "Country": "Egypt",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Alexandria",
+    "Partner": "United States (7 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "ESH",
     "Country": "Western Sahara",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Wenzhou → Prato → Bir Lehlou"
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Wenzhou → Prato → Bir Lehlou",
+    "Partner": "Italy (1 link)",
+    "Distance": "3 links"
    },
    {
-    "ISO3": "YEM",
-    "Country": "Yemen",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Tehran → Sanaa"
+    "Code": "ERI",
+    "Country": "Eritrea",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Khartoum → Asmara",
+    "Partner": "United States (3 links)",
+    "Distance": "2 links"
    },
    {
-    "ISO3": "ZMB",
-    "Country": "Zambia",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Los Angeles → Lusaka"
+    "Code": "ESP",
+    "Country": "Spain",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Barcelona",
+    "Partner": "France and United States (7 links each)",
+    "Distance": "1 link"
    },
    {
-    "ISO3": "ZWE",
-    "Country": "Zimbabwe",
-    "Steps": "2",
-    "Distance": "2 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Minsk → Harare"
+    "Code": "ETH",
+    "Country": "Ethiopia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Addis Ababa",
+    "Partner": "United States (8 links)",
+    "Distance": "1 link"
    },
    {
-    "ISO3": "SWZ",
+    "Code": "FIN",
+    "Country": "Finland",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Turku",
+    "Partner": "Germany (26 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "FRA",
+    "Country": "France",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Lyon",
+    "Partner": "Germany (70 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "GAB",
+    "Country": "Gabon",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Nice → Libreville",
+    "Partner": "France (2 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "GBR",
+    "Country": "United Kingdom",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Edinburgh",
+    "Partner": "Germany (74 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "GEO",
+    "Country": "Georgia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Tbilisi",
+    "Partner": "Lithuania (15 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "GHA",
+    "Country": "Ghana",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Johannesburg → Accra",
+    "Partner": "United States (20 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "GIB",
+    "Country": "Gibraltar",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Cape Town → Funchal → Gibraltar",
+    "Partner": "Portugal and Singapore (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "GRL",
+    "Country": "Greenland",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Oslo → Nuuk",
+    "Partner": "Denmark (9 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "GMB",
+    "Country": "Gambia",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei → Banjul",
+    "Partner": "6 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "GIN",
+    "Country": "Guinea",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Casablanca → Dakar → Conakry",
+    "Partner": "3 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "GNQ",
+    "Country": "Equatorial Guinea",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Guadalajara → Malabo",
+    "Partner": "Mexico and Spain (1 link each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "GRC",
+    "Country": "Greece",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Thessaloniki",
+    "Partner": "United States (17 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "GTM",
+    "Country": "Guatemala",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Turin → Quetzaltenango",
+    "Partner": "Mexico (11 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "GNB",
+    "Country": "Guinea-Bissau",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Bissau",
+    "Partner": "Portugal (8 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "GUY",
+    "Country": "Guyana",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Lyon → St. Louis → Georgetown",
+    "Partner": "United States (2 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "HKG",
+    "Country": "Hong Kong",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Dubai → Hong Kong",
+    "Partner": "United Arab Emirates (1 link)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "HND",
+    "Country": "Honduras",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Guadalajara → Tegucigalpa",
+    "Partner": "Colombia (4 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "HRV",
+    "Country": "Croatia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Zagreb",
+    "Partner": "Italy (13 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "HTI",
+    "Country": "Haiti",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Montevideo → Port-au-Prince",
+    "Partner": "United States (5 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "HUN",
+    "Country": "Hungary",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Budapest",
+    "Partner": "Germany (129 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "IDN",
+    "Country": "Indonesia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Jakarta",
+    "Partner": "3 countries tied (2 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "IRL",
+    "Country": "Ireland",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Beijing → Dublin",
+    "Partner": "United States (14 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "ISR",
+    "Country": "Israel",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Haifa",
+    "Partner": "United States (61 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "IND",
+    "Country": "India",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Mumbai",
+    "Partner": "United States (23 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "IRQ",
+    "Country": "Iraq",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Jeddah → Baghdad",
+    "Partner": "United States (7 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "IRN",
+    "Country": "Iran",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Tehran",
+    "Partner": "Turkey (8 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "ISL",
+    "Country": "Iceland",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Oslo → Reykjavík",
+    "Partner": "Denmark (8 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "ITA",
+    "Country": "Italy",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Turin",
+    "Partner": "United States (48 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "JAM",
+    "Country": "Jamaica",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Santiago de Cuba → Montego Bay",
+    "Partner": "United States (4 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "JOR",
+    "Country": "Jordan",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Aqaba",
+    "Partner": "United States (5 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "JPN",
+    "Country": "Japan",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Osaka",
+    "Partner": "United States (213 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "KEN",
+    "Country": "Kenya",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Nairobi",
+    "Partner": "United States (8 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "KGZ",
+    "Country": "Kyrgyzstan",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Bishkek",
+    "Partner": "Turkey (6 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "KHM",
+    "Country": "Cambodia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Shanghai → Phnom Penh",
+    "Partner": "China (5 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "PRK",
+    "Country": "North Korea",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Nampo",
+    "Partner": "Russia (5 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "KOR",
+    "Country": "South Korea",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Busan",
+    "Partner": "Japan (56 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "KWT",
+    "Country": "Kuwait",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Tehran → Kuwait City",
+    "Partner": "Iran and Turkey (2 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "KAZ",
+    "Country": "Kazakhstan",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Astana",
+    "Partner": "Russia (19 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "LAO",
+    "Country": "Laos",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Chengdu → Luang Prabang",
+    "Partner": "China (1 link)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "LBN",
+    "Country": "Lebanon",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Beirut",
+    "Partner": "Italy (4 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "LCA",
+    "Country": "Saint Lucia",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei → Castries",
+    "Partner": "Taiwan (1 link)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "LIE",
+    "Country": "Liechtenstein",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → La Paz → Vaduz",
+    "Partner": "4 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "LKA",
+    "Country": "Sri Lanka",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Colombo",
+    "Partner": "7 countries tied (1 link each)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "LBR",
+    "Country": "Liberia",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei → Monrovia",
+    "Partner": "United States (2 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "LSO",
+    "Country": "Lesotho",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Chengdu → Koblenz → Maseru",
+    "Partner": "Germany and United States (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "LTU",
+    "Country": "Lithuania",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Vilnius",
+    "Partner": "Poland (70 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "LUX",
+    "Country": "Luxembourg",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Turin → Esch-sur-Alzette",
+    "Partner": "Germany (3 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "LVA",
+    "Country": "Latvia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Riga",
+    "Partner": "Poland (26 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "LBY",
+    "Country": "Libya",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Tashkent → Tripoli",
+    "Partner": "12 countries tied (1 link each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MAR",
+    "Country": "Morocco",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Casablanca",
+    "Partner": "France (25 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "MDA",
+    "Country": "Moldova",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Yerevan → Chișinău",
+    "Partner": "Romania (49 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MNE",
+    "Country": "Montenegro",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Yerevan → Podgorica",
+    "Partner": "North Macedonia (8 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MDG",
+    "Country": "Madagascar",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Yerevan → Antananarivo",
+    "Partner": "China (2 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MHL",
+    "Country": "Marshall Islands",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei → Majuro",
+    "Partner": "Taiwan and United States (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "MKD",
+    "Country": "North Macedonia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Skopje",
+    "Partner": "Serbia (13 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MLI",
+    "Country": "Mali",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Bordeaux → Bamako",
+    "Partner": "3 countries tied (2 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MMR",
+    "Country": "Myanmar",
+    "Steps": 4,
+    "Chain": "Saint Petersburg → Almaty → Antalya → Kunming → Yangon",
+    "Partner": "China (3 links)",
+    "Distance": "4 or more"
+   },
+   {
+    "Code": "MNG",
+    "Country": "Mongolia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Ulaanbaatar",
+    "Partner": "Russia (7 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "MAC",
+    "Country": "Macao",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Macau",
+    "Partner": "Portugal (4 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MRT",
+    "Country": "Mauritania",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Casablanca → Nouadhibou",
+    "Partner": "4 countries tied (2 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MLT",
+    "Country": "Malta",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Istanbul → Vilnius → Valletta",
+    "Partner": "6 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "MUS",
+    "Country": "Mauritius",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Istanbul → Karachi → Port Louis",
+    "Partner": "4 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "MDV",
+    "Country": "Maldives",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Colombo → Malé",
+    "Partner": "3 countries tied (1 link each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MWI",
+    "Country": "Malawi",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Kaohsiung → Blantyre",
+    "Partner": "Taiwan (2 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "MEX",
+    "Country": "Mexico",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Guadalajara",
+    "Partner": "United States (150 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "MYS",
+    "Country": "Malaysia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Casablanca → Kuala Lumpur",
+    "Partner": "China (9 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "MOZ",
+    "Country": "Mozambique",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Maputo",
+    "Partner": "Portugal (16 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "NAM",
+    "Country": "Namibia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Shanghai → Windhoek",
+    "Partner": "China and Germany (4 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "NCL",
+    "Country": "New Caledonia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Nice → Nouméa",
+    "Partner": "3 countries tied (1 link each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "NER",
+    "Country": "Niger",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Casablanca → Dakar → Niamey",
+    "Partner": "Ghana and Senegal (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "NGA",
+    "Country": "Nigeria",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Lagos",
+    "Partner": "United States (8 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "NIC",
+    "Country": "Nicaragua",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Managua",
+    "Partner": "Germany (12 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "NLD",
+    "Country": "Netherlands",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Rotterdam",
+    "Partner": "Germany (29 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "NOR",
+    "Country": "Norway",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Oslo",
+    "Partner": "United States (5 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "NPL",
+    "Country": "Nepal",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Chengdu → Kathmandu",
+    "Partner": "China (4 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "NZL",
+    "Country": "New Zealand",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Los Angeles → Auckland",
+    "Partner": "China and Japan (13 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "OMN",
+    "Country": "Oman",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Sofia → Salalah",
+    "Partner": "6 countries tied (1 link each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "PAN",
+    "Country": "Panama",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Guadalajara → Panama City",
+    "Partner": "United States (4 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "PER",
+    "Country": "Peru",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Qingdao → Callao",
+    "Partner": "United States (17 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "PYF",
+    "Country": "French Polynesia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Nice → Papeete",
+    "Partner": "France (2 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "PNG",
+    "Country": "Papua New Guinea",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Maribor → Jinan → Port Moresby",
+    "Partner": "Australia (2 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "PHL",
+    "Country": "Philippines",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Shanghai → Manila",
+    "Partner": "United States (32 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "PAK",
+    "Country": "Pakistan",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Karachi",
+    "Partner": "Turkey (8 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "POL",
+    "Country": "Poland",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Gdańsk",
+    "Partner": "Germany (344 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "PRI",
+    "Country": "Puerto Rico",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Mexico City → San Juan",
+    "Partner": "United States (2 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "PSE",
+    "Country": "Palestine",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Bethlehem",
+    "Partner": "Italy (17 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "PRT",
+    "Country": "Portugal",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Lisbon",
+    "Partner": "Brazil (34 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "PRY",
+    "Country": "Paraguay",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Asunción",
+    "Partner": "Argentina and Brazil (4 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "ROU",
+    "Country": "Romania",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Constanța",
+    "Partner": "Hungary (106 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "SRB",
+    "Country": "Serbia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Budapest → Subotica",
+    "Partner": "Hungary (15 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "RUS",
+    "Country": "Russia",
+    "Steps": 0,
+    "Chain": "Saint Petersburg",
+    "Partner": "China (68 links)",
+    "Distance": "Home"
+   },
+   {
+    "Code": "RWA",
+    "Country": "Rwanda",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Chengdu → Kigali",
+    "Partner": "China (3 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "SAU",
+    "Country": "Saudi Arabia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Jeddah",
+    "Partner": "Morocco and Turkey (3 links each)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "SYC",
+    "Country": "Seychelles",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Beijing → Hanoi → Victoria",
+    "Partner": "3 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "SDN",
+    "Country": "Sudan",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Khartoum",
+    "Partner": "Turkey (3 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "SWE",
+    "Country": "Sweden",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Gothenburg",
+    "Partner": "6 countries tied (2 links each)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "SGP",
+    "Country": "Singapore",
+    "Steps": 4,
+    "Chain": "Saint Petersburg → Beijing → Moscow → Pyongyang → Singapore",
+    "Partner": "Gibraltar and North Korea (1 link each)",
+    "Distance": "4 or more"
+   },
+   {
+    "Code": "SVN",
+    "Country": "Slovenia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Maribor",
+    "Partner": "Germany (14 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "SVK",
+    "Country": "Slovakia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Košice",
+    "Partner": "Czechia and Poland (15 links each)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "SLE",
+    "Country": "Sierra Leone",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Guadalajara → Kansas City → Freetown",
+    "Partner": "United States (4 links)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "SMR",
+    "Country": "San Marino",
+    "Steps": 4,
+    "Chain": "Saint Petersburg → Yerevan → Carrara → Rønne → San Marino",
+    "Partner": "Denmark and United States (1 link each)",
+    "Distance": "4 or more"
+   },
+   {
+    "Code": "SEN",
+    "Country": "Senegal",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Casablanca → Dakar",
+    "Partner": "France and United States (4 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "SOM",
+    "Country": "Somalia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Mogadishu",
+    "Partner": "Turkey (2 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "SUR",
+    "Country": "Suriname",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Antwerp → Paramaribo",
+    "Partner": "3 countries tied (1 link each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "STP",
+    "Country": "São Tomé and Principe",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Lisbon → São Tomé",
+    "Partner": "5 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "SLV",
+    "Country": "El Salvador",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Mexico City → San Salvador",
+    "Partner": "3 countries tied (2 links each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "SYR",
+    "Country": "Syria",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Damascus",
+    "Partner": "Turkey (8 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "SWZ",
     "Country": "Eswatini",
-    "Steps": "3",
-    "Distance": "3 links from Saint Petersburg",
-    "Path": "Saint Petersburg → Montevideo → Melilla → Mbabane"
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei → Mbabane",
+    "Partner": "5 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "TCD",
+    "Country": "Chad",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → N'Djamena",
+    "Partner": "France (2 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "TGO",
+    "Country": "Togo",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Los Angeles → Taipei → Lomé",
+    "Partner": "3 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "THA",
+    "Country": "Thailand",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Bangkok",
+    "Partner": "China (12 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "TJK",
+    "Country": "Tajikistan",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Dushanbe",
+    "Partner": "Russia (4 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "TLS",
+    "Country": "Timor-Leste",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Lisbon → Dili",
+    "Partner": "Australia and Portugal (3 links each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "TKM",
+    "Country": "Turkmenistan",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Bishkek → Ashgabat",
+    "Partner": "Turkey (4 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "TUN",
+    "Country": "Tunisia",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Bizerte",
+    "Partner": "France (4 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "TUR",
+    "Country": "Turkey",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Istanbul",
+    "Partner": "Germany (44 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "TTO",
+    "Country": "Trinidad and Tobago",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Atlanta → Port of Spain",
+    "Partner": "4 countries tied (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "TZA",
+    "Country": "Tanzania",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Tampere → Mwanza",
+    "Partner": "Germany and United States (4 links each)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "UKR",
+    "Country": "Ukraine",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Xi'an → Dnipro",
+    "Partner": "Poland (51 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "UGA",
+    "Country": "Uganda",
+    "Steps": 3,
+    "Chain": "Saint Petersburg → Chengdu → Kigali → Kampala",
+    "Partner": "Israel and Rwanda (1 link each)",
+    "Distance": "3 links"
+   },
+   {
+    "Code": "USA",
+    "Country": "United States",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Los Angeles",
+    "Partner": "Japan (213 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "URY",
+    "Country": "Uruguay",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Montevideo",
+    "Partner": "Argentina (12 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "UZB",
+    "Country": "Uzbekistan",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Tashkent",
+    "Partner": "Turkey (6 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "VCT",
+    "Country": "St. Vincent and the Grenadines",
+    "Steps": 4,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Lisbon → São Tomé → Kingstown",
+    "Partner": "São Tomé and Principe (1 link)",
+    "Distance": "4 or more"
+   },
+   {
+    "Code": "VEN",
+    "Country": "Venezuela",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Rio de Janeiro → Caracas",
+    "Partner": "Mexico (9 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "VNM",
+    "Country": "Vietnam",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Ho Chi Minh City",
+    "Partner": "China (11 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "VUT",
+    "Country": "Vanuatu",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Shanghai → Port Vila",
+    "Partner": "China (1 link)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "WSM",
+    "Country": "Samoa",
+    "Steps": 4,
+    "Chain": "Saint Petersburg → Mar del Plata → Cancun → Compton → Apia",
+    "Partner": "United States (1 link)",
+    "Distance": "4 or more"
+   },
+   {
+    "Code": "XNC",
+    "Country": "Northern Cyprus",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Istanbul → Nicosia",
+    "Partner": "Turkey (10 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "KSV",
+    "Country": "Kosovo",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Zagreb → Prizren",
+    "Partner": "Albania (11 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "XSO",
+    "Country": "Somaliland",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Khartoum → Hargeisa",
+    "Partner": "Sudan (1 link)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "YEM",
+    "Country": "Yemen",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Tehran → Sanaa",
+    "Partner": "Turkey (2 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "ZAF",
+    "Country": "South Africa",
+    "Steps": 1,
+    "Chain": "Saint Petersburg → Johannesburg",
+    "Partner": "United States (8 links)",
+    "Distance": "1 link"
+   },
+   {
+    "Code": "ZMB",
+    "Country": "Zambia",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Los Angeles → Lusaka",
+    "Partner": "United States (3 links)",
+    "Distance": "2 links"
+   },
+   {
+    "Code": "ZWE",
+    "Country": "Zimbabwe",
+    "Steps": 2,
+    "Chain": "Saint Petersburg → Minsk → Harare",
+    "Partner": "3 countries tied (3 links each)",
+    "Distance": "2 links"
    }
   ],
+  "chart_type": "choropleth_map",
   "chart_config": {
-   "title": "From Saint Petersburg, twin-city links reach 190 other countries, most in two steps or fewer",
-   "intro": "Fewest twin-city links needed to get from Saint Petersburg to any city in each country or territory. With 96 twins, the Russian city is the most connected in the data, just ahead of Rio de Janeiro (94).",
-   "notes": "Counts in the key cover all 191 countries and territories in the data; some are too small to see. Grey areas have no cities in the data. Covers links between cities only, not towns or villages, and may include agreements since suspended.",
-   "source_name": "Wikidata, via bothness/twin-cities and TidyTuesday",
-   "source_url": "https://bothness.github.io/twin-cities/",
-   "aria_description": "World map coloured by the fewest twin-city links from Saint Petersburg, Russia. 59 countries and territories are one link away, 87 are two, 35 are three and 9 are four or more. Barbados is furthest, at six links.",
+   "title": "Twin cities link every country, most within two steps of Saint Petersburg",
+   "intro": "Fewest links from Saint Petersburg, the most twinned city (96 links), to each country: 146 of 190 are one or two away. Barbados is farthest, at six. The most linked pair of countries is Germany and Poland (344).",
    "basemap": "world-2019",
    "basemap_key": "DW_STATE_CODE",
-   "key_column": "ISO3",
-   "value_column": "Steps",
+   "key_column": "Code",
+   "value_column": "Distance",
    "color_scale": {
     "category_colors": {
-     "1": "#1d4f7c",
-     "2": "#5aa3c4",
-     "3": "#b5dcc3",
-     "Start": "#c7432b",
-     "4+": "#f2d470"
+     "Home": "#e4572e",
+     "1 link": "#1f4e79",
+     "2 links": "#4a9bb5",
+     "3 links": "#a9d8c8",
+     "4 or more": "#f6d55c"
     },
     "category_order": [
-     "Start",
-     "1",
-     "2",
-     "3",
-     "4+"
+     "Home",
+     "1 link",
+     "2 links",
+     "3 links",
+     "4 or more"
     ],
     "category_labels": {
-     "1": "1 link (59)",
-     "2": "2 links (87)",
-     "3": "3 links (35)",
-     "Start": "Start: Russia",
-     "4+": "4 or more (9)"
+     "Home": "Start",
+     "1 link": "1",
+     "2 links": "2",
+     "3 links": "3",
+     "4 or more": "4 to 6"
     }
    },
    "color_legend": {
-    "show_title": false,
+    "title": "Links from Saint Petersburg",
     "position": "above"
    },
+   "tooltip_enabled": true,
    "tooltip_title": "{{ country }}",
-   "tooltip_body": "<b>{{ distance }}</b><br>{{ path }}",
+   "tooltip_body": "<b>Links from Saint Petersburg:</b> {{ steps }}<br><b>One shortest route:</b> {{ chain }}<br><b>Most links with:</b> {{ partner }}",
+   "source_name": "Wikidata, via bothness/twin-cities and TidyTuesday",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-05-12",
    "text_annotations": [
     {
-     "text": "<b>Barbados is furthest, at 6 links:</b> Saint Petersburg → Minsk → Sendai → Tokushima → Dandong → Wilmington → Bridgetown",
-     "x": -59.5,
-     "y": 13.2,
-     "dx": -90,
-     "dy": 60,
-     "align": "tr",
-     "width": 24,
-     "size": 12,
-     "show_mobile": false,
-     "connector_line": {
-      "type": "straight"
-     }
-    }
-   ],
-   "place_labels": [
-    {
+     "x": 30.3,
+     "y": 59.94,
+     "dx": 5,
+     "dy": 0,
      "text": "Saint Petersburg",
-     "longitude": 30.32,
-     "latitude": 59.95,
-     "align": "mr",
-     "inverted": true
+     "align": "ml",
+     "bold": true,
+     "size": 12,
+     "width": 45,
+     "color": "#222222",
+     "show_mobile": false
+    },
+    {
+     "x": 30.3,
+     "y": 59.94,
+     "text": "●",
+     "align": "mc",
+     "size": 9,
+     "width": 10,
+     "color": "#222222"
     }
    ],
-   "tooltip_enabled": true,
-   "transformations": {
-    "column_format": {
-     "ISO3": {
-      "type": "text"
-     },
-     "Steps": {
-      "type": "text"
-     }
-    }
-   }
+   "notes": "Gray: no data. Covers cities, not towns. May include suspended or ended links. The data list Sevastopol, in Russian-occupied Crimea, under Russia.",
+   "aria_description": "World map shaded by the fewest twin-city links from Saint Petersburg to each country. 59 countries and territories are one link away, 87 two, 35 three, 8 four and Barbados six. All 190 can be reached.",
+   "place_labels": []
   }
  },
  "code": [
-  "d='{data}/'\nprint(open(d+'readme.md').read())\nimport pandas as pd\nfor f in ['cities','links']:\n    x=pd.read_csv(d+f+'.csv');print(x.shape);print(x.head(8).to_string());print(x.isna().sum(),x.nunique(),x.duplicated().sum())",
-  "d='{data}/'\nimport pandas as pd\nfrom collections import defaultdict,Counter,deque\nc=pd.read_csv(d+'cities.csv',keep_default_na=False,na_values=['']);l=pd.read_csv(d+'links.csv')\nC=c.set_index('id')\nprint(c[c.countrycd.isna()|(c.countrycd=='NA')].to_string()); print(c.country.value_counts().to_string())\nprint('selfloops',(l.source==l.target).sum(),'missing',(~l.source.isin(C.index)).sum(),(~l.target.isin(C.index)).sum())\np={tuple(sorted(x)) for x in l.values};print('uniq pairs',len(p))\np=[x for x in p if x[0] in C.index and x[1] in C.index and x[0]!=x[1]]\ndef comps(edges,nodes):\n    g=defaultdict(set)\n    for a,b in edges:g[a].add(b);g[b].add(a)\n    seen=set();out=[]\n    for n in nodes:\n        if n in seen: continue\n        q=deque([n]);seen.add(n);k=[]\n        while q:\n            u=q.popleft();k.append(u)\n            for v in g[u]:\n                if v not in seen:seen.add(v);q.append(v)\n        out.append(k)\n    return g,sorted(out,key=len,reverse=True)\ng,cc=comps(p,C.index);print('city comps',len(cc),[len(k) for k in cc[:10]], Counter(len(k) for k in cc))\nmain=set(cc[0]);mc=set(C.loc[list(main)].country);print(len(mc),set(c.country)-mc)\nce=Counter(tuple(sorted((C.country[a],C.country[b]))) for a,b in p)\n_,k2=comps([e for e in ce if e[0]!=e[1]],c.country.unique());print('country comps',[len(k) for k in k2],k2[1:])\ndeg=pd.Series({k:len(v) for k,v in g.items()})\nt=C.assign(deg=deg,nc=pd.Series({k:len({C.country[v] for v in vs}) for k,vs in g.items()}))\nprint(t.sort_values('deg',ascending=False).head(30).to_string())\nprint(ce.most_common(40)); print('domestic',sum(v for k,v in ce.items() if k[0]==k[1]))\nct=Counter()\nfor (a,b),v in ce.items():\n    if a!=b: ct[a]+=v;ct[b]+=v\nprint(ct.most_common(25))\nprint(t.deg.describe())",
-  "d='{data}/'\nimport pandas as pd\nfrom collections import defaultdict,Counter,deque\nc=pd.read_csv(d+'cities.csv',keep_default_na=False,na_values=['']);l=pd.read_csv(d+'links.csv')\nC=c.set_index('id');g=defaultdict(set)\nfor a,b in l.values:g[a].add(b);g[b].add(a)\ndef hops(s):\n    D={s:0};P={};q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in sorted(g[u]):\n            if v not in D:D[v]=D[u]+1;P[v]=u;q.append(v)\n    return D,P\nfor s in ['Q656','Q8678','Q406','Q8686']:\n    D,P=hops(s);x=pd.Series(D);h=x.groupby(C.country.reindex(x.index)).min()\n    print(C.name[s] if 0 else C.loc[s,'name'],h.value_counts().sort_index().to_dict(),x.value_counts().sort_index().to_dict())\n    if s in('Q656','Q8678'):\n        for k in (2,3,4,5):print(k,list(h[h==k].index))\n        for k in h[h>=3].index:\n            t=min((i for i in D if C.country[i]==k),key=lambda i:D[i]);path=[t]\n            while path[-1]!=s:path.append(P[path[-1]])\n            print(' > '.join(C.loc[i,'name']+' ('+C.country[i]+')' for i in path[::-1]))\nprint([C.loc[v,'name']+'/'+C.country[v] for v in g['Q656']])\nprint(c.drop_duplicates('country')[['country','countrycd']].values.tolist())\nprint(c[c.duplicated(['name','country'],keep=False)].sort_values('name').head(40).to_string())",
-  "d='{data}/'\no='{out}/'\nimport pandas as pd,json\nfrom collections import defaultdict,deque\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv')\nC=c.set_index('id');g=defaultdict(set)\nfor a,b in l.values:g[a].add(b);g[b].add(a)\ns='Q656';D={s:0};P={};q=deque([s])\nwhile q:\n    u=q.popleft()\n    for v in sorted(g[u]):\n        if v not in D:D[v]=D[u]+1;P[v]=u;q.append(v)\nR=[]\nfor k,gr in c.groupby('country'):\n    t=min((i for i in gr.id if i in D),key=lambda i:(D[i],-len(g[i])))\n    path=[t]\n    while path[-1]!=s:path.append(P[path[-1]])\n    n=[C.loc[i,'name'] for i in path[::-1]]\n    code=[x for x in gr.countrycd.unique() if x]\n    R.append(dict(Country=k,Code=code[0].replace('CN-TW','TW') if code else '',Links=D[t],Path=' → '.join(n)))\nR=pd.DataFrame(R);R.to_csv(o+'hops.csv',index=False)\nprint(R.Links.value_counts());print(R[~R.Code.str.fullmatch('[A-Z]{2}')|R.Code.duplicated(keep=False)])\nprint(R[['Country','Code']].values.tolist()[:0], sorted(R.Code))\nprint(R[R.Links.isin([0,4,6])].to_string())\nprint(sorted([len(g[i]) for i in c.id])[-3:], c.name[c.country=='Barbados'].tolist(), len(g[c.id[c.country=='Barbados'].iloc[0]]))",
-  "o='{out}/'\nimport pandas as pd\nm=\"AD AND AE ARE AF AFG AG ATG AL ALB AM ARM AO AGO AR ARG AT AUT AU AUS AZ AZE BA BIH BB BRB BD BGD BE BEL BF BFA BG BGR BH BHR BI BDI BJ BEN BN BRN BO BOL BR BRA BS BHS BW BWA BY BLR BZ BLZ CA CAN CD COD CF CAF CG COG CH CHE CI CIV CL CHL CM CMR CN CHN CO COL CR CRI CU CUB CV CPV CW CUW CY CYP CZ CZE DE DEU DJ DJI DK DNK DO DOM DZ DZA EC ECU EE EST EG EGY EH ESH ER ERI ES ESP ET ETH FI FIN FR FRA GA GAB GB GBR GE GEO GH GHA GI GIB GL GRL GM GMB GN GIN GQ GNQ GR GRC GT GTM GW GNB GY GUY HK HKG HN HND HR HRV HT HTI HU HUN ID IDN IE IRL IL ISR IN IND IQ IRQ IR IRN IS ISL IT ITA JM JAM JO JOR JP JPN KE KEN KG KGZ KH KHM KP PRK KR KOR KW KWT KZ KAZ LA LAO LB LBN LC LCA LI LIE LK LKA LR LBR LS LSO LT LTU LU LUX LV LVA LY LBY MA MAR MD MDA ME MNE MG MDG MH MHL MK MKD ML MLI MM MMR MN MNG MO MAC MR MRT MT MLT MU MUS MV MDV MW MWI MX MEX MY MYS MZ MOZ NA NAM NC NCL NE NER NG NGA NI NIC NL NLD NO NOR NP NPL NZ NZL OM OMN PA PAN PE PER PF PYF PG PNG PH PHL PK PAK PL POL PR PRI PS PSE PT PRT PY PRY RO ROU RS SRB RU RUS RW RWA SA SAU SC SYC SD SDN SE SWE SG SGP SI SVN SK SVK SL SLE SM SMR SN SEN SO SOM SR SUR ST STP SV SLV SY SYR SZ SWZ TD TCD TG TGO TH THA TJ TJK TL TLS TM TKM TN TUN TR TUR TT TTO TW TWN TZ TZA UA UKR UG UGA US USA UY URY UZ UZB VC VCT VE VEN VN VNM VU VUT WS WSM XC NCY XK XKX XS SOL YE YEM ZA ZAF ZM ZMB ZW ZWE\".split()\nm=dict(zip(m[::2],m[1::2]))\nR=pd.read_csv(o+'hops.csv',keep_default_na=False)\nR['ISO3']=R.Code.map(m);print(R[R.ISO3.isna()])\nf={'Bosnia and Herz.':'Bosnia and Herzegovina','Dominican Rep.':'Dominican Republic','N. Cyprus':'Northern Cyprus','Dem. Rep. Congo':'DR Congo','Eq. Guinea':'Equatorial Guinea','Central African Rep.':'Central African Republic','Marshall Is.':'Marshall Islands','W. Sahara':'Western Sahara','Fr. Polynesia':'French Polynesia','Antigua and Barb.':'Antigua and Barbuda','St. Vin. and Gren.':'St. Vincent and the Grenadines','eSwatini':'Eswatini','United States of America':'United States'}\nR['Country']=R.Country.replace(f)\nR['Steps']=R.Links.map(lambda n:'Start' if n==0 else '4+' if n>=4 else str(n))\nR['Distance']=R.Links.map(lambda n:'Starting point' if n==0 else f\"{n} link{'s' if n>1 else ''} from Saint Petersburg\")\nR=R[['ISO3','Country','Steps','Distance','Path']];R.to_csv(o+'map.csv',index=False);print(R.Steps.value_counts());print(set('BTN KIR TUV NRU PLW FSM TON COM SSD DMA GRD KNA FJI SLB QAT MCO VAT'.split())-set(R.ISO3))"
+  "import pandas as pd\np=\"{data}/\"\nprint(open(p+\"readme.md\").read())\nc=pd.read_csv(p+\"cities.csv\",keep_default_na=False,na_values=[\"\"]);l=pd.read_csv(p+\"links.csv\",keep_default_na=False,na_values=[\"\"])\nfor d in(c,l):\n    print(d.head(8).to_string());print(d.describe(include='all').to_string());print(d.isna().sum(),d.duplicated().sum())",
+  "import pandas as pd, numpy as np\nfrom collections import defaultdict,deque,Counter\np=\"{data}/\"\nc=pd.read_csv(p+\"cities.csv\",keep_default_na=False);l=pd.read_csv(p+\"links.csv\",keep_default_na=False)\nprint((l.source==l.target).sum())\nk=l.apply(lambda r:tuple(sorted((r.source,r.target))),axis=1);print(\"undirected dup\",k.duplicated().sum(), \"missing ids\",(~l.source.isin(c.id)).sum(),(~l.target.isin(c.id)).sum())\nl=l[~k.duplicated()&(l.source!=l.target)]\nC=c.set_index('id')\ndeg=pd.concat([l.source,l.target]).value_counts()\nt=C.loc[deg.index].assign(deg=deg);t['nc']=0\nadj=defaultdict(set)\nfor a,b in l.itertuples(index=False): adj[a].add(b);adj[b].add(a)\nt['nc']=[len({C.country[x] for x in adj[i]}) for i in t.index]\nprint(t.head(20)[['name','country','deg','nc']]);print(\"isolated\",len(c)-len(t)); print(deg.describe(), (deg==1).sum())\ndef comps(nodes,adj):\n    seen=set();o=[]\n    for n in nodes:\n        if n in seen: continue\n        q=[n];seen.add(n)\n        for x in q:\n            for y in adj[x]:\n                if y not in seen: seen.add(y);q.append(y)\n        o.append(q)\n    return sorted(o,key=len,reverse=True)\ncc=comps(c.id,adj);print(\"city comps\",len(cc),[len(x) for x in cc[:10]])\ng=cc[0];gc=set(C.country[g]);print(\"countries touching giant\",len(gc),set(c.country)-gc)\nfor x in cc[1:]:\n    if set(C.country[x])-gc: print([(C.name[i] if 0 else C.loc[i,'name'],C.country[i]) for i in x])\nl['a']=l.source.map(C.country);l['b']=l.target.map(C.country)\nprint(\"domestic\",(l.a==l.b).sum(), l[l.a==l.b].a.value_counts().head(8))\nca=defaultdict(set)\nfor a,b in zip(l.a,l.b):\n    if a!=b: ca[a].add(b);ca[b].add(a)\nx=comps(sorted(set(c.country)),ca);print(\"country comps\",[len(z) for z in x],x[1:])\ndef bfs(s,ad):\n    d={s:0};q=deque([s])\n    while q:\n        u=q.popleft()\n        for v in ad[u]:\n            if v not in d:d[v]=d[u]+1;q.append(v)\n    return d\nbig=x[0];D=Counter();mx=[]\nfor s in big:\n    d=bfs(s,ca)\n    for v,e in d.items():\n        if s<v:D[e]+=1;mx.append((e,s,v))\nprint(\"country dist\",D,sorted(mx)[-6:])\npr=Counter(tuple(sorted(z)) for z in zip(l.a,l.b) if z[0]!=z[1]);print(len(pr))\nnc=c.country.value_counts()\nfor q,v in pr.most_common(30):print(v,q,nc[q[0]],nc[q[1]])\ncd=pd.Series({k:len(v) for k,v in ca.items()}).sort_values();print(cd.tail(15),cd.head(30))\nD=Counter();e=[]\nimport random\nfor s in g:\n    d=bfs(s,adj)\n    D.update(d.values());e.append((max(d.values()),sum(d.values())/len(d),C.loc[s,'name'],C.country[s]))\nn=sum(v for k,v in D.items() if k);print({k:round(v/n*100,1) for k,v in sorted(D.items())},max(e),sorted(e,key=lambda z:z[1])[:6])\nprint(nc.head(12)); print(sorted(set(c.country)))",
+  "import pandas as pd\nfrom collections import defaultdict,Counter\np=\"{data}/\"\nc=pd.read_csv(p+\"cities.csv\",keep_default_na=False);l=pd.read_csv(p+\"links.csv\",keep_default_na=False)\nC=c.set_index('id');adj=defaultdict(set)\nfor a,b in l.itertuples(index=False): adj[a].add(b);adj[b].add(a)\nnm=lambda i:C.loc[i,'name']+\", \"+C.country[i]\ndef bfs(s):\n    d={s:0};par={s:None};q=[s]\n    for u in q:\n        for v in sorted(adj[u]):\n            if v not in d:d[v]=d[u]+1;par[v]=u;q.append(v)\n    return d,par\nfor s in ['Q656','Q8678','Q406','Q8686','Q956','Q649']:\n    d,par=bfs(s);m={}\n    for v,e in d.items():\n        k=C.country[v]\n        if k not in m or e<m[k][0]: m[k]=(e,v)\n    print(nm(s),Counter(e for e,_ in m.values()))\n    if s=='Q656':\n        for k,(e,v) in sorted(m.items(),key=lambda z:z[1][0]):\n            if e>=3:\n                path=[];x=v\n                while x: path.append(nm(x));x=par[x]\n                print(e,k,' > '.join(path[::-1]))\n        print(sorted(k for k,(e,v) in m.items() if e==1)); print('2:',sorted(k for k,(e,v) in m.items() if e==2))\nprint(sorted(nm(x) for x in adj['Q656']))\nprint(c[c.country.isin(['Greenland','Fr. Polynesia','W. Sahara','Somaliland','N. Cyprus','Taiwan','Kosovo','Palestine'])].groupby(['country','countrycd']).size())\nprint(c.countrycd[c.countrycd.str.len()!=2].unique())\nfor k in ['Ukraine','Belarus','United Kingdom']: print(k,c[c.country==k].name.tolist())",
+  "import pandas as pd\nfrom collections import defaultdict,Counter\np=\"{data}/\"\nc=pd.read_csv(p+\"cities.csv\",keep_default_na=False);l=pd.read_csv(p+\"links.csv\",keep_default_na=False)\nC=c.set_index('id');adj=defaultdict(set);pc=defaultdict(Counter)\nfor a,b in l.itertuples(index=False):\n    adj[a].add(b);adj[b].add(a)\n    x,y=C.country[a],C.country[b]\n    if x!=y: pc[x][y]+=1;pc[y][x]+=1\nfull={'St. Vin. and Gren.':'St. Vincent and the Grenadines','Central African Rep.':'Central African Republic','Dominican Rep.':'Dominican Republic','Dem. Rep. Congo':'DR Congo','Eq. Guinea':'Equatorial Guinea','Bosnia and Herz.':'Bosnia and Herzegovina','Marshall Is.':'Marshall Islands','N. Cyprus':'Northern Cyprus','Fr. Polynesia':'French Polynesia','W. Sahara':'Western Sahara','Antigua and Barb.':'Antigua and Barbuda','United States of America':'United States','eSwatini':'Eswatini'}\nF=lambda k:full.get(k,k)\ns='Q656';d={s:0};lev=[s];par={s:None}\nwhile lev:\n    nx=[]\n    for u in sorted(lev,key=lambda i:(-len(adj[i]),i)):\n        for v in sorted(adj[u]):\n            if v not in d:d[v]=d[u]+1;par[v]=u;nx.append(v)\n    lev=nx\nrows=[]\nfor cd,g in c.groupby('countrycd'):\n    k=g.country.iloc[0]\n    v=min([i for i in g.id if i in d],key=lambda i:(d[i],-len(adj[i]),i))\n    path=[];x=v\n    while x: path.append(C.loc[x,'name']);x=par[x]\n    m=pc[k];mx=max(m.values());tops=sorted(F(q) for q,n in m.items() if n==mx)\n    tp=(tops[0] if len(tops)==1 else ' and '.join(tops) if len(tops)==2 else f\"{len(tops)} countries tied\")\n    rows.append(dict(code='TW' if cd=='CN-TW' else cd,Country=F(k),Steps=d[v],Chain=' → '.join(path[::-1]),Partner=f\"{tp} ({mx} link{'s' if mx>1 else ''}{' each' if len(tops)>1 else ''})\"))\no=pd.DataFrame(rows);print(o.Steps.value_counts(), len(o));print(o.to_csv(index=False,sep='|'))\nimport json\no.to_json(\"{out}/map.json\",orient='records',force_ascii=False)\no.to_csv(\"{out}/map.csv\",index=False)",
+  "import pandas as pd\no=pd.read_json(\"{out}/map.json\",orient='records',convert_dates=False)\no['Distance']=o.Steps.map(lambda s:{0:'Home',1:'1 link',2:'2 links',3:'3 links'}.get(s,'4 or more'))\nprint(o.Distance.value_counts())\no.columns=['Code','Country','Steps','Chain','Partner','Distance']\no.to_json(\"{out}/chart.json\",orient='records',force_ascii=False)\no.to_csv(\"{out}/chart.csv\",index=False)",
+  "\ntry:\n    import pycountry;print(\"yes\")\nexcept Exception as e: print(e)",
+  "import json\nd=\"{out}/\"\nr=json.load(open(d+\"chart.json\"))\nm=\"AD AND AE ARE AF AFG AG ATG AL ALB AM ARM AO AGO AR ARG AT AUT AU AUS AZ AZE BA BIH BB BRB BD BGD BE BEL BF BFA BG BGR BH BHR BI BDI BJ BEN BN BRN BO BOL BR BRA BS BHS BW BWA BY BLR BZ BLZ CA CAN CD COD CF CAF CG COG CH CHE CI CIV CL CHL CM CMR CN CHN TW TWN CO COL CR CRI CU CUB CV CPV CW CUW CY CYP CZ CZE DE DEU DJ DJI DK DNK DO DOM DZ DZA EC ECU EE EST EG EGY EH ESH ER ERI ES ESP ET ETH FI FIN FR FRA GA GAB GB GBR GE GEO GH GHA GI GIB GL GRL GM GMB GN GIN GQ GNQ GR GRC GT GTM GW GNB GY GUY HK HKG HN HND HR HRV HT HTI HU HUN ID IDN IE IRL IL ISR IN IND IQ IRQ IR IRN IS ISL IT ITA JM JAM JO JOR JP JPN KE KEN KG KGZ KH KHM KP PRK KR KOR KW KWT KZ KAZ LA LAO LB LBN LC LCA LI LIE LK LKA LR LBR LS LSO LT LTU LU LUX LV LVA LY LBY MA MAR MD MDA ME MNE MG MDG MH MHL MK MKD ML MLI MM MMR MN MNG MO MAC MR MRT MT MLT MU MUS MV MDV MW MWI MX MEX MY MYS MZ MOZ NA NAM NC NCL NE NER NG NGA NI NIC NL NLD NO NOR NP NPL NZ NZL OM OMN PA PAN PE PER PF PYF PG PNG PH PHL PK PAK PL POL PR PRI PS PSE PT PRT PY PRY RO ROU RS SRB RU RUS RW RWA SA SAU SC SYC SD SDN SE SWE SG SGP SI SVN SK SVK SL SLE SM SMR SN SEN SO SOM SR SUR ST STP SV SLV SY SYR SZ SWZ TD TCD TG TGO TH THA TJ TJK TL TLS TM TKM TN TUN TR TUR TT TTO TZ TZA UA UKR UG UGA US USA UY URY UZ UZB VC VCT VE VEN VN VNM VU VUT WS WSM XC XNC XK XKX XS XSO YE YEM ZA ZAF ZM ZMB ZW ZWE\".split()\nM=dict(zip(m[::2],m[1::2]))\nfor x in r: x['Code']=M[x['Code']]\nassert len(set(x['Code'] for x in r))==191\njson.dump(r,open(d+\"chart3.json\",\"w\"),ensure_ascii=False)",
+  "import json,pandas as pd\nfrom collections import Counter\nd=\"{out}/\"\nr=json.load(open(d+\"chart3.json\"))\nfor x in r:\n    if x['Code']=='XKX': x['Code']='KSV'\njson.dump(r,open(d+\"chart3.json\",\"w\"),ensure_ascii=False)\ns=Counter(x['Steps'] for x in r);print(s,s[1]+s[2],len(r)-1)"
  ],
- "reply": "I made a world map in Datawrapper that shades each country by how many twin-city links separate it from Saint Petersburg, the most connected city. **I haven't seen it drawn.** Every preview and export returned the same generic three-bar image. The settings saved correctly, but look at the map before you use it. It isn't published.\n\n**Edit link:** https://app.datawrapper.de/edit/fake1/visualize#refine\n\n**Title:** \"From Saint Petersburg, twin-city links reach 190 other countries, most in two steps or fewer\"\n\n## The three questions\n- **Is every country connected?** Yes, all 191 countries and territories in the data connect through city-to-city links. From Saint Petersburg, 59 are one link away, 87 are two, 35 are three and 9 are four or more.\n    - Barbados is the furthest, at six links: Saint Petersburg → Minsk → Sendai → Tokushima → Dandong → Wilmington → Bridgetown.\n    - Not every city is connected: 4,553 of the 5,470 are in the main network, and the rest sit in 363 small separate clusters.\n- **Which city is the most connected?** Saint Petersburg has 96 twins, just ahead of Rio de Janeiro with 94. Istanbul is third with 65.\n- **Which countries are most connected to each other?** This one isn't on the map. Germany and Poland lead with 344 links, followed by Japan and the US with 213. Germany–US and Mexico–US tie at 150.\n\n## What to check\n- **Map drawing:** make sure the countries are coloured in, especially small territories, Kosovo, Northern Cyprus and Somaliland.\n- **Labels:** the Barbados note should sit over the Pacific, and the white \"Saint Petersburg\" label should be readable against Russia.\n- **Hover text:** pointing at a country should show one shortest route to it; there may be others of equal length.\n\n## Limits of the data\n- **Missing countries:** some, such as Qatar, Fiji and Bhutan, have no cities in the data. They should appear grey, and the chart note explains this.\n- **Suspended links:** the data doesn't say whether a link is still active, so some may have been suspended. That matters most for Russian cities, and the chart note mentions it in general terms.",
- "seconds": 86.1,
- "cost_usd": 0.73800725,
- "input_tokens": 318598,
- "output_tokens": 9296
+ "reply": "I made a world map showing how few twin-city links it takes to get from Saint Petersburg, the most connected city, to each country. It's an unpublished draft: [edit it in Datawrapper](https://app.datawrapper.de/edit/Chfqy/visualize#refine).\n\n**What the data says**\n- **Is every country connected?** Yes. All 191 countries and territories in the data have at least one city in a single connected network. That network holds 4,553 of the 5,470 cities; the rest sit in small separate clusters.\n- **Which city is the most connected?** Saint Petersburg, with 96 links, just ahead of Rio de Janeiro with 94 and well ahead of Istanbul with 65. It reaches 59 countries directly and 87 more in two steps, so 146 of the other 190 are within two. Barbados is the farthest, at six.\n- **Which countries are most connected to each other?** Germany and Poland, with 344 links. Japan and the United States follow with 213.\n\nThe map shows the first two answers. The Germany–Poland result appears only in the intro text. Tooltips are set up to show one shortest route for each country and the country it shares the most links with.\n\n**Limits of the data**\n- **City definitions:** the data covers only places classed as cities. Germany has 1,086 and France has 71, which probably helps Germany–Poland come out on top.\n- **Old agreements:** nothing marks links that were suspended or ended, so some of Saint Petersburg's 96 may no longer be active. The chart note says this.\n- **Sevastopol:** the data lists it under Russia, and the note flags that. Counting it as Ukrainian would put Ukraine one link away instead of two.\n- **Places not drawn separately:** the base map merges Northern Cyprus into Cyprus and Somaliland into Somalia. Both still count in the totals.\n\n**Before you publish**\n- **Check the desktop view:** I could only preview the chart at phone width. The \"Saint Petersburg\" label is hidden on phones, so I haven't seen it in the final desktop layout. I haven't tested the tooltips either.\n- **Delete three test charts:** I made them to check country codes, and deleting is turned off here. They are \"key test\" (`WXPgv`), \"key test 2\" (`IcrbZ`) and \"key test 3\" (`rCZcf`).",
+ "seconds": 218.6,
+ "cost_usd": 1.64345175,
+ "input_tokens": 1288977,
+ "output_tokens": 17374
 }

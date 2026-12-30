@@ -6,91 +6,131 @@
   "data": [
    {
     "Country": "Cameroon",
-    "Languages": 95
+    "Listed languages": 95,
+    "Highlight": "Leader"
    },
    {
     "Country": "Congo",
-    "Languages": 79
+    "Listed languages": 79,
+    "Highlight": "Other"
    },
    {
     "Country": "Nigeria",
-    "Languages": 73
+    "Listed languages": 73,
+    "Highlight": "Other"
    },
    {
     "Country": "Sudan",
-    "Languages": 40
+    "Listed languages": 40,
+    "Highlight": "Other"
    },
    {
     "Country": "Burkina Faso",
-    "Languages": 36
+    "Listed languages": 36,
+    "Highlight": "Other"
    },
    {
     "Country": "Ghana",
-    "Languages": 34
+    "Listed languages": 34,
+    "Highlight": "Other"
    },
    {
     "Country": "Namibia",
-    "Languages": 24
+    "Listed languages": 24,
+    "Highlight": "Other"
    },
    {
     "Country": "Chad",
-    "Languages": 24
+    "Listed languages": 24,
+    "Highlight": "Other"
    },
    {
     "Country": "South Sudan",
-    "Languages": 23
+    "Listed languages": 23,
+    "Highlight": "Other"
    },
    {
     "Country": "Mali",
-    "Languages": 22
+    "Listed languages": 22,
+    "Highlight": "Other"
    },
    {
     "Country": "Angola",
-    "Languages": 22
+    "Listed languages": 22,
+    "Highlight": "Other"
    },
    {
     "Country": "Zambia",
-    "Languages": 21
+    "Listed languages": 21,
+    "Highlight": "Other"
    },
    {
     "Country": "South Africa",
-    "Languages": 21
+    "Listed languages": 21,
+    "Highlight": "Other"
    },
    {
     "Country": "Ivory Coast",
-    "Languages": 18
+    "Listed languages": 18,
+    "Highlight": "Other"
    },
    {
     "Country": "Niger",
-    "Languages": 17
+    "Listed languages": 17,
+    "Highlight": "Other"
+   },
+   {
+    "Country": "Zimbabwe",
+    "Listed languages": 17,
+    "Highlight": "Other"
+   },
+   {
+    "Country": "Central African Republic",
+    "Listed languages": 17,
+    "Highlight": "Other"
    }
   ],
   "chart_config": {
    "title": "Cameroon has the most languages in this list",
-   "intro": "The dataset lists 95 distinct languages for Cameroon, ahead of Congo (79) and Nigeria (73).",
-   "notes": "Counts are distinct language names listed for each country. The Wikipedia-derived dataset covers popular languages, not every language spoken; country labels follow the source data.",
-   "source_name": "TidyTuesday · Languages of Africa (from Wikipedia)",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
+   "intro": "95 distinct languages are listed for Cameroon—16 more than Congo (79) and 22 more than Nigeria (73). Countries with 17 or more listed languages are shown.",
+   "notes": "Counts are distinct language–country pairs; repeated pairs were counted once. This is a list of popular languages drawn from Wikipedia, not a complete inventory of Africa’s languages.",
+   "source_name": "TidyTuesday, based on Wikipedia’s Languages of Africa",
+   "source_url": "https://en.wikipedia.org/wiki/Languages_of_Africa",
+   "aria_description": "Horizontal bar chart ranking African countries by the number of distinct languages listed in the dataset. Cameroon leads with 95, followed by Congo with 79 and Nigeria with 73; 17 countries with at least 17 languages are shown.",
    "label_column": "Country",
-   "bar_column": "Languages",
+   "bar_column": "Listed languages",
+   "color_column": "Highlight",
+   "color_category": {
+    "Leader": "#C44E32",
+    "Other": "#A8B0B8"
+   },
+   "show_color_key": false,
    "show_value_labels": true,
+   "value_label_format": "0,0",
    "sort_bars": false,
-   "reverse_order": true,
+   "reverse_order": false,
+   "thick_bars": false,
+   "rules": false,
+   "base_color": "#A8B0B8",
    "custom_range": [
     0,
     100
-   ],
-   "base_color": "#087E78",
-   "aria_description": "A descending bar chart of the 15 countries with the most languages in the TidyTuesday Africa dataset. Cameroon leads with 95, followed by Congo with 79 and Nigeria with 73."
+   ]
   }
  },
  "code": [
-  "import pandas as pd\nfrom pathlib import Path\nbase = Path('{data}')\nprint('exists:', base.exists())\nprint('files:', list(base.iterdir()) if base.exists() else 'unavailable')\nfor name in ['readme.md', 'africa.csv']:\n    p = base / name\n    print(f'\\n--- {name} ---')\n    if p.exists():\n        if p.suffix == '.md':\n            print(p.read_text())\n        else:\n            df = pd.read_csv(p)\n            print('shape:', df.shape)\n            print('columns:', df.columns.tolist())\n            print(df.head(10).to_string(index=False))\n            print('\\ndtypes:')\n            print(df.dtypes.to_string())\n    else:\n        print('not found')",
-  "import pandas as pd\nfrom pathlib import Path\np = Path('{data}/africa.csv')\ndf = pd.read_csv(p)\nprint('rows', len(df), 'languages', df.language.nunique(), 'countries', df.country.nunique(), 'families', df.family.nunique())\nprint('\\nTop countries by distinct listed languages:')\ncounts = df.groupby('country').language.nunique().sort_values(ascending=False)\nprint(counts.head(20).to_string())\nprint('\\nTop language cross-country reach:')\nprint(df.groupby('language').country.nunique().sort_values(ascending=False).head(20).to_string())\nprint('\\nCountry/family summary sample:', df.groupby('family').language.nunique().sort_values(ascending=False).head(12).to_dict())\nprint('\\nFamily speaker totals cannot be summed across country rows; distinct language totals:')\nprint(df.drop_duplicates('language').groupby('family').native_speakers.sum().sort_values(ascending=False).head(10).to_string())\nprint('\\nMissing:', df.isna().sum().to_dict())"
+  "from pathlib import Path\nbase = Path('{data}')\nprint('exists', base.exists())\nprint('files', list(base.iterdir()) if base.exists() else 'unavailable')\nfor name in ['readme.md', 'africa.csv']:\n    p = base / name\n    print('\\n---', name, '---')\n    if p.exists():\n        txt = p.read_text(errors='replace')\n        print(txt[:16000])\n    else:\n        print('not found')",
+  "import pandas as pd\nfrom pathlib import Path\np = Path('{data}/africa.csv')\ndf = pd.read_csv(p)\nprint('shape', df.shape, 'columns', df.columns.tolist())\nprint('nulls', df.isna().sum().to_dict())\nprint('duplicate rows', int(df.duplicated().sum()))\nprint('unique languages', df.language.nunique(), 'countries', df.country.nunique(), 'families', df.family.nunique())\nprint('\\nCountry language counts, distinct pairs:')\npairs = df[['language','country']].drop_duplicates()\nprint(pairs.groupby('country').language.nunique().sort_values(ascending=False).head(20).to_string())\nprint('\\nTop country raw vs distinct:')\nprint(df.groupby('country').size().sort_values(ascending=False).head(10).to_string())\nprint('\\nUnique languages by family:')\nprint(df[['language','family']].drop_duplicates().groupby('family').language.nunique().sort_values(ascending=False).to_string())\nprint('\\nSpeakers by family summing unique language-family rows:')\nlangfam = df[['language','family','native_speakers']].drop_duplicates()\nprint(langfam.groupby('family').native_speakers.agg(['sum','count']).sort_values('sum',ascending=False).to_string())\nprint('\\nCountries with broadest reach across distinct languages:')\nprint('max countries per language')\nprint(pairs.groupby('language').country.nunique().sort_values(ascending=False).head(15).to_string())\nprint('\\nCountry count distribution', pairs.groupby('country').language.nunique().describe().to_string())\n",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/africa.csv')\ndf=pd.read_csv(p)\nprint('Suspicious language/family values:')\nprint(df[df.language.str.lower().eq('language')].to_string(index=False))\nprint('\\nFamily values:')\nprint(sorted(df.family.unique()))\nprint('\\nTop-language country lists:')\nfor lang in ['Arabic','Fulani','Soninke','Mooré','Gourmanché','Lozi','Swahili']:\n    print(lang, '=>', ', '.join(sorted(df.loc[df.language.eq(lang),'country'].unique())))\nprint('\\nCountry counts, first 20:')\ncounts=(df[['language','country']].drop_duplicates().groupby('country').language.nunique().sort_values(ascending=False))\nprint(counts.head(20).to_dict())\nprint('\\nDistinct pair coverage: total pairs', df[['language','country']].drop_duplicates().shape[0], 'repeated-row extras', len(df)-df[['language','country']].drop_duplicates().shape[0])",
+  "import pandas as pd\np='{data}/africa.csv'\ndf=pd.read_csv(p)\nprint(df[df.family.eq('Language')].to_string(index=False))\nprint('full records',len(df),'distinct language-country',len(df[['language','country']].drop_duplicates()),'duplicates exact',df.duplicated().sum())\n",
+  "import pandas as pd\np='~/Code/datawrapper-mcp/ .claude/worktrees/benchmarks-link/benchmarks/data/2026-01-13/africa.csv'\np='{data}/africa.csv'\ndf=pd.read_csv(p)\ng=df.groupby(['language','country']).agg(rows=('native_speakers','size'), speakers=('native_speakers','nunique'), families=('family','nunique')).reset_index()\nprint(g[(g.rows>1)&((g.speakers>1)|(g.families>1))].to_string(index=False))",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/africa.csv')\ndf=pd.read_csv(p)\ncounts=(df[['language','country']].drop_duplicates().groupby('country').language.nunique().sort_values(ascending=False))\ntop=counts.head(15)\nprint('TOP 15')\nfor country,n in top.items(): print({'country':country,'languages':int(n),'highlight':'Cameroon' if country=='Cameroon' else 'Other'})\nprint('record checks:', {'Cameroon':int(counts['Cameroon']),'Congo':int(counts['Congo']),'Nigeria':int(counts['Nigeria']),'Cameroon_minus_Congo':int(counts['Cameroon']-counts['Congo']),'Cameroon_minus_Nigeria':int(counts['Cameroon']-counts['Nigeria'])})\nprint('selected countries',len(top),'cutoff',int(top.iloc[-1]),'all countries',len(counts))",
+  "import pandas as pd\np='{data}/africa.csv'\ndf=pd.read_csv(p)\nc=(df[['language','country']].drop_duplicates().groupby('country').language.nunique().sort_values(ascending=False))\nprint(c[c>=17].to_string())",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/africa.csv')\ndf=pd.read_csv(p)\nsource=(df[['language','country']].drop_duplicates().groupby('country').language.nunique().sort_values(ascending=False))\nexpected=[(str(c),int(n)) for c,n in source[source>=17].items()]\nchart=[('Cameroon',95),('Congo',79),('Nigeria',73),('Sudan',40),('Burkina Faso',36),('Ghana',34),('Namibia',24),('Chad',24),('South Sudan',23),('Mali',22),('Angola',22),('Zambia',21),('South Africa',21),('Ivory Coast',18),('Niger',17),('Zimbabwe',17),('Central African Republic',17)]\nprint('Chart rows match source threshold>=17:', chart==expected)\nprint('Chart rows:',len(chart),'Source rows at threshold:',len(expected))\nprint('Head source counts:',source.head(3).to_dict())\nprint('All source countries:',len(source),'Total distinct language-country pairs:',df[['language','country']].drop_duplicates().shape[0])\nprint('Repeated pair records removed:',len(df)-df[['language','country']].drop_duplicates().shape[0])"
  ],
- "reply": "Created a Datawrapper bar chart ranking the 15 countries with the most distinct language names in the dataset. Cameroon leads with 95, followed by Congo (79) and Nigeria (73). The chart notes that the Wikipedia-derived data covers popular languages, not every language spoken.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
- "seconds": 38.1,
+ "reply": "Created the Datawrapper chart: [Cameroon has the most languages in this list](https://app.datawrapper.de/edit/3rnP6/visualize#refine).\n\nThe chart shows all 17 countries with at least 17 listed languages, including ties at the cutoff. Cameroon leads with 95, followed by Congo (79) and Nigeria (73). I reviewed the preview and checked every chart row against the CSV: counts use distinct language–country pairs, removing 36 repeated records. The note clarifies that this popular-language list is not a complete inventory of Africa’s languages.",
+ "seconds": 89.5,
  "cost_usd": null,
- "input_tokens": 102685,
- "output_tokens": 2306
+ "input_tokens": 321152,
+ "output_tokens": 6705
 }

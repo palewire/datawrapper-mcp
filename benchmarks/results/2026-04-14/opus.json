@@ -2,104 +2,104 @@
  "task_id": "2026-04-14",
  "model": "opus",
  "chart": {
-  "chart_type": "table",
+  "chart_type": "bar",
   "data": [
    {
-    "Split column": "Scientific name",
-    "Entries filled in": 47918,
-    "Don't match": 0,
-    "What we found": "Each bird name in the log always gets the same scientific name. It is blank for 410 entries of birds nobody could identify."
+    "Case": "“Subantarctic skua AD” (adult) is filed as juvenile",
+    "Entries": 2,
+    "Column": "Age: 4 of 10,182 values disagree",
+    "Kind": "Disagrees with the log entry"
    },
    {
-    "Split column": "Age",
-    "Entries filled in": 10182,
-    "Don't match": 4,
-    "What we found": "Two skuas logged as adults are filed as juveniles. A tern and a fulmar are given ages the log doesn't mention."
+    "Case": "“Arctic / Common tern”, no age code, is filed as adult",
+    "Entries": 1,
+    "Column": "Age: 4 of 10,182 values disagree",
+    "Kind": "Disagrees with the log entry"
    },
    {
-    "Split column": "Wandering albatross plumage",
-    "Entries filled in": 9575,
-    "Don't match": 2,
-    "What we found": "One bird entry has a plumage phase the log doesn't mention. Another is logged as phase 6, but the column has only five phases."
+    "Case": "“Antarctic fulmar”, no age code, is filed as subadult",
+    "Entries": 1,
+    "Column": "Age: 4 of 10,182 values disagree",
+    "Kind": "Disagrees with the log entry"
    },
    {
-    "Split column": "Plumage of other species",
-    "Entries filled in": 81,
-    "Don't match": 0,
-    "What we found": "Every dark, intermediate, light and white bird is filed as logged."
+    "Case": "“Wandering albatross”, no phase code, is filed as white patch on wing",
+    "Entries": 1,
+    "Column": "Wandering albatross plumage: 1 of 9,575 disagrees",
+    "Kind": "Disagrees with the log entry"
    },
    {
-    "Split column": "Sex",
-    "Entries filled in": 4,
-    "Don't match": 0,
-    "What we found": "Three female frigatebird entries and one male, all filed as logged."
+    "Case": "Royal albatrosses are in this wandering-only column",
+    "Entries": 14,
+    "Column": "Wandering albatross plumage: 1 of 9,575 disagrees",
+    "Kind": "Labeling problem"
+   },
+   {
+    "Case": "All 81 values match the log",
+    "Entries": 0,
+    "Column": "Other species’ plumage: 0 of 81 disagree",
+    "Kind": "Disagrees with the log entry"
+   },
+   {
+    "Case": "All 4 values match the log",
+    "Entries": 0,
+    "Column": "Sex: 0 of 4 disagree",
+    "Kind": "Disagrees with the log entry"
+   },
+   {
+    "Case": "Great-winged petrel shares grey-faced petrel’s abbreviation",
+    "Entries": 16,
+    "Column": "Species name and abbreviation",
+    "Kind": "Labeling problem"
+   },
+   {
+    "Case": "“Arctic skua AD LGHT” becomes “AD LIGHT” in the scientific name",
+    "Entries": 2,
+    "Column": "Species name and abbreviation",
+    "Kind": "Labeling problem"
    }
   ],
   "chart_config": {
-   "title": "Only six of 48,328 seabird log entries don't match their split columns",
-   "intro": "Observers near New Zealand wrote species, age, sex and plumage as one log entry, such as “Arctic skua AD DRK” for a dark adult. Museum staff later split each entry into columns. This table compares the two for sightings from 1969 to 1990.",
-   "notes": "Leaves out 691 counts when no birds were seen. Columns are blank where the log gives no detail, and no detail in the log was left out of the age, plumage or sex columns. The wandering albatross column also holds 14 entries for royal albatrosses, including the phase 6 bird; the other 13 match their log codes.",
+   "title": "Seabird logs almost always match their split columns: only 5 of 48,328 entries disagree on age, plumage or sex",
+   "intro": "Number of entries where a split column conflicts with the original log entry or has a labeling problem. Sightings at sea near New Zealand, 1969–1990",
+   "notes": "Excludes 691 counts with no birds recorded. A mismatch does not show which version is right: the log or the column could be wrong. Not charted: scientific names keep the age, plumage and sex codes in 19,817 entries, and spell Thalassarche as “Thallassarche” in 430.",
    "source_name": "Te Papa Tongarewa, via TidyTuesday",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
-   "aria_description": "Table comparing seabird log entries with five split columns. Scientific name: 47,918 filled in, 0 don't match. Age: 10,182 filled in, 4 don't match. Wandering albatross plumage: 9,575 filled in, 2 don't match. Plumage of other species: 81 filled in, 0 don't match. Sex: 4 filled in, 0 don't match.",
-   "mobile_fallback": true,
-   "sort_table": false,
-   "columns": [
-    {
-     "column": "Split column",
-     "width": 0.2,
-     "style": {
-      "bold": true
-     },
-     "alignment_vertical": "top"
-    },
-    {
-     "column": "Entries filled in",
-     "width": 0.2,
-     "format": "0,0",
-     "alignment_vertical": "top",
-     "bar": {
-      "style": "slim",
-      "color": "#7fa8b8"
-     }
-    },
-    {
-     "column": "Don't match",
-     "width": 0.14,
-     "format": "0",
-     "alignment": "right",
-     "alignment_vertical": "top",
-     "style": {
-      "bold": true
-     },
-     "text_colors": {
-      "0": "#767676",
-      "2": "#c71e1d",
-      "4": "#c71e1d"
-     }
-    },
-    {
-     "column": "What we found",
-     "width": 0.46,
-     "alignment_vertical": "top"
-    }
-   ]
+   "label_column": "Case",
+   "bar_column": "Entries",
+   "groups_column": "Column",
+   "color_column": "Kind",
+   "color_category": {
+    "Disagrees with the log entry": "#c71e1d",
+    "Labeling problem": "#667886"
+   },
+   "category_order": [
+    "Disagrees with the log entry",
+    "Labeling problem"
+   ],
+   "show_color_key": true,
+   "block_labels": true,
+   "show_value_labels": true,
+   "value_label_format": "0",
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    16
+   ],
+   "aria_description": "Bar chart of conflicts between seabird log entries and the columns split from them. Five of 48,328 entries disagree: four on age and one on wandering albatross plumage. Other plumage and sex have none. Labeling problems affect 14 royal albatross entries, 16 great-winged petrel entries and 2 Arctic skua entries."
   }
  },
  "code": [
-  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read()[:9000])\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nprint(b.shape);print(b.head(5).T.to_string());print(b.isna().sum())\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']: print(b[c].value_counts(dropna=False))\nprint(b.species_common_name.nunique())\npd.set_option('display.width',250)\ng=b.groupby(['species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex'],dropna=False).size().reset_index(name='n')\nprint(len(g));print(g.to_csv(index=False,sep='|'))\n",
-  "import pandas as pd\nd='{data}/'\nr=open(d+'readme.md').read(); i=r.find('|age  '); \nimport re\nprint(re.sub(' {2,}',' ',r[i:i+3500]))\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nprint(b.sex.value_counts(), b.species_common_name.nunique())\n",
-  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nv=b.species_common_name.value_counts()\ns=sorted(v.index)\nprint('|'.join(f'{x}:{v[x]}' for x in s)[:8900])\n",
-  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nv=b.species_common_name.value_counts()\ns=sorted(v.index)\nprint('|'.join(f'{x}:{v[x]}' for x in s)[8900:17800])\n",
-  "import pandas as pd,re\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nb['x']=b.species_common_name\nL=b[b.x.notna()].copy()\nrx=r'(?:\\s(ADF|ADM|AD|SUBAD|IMM|JUV))?(?:\\s(M|F))?(?:\\s(DRK|LGHT|INT|WHITE))?(?:\\s(PL\\d))?$'\ne=L.x.str.extract(rx); e.columns=['a','s','p','w']\nL['base']=L.x.str.replace(rx,'',regex=True)\nL=pd.concat([L,e],axis=1)\nfor k,c in [('a','age'),('p','plumage_phase'),('w','wan_plumage_phase'),('s','sex')]:\n    print(pd.crosstab(L[k].fillna('-'),L[c].fillna('-')))\nprint(L[L.x.str.contains(r'ADF|M$|PL6')][['x','age','sex','plumage_phase','wan_plumage_phase','species_scientific_name','species_abbreviation']].to_string())\n# leftovers with uppercase\nprint([z for z in L.base.unique() if re.search(r'[A-Z]{2,}',z)])\nprint(L[b.wan_plumage_phase.notna().reindex(L.index)].groupby(['base','w','wan_plumage_phase']).size())\nprint('nobird rows', b[b.x.isna()][['species_scientific_name','age','sex','plumage_phase','wan_plumage_phase']].notna().sum())\nL['sci']=L.species_scientific_name.fillna('NA')\nprint('bases',L.base.nunique(),'sci',L.sci.nunique())\nm=L.groupby('base').sci.nunique();print(m[m>1])\nm=L.groupby('sci').base.unique();print(m[m.str.len()>1].to_string())\nm=L.groupby('species_abbreviation').base.unique();print(m[m.str.len()>1].to_string())\nprint(L[L.a.isna()&L.p.isna()&L.w.isna()&L.s.isna()].shape,len(L))\n",
-  "import pandas as pd,re\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nb=b[b.species_common_name.notna()]\nrx=r'(?:\\s(ADF|AD|SUBAD|IMM|JUV))?(?:\\s(M|F))?(?:\\s(DRK|LGHT|INT|WHITE))?(?:\\s(PL\\d))?$'\nb['base']=b.species_common_name.str.replace(rx,'',regex=True)\ng=b.groupby(['base','species_scientific_name','species_abbreviation'],dropna=False).size()\nprint('\\n'.join('|'.join(map(str,k))+f'|{n}' for k,n in g.items()))\n",
-  "import pandas as pd,re\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nnone=b[b.species_common_name.isna()]\nprint(none[['species_scientific_name','species_abbreviation','age','sex','plumage_phase','wan_plumage_phase','count']].notna().sum())\nb=b[b.species_common_name.notna()].copy()\nC=['ADF','AD','SUBAD','IMM','JUV','M','DRK','LGHT','INT','WHITE','PL1','PL2','PL3','PL4','PL5','PL6','LIGHT']\ndef sp(s):\n    if pd.isna(s): return ('NA',())\n    t=s.split();c=[]\n    while t and t[-1] in C: c.insert(0,t.pop())\n    return ' '.join(t),tuple(c)\nfor col,k in [('species_common_name','c'),('species_scientific_name','s'),('species_abbreviation','a')]:\n    r=b[col].map(sp); b[k+'n']=r.str[0]; b[k+'c']=r.map(lambda z:' '.join(z[1]))\nam={'AD':'adult','ADF':'adult','SUBAD':'subadult','IMM':'immature','JUV':'juvenile'}\nwm={'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white'}\npm={'DRK':'dark','LGHT':'light','INT':'intermediate','WHITE':'white'}\nf=lambda m:(lambda s: next((m[x] for x in s.split() if x in m),'-'))\nb['ea']=b.cc.map(f(am));b['ew']=b.cc.map(f(wm));b['ep']=b.cc.map(f(pm))\nbad=b[b.ea!=b.age.fillna('-')]\nshow=['bird_observation_id','record_id','species_common_name','species_scientific_name','species_abbreviation','age','wan_plumage_phase','plumage_phase','sex','count']\nprint('AGE');print(bad[show].to_string())\nbw=b[b.ew!=b.wan_plumage_phase.fillna('-')];print('WAN',len(bw));print(bw[show].to_string())\nprint('PH',(b.ep!=b.plumage_phase.fillna('-')).sum())\nprint('roy');q=b[b.wan_plumage_phase.notna()&~b.cn.str.startswith('Wandering')];print(q.groupby(['cn','cc','wan_plumage_phase']).size())\nprint('wan PL crosstab');print(b[b.cc.str.contains('PL')].groupby(['cc','wan_plumage_phase'],dropna=False).size())\nx=b[(b.sc!=b.cc)];print('sci codes differ',len(x));print(x.groupby(['cn','cc','sn','sc']).size())\nx=b[(b.ac!=b.cc)];print('abbr codes differ',len(x));print(x.groupby(['cn','cc','an','ac']).size())\nprint('sci null');print(b[b.sn=='NA'].groupby(['cn','cc']).size(), (b.sn=='NA').sum())\nfor p,q in [('cn','sn'),('sn','cn'),('an','cn'),('cn','an'),('an','sn')]:\n    m=b.groupby(p)[q].unique();m=m[m.str.len()>1];print(p,q);print(m.to_string())\nprint(len(b),(b.cc!='').sum(), {c:b[c].notna().sum() for c in ['age','wan_plumage_phase','plumage_phase','sex']})\nprint(b[b.cn=='Black-browed albatross sensu lato'].shape)\n",
-  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nb=b[b.species_common_name.fillna('~')>'Southern g']\nprint(b.groupby(['species_common_name','species_scientific_name','species_abbreviation'],dropna=False).size().to_csv(sep='|'))\n",
-  "import pandas as pd\nd='{data}/'\nb=pd.read_csv(d+'birds.csv',low_memory=False)\nb=b[b.species_common_name.notna()]\ns=pd.read_csv(d+'ships.csv',low_memory=False)\nprint(b.species_scientific_name.notna().sum(), b.species_scientific_name.str.contains(r'\\s(?:ADF|AD|SUBAD|IMM|JUV|M|DRK|LGHT|LIGHT|INT|WHITE|PL\\d)$',na=False).sum())\nprint(b[b.sex.notna()][['species_common_name','sex']])\nprint(b.bird_observation_id.duplicated().sum(), s.columns.tolist())\n"
+  "\nimport pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read())\nb=pd.read_csv(p+'birds.csv',low_memory=False)\nprint(b.shape);print(b.isna().sum());print(b.dtypes)\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']: print(b[c].value_counts(dropna=False))\nprint(b.species_common_name.nunique())\n",
+  "\nimport pandas as pd\npd.set_option('display.width',250,'display.max_rows',500,'display.max_colwidth',90)\np='{data}/'\nb=pd.read_csv(p+'birds.csv',low_memory=False)\ng=b.groupby(['species_common_name','species_scientific_name','species_abbreviation','age','wan_plumage_phase','plumage_phase','sex'],dropna=False).size().reset_index(name='n')\nprint(g.fillna('-').to_csv(index=False,sep='|'))\n",
+  "\nimport pandas as pd\np='{data}/'\nb=pd.read_csv(p+'birds.csv',low_memory=False)\ng=b.groupby(['species_common_name','species_scientific_name','species_abbreviation','age','wan_plumage_phase','plumage_phase','sex'],dropna=False).size().reset_index(name='n')\ns=g.fillna('-').to_csv(index=False,sep='|').split('\\n')\nprint(len(s)); i=[k for k,x in enumerate(s) if x.startswith('Royal albatross')][0]\nprint('\\n'.join(s[i:]))\n",
+  "\nimport pandas as pd\np='{data}/'\nb=pd.read_csv(p+'birds.csv',low_memory=False)\nprint(b.shape);print(b.isna().sum().head(12));print(b.duplicated().sum(), b.bird_observation_id.is_unique)\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']: print(b[c].value_counts(dropna=False))\nprint(b.species_common_name.nunique())\nt=open(p+'readme.md').read(); print(t[t.find('naturally_feeding')-10:][:5000])\n",
+  "\nimport pandas as pd,re\np='{data}/'\nb=pd.read_csv(p+'birds.csv',low_memory=False)\nsh=pd.read_csv(p+'ships.csv',low_memory=False)\nd=b[b.species_common_name.notna()].copy()\nN=len(d)\nrx=re.compile(r'^(.*?)(?: (ADF|ADM|AD|SUBAD|IMM|JUV|F|M))?(?: (PL\\d|DRK|INT|LGHT|LIGHT|WHITE))?$')\ndef P(s):\n    m=rx.match(s); return m.groups()\nd[['base','a','ph']]=[P(s) for s in d.species_common_name]\nA={'AD':'adult','ADF':'adult','SUBAD':'subadult','IMM':'immature','JUV':'juvenile'}\nW={'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white','PL6':'white'}\nL={'DRK':'dark','INT':'intermediate','LGHT':'light','WHITE':'white'}\nS={'ADF':'female','M':'male'}\nd['xa']=d.a.map(A);d['xw']=d.ph.map(W);d['xl']=d.ph.map(L);d['xs']=d.a.map(S)\nprint('N',N,'coded',(d.a.notna()|d.ph.notna()).sum(), 'leftover caps', [x for x in d.base.unique() if re.search(r'\\b[A-Z]{2,}\\d?\\b',x)])\ncols=['bird_observation_id','record_id','species_common_name','age','wan_plumage_phase','plumage_phase','sex','count']\nfor x,c in [('xa','age'),('xw','wan_plumage_phase'),('xl','plumage_phase'),('xs','sex')]:\n    m=d[x].fillna('-')!=d[c].fillna('-'); print(c,'coded',d[x].notna().sum(),'filled',d[c].notna().sum(),'bad',m.sum()); print(d[m][cols].to_string())\nprint('royal',d[d.wan_plumage_phase.notna()&~d.base.str.contains('Wandering')].species_common_name.value_counts())\n# suffix check\ndef suf(s,b): \n    return s\nfor c in ['species_scientific_name','species_abbreviation']:\n    d['suffix']=[s[len(q):].strip() for s,q in zip(d.species_common_name,d.base)]\n    e=d[d[c].notna()]\n    bad=e[[not (x.endswith(' '+u) if u else not re.search(r' (AD|ADF|SUBAD|IMM|JUV|PL\\d|DRK|INT|LGHT|LIGHT|WHITE|M|F)$',x)) for x,u in zip(e[c],e.suffix)]]\n    print(c,'suffix mismatch',bad[['species_common_name',c]].value_counts())\n    print(c,'rows w/ codes', (e.suffix!='').sum(),'nonnull',len(e))\n    d[c+'_b']=[re.sub(r'\\s+',' ',re.sub(r'\\s+(AD|ADF|SUBAD|IMM|JUV|PL\\d|DRK|INT|LGHT|LIGHT|WHITE|M|F)(?=\\s|$)','',x)).strip() if isinstance(x,str) else None for x in d[c]]\n    q=d.groupby('base')[c+'_b'].nunique(dropna=False); print('base->many',q[q>1])\n    q=d.groupby(c+'_b').base.unique(); print('many bases',q[q.map(len)>1])\nprint(d[d.species_scientific_name.isna()].species_common_name.value_counts())\nm=d.drop_duplicates('base')[['base','species_scientific_name_b','species_abbreviation_b']]\nfor r in m.itertuples():\n    if r[2]:\n        w=re.findall(r'[A-Za-z]+',r[2]); ab=''.join(x[:3].upper() for x in w)\n        if ab!=r[3]: print(r[1],'|',r[2],'|',r[3],'|',ab)\nbad=[i for i in d[(d.xa.fillna('-')!=d.age.fillna('-'))|(d.xw.fillna('-')!=d.wan_plumage_phase.fillna('-'))].bird_observation_id]\nfor i in bad: print(b[b.bird_observation_id.between(i-2,i+2)][cols].to_string()); \nprint(sh[sh.record_id.isin(d[d.bird_observation_id.isin(bad)].record_id)].T.to_string())\n",
+  "\nimport pandas as pd,re\np='{data}/'\nb=pd.read_csv(p+'birds.csv',low_memory=False)\nsh=pd.read_csv(p+'ships.csv',low_memory=False)\nR=r'(\\s+(AD|ADF|SUBAD|IMM|JUV|PL\\d|DRK|INT|LGHT|LIGHT|WHITE|M|F))+$'\nd=b[b.species_common_name.notna()].copy()\nfor c in ['species_common_name','species_scientific_name','species_abbreviation']: d[c+'_b']=d[c].str.replace(R,'',regex=True).str.replace(r'\\s+',' ',regex=True)\ng=d.groupby(['species_common_name_b','species_scientific_name_b','species_abbreviation_b']).size()\nfor k,n in g.items():\n    ab=''.join(x[:3].upper() for x in re.findall(r'[A-Za-z]+',k[1]))\n    if ab!=k[2]: print(k,n)\nprint('Thallass',d.species_scientific_name.str.contains('Thallass').sum(), 'Phaeton',d.species_scientific_name.str.contains('Phaeton').sum(),'paradisea ',d.species_scientific_name.str.contains(r'paradisea\\b').sum())\nprint('double space',d.species_scientific_name.str.contains('  ').sum())\nprint('codes in sci',d.species_scientific_name.str.contains(R,regex=True).sum())\nids=[3820,22845,25238,28499,8625]\ncols=['bird_observation_id','record_id','species_common_name','age','wan_plumage_phase','count']\nfor i in ids: print(b[b.bird_observation_id.between(i-2,i+2)][cols].to_string())\nprint(sh[sh.record_id.isin(d[d.bird_observation_id.isin(ids)].record_id)][['record_id','date','latitude','longitude']])\nprint(sh.date.min(),sh.date.max())\n"
  ],
- "reply": "I made a Datawrapper table answering the question. The split columns almost always match the log: only six of 48,328 entries don't. It's a draft and isn't published. The preview I got back was a placeholder image, so I haven't seen the finished table. Check the layout before you share it.\n\n**[Edit the chart](https://app.datawrapper.de/edit/fake1/visualize#refine)**: \"Only six of 48,328 seabird log entries don't match their split columns\"\n\nI pulled the codes out of each log entry (such as `AD`, `JUV`, `DRK`, `PL3`) and compared them with the split columns.\n\n| Split column | Entries filled in | Don't match |\n|---|---|---|\n| Scientific name | 47,918 | 0 |\n| Age | 10,182 | 4 |\n| Wandering albatross plumage | 9,575 | 2 |\n| Plumage of other species | 81 | 0 |\n| Sex | 4 | 0 |\n\n**The six that don't match:**\n- **Wrong age:** two entries logged as \"Subantarctic skua AD\" (adult) are filed as juvenile.\n- **Detail the log doesn't give:** one Arctic / Common tern is filed as adult, one Antarctic fulmar as subadult, and one wandering albatross as \"white patch on wing\".\n- **Code outside the scale:** one royal albatross is logged as `PL6` but filed as \"white\". The column has only five phases, and \"white\" is also used for `PL5`.\n\n**What I didn't count as mismatches:**\n- **Royal albatrosses:** 13 more of them are in the plumage column meant for wandering albatrosses. Their phases match the log, so the chart mentions them only in a note. Counting them would bring the total to 19.\n- **Codes in the scientific names:** 19,817 of these names still have the log code attached, such as \"Morus serrator AD\". Strip the codes before grouping by species. This isn't on the chart.\n- **Shared abbreviation:** great-winged and grey-faced petrels both use `PTEMACGOU`, so that column can't tell them apart. This isn't on the chart either.\n\nI left out 691 counts where no birds were seen. The check shows whether the columns agree with the log, not whether the observers identified the birds correctly.",
- "seconds": 99.3,
- "cost_usd": 0.7666922500000001,
- "input_tokens": 310765,
- "output_tokens": 10641
+ "reply": "The logbook entries almost always match the split columns, but not quite always. Of 48,328 bird entries, only 5 disagree with their age, plumage or sex columns. The chart is an unpublished draft: [edit it in Datawrapper](https://app.datawrapper.de/edit/DiXNl/visualize#refine).\n\nI decoded the age, sex and plumage codes in every `species_common_name` entry and compared them with each split column.\n\n| Column | Filled values | Disagree with the log |\n|---|---|---|\n| `age` | 10,182 | 4 |\n| `wan_plumage_phase` | 9,575 | 1 |\n| `plumage_phase` | 81 | 0 |\n| `sex` | 4 | 0 |\n\n**The five mismatches**\n- Two \"Subantarctic skua AD\" (adult) entries are filed as juvenile.\n- One \"Arctic / Common tern\" with no age code is filed as adult.\n- One \"Antarctic fulmar\" with no age code is filed as subadult.\n- One \"Wandering albatross\" with no plumage code is filed as white patch on wing. Its neighbours in the same count are phases 1, 2 and 4, so the column may have kept a phase 3 that the log entry lost.\n\nThe data can't show which side is wrong in any of these, and the chart's notes say so.\n\n**Labelling problems (grey bars)**\n- **Royal albatrosses:** 14 entries sit in the plumage column the data dictionary reserves for wandering albatrosses. They do follow the log.\n- **Great-winged petrel:** all 16 entries share the abbreviation used for grey-faced petrel, `PTEMACGOU`.\n- **Arctic skua:** two entries change \"LGHT\" to \"LIGHT\" in the scientific name.\n\n**In the notes, not charted**\n- `species_scientific_name` still carries the age, plumage and sex codes in 19,817 entries, so strip them before grouping by species.\n- The genus *Thalassarche* is misspelled \"Thallassarche\" in 430 entries.\n\nI checked the chart's saved figures against my analysis and they match. Datawrapper gave a \"no data\" warning when I edited the text, but all nine rows are saved and showing. I could only see the narrow, phone-width preview because image export is turned off here, so check the desktop width before you publish.",
+ "seconds": 112.8,
+ "cost_usd": 0.73652,
+ "input_tokens": 331748,
+ "output_tokens": 11127
 }

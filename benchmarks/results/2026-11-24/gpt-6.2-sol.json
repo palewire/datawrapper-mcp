@@ -2,23 +2,45 @@
  "task_id": "2026-11-24",
  "model": "gpt-6.2-sol",
  "chart": {
-  "chart_type": "bar",
+  "chart_type": "table",
   "data": {
-   "Decade and leader": [
-    "1900s · Fort Lee",
-    "1910s · Fort Lee",
-    "1920s · Los Angeles",
-    "1930s · Berlin and Kernville",
-    "1940s · New York City",
-    "1950s · Paris",
-    "1960s · Paris",
-    "1970s · New York City",
-    "1980s · New York City",
-    "1990s · Los Angeles",
-    "2000s · Los Angeles",
-    "2010s · Los Angeles"
+   "Decade": [
+    "1880s",
+    "1890s",
+    "1900s",
+    "1910s",
+    "1920s",
+    "1930s",
+    "1940s",
+    "1950s",
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s",
+    "2000s",
+    "2010s",
+    "2020–26"
+   ],
+   "Leading city or town": [
+    "Hanover, Leeds and Paris",
+    "Baku",
+    "Fort Lee",
+    "Fort Lee",
+    "Los Angeles",
+    "Berlin and Kernville",
+    "New York City",
+    "Paris",
+    "Paris",
+    "New York City",
+    "New York City",
+    "Los Angeles",
+    "Los Angeles",
+    "Los Angeles",
+    "Los Angeles"
    ],
    "Productions": [
+    1,
+    5,
     10,
     51,
     15,
@@ -30,53 +52,48 @@
     132,
     177,
     266,
-    352
-   ],
-   "City": [
-    "Fort Lee",
-    "Fort Lee",
-    "Los Angeles",
-    "Tie",
-    "New York City",
-    "Paris",
-    "Paris",
-    "New York City",
-    "New York City",
-    "Los Angeles",
-    "Los Angeles",
-    "Los Angeles"
+    352,
+    80
    ]
   },
   "chart_config": {
-   "title": "Fort Lee led early, and Los Angeles led from the 1990s to the 2010s",
-   "intro": "Leading city-level filming location by decade of first release. Across all records, Los Angeles leads with 1,113 productions, followed by New York City (1,064), Paris (508) and Vancouver (491).",
-   "notes": "Bars cover complete decades from 1900 through 2019. Each count is for a directly linked city, town or district. Berlin and Kernville each had seven productions. Wikidata P915 records production–place links without identifying individual scenes.",
-   "source_name": "Movie Scene Map / Wikidata (P915)",
+   "title": "From Fort Lee to Paris to Los Angeles",
+   "intro": "Los Angeles leads overall with 1,113 productions, followed by New York City (1,064), Paris (508), Vancouver (491) and London (372). The leaders by release decade tell a different story.",
+   "notes": "Counts cover entries for whole cities, towns or districts. Decades use first release, omit unknown years and end in 2026. Overall totals use all records. Each tied place has the count shown.",
+   "source_name": "Movie Scene Map / Wikidata P915",
    "source_url": "https://moviescenemap.com/data/",
-   "byline": "TidyTuesday · Filming Locations",
-   "sort_bars": false,
-   "show_value_labels": true,
-   "value_label_format": "0,0",
-   "color_by_column": true,
-   "color_column": "City",
-   "color_category": {
-    "Fort Lee": "#557d82",
-    "Los Angeles": "#a44731",
-    "Tie": "#777777",
-    "New York City": "#315b84",
-    "Paris": "#78628a"
-   },
-   "show_color_key": false
+   "striped": true,
+   "compact_mode": true,
+   "pagination": false,
+   "get_the_data": true,
+   "columns": [
+    {
+     "column": "Decade",
+     "width": 0.22
+    },
+    {
+     "column": "Leading city or town",
+     "width": 0.48
+    },
+    {
+     "column": "Productions",
+     "width": 0.3,
+     "bar": {
+      "style": "slim",
+      "color": "#176b67"
+     }
+    }
+   ]
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text());\nfor f in p.glob('*.csv'):\n print(f.name); print(f.open().readline())",
-  "import pandas as d\nfrom pathlib import Path\np=Path('{data}'); l=d.read_csv(p/'locations.csv'); t=d.read_csv(p/'productions.csv'); j=d.read_csv(p/'production_locations.csv').merge(l).merge(t); c=j[j.resolution.eq('town')]; print(c.groupby('name').size().nlargest(10)); print(c.assign(dec=c.year//10*10).groupby(['dec','name']).size().groupby(level=0).nlargest(1)); print(t.assign(m=t.n_locations.gt(1)).groupby('kind').agg(n=('m','size'),multi=('m','mean'),mean=('n_locations','mean'),median=('n_locations','median'))); z=j.dropna(subset=['country']).assign(ex=j.resolution.eq('exact')).groupby(['country','production_id']).ex.max().groupby(level=0).agg(['size','mean']); print(z[z['size']>=100].sort_values('mean',ascending=False).to_string())",
-  "import pandas as d\nfrom pathlib import Path\np=Path('{data}'); l=d.read_csv(p/'locations.csv'); t=d.read_csv(p/'productions.csv'); j=d.read_csv(p/'production_locations.csv').merge(l,validate='many_to_one').merge(t,validate='many_to_one'); c=j[j.resolution.eq('town') & j.year.between(1900,2019)].copy(); c['dec']=c.year.astype(int)//10*10; a=c.groupby(['dec','location_id','name']).production_id.nunique().reset_index(name='n'); print(a[a.n.eq(a.groupby('dec').n.transform('max'))].to_string(index=False)); print(l[l.resolution.eq('town')].nlargest(6,'n_productions')[['name','n_productions']]); print(j.resolution.value_counts()); print(t.year.isna().sum())"
+  "from pathlib import Path\np=Path('{data}'); print(p.exists()); print((p/'readme.md').read_text());\nfor f in p.glob('*.csv'): print(f.name, f.open().readline())",
+  "import pandas as d\nfrom pathlib import Path\np=Path('{data}'); a,b,c=[d.read_csv(p/(x+'.csv')) for x in ['production_locations','productions','locations']]; assert not a.duplicated().any(); assert a.groupby('production_id').size().equals(b.set_index('production_id').n_locations.sort_index()); assert a.groupby('location_id').size().equals(c.set_index('location_id').n_productions.sort_index()); j=a.merge(b,validate='m:1').merge(c,validate='m:1'); t=j.query('resolution==\"town\"').copy(); print(t.groupby(['location_id','name']).size().nlargest(10)); t['decade']=t.year//10*10; print(t.groupby(['decade','name']).size().reset_index(name='n').sort_values(['decade','n'],ascending=[True,False]).groupby('decade').head(2).to_string(index=False)); print(b.groupby('kind').n_locations.agg(['size','mean','median',lambda x:(x>1).mean()])); k=j.assign(exact=j.resolution.eq('exact')).groupby('country').exact.agg(['size','sum','mean']); print(k[k['size']>=100].sort_values('mean',ascending=False).round(3)); print(j.country.isna().sum(), t.year.isna().sum()); print(c[c.name.isin(['London','New York City','Los Angeles'])][['name','location_id','country']])",
+  "import pandas as p\nfrom pathlib import Path\nx=Path('{data}'); a,b,c=[p.read_csv(x/(i+'.csv')) for i in ['production_locations','productions','locations']]; j=a.merge(b).merge(c); t=j.query('resolution==\"town\" and year<=2026').copy(); t['Decade']=(t.year//10*10).astype(int); g=t.groupby(['Decade','location_id','name']).size().rename('n').reset_index(); w=g[g.n.eq(g.groupby('Decade').n.transform('max'))]; print(w.to_string(index=False));print(j.query('year>2026').shape);print(b.groupby('kind').n_locations.agg(['sum',lambda s:s.gt(1).sum()]));print(j.resolution.value_counts())"
  ],
- "reply": "I submitted three TidyTuesday charts to the Datawrapper MCP. The connector returned test chart IDs, so I couldn’t verify live drafts.\n\n| Chart | Finding |\n|---|---|\n| **Filming hubs by decade** | Los Angeles leads overall with 1,113 directly linked productions, followed by New York City with 1,064. Fort Lee led in the 1900s and 1910s, Paris led in the 1950s and 1960s, and Los Angeles led from the 1990s through the 2010s. The chart covers 1900–2019. |\n| **TV series versus films** | 31.6% of TV series and 27.0% of films have at least two recorded filming locations. The median is one for both. |\n| **Where records name specific spots** | Among countries and territories with at least 100 linked productions, the United Kingdom leads at 60.7%, followed by the Czech Republic at 47.1%. Each production counts once per country. |\n\nThe charts use Wikidata’s production–place links. Those records identify filming places, and scene assignments are outside their scope. [Movie Scene Map data](https://moviescenemap.com/data/)",
- "seconds": 34.6,
+ "reply": "I created three Datawrapper panels, checked the figures against the source CSVs, and reviewed the rendered previews. I widened the city-name column after seeing names wrap in the first preview.\n\n- **Los Angeles leads overall, but the leaders changed by decade.** Los Angeles has 1,113 recorded productions, followed by New York City with 1,064. Fort Lee led in the 1900s and 1910s, Paris in the 1950s and 1960s, and New York City in the 1970s and 1980s. Los Angeles led every decade from the 1990s through the partial 2020s. The ranking uses whole-city, town, or district records and groups productions by first release. [City leaders by decade](https://app.datawrapper.de/edit/Wg6Cf/visualize#refine)\n- **TV series have more recorded locations on average.** They average 1.97 places versus 1.63 for films. The median is one for both, but 31.6% of series have multiple recorded locations, compared with 27.0% of films. [TV series and films](https://app.datawrapper.de/edit/m6iQG/visualize#refine)\n- **The United Kingdom has the highest share of records naming a specific spot** among countries and territories with at least 100 production–place links. The UK leads at 57.4%, followed by the Czech Republic at 50.9% and Japan at 47.2%. These percentages measure the detail of Wikidata’s records. The source gives no scene-level information. [Location detail by country](https://app.datawrapper.de/edit/i7HQz/visualize#refine)",
+ "seconds": 62.3,
  "cost_usd": null,
- "input_tokens": 180961,
- "output_tokens": 2101
+ "input_tokens": 208206,
+ "output_tokens": 2552
 }

@@ -2,121 +2,145 @@
  "task_id": "2026-07-07",
  "model": "opus",
  "chart": {
-  "chart_type": "multiple_column",
+  "chart_type": "arrow",
   "data": [
    {
-    "Gap": "1–2",
-    "Younger fighter": 52.2,
-    "Longer reach": 49.5,
-    "Taller fighter": 51.3
+    "Edge": "1–2 years <span style='color:#767676'>(2,091)</span>",
+    "Group": "Younger fighter, by age gap",
+    "Even odds": 50,
+    "Win rate": 52.2238,
+    "Color": "Younger"
    },
    {
-    "Gap": "3–4",
-    "Younger fighter": 57.1,
-    "Longer reach": 53.1,
-    "Taller fighter": 53.3
+    "Edge": "3–4 years <span style='color:#767676'>(1,717)</span>",
+    "Group": "Younger fighter, by age gap",
+    "Even odds": 50,
+    "Win rate": 57.1345,
+    "Color": "Younger"
    },
    {
-    "Gap": "5–6",
-    "Younger fighter": 58.7,
-    "Longer reach": 54.4,
-    "Taller fighter": 51.8
+    "Edge": "5–6 years <span style='color:#767676'>(1,292)</span>",
+    "Group": "Younger fighter, by age gap",
+    "Even odds": 50,
+    "Win rate": 58.7461,
+    "Color": "Younger"
    },
    {
-    "Gap": "7–8",
-    "Younger fighter": 60.2,
-    "Longer reach": 56.1,
-    "Taller fighter": 54.5
+    "Edge": "7–9 years <span style='color:#767676'>(1,029)</span>",
+    "Group": "Younger fighter, by age gap",
+    "Even odds": 50,
+    "Win rate": 60.5442,
+    "Color": "Younger"
    },
    {
-    "Gap": "9+",
-    "Younger fighter": 67.3,
-    "Longer reach": 71.2,
-    "Taller fighter": null
+    "Edge": "10+ years <span style='color:#767676'>(498)</span>",
+    "Group": "Younger fighter, by age gap",
+    "Even odds": 50,
+    "Win rate": 70.0803,
+    "Color": "Younger"
+   },
+   {
+    "Edge": "1–2 inches <span style='color:#767676'>(3,184)</span>",
+    "Group": "Fighter with longer reach, by reach gap",
+    "Even odds": 50,
+    "Win rate": 49.5289,
+    "Color": "Other"
+   },
+   {
+    "Edge": "3–4 inches <span style='color:#767676'>(1,866)</span>",
+    "Group": "Fighter with longer reach, by reach gap",
+    "Even odds": 50,
+    "Win rate": 53.1083,
+    "Color": "Other"
+   },
+   {
+    "Edge": "5–6 inches <span style='color:#767676'>(853)</span>",
+    "Group": "Fighter with longer reach, by reach gap",
+    "Even odds": 50,
+    "Win rate": 54.3962,
+    "Color": "Other"
+   },
+   {
+    "Edge": "7+ inches <span style='color:#767676'>(358)</span>",
+    "Group": "Fighter with longer reach, by reach gap",
+    "Even odds": 50,
+    "Win rate": 59.2179,
+    "Color": "Other"
+   },
+   {
+    "Edge": "1–2 inches <span style='color:#767676'>(3,779)</span>",
+    "Group": "Taller fighter, by height gap",
+    "Even odds": 50,
+    "Win rate": 51.3099,
+    "Color": "Other"
+   },
+   {
+    "Edge": "3–4 inches <span style='color:#767676'>(1,655)</span>",
+    "Group": "Taller fighter, by height gap",
+    "Even odds": 50,
+    "Win rate": 53.2931,
+    "Color": "Other"
+   },
+   {
+    "Edge": "5+ inches <span style='color:#767676'>(517)</span>",
+    "Group": "Taller fighter, by height gap",
+    "Even odds": 50,
+    "Win rate": 52.0309,
+    "Color": "Other"
    }
   ],
   "chart_config": {
-   "title": "In the UFC, youth is a steadier edge than reach or height",
-   "intro": "Share of fights won by the fighter with each advantage, by size of the gap between opponents. The dashed line marks 50%, a coin flip. Reach pays off as much as youth only at 9+ inches, a mismatch seen in just 73 fights; age gaps of 9+ years came up in 740.",
-   "notes": "Covers 7,169 fights with a winner, March 2010 to March 2026. Fights where the two were level on a measure are left out of that panel, as is one fight with no valid reach. Reach and height are rounded to the nearest inch. Only 66 fights had a 7–8 inch height gap; gaps of 9+ inches (10 fights) are not shown. These are patterns, not proof of cause.",
-   "source_name": "Ultimate UFC Dataset (Kaggle) via fightr / TidyTuesday",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07",
-   "aria_description": "Three small column charts of UFC win rates by size of advantage. Younger fighters won 52% of fights with a 1–2 year age gap, rising steadily to 67% with a gap of 9 or more years. Fighters with longer reach won 50% at 1–2 inches and 56% at 7–8 inches, then 71% at 9 or more inches, based on only 73 fights. Taller fighters won between 51% and 55% at every gap shown.",
-   "panels": [
-    {
-     "column": "Younger fighter",
-     "title": "Younger, by years"
-    },
-    {
-     "column": "Longer reach",
-     "title": "Longer reach, by inches"
-    },
-    {
-     "column": "Taller fighter",
-     "title": "Taller, by inches"
-    }
-   ],
-   "transformations": {
-    "column_format": {
-     "formats": [
-      {
-       "column": "Gap",
-       "type": "text"
-      }
-     ]
-    }
-   },
+   "title": "In the UFC, youth predicts winners better than reach or height",
+   "intro": "How often the <b style='color:#c8102e'>younger</b>, <b style='color:#5b6b7a'>longer-reaching</b> or <b style='color:#5b6b7a'>taller</b> fighter won, by size of the gap between opponents. Arrows start at 50%, a coin toss. Number of fights in parentheses.",
+   "start_column": "Even odds",
+   "end_column": "Win rate",
+   "label_column": "Edge",
+   "groups_column": "Group",
+   "color_by_column": true,
+   "color_column": "Color",
    "color_category": {
-    "Younger fighter": "#c8102e",
-    "Longer reach": "#7d8a96",
-    "Taller fighter": "#7d8a96"
+    "Younger": "#c8102e",
+    "Other": "#5b6b7a"
    },
-   "show_color_key": false,
-   "grid_column": 3,
-   "grid_column_mobile": 1,
-   "grid_row_height": 260,
-   "custom_range_y": [
-    0,
-    80
-   ],
-   "custom_ticks_y": [
-    0,
-    25,
-    50,
+   "base_color": "#5b6b7a",
+   "thick_arrows": true,
+   "show_value_labels": true,
+   "range_value_labels": "end",
+   "value_label_format": "0%",
+   "axis_label_format": "0%",
+   "custom_range": [
+    45,
     75
    ],
-   "y_grid_format": "0%",
-   "y_grid": "on",
-   "show_value_labels": "always",
-   "value_labels_format": "0%",
-   "tooltip_number_format": "0.0%",
-   "x_grid_label_all": true,
-   "bar_padding": 20,
-   "range_annotations": [
-    {
-     "type": "y",
-     "display": "line",
-     "y0": 50,
-     "color": "#222222",
-     "opacity": 90,
-     "stroke_type": "dashed",
-     "stroke_width": 1
-    }
-   ]
+   "range_extent": "custom",
+   "custom_grid_lines": [
+    50,
+    60,
+    70
+   ],
+   "show_color_key": false,
+   "arrow_key": false,
+   "label_alignment": "left",
+   "notes": "UFC fights from March 2010 to March 2026, excluding draws, no contests and fights where the two were level on that measure. Big reach gaps are rare: 6% of fights with a reach difference had one of 7+ inches, while 23% of fights with an age difference had one of 7+ years. Ages are in whole years; reach and height are rounded to the inch.",
+   "source_name": "Ultimate UFC Dataset (Kaggle) via fightr / TidyTuesday",
+   "source_url": "https://github.com/benyamindsmith/fightr",
+   "range_annotations": [],
+   "aria_description": "Arrow chart of UFC win rates by size of advantage. The younger fighter won 52% of fights with a 1-2 year gap, 57% at 3-4 years, 59% at 5-6, 61% at 7-9 and 70% at 10 or more. The fighter with longer reach won 50% at 1-2 inches, rising to 59% at 7 or more. The taller fighter won 51% to 53% whatever the gap."
   }
  },
  "code": [
-  "\nimport pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read()[:16000])\nfor f in ['ufc_athletes','ufc_fights','ufc_rankings_dataset','ufcstats_data','ultimate_ufc_dataset']:\n    x=pd.read_csv(d+f+'.csv',low_memory=False); print(f,x.shape); print(x.head(2).T.to_string()[:3500])\n",
-  "\nimport pandas as pd, numpy as np\nd='{data}/'\nf=pd.read_csv(d+'ufc_fights.csv'); f['date']=pd.to_datetime(f['date'])\nprint(f.shape,f.fight_url.duplicated().sum(),f.duplicated().sum(),f.date.min(),f.date.max())\nprint(f.isna().sum())\nprint(f.method.value_counts(dropna=False)); print(f.groupby(['f1_result','f2_result'],dropna=False).size())\nf['y']=f.date.dt.year\nprint(pd.crosstab(f.y,f.method.fillna('NA')).to_string())\nprint(f.event_name[f.y<1996].unique())\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nprint(u.shape,u.duplicated().sum(),list(u.columns)); print(u.head(2).T.to_string()[:5000])\n",
-  "\nd='{data}/'\nt=open(d+'readme.md').read(); i=t.find('### `ultimate_ufc'); print(t[i:i+15000])\n",
-  "\nimport pandas as pd, numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu['date']=pd.to_datetime(u.date)\nprint(u.date.min(),u.date.max(),u.winner.value_counts(dropna=False))\nprint(u.duplicated(['r_fighter','b_fighter','date']).sum())\nfor a,b,c in [('r_age','b_age','age_dif'),('r_reach_cms','b_reach_cms','reach_dif'),('r_height_cms','b_height_cms','height_dif')]:\n    x=u[a]-u[b]; print(c,u[[a,b,c]].isna().sum().tolist(),((x-u[c]).abs()<.02).mean(),((x+u[c]).abs()<.02).mean(),u[a].describe()[['min','max']].tolist(),u[b].describe()[['min','max']].tolist())\n    s=(u[c]-x).abs()>.02; print(u.loc[s,['date',a,b,c]].head(5)); print(x.describe())\nu=u[u.winner.isin(['Red','Blue'])]\nred=u.winner.eq('Red')\ndef edge(x,name,bins,sub=slice(None)):\n    adv=np.where(x>0,red,~red); m=x.abs()\n    g=pd.DataFrame({'m':m,'w':adv})[x.notna()&(x!=0)]\n    g['b']=pd.cut(g.m,bins)\n    print(name,len(g),g.w.mean()); print(g.groupby('b',observed=True).w.agg(['mean','size']))\n    print(g.groupby('m').w.agg(['mean','size']).head(20).T.to_string())\nedge(u.b_age-u.r_age,'younger',[0,2,4,6,8,10,30])\nedge((u.r_reach_cms-u.b_reach_cms).div(2.54).round(1),'reach',[0,1,2,3,4,5,6,8,30])\nedge((u.r_height_cms-u.b_height_cms).div(2.54).round(0),'height',[0,1,2,3,4,5,6,8,30])\nprint(red.mean())\n# odds\no=u[u.r_odds.notna()&u.b_odds.notna()]\np=lambda s: np.where(s<0,-s/(-s+100),100/(s+100))\npr,pb=p(o.r_odds),p(o.b_odds); q=pr/(pr+pb)\nprint('fav',len(o),np.mean((q>.5)[q!=.5]==o.winner.eq('Red')[q!=.5]))\nt=o.title_bout.astype(str).str.upper()=='TRUE'; print(t.sum(),np.mean(((q>.5)==o.winner.eq('Red'))[t]))\nfav=np.maximum(q,1-q); w=np.where(q>.5,o.winner.eq('Red'),o.winner.eq('Blue'))\nprint(pd.DataFrame({'f':fav,'w':w,'b':pd.cut(fav,[.5,.55,.6,.65,.7,.75,.8,.85,.9,1])})[fav>.5].groupby('b').agg(f=('f','mean'),w=('w','mean'),n=('w','size')))\n",
-  "\nimport pandas as pd, numpy as np\nd='{data}/'\nf=pd.read_csv(d+'ufc_fights.csv'); f['y']=pd.to_datetime(f['date']).dt.year\nm=f.method.map(lambda s:'Decision' if s.startswith('Dec') else 'KO' if 'TKO' in s else 'Submission' if s=='Submission' else 'Other')\nt=pd.crosstab(f.y,m); t['n']=t.sum(axis=1); \ns=t[['KO','Submission','Decision']].div(t[['KO','Submission','Decision']].sum(axis=1),axis=0)*100\nprint(s.round(1).join(t.n).to_string())\nf['m']=m; f['wc']=f.weight_class\nr=f[f.y>=2016]; c=pd.crosstab(r.wc.str.replace(r'UFC |Title |Interim ','',regex=True),r.m,normalize='index')*100\nprint(c.round(1).join(r.wc.str.replace(r'UFC |Title |Interim ','',regex=True).value_counts()).query('count>50').to_string())\n",
-  "\nimport pandas as pd, numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu=u[u.winner.isin(['Red','Blue'])&(u.b_reach_cms>100)]\nred=u.winner.eq('Red').values\na=(u.b_age-u.r_age).values; r=((u.r_reach_cms-u.b_reach_cms)/2.54).round().values; h=((u.r_height_cms-u.b_height_cms)/2.54).round().values\nprint(len(u))\nfor n,x in dict(age=a,reach=r,height=h).items():\n    w=np.where(x>0,red,~red); m=np.abs(x); k=m>0\n    for b in ([0,2,4,6,8,99],[0,3,6,9,99],[0,1,2,3,4,5,6,7,8,9,99]):\n        print(n,b,pd.DataFrame({'w':w[k],'b':pd.cut(m[k],b)}).groupby('b',observed=True).w.agg(lambda s:f\"{s.mean()*100:.1f} n={len(s)} ±{196*np.sqrt(s.mean()*(1-s.mean())/len(s)):.1f}\").tolist())\n    c=pd.Series(m[k]).quantile([.5,.8,.9]).tolist();print(c)\n# logistic with intercept(red)\nX=np.c_[np.ones(len(a)),a/a.std(),r/r.std(),h/h.std()]; y=red.astype(float); b=np.zeros(4)\nfor _ in range(20):\n    p=1/(1+np.exp(-X@b)); H=(X*(p*(1-p))[:,None]).T@X; b+=np.linalg.solve(H,X.T@(y-p))\nprint('beta',b,'se',np.sqrt(np.diag(np.linalg.inv(H))),a.std(),r.std(),h.std())\n# trade-off: younger by A+, reach adv/disadv\nsg=np.sign(a); w=np.where(a>0,red,~red); ra=r*sg; m=np.abs(a)\nD=pd.DataFrame({'w':w,'m':pd.cut(m,[0,3,6,9,99]),'ra':pd.cut(ra,[-99,-3,-1,0,2,99])})[m>0]\nprint(D.pivot_table(index='m',columns='ra',values='w',aggfunc=['mean','size'],observed=True).round(3).to_string())\n# by era & corner & age vs odds\nyr=pd.to_datetime(u.date).dt.year.values\nfor lo,hi in [(2010,2014),(2015,2019),(2020,2026)]:\n    k=(m>=9)&(yr>=lo)&(yr<=hi); k2=(m>0)&(yr>=lo)&(yr<=hi); print(lo,w[k].mean(),k.sum(),w[k2].mean())\nk=m>=9; print('younger red',w[k&(a>0)].mean(),(k&(a>0)).sum(),'younger blue',w[k&(a<0)].mean(),(k&(a<0)).sum())\n",
-  "\nimport pandas as pd, numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu=u[u.winner.isin(['Red','Blue'])]; print(len(u),(u.b_reach_cms<100).sum())\nprint(u[['r_age','b_age']].dtypes)\nred=u.winner.eq('Red').values\nu.loc[u.b_reach_cms<100,'b_reach_cms']=np.nan\nX={'Younger fighter':u.b_age-u.r_age,'Longer reach':((u.r_reach_cms-u.b_reach_cms)/2.54).round(),'Taller fighter':((u.r_height_cms-u.b_height_cms)/2.54).round()}\nL=['1–2','3–4','5–6','7–8','9+']; o=pd.DataFrame(index=L); n=o.copy()\nfor k,x in X.items():\n    w=np.where(x>0,red,~red); b=pd.cut(x.abs(),[0,2,4,6,8,99],labels=L)\n    g=pd.Series(w,index=u.index).groupby(b,observed=False).agg(['mean','size']); o[k]=(g['mean']*100).round(1); n[k]=g['size']; print(k,(x!=0).sum(),w[(x!=0)&x.notna()].mean())\nprint(o,n)\no.to_csv('{out}/edges.csv')\n"
+  "import pandas as pd,os\nd='{data}/'\nprint(open(d+'readme.md').read()[:14000])\nfor f in sorted(os.listdir(d)):\n    if f.endswith('csv'):\n        x=pd.read_csv(d+f,low_memory=False);print(f,x.shape);print(x.head(2).T.to_string()[:5000])",
+  "import pandas as pd,os\nd='{data}/'\nt=open(d+'readme.md').read(); i=t.find('ultimate_ufc_dataset.csv`'); print(t[i:i+9000])\nf=pd.read_csv(d+'ufc_fights.csv');print(f.head(2).T)\nprint(f.date.min(),f.date.max(),len(f),f.duplicated().sum(),f.fight_url.duplicated().sum());print(f.method.value_counts(dropna=False));print(f.f1_result.value_counts(dropna=False), f.f2_result.value_counts(dropna=False))",
+  "import pandas as pd,os\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False);u.columns=u.columns.str.lower()\nprint(u.shape,list(u.columns)[:70]);print(u.date.min(),u.date.max())\nprint(u.winner.value_counts(dropna=False))\nc=[x for x in ['r_age','b_age','r_odds','b_odds','r_ev','b_ev','age_dif','reach_dif','height_dif','r_reach_cms','b_reach_cms','r_height_cms','b_height_cms'] if x in u]\nprint(u[c].describe().T.to_string());print(u[c].isna().sum());print(u[c].head(10).to_string())",
+  "import pandas as pd,numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False);u.columns=u.columns.str.lower()\nu['yr']=u.date.str[:4].astype(int)\nu['a']=u.r_age-u.b_age\nprint('sign by yr');print(u[u.a!=0].groupby('yr').apply(lambda g:pd.Series({'n':len(g),'RminusB':(g.a==g.age_dif).mean(),'BminusR':(g.a==-g.age_dif).mean()})).T.to_string())\nprint('dups',u.duplicated(['r_fighter','b_fighter','date']).sum())\nw=u[u.winner.isin(['Red','Blue'])].copy()\nw['rw']=w.winner=='Red'\ndef older(g,col):\n    x=g[f'r_{col}']-g[f'b_{col}'];m=x!=0;return ((x[m]>0)==g.rw[m]), x[m].abs()\nfor c,b in [('age',[0,1,2,3,4,5,6,7,8,9,10,12,20]),('reach_cms',[0,2.6,5.1,7.7,10.2,12.8,15.3,20.4,40]),('height_cms',[0,2.6,5.1,7.7,10.2,12.8,15.3,40])]:\n    s,x=older(w,c);print(c,'higher wins',s.mean(),len(s));print(s.groupby(pd.cut(x,b)).agg(['mean','size']))\ns,x=older(w,'age');print(s.groupby(w.yr[s.index]).agg(['mean','size']))\no=w.dropna(subset=['r_odds','b_odds']);o=o[o.r_ev!=o.b_ev]\nfav=(o.r_ev<o.b_ev);hit=fav==o.rw\nprint('fav',hit.groupby(o.title_bout).agg(['mean','size','sum']))\nt=o[o.title_bout==True];print(hit[t.index].groupby(t.yr).agg(['mean','size']).T.to_string())\nimp=lambda q:np.where(q<0,-q/(-q+100),100/(q+100))\npr=imp(o.r_odds);pb=imp(o.b_odds);p=np.maximum(pr,pb)/(pr+pb)\nfor k in [True,False]:\n    m=(o.title_bout==k).values;print(k,pd.DataFrame({'p':p[m],'h':hit.values[m]}).groupby(pd.cut(p[m],[.5,.55,.6,.65,.7,.75,.8,.85,.9,1])).agg(p=('p','mean'),h=('h','mean'),n=('h','size')))\nprint((pr+pb).min(),(pr+pb).max(),((pr+pb)<1).sum())",
+  "import pandas as pd,numpy as np\nd='{data}/'\nf=pd.read_csv(d+'ufc_fights.csv');f['yr']=f.date.str[:4].astype(int)\nf['women']=f.weight_class.str.contains('Women')\nm=f.method.fillna('')\nf['m']=np.select([m.str.startswith('KO')|m.str.startswith('TKO'),m=='Submission',m.str.startswith('Decision')],['KO','Sub','Dec'],'Other')\nct=pd.crosstab(f.yr,f.m);ct['n']=ct.sum(axis=1);\nprint(pd.concat([ct,(ct[['KO','Sub','Dec','Other']].div(ct.n,axis=0)*100).round(1)],axis=1).to_string())\nprint(f.weight_class.value_counts().to_string())\nprint(pd.crosstab(f.women,f.m,normalize='index'))\nr=pd.read_csv(d+'ufc_rankings_dataset.csv');print(r.head(),r.date.min(),r.date.max(),r.weightclass.value_counts())\na=pd.read_csv(d+'ufc_athletes.csv');a['acc']=a.sig_strikes_landed/a.sig_strikes_attempted;a['td']=a.takedowns_landed/a.takedowns_attempted\nq=r[~r.weightclass.str.contains('Pound')].groupby('fighter')['rank'].min()\na['peak']=a.name.map(q);print(a[['acc','td','peak']].describe());z=a[(a.sig_strikes_attempted>200)]\nprint(z[['acc','td','peak']].corr('spearman'));print(z.groupby(pd.cut(z.peak.fillna(99),[-1,0,1,5,10,15,99]))[['acc','td']].agg(['median','count']))",
+  "import pandas as pd,numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False);u.columns=u.columns.str.lower();u=u.copy()\nf=pd.read_csv(d+'ufc_fights.csv')\n# cross-check winners\nf['win']=np.where(f.f1_result=='W',f.f1_name,np.where(f.f2_result=='W',f.f2_name,None))\nf['k']=[d_+'|'+'|'.join(sorted([a,b])) for d_,a,b in zip(f.date,f.f1_name,f.f2_name)]\nu['k']=[d_+'|'+'|'.join(sorted([a,b])) for d_,a,b in zip(u.date,u.r_fighter,u.b_fighter)]\nm=u.merge(f[['k','win']],on='k');mw=np.where(m.winner=='Red',m.r_fighter,m.b_fighter);ok=m.win.notna()&m.winner.isin(['Red','Blue'])\nprint('matched',len(m),'agree',(mw[ok]==m.win[ok]).mean(), 'mismatch', (mw[ok]!=m.win[ok]).sum()); \nprint('ufc_fights in span',f.date.between(u.date.min(),u.date.max()).sum(), len(u))\nprint('mism by yr',m[ok][mw[ok]!=m.win[ok]].date.str[:4].value_counts().to_dict())\nprint('bad', u[(u.b_reach_cms<100)|(u.r_height_cms<100)|(u.r_reach_cms-u.b_reach_cms).abs().gt(35)][['r_fighter','b_fighter','date','r_reach_cms','b_reach_cms']])\nprint('reach==height', (u.r_reach_cms==u.r_height_cms).mean())\nw=u[u.winner.isin(['Red','Blue'])&(u.b_reach_cms>0)].copy();rw=(w.winner=='Red')\nbins={'age':[0,2,4,6,9,99],'reach':[0,2,4,6,9],'height':[0,2,4,6,9]}\nA=w.b_age-w.r_age;R=((w.r_reach_cms-w.b_reach_cms)/2.54).round();H=((w.r_height_cms-w.b_height_cms)/2.54).round()\nprint('reach nonint',(((w.r_reach_cms-w.b_reach_cms)/2.54)%1).round(2).value_counts().head())\nprint('corr',A.corr(R),A.corr(H),R.corr(H))\nfor n,x in [('young',A),('reach',R),('height',H)]:\n    q=x!=0;h=((x>0)==rw)[q];g=x.abs()[q]\n    print(n,h.mean(),q.sum(),'pct',g.quantile([.25,.5,.75,.9,.95]).tolist())\n    e=pd.cut(g,[0,2,4,6,9,99] ,labels=['1-2','3-4','5-6','7-9','10+'])\n    t=h.groupby(e).agg(['mean','size','sum']);t['se']=1.96*np.sqrt(t['mean']*(1-t['mean'])/t['size']);print(t)\n# logit\nX=np.c_[np.ones(len(w)),A/5,R/5,H/5].astype(float);y=rw.values.astype(float);b=np.zeros(4)\nfor _ in range(20):\n    p=1/(1+np.exp(-X@b));V=X.T@(X*(p*(1-p))[:,None]);b+=np.linalg.solve(V,X.T@(y-p))\nprint('logit per 5',b,b/np.sqrt(np.diag(np.linalg.inv(V))),np.exp(b))\n# by older age\nold=np.maximum(w.r_age,w.b_age);q=A!=0;h=((A>0)==rw)[q]\nprint(h.groupby([pd.cut(old[q],[0,30,34,38,60]),pd.cut(A.abs()[q],[0,2,4,6,9,99])]).agg(['mean','size']).unstack().to_string())\no=w[q&w.r_odds.notna()&w.b_odds.notna()];yf=np.where(A[o.index]>0,o.r_ev<o.b_ev,o.b_ev<o.r_ev);print('younger is fav by gap',pd.Series(yf,index=o.index).groupby(pd.cut(A.abs()[o.index],[0,2,4,6,9,99])).mean())\nfor g in ['MALE','FEMALE']:\n    k=q&(w.gender==g)&(A.abs()>=10);print(g,((A>0)==rw)[k].mean(),k.sum())\nk=q&(A.abs()>=10);z=w[k];print(((A>0)==rw)[k].groupby(z.date.str[:4].astype(int)//4*4).agg(['mean','size']))",
+  "import pandas as pd,numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False);u.columns=u.columns.str.lower()\nw=u[u.winner.isin(['Red','Blue'])&(u.b_reach_cms>0)];rw=w.winner=='Red'\nprint(len(w),w.date.min(),w.date.max())\nout=[]\nfor n,x,cuts,labs in [('Younger',w.b_age-w.r_age,[0,2,4,6,9,99],['1–2','3–4','5–6','7–9','10+']),('Longer reach',((w.r_reach_cms-w.b_reach_cms)/2.54).round(),[0,2,4,6,99],['1–2','3–4','5–6','7+']),('Taller',((w.r_height_cms-w.b_height_cms)/2.54).round(),[0,2,4,99],['1–2','3–4','5+'])]:\n    q=x!=0\n    t=((x>0)==rw)[q].groupby(pd.cut(x.abs()[q],cuts,labels=labs)).agg(['sum','size']);t['pct']=t['sum']/t['size']*100;t['g']=n\n    t['moe']=196*np.sqrt(t.pct/100*(1-t.pct/100)/t['size']);out.append(t)\no=pd.concat(out);print(o);o.to_csv('{out}/win_rate_by_edge.csv')",
+  "import csv\nfrom collections import defaultdict\nd='{data}/'\nc=defaultdict(lambda:[0,0])\ndef b(v,e):\n    for lo,hi in e:\n        if lo<=v<=hi: return (lo,hi)\nfor r in csv.DictReader(open(d+'ultimate_ufc_dataset.csv')):\n    r={k.lower():v for k,v in r.items()}\n    if r['winner'] not in('Red','Blue') or float(r['b_reach_cms'])==0: continue\n    for n,col,sg,k,e in [('age','age',-1,1,[(1,2),(3,4),(5,6),(7,9),(10,99)]),('reach','reach_cms',1,2.54,[(1,2),(3,4),(5,6),(7,99)]),('height','height_cms',1,2.54,[(1,2),(3,4),(5,99)])]:\n        g=round((float(r['r_'+col])-float(r['b_'+col]))/k)*sg\n        if g==0: continue\n        z=c[n,b(abs(g),e)];z[1]+=1;z[0]+=(g>0)==(r['winner']=='Red')\nfor k in sorted(c):print(k,c[k],round(100*c[k][0]/c[k][1],4))\nfor n in('reach','age'):\n    t=sum(v[1] for k,v in c.items() if k[0]==n);print(n,sum(v[1] for k,v in c.items() if k[0]==n and k[1][0]>=7)/t)"
  ],
- "reply": "I made a Datawrapper chart on the first question, whether age, reach and height advantages go with winning. **I haven't seen it rendered:** both the preview and the PNG export came back as the same generic three-bar placeholder. The saved data and settings are correct, but check the layout in the editor. It isn't published.\n\n**Chart:** [In the UFC, youth is a steadier edge than reach or height](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nIt has three small column panels, with youth in red, reach and height in grey, and a dashed line at 50%. Each column is the share of fights won by the fighter with that advantage:\n\n| Gap (years or inches) | Younger | Longer reach | Taller |\n|---|---|---|---|\n| 1–2 | 52% | 50% | 51% |\n| 3–4 | 57% | 53% | 53% |\n| 5–6 | 59% | 54% | 52% |\n| 7–8 | 60% | 56% | 55% |\n| 9+ | 67% | 71% | not shown (10 fights) |\n\n- **Youth:** the younger fighter's win rate rises with every step in the age gap.\n- **Reach:** it only matches youth at 9+ inches. That column rests on 73 fights, against 740 for age gaps of 9+ years, and the chart's intro says so.\n- **Height:** it stays close to a coin flip throughout. The 7–8 inch column is only 66 fights.\n- **All three together:** in a quick model with all three gaps, age had by far the strongest link to winning, reach a small one and height essentially none. This isn't on the chart.\n\n**Data choices**\n- **Coverage:** the chart uses 7,169 fights with a winner, from March 2010 to March 2026. I left one fight out of the reach panel because a fighter's reach was recorded as 0.\n- **Difference columns:** I calculated the gaps from each fighter's own numbers. The data dictionary says `reach_dif` and `height_dif` are Red minus Blue, but they are actually Blue minus Red. `age_dif` switches direction between rows, so using it as documented would give wrong results.\n- **Limits:** a year and an inch aren't equivalent units, so compare the shape of each panel rather than matching columns. These are patterns, not proof of cause.",
- "seconds": 97.5,
- "cost_usd": 0.8384294999999999,
- "input_tokens": 351933,
- "output_tokens": 10541
+ "reply": "I made a chart showing that youth predicts UFC winners better than reach or height does. It's a saved draft and isn't published: [edit it here](https://app.datawrapper.de/edit/LIpyn/visualize#refine).\n\n**Main finding (question 1)**\n\n| Fighter with the edge | Smallest gap | Largest gap |\n|---|---|---|\n| Younger | 52% (1–2 years) | **70%** (10+ years) |\n| Longer reach | 50% (1–2 inches) | 59% (7+ inches) |\n| Taller | 51% (1–2 inches) | 52% (5+ inches) |\n\n- **Rare reach gaps:** a 7+ inch gap appears in only 6% of fights with any reach difference. A 7+ year gap appears in 23% of fights with any age difference.\n- **It holds up:** the age effect remains after controlling for reach and height, and it shows up for men and women and in every period since 2010.\n- **Not proof of cause:** younger fighters may also be better matched or on the way up.\n\n**The other questions**\n- **Finishes:** decisions rose from none in 1994 to about half of fights by 2010, and have barely moved since.\n- **Accuracy and ranking:** I found almost no relationship between striking or takedown accuracy and a fighter's peak ranking.\n- **Betting odds:** favourites won 67% of title fights (212 of 318), the same rate as in non-title fights.\n\n**A problem in the source data:** `age_dif`, `reach_dif` and `height_dif` don't match the data dictionary. They are Red minus Blue until 2020, then switch to Blue minus Red. Pooling them would largely hide the age effect, so I recalculated every gap from the fighters' own ages and measurements.\n\n**Checks**\n- All 12 charted figures match a separate recount.\n- Winners agree with the second fight file in all but 2 of about 6,800 matched fights.\n- I dropped one fight that listed a reach of zero; the chart's notes don't mention this.\n- I could only preview the narrow, mobile-width version because image export is turned off here, so check the desktop view before publishing.\n- Deleting is also turned off, so an earlier draft (`gD7LB`) is still in your account and can be removed.",
+ "seconds": 153.0,
+ "cost_usd": 1.1548737500000001,
+ "input_tokens": 607777,
+ "output_tokens": 16391
 }

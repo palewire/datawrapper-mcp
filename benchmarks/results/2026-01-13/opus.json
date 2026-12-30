@@ -6,174 +6,148 @@
   "data": [
    {
     "Country": "Cameroon",
-    "Also spoken in another country": 17,
-    "Spoken only here": 79
+    "In this country only": 79,
+    "Shared across borders": 17
    },
    {
-    "Country": "Both Congos*",
-    "Also spoken in another country": 22,
-    "Spoken only here": 58
+    "Country": "The two Congos*",
+    "In this country only": 58,
+    "Shared across borders": 22
    },
    {
     "Country": "Nigeria",
-    "Also spoken in another country": 23,
-    "Spoken only here": 50
+    "In this country only": 50,
+    "Shared across borders": 23
    },
    {
     "Country": "Sudan",
-    "Also spoken in another country": 10,
-    "Spoken only here": 30
+    "In this country only": 30,
+    "Shared across borders": 10
    },
    {
     "Country": "Burkina Faso",
-    "Also spoken in another country": 25,
-    "Spoken only here": 10
+    "In this country only": 10,
+    "Shared across borders": 25
    },
    {
     "Country": "Ghana",
-    "Also spoken in another country": 24,
-    "Spoken only here": 10
+    "In this country only": 10,
+    "Shared across borders": 24
    },
    {
     "Country": "Namibia",
-    "Also spoken in another country": 23,
-    "Spoken only here": 1
+    "In this country only": 1,
+    "Shared across borders": 23
    },
    {
     "Country": "Chad",
-    "Also spoken in another country": 10,
-    "Spoken only here": 14
+    "In this country only": 14,
+    "Shared across borders": 10
    },
    {
     "Country": "South Sudan",
-    "Also spoken in another country": 14,
-    "Spoken only here": 9
+    "In this country only": 9,
+    "Shared across borders": 14
    },
    {
     "Country": "Angola",
-    "Also spoken in another country": 16,
-    "Spoken only here": 6
+    "In this country only": 6,
+    "Shared across borders": 16
    },
    {
     "Country": "Mali",
-    "Also spoken in another country": 13,
-    "Spoken only here": 9
+    "In this country only": 9,
+    "Shared across borders": 13
    },
    {
     "Country": "Zambia",
-    "Also spoken in another country": 14,
-    "Spoken only here": 7
+    "In this country only": 7,
+    "Shared across borders": 14
    },
    {
     "Country": "Ivory Coast",
-    "Also spoken in another country": 12,
-    "Spoken only here": 6
+    "In this country only": 6,
+    "Shared across borders": 12
    },
    {
     "Country": "Central African Rep.",
-    "Also spoken in another country": 11,
-    "Spoken only here": 6
+    "In this country only": 6,
+    "Shared across borders": 11
    },
    {
     "Country": "Niger",
-    "Also spoken in another country": 11,
-    "Spoken only here": 6
+    "In this country only": 6,
+    "Shared across borders": 11
    },
    {
     "Country": "South Africa",
-    "Also spoken in another country": 11,
-    "Spoken only here": 6
+    "In this country only": 6,
+    "Shared across borders": 11
    },
    {
     "Country": "Ethiopia",
-    "Also spoken in another country": 11,
-    "Spoken only here": 5
+    "In this country only": 5,
+    "Shared across borders": 11
    },
    {
     "Country": "Botswana",
-    "Also spoken in another country": 13,
-    "Spoken only here": 2
+    "In this country only": 2,
+    "Shared across borders": 13
    },
    {
     "Country": "Zimbabwe",
-    "Also spoken in another country": 12,
-    "Spoken only here": 3
+    "In this country only": 3,
+    "Shared across borders": 12
    },
    {
     "Country": "Togo",
-    "Also spoken in another country": 13,
-    "Spoken only here": 0
+    "In this country only": 0,
+    "Shared across borders": 13
    },
    {
     "Country": "Benin",
-    "Also spoken in another country": 11,
-    "Spoken only here": 2
+    "In this country only": 2,
+    "Shared across borders": 11
    },
    {
     "Country": "Mozambique",
-    "Also spoken in another country": 8,
-    "Spoken only here": 4
+    "In this country only": 4,
+    "Shared across borders": 8
    },
    {
     "Country": "Kenya",
-    "Also spoken in another country": 6,
-    "Spoken only here": 5
-   },
-   {
-    "Country": "Guinea*",
-    "Also spoken in another country": 8,
-    "Spoken only here": 2
+    "In this country only": 5,
+    "Shared across borders": 6
    }
   ],
   "chart_config": {
-   "title": "Most of Cameroon’s languages stay home. Nearly all of Namibia’s cross a border",
-   "intro": "Number of languages listed for each African country, split by whether the same language is also listed for another African country. Countries with 10 or more languages.",
-   "notes": "* The source data does not separate the Democratic Republic of the Congo from the Republic of the Congo, so a language spoken in both counts as “only here”. Guinea may include Guinea-Bissau. Counts cover the 505 languages in Wikipedia’s table, not every language spoken in Africa. Five languages listed under two names were merged.",
-   "source_name": "Wikipedia, via TidyTuesday",
+   "title": "Cameroon’s languages mostly stay home. Namibia’s nearly all cross borders.",
+   "intro": "Number of languages listed in each African country, for countries with more than 10. Across the continent, 151 of the 505 languages listed are found in more than one country. Arabic spans the most, with 12.",
+   "notes": "*The source data does not separate DR Congo from the Republic of Congo, so languages shared only between those two count as one-country languages. The list is partial: Africa has an estimated 1,250 to 2,100 languages or more, so a fuller count could change the ranking. Five languages listed under two names (such as Sotho and Sesotho) are counted once.",
+   "source_name": "Wikipedia, Languages of Africa, via TidyTuesday",
    "source_url": "https://en.wikipedia.org/wiki/Languages_of_Africa",
-   "aria_description": "Stacked bar chart of 24 African countries. Cameroon has the most languages listed, 96, and 79 of them are listed for no other country. The two Congos together have 80, Nigeria 73 and Sudan 40. Namibia has 24, and all but one are also listed for another country. All 13 of Togo's are shared.",
    "color_category": {
-    "Also spoken in another country": "#1d7a8c",
-    "Spoken only here": "#f0a63c"
+    "In this country only": "#1d6a86",
+    "Shared across borders": "#f0a45d"
    },
    "show_color_key": true,
    "show_value_labels": true,
+   "value_label_format": "0",
    "totals_labels": true,
    "totals_labels_position": "after",
    "thick_bars": true,
-   "text_annotations": [
-    {
-     "x": 32,
-     "row_index": 6,
-     "text": "23 of Namibia’s 24 languages are shared",
-     "align": "ml",
-     "size": 13,
-     "width": 60,
-     "color": "#1d7a8c",
-     "bold": true
-    },
-    {
-     "x": 32,
-     "row_index": 19,
-     "text": "All 13 of Togo’s are shared",
-     "align": "ml",
-     "size": 13,
-     "width": 60,
-     "color": "#1d7a8c",
-     "bold": true
-    }
-   ]
+   "aria_description": "Stacked bar chart of languages listed in 23 African countries, split into those found in one country only and those shared with other countries. Cameroon leads with 96, of which 79 are listed nowhere else. In Namibia, 23 of 24 are shared."
   }
  },
  "code": [
-  "\nimport pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read())\nd=pd.read_csv(p+'africa.csv')\nprint(d.describe(include='all'));print(d.isna().sum(), d.duplicated().sum())\nprint(d.head(20))\nprint(d.groupby('country').language.nunique().sort_values(ascending=False).to_string())\nprint(d.groupby('family').agg(n=('language','nunique'),c=('country','nunique')).to_string())\ng=d.groupby('language').agg(c=('country','nunique'),r=('country','size'),s=('native_speakers','first'),ns=('native_speakers','nunique'),f=('family','first'),nf=('family','nunique'))\nprint(g.sort_values('c',ascending=False).head(50).to_string())\nprint(g[(g.ns>1)|(g.nf>1)])\nprint(g.sort_values('s',ascending=False).head(40).to_string())\n",
-  "\nimport pandas as pd\npd.set_option('display.width',200)\np='{data}/'\nd=pd.read_csv(p+'africa.csv').drop_duplicates()\nfor l in ['Tonga','Bembe','Bole','Bono','Fang','Limba']: print(d[d.language==l].to_string(header=False))\nprint(d[d.family.isin(['Language','English','French','Portuguese','Kongo-based','Arabic-based','Afro-Asiatic','Indo-European','Austronesian'])].to_string())\nd['id']=d.language+d.native_speakers.astype(str)\nd['n']=d.groupby('id').country.transform('nunique')\nx=d.drop_duplicates(['id','country'])\nt=x.assign(only=x.n==1,shared=x.n>1).groupby('country')[['only','shared']].sum()\nt['tot']=t.sum(axis=1);t['pct']=t.shared/t.tot*100\nprint(t.sort_values('tot',ascending=False).to_string())\nprint(x.id.nunique(), (x.groupby('id').size()>1).sum(), x.groupby('id').size().value_counts())\nfor c in ['Namibia','Botswana','Zimbabwe','South Africa','Cameroon','Congo','Sudan','South Sudan','Tanzania','Ethiopia','Kenya']:\n  s=x[x.country==c]; print(c, [f\"{a}:{b}\" for a,b in zip(s.language,s.n)])\n",
-  "\nimport pandas as pd\np='{data}/'\no='{out}/'\nd=pd.read_csv(p+'africa.csv').drop_duplicates()\ng=d.groupby(['language','native_speakers']).country.agg(lambda s:tuple(sorted(set(s)))).reset_index()\n# possible aliases: same speakers and overlapping countries\nfor s,k in g.groupby('native_speakers'):\n  r=k.to_dict('records')\n  for i in range(len(r)):\n    for j in range(i+1,len(r)):\n      if set(r[i]['country'])&set(r[j]['country']): print(s,r[i]['language'],r[i]['country'],'|',r[j]['language'],r[j]['country'])\nprint(d[d.language.str.contains('Sotho|Sesotho|Sepedi|enda|debele|Mbuʼ|Ovambo|Kwanyama|Swazi|Kuhane|Subiya|Lingala|Kongo|Kele|Luba|Tshiluba|Chewa|Nyanja')].to_string())\nal={'Sotho':'Sesotho','Tshivenda':'Venda','Sepedi':'Northern Sotho'}\nfor a,b in al.items():\n  m=d.language==a\n  d.loc[m,'native_speakers']=d[d.language==b].native_speakers.iloc[0]; d.loc[m,'language']=b\nx=d.drop_duplicates(['language','native_speakers','country']).copy()\nx['n']=x.groupby(['language','native_speakers']).country.transform('nunique')\nt=x.assign(o=x.n==1,s=x.n>1).groupby('country')[['s','o']].sum()\nt['tot']=t.s+t.o\nt=t.sort_values(['tot','o'],ascending=False)\nprint(t.head(30).to_string()); print(len(x.groupby(['language','native_speakers'])), (x.groupby(['language','native_speakers']).size()>1).sum())\nt.to_csv(o+'shared_languages.csv')\n",
-  "\nimport pandas as pd\np='{data}/'\no='{out}/'\nd=pd.read_csv(p+'africa.csv')\nal={'Sotho':'Sesotho','Tshivenda':'Venda','Sepedi':'Northern Sotho','Mossi':'Mooré','Ndebele':'Southern Ndebele'}\nd['language']=d.language.replace(al)\nk=['language','native_speakers']\nx=d.drop_duplicates(k+['country']).copy()\nx['n']=x.groupby(k).country.transform('nunique')\nt=x.assign(shared=x.n>1,only=x.n==1).groupby('country')[['shared','only']].sum()\nt['tot']=t.sum(axis=1);t=t.sort_values('tot',ascending=False)\nt.to_csv(o+'shared_languages.csv')\nprint(x.groupby(k).ngroups);print(t[t.tot>=9].to_string())\n"
+  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read()[-3500:])\nd=pd.read_csv(p+'africa.csv');print(d.shape,d.nunique(),d.isna().sum(),d.duplicated().sum());print(d.head(20))\nprint(d.groupby('country').language.nunique().sort_values(ascending=False).to_string())\ng=d.groupby('language').agg(c=('country','nunique'),n=('country','size'),f=('family','unique'),mn=('native_speakers','min'),mx=('native_speakers','max'))\nprint(g.sort_values('c',ascending=False).head(50).to_string())\nprint(g[(g.mn!=g.mx)|(g.f.str.len()>1)|(g.c!=g.n)].to_string())\nu=d.drop_duplicates(['language','family','native_speakers'])\nprint(u.groupby('family').native_speakers.agg(['count','sum','median','max']).sort_values('sum').to_string())",
+  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'africa.csv')\nprint(sorted(d.country.unique()))\nprint(d[d.family.isin(['Afroasiatic','Afro-Asiatic','Language','Mande'])].drop_duplicates(['language','native_speakers']).to_string())\nraw=d.copy()\nd=d.drop_duplicates()\nk=['language','family','native_speakers']\nd['nc']=d.groupby(k).country.transform('nunique')\nu=d.drop_duplicates(k)\nprint(len(u),u.nc.value_counts())\nprint(u[u.language.duplicated(keep=False)].sort_values('language').to_string())\nt=d.groupby('country').nc.agg(only=lambda s:(s==1).sum(),shared=lambda s:(s>1).sum(),tot='size').sort_values('tot',ascending=False)\nt['pct']=t.shared/t.tot*100\nprint(t.to_string())\nfor c in ['Congo','Namibia','Botswana','South Africa','Cameroon','Zimbabwe','Burkina Faso','Mali']:\n  print(c,d[d.country==c].sort_values('native_speakers',ascending=False)[['language','native_speakers','nc']].values.tolist())\nprint(u.assign(b=u.native_speakers>=1e6).groupby('b').nc.agg(['size','mean',lambda s:(s>1).mean()]))\nprint(u.sort_values('nc',ascending=False).head(12))\nprint(raw[raw.country=='Congo'].groupby(k).size().value_counts())",
+  "import pandas as pd\np='{data}/'\no='{out}/'\nd=pd.read_csv(p+'africa.csv').drop_duplicates()\nk=['language','family','native_speakers']\nx=d[d.native_speakers>=100000].groupby(['native_speakers','family']).language.unique()\nprint(x[x.str.len()>1].to_string())\nm={'Sesotho':'Sotho','Sepedi':'Northern Sotho','Tshivenda':'Venda','Mossi':'Mooré','Ndebele':'Southern Ndebele'}\nprint(d[d.language.isin(list(m)+list(m.values()))].to_string())\nd['language']=d.language.replace(m)\nd=d.drop_duplicates()\nd['nc']=d.groupby(k).country.transform('nunique')\nu=d.drop_duplicates(k);print(len(u),(u.nc>1).sum(),(u.nc>1).mean(),u.nlargest(8,'nc')[['language','nc']])\nt=d.groupby('country').nc.agg(only=lambda s:(s==1).sum(),shared=lambda s:(s>1).sum(),tot='size').reset_index().sort_values(['tot','shared'],ascending=False)\nt['pct']=t.shared/t.tot*100\nprint(t.head(28).to_string())\nt[t.tot>10].to_csv(o+'chart.csv',index=False)\nu=u.assign(family=u.family.replace({'Afro-Asiatic':'Afroasiatic'}))\nf=u.groupby('family').native_speakers.agg(['size','sum','mean','median']);f['pl']=f['size']/len(u)*100;f['ps']=f['sum']/f['sum'].sum()*100;print(f.sort_values('sum').tail(6))",
+  "import pandas as pd\nprint(pd.read_csv('{out}/chart.csv').to_string())"
  ],
- "reply": "I built a stacked bar chart of the 24 African countries with 10 or more listed languages. Each bar is split into languages also spoken in another country and languages spoken only there. It is saved as a draft and **not published**.\n\n**[Open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)**\n\n**Title:** \"Most of Cameroon's languages stay home. Nearly all of Namibia's cross a border\"\n\n**Check this before publishing:** I haven't seen the finished chart, because the preview only returned a placeholder image. The data, title and colors saved correctly. I couldn't confirm that the two notes, on Namibia and Togo, appear on the right rows.\n\n**What it shows**\n- **Most languages:** Cameroon leads with 96, and 79 of them are listed for no other country. The two Congos together have 80, and Nigeria has 73.\n- **Languages that cross borders:** 151 of the 505 languages (30%) are listed in more than one country. Arabic is in 12 and Fulani is in 10.\n- **The contrast:** the number of shared languages varies much less between countries than the number found in only one. That second number is what puts Cameroon, the Congos, Nigeria and Sudan on top. In Namibia 23 of 24 languages are shared, and in Togo all 13 are.\n\nI left out the question about which family has the highest density of speakers, because the data has no population or land area.\n\n**Data problems I handled**\n- **Duplicates:** I removed 34 repeated rows and merged five languages listed under two names, such as Sotho and Sesotho. Languages that share a name but have different speaker counts, such as Tonga, stay separate.\n- **The two Congos:** the source labels both simply \"Congo\", so they share one bar. That makes its \"only here\" count too high.\n- **Guinea:** its count may include Guinea-Bissau.\n- **Coverage:** the counts cover Wikipedia's table, not every language spoken in Africa.\n\nThe merges, the Congo and Guinea issues and the coverage limit are in the chart's footnote. The full country table is in `shared_languages.csv` in your output folder.",
- "seconds": 74.0,
- "cost_usd": 0.7434260000000001,
- "input_tokens": 304587,
- "output_tokens": 7707
+ "reply": "I made a stacked bar chart of the languages listed in each African country, split into those found in that country only and those shared across borders. It isn't published. You can open it in the editor: https://app.datawrapper.de/edit/Q5Vs1/visualize#refine\n\nThe headline is **\"Cameroon's languages mostly stay home. Namibia's nearly all cross borders.\"** I checked every bar against the counts I made from the data, and they match.\n\n**What the data says about the organizers' questions**\n- **Most languages:** Cameroon leads with 96, and 79 of those are listed nowhere else. The two Congos combined have 80, Nigeria 73 and Sudan 40.\n- **Languages across several countries:** 151 of 505 (30%) are listed in more than one country. Arabic is in 12, Fulani in 10, and Mooré and Soninke in 8 each. In Namibia 23 of 24 are shared, and in Togo all 13 are.\n- **Densest family:** This isn't in the chart, to keep it to one story. I read \"density\" as speakers per language. Among families with more than a handful of languages, Afroasiatic is far ahead, at about 16 million per language against 1.1 million for Niger–Congo. Arabic's 150 million speakers account for much of that.\n\n**Problems in the data**\n- **The list is partial:** It has about 500 of an estimated 1,250 to 2,100 or more languages. From my own knowledge, fuller catalogues usually put Nigeria first, with over 500. Treat Cameroon's lead as true of this list only; the chart's footnote says the ranking could change.\n- **The two Congos are merged:** The file just says \"Congo\", so I labelled the bar \"The two Congos\" and explained it in the footnote.\n- **I cleaned up duplicates:** I removed 34 repeated rows and merged five languages listed under two names, such as Sotho and Sesotho. I kept different languages with the same name apart, such as the three called Tonga.\n\nThe chart shows only the 23 entries with more than 10 languages. In the narrow preview, some small segments have no number, but every bar shows its total.",
+ "seconds": 80.5,
+ "cost_usd": 0.5863065000000001,
+ "input_tokens": 200570,
+ "output_tokens": 8148
 }

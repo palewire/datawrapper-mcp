@@ -6,89 +6,93 @@
   "data": [
    {
     "Decade": "1950s",
-    "Paris": 34,
-    "New York City": 22,
-    "Los Angeles": 18,
-    "London": 4,
+    "Paris": 8.3,
+    "New York City": 5.4,
+    "Los Angeles": 4.4,
     "Vancouver": 0,
-    "Toronto": 0
+    "London": 1
    },
    {
     "Decade": "1960s",
-    "Paris": 48,
-    "New York City": 39,
-    "Los Angeles": 15,
-    "London": 14,
-    "Vancouver": 1,
-    "Toronto": 5
+    "Paris": 7.7,
+    "New York City": 6.3,
+    "Los Angeles": 2.4,
+    "Vancouver": 0.2,
+    "London": 2.2
    },
    {
     "Decade": "1970s",
-    "Paris": 50,
-    "New York City": 76,
-    "Los Angeles": 51,
-    "London": 11,
-    "Vancouver": 5,
-    "Toronto": 8
+    "Paris": 6.2,
+    "New York City": 9.4,
+    "Los Angeles": 6.3,
+    "Vancouver": 0.6,
+    "London": 1.4
    },
    {
     "Decade": "1980s",
-    "Paris": 43,
-    "New York City": 132,
-    "Los Angeles": 115,
-    "London": 21,
-    "Vancouver": 19,
-    "Toronto": 31
+    "Paris": 4.2,
+    "New York City": 13,
+    "Los Angeles": 11.4,
+    "Vancouver": 1.9,
+    "London": 2.1
    },
    {
     "Decade": "1990s",
-    "Paris": 43,
-    "New York City": 157,
-    "Los Angeles": 177,
-    "London": 27,
-    "Vancouver": 61,
-    "Toronto": 67
+    "Paris": 3,
+    "New York City": 11,
+    "Los Angeles": 12.4,
+    "Vancouver": 4.3,
+    "London": 1.9
    },
    {
     "Decade": "2000s",
-    "Paris": 114,
-    "New York City": 243,
-    "Los Angeles": 266,
-    "London": 81,
-    "Vancouver": 193,
-    "Toronto": 145
+    "Paris": 4.5,
+    "New York City": 9.5,
+    "Los Angeles": 10.4,
+    "Vancouver": 7.6,
+    "London": 3.2
    },
    {
     "Decade": "2010s",
-    "Paris": 113,
-    "New York City": 291,
-    "Los Angeles": 352,
-    "London": 147,
-    "Vancouver": 164,
-    "Toronto": 84
+    "Paris": 3.7,
+    "New York City": 9.6,
+    "Los Angeles": 11.6,
+    "Vancouver": 5.4,
+    "London": 4.8
    }
   ],
   "chart_config": {
-   "title": "Los Angeles and New York have led film and TV production since the 1980s",
-   "intro": "Number of films and series linked to each city on Wikidata (P915 filming location), by decade of release. Paris led in the 1950s and 1960s; Vancouver and Toronto rose in the 1990s and 2000s; London grew sharply in the 2010s.",
-   "source_name": "Movie Scene Map via Wikidata (TidyTuesday 2026-11-24)",
+   "title": "Filming hubs moved from Paris to New York to Los Angeles",
+   "intro": "Share of films and series released in each decade that list the city as a filming location, %",
+   "notes": "Share of each decade's releases (1950s–2010s) with a city-level filming location (P915) in that city. Spot-level places inside a city (streets, studios, landmarks) are not tied to the city in the data, so these figures are a floor. The 2020s are left out: the count is still growing and includes announced releases. These are filming locations, not scenes.",
+   "source_name": "Movie Scene Map (Wikidata filming location, P915)",
    "source_url": "https://moviescenemap.com/data/",
-   "notes": "Counts are films and series linked to each city; a production can count in several cities. 2020s not shown: release years are incomplete (includes announced releases). Filming location is not the same as a scene location.",
-   "y_grid": "on",
-   "x_grid": "off",
-   "interpolation": "monotone-x"
+   "y_grid_format": "0",
+   "custom_range_y": [
+    0,
+    14
+   ],
+   "color_category": {
+    "Los Angeles": "#1d3557",
+    "New York City": "#e63946",
+    "Paris": "#f4a261",
+    "Vancouver": "#2a9d8f",
+    "London": "#8338ec"
+   }
   }
  },
  "code": [
-  "import os\nbase=\"{data}\"\nfor f in os.listdir(base):\n    print(f, os.path.getsize(os.path.join(base,f)))\nprint(open(os.path.join(base,\"readme.md\")).read())",
-  "import pandas as pd\nbase=\"{data}\"\nfor f in [\"locations.csv\",\"production_locations.csv\",\"productions.csv\"]:\n    df=pd.read_csv(f\"{base}/{f}\")\n    print(f, df.shape); print(df.head(5).to_string()); print(df.dtypes.to_string()); print()",
-  "import pandas as pd, numpy as np\nbase=\"{data}\"\nL=pd.read_csv(f\"{base}/locations.csv\"); PL=pd.read_csv(f\"{base}/production_locations.csv\"); P=pd.read_csv(f\"{base}/productions.csv\")\nprint(L.category.value_counts(), L.resolution.value_counts())\nprint(pd.crosstab(L.category,L.resolution))\nprint(P.kind.value_counts()); print(P.year.describe())\nm=PL.merge(L,on=\"location_id\").merge(P,on=\"production_id\")\nprint(\"links\",len(m))\n# Q1 cities\nc=m[m.category==\"city\"]\ntop=c.groupby([\"name\",\"country_code\"]).production_id.nunique().sort_values(ascending=False).head(15)\nprint(top)\nprint(m.groupby([\"name\",\"category\"]).production_id.nunique().sort_values(ascending=False).head(10))\n# by decade\nd=c.dropna(subset=[\"year\"]).copy(); d[\"decade\"]=(d.year//10*10).astype(int)\nd=d[d.decade>=1900]\ndd=d.groupby([\"decade\",\"name\"]).production_id.nunique().reset_index()\nfor dec,g in dd.groupby(\"decade\"):\n    print(dec, g.sort_values(\"production_id\",ascending=False).head(5).values.tolist())",
-  "import pandas as pd, numpy as np\nbase=\"{data}\"\nL=pd.read_csv(f\"{base}/locations.csv\"); PL=pd.read_csv(f\"{base}/production_locations.csv\"); P=pd.read_csv(f\"{base}/productions.csv\")\nm=PL.merge(L,on=\"location_id\").merge(P,on=\"production_id\")\npp=P.groupby(\"kind\").n_locations.agg([\"count\",\"mean\",\"median\",lambda s:(s>=5).mean()])\nprint(pp)\n# per-production distinct places by kind, check n_locations consistency\nprint(P.groupby(\"kind\").n_locations.describe())\n# cities-only places per production\npc=m.groupby([\"kind\",\"production_id\"]).location_id.nunique().groupby(\"kind\").describe(); print(pc)\n# Q3: country exact share\ncc=m.groupby([\"country\"]).agg(links=(\"location_id\",\"size\"),exact=(\"resolution\",lambda s:(s==\"exact\").sum()),prods=(\"production_id\",\"nunique\"))\ncc[\"exact_share\"]=cc.exact/cc.links\nprint(cc[cc.links>=100].sort_values(\"exact_share\",ascending=False).head(25))\nprint(cc[cc.links>=100].sort_values(\"exact_share\").head(10))\nprint(len(cc), (cc.links>=100).sum())",
-  "import pandas as pd, numpy as np, os\nbase=\"{data}\"\nout=\"{out}\"\nos.makedirs(out,exist_ok=True)\nL=pd.read_csv(f\"{base}/locations.csv\"); PL=pd.read_csv(f\"{base}/production_locations.csv\"); P=pd.read_csv(f\"{base}/productions.csv\")\nm=PL.merge(L,on=\"location_id\").merge(P,on=\"production_id\")\n# Q1 decade trend for top cities\nc=m[(m.category==\"city\")].dropna(subset=[\"year\"]).copy()\nc[\"decade\"]=(c.year//10*10).astype(int)\nc=c[(c.decade>=1950)&(c.decade<=2010)]\ntop5=[\"Los Angeles\",\"New York City\",\"Paris\",\"London\",\"Vancouver\",\"Toronto\"]\nt=c[c.name.isin(top5)].groupby([\"decade\",\"name\"]).production_id.nunique().unstack(fill_value=0)\nt=t.reindex(columns=top5, fill_value=0)\nt.to_csv(f\"{out}/q1_city_decades.csv\")\nprint(t)\ntop15=m[m.category==\"city\"].groupby([\"name\",\"country\"]).production_id.nunique().sort_values(ascending=False).head(15).reset_index(name=\"productions\")\ntop15.to_csv(f\"{out}/q1_top_cities.csv\",index=False); print(top15)\n# Q2 buckets\nP2=P.copy(); P2[\"bucket\"]=pd.cut(P2.n_locations,[0,1,2,4,9,10000],labels=[\"1 place\",\"2 places\",\"3-4 places\",\"5-9 places\",\"10+ places\"])\nb=pd.crosstab(P2.kind,P2.bucket,normalize=\"index\").T*100\nb.to_csv(f\"{out}/q2_places_buckets.csv\"); print(b.round(1))\nprint(P.groupby(\"kind\").n_locations.agg([\"mean\",\"median\"]).round(2))\n# Q3\ncc=m.groupby(\"country\").agg(links=(\"location_id\",\"size\"),exact=(\"resolution\",lambda s:(s==\"exact\").sum()))\ncc[\"exact_pct\"]=(cc.exact/cc.links*100).round(1)\ncc=cc[cc.links>=200].sort_values(\"exact_pct\",ascending=False).reset_index()\ncc.to_csv(f\"{out}/q3_country_exact_share.csv\",index=False); print(cc)"
+  "import os\nbase=\"{data}\"\nfor root,dirs,files in os.walk(base):\n    print(root, files)\np=os.path.join(base,\"readme.md\")\nprint(open(p).read() if os.path.exists(p) else \"missing\")\n",
+  "import pandas as pd\nbase=\"{data}/\"\nL=pd.read_csv(base+\"locations.csv\",keep_default_na=False)\nPL=pd.read_csv(base+\"production_locations.csv\")\nP=pd.read_csv(base+\"productions.csv\")\nfor n,d in [(\"L\",L),(\"PL\",PL),(\"P\",P)]:\n    print(n,d.shape); print(d.head(3).to_string()); print(d.dtypes.to_dict())\nprint(L.category.value_counts()); print(L.resolution.value_counts())\nprint(P.kind.value_counts())\nprint(P.year.describe())\nprint(L.country.value_counts().head(15))\nprint(\"n prod loc\", PL.production_id.nunique(), PL.location_id.nunique(), len(PL), PL.duplicated().sum())\n",
+  "import pandas as pd\nbase=\"{data}/\"\nL=pd.read_csv(base+\"locations.csv\",keep_default_na=False)\nPL=pd.read_csv(base+\"production_locations.csv\")\nP=pd.read_csv(base+\"productions.csv\")\nm=PL.merge(P,on=\"production_id\").merge(L,on=\"location_id\")\n# Q1 city-level (town resolution) overall\ncity=m[m.resolution==\"town\"]\ntop=city.groupby([\"name\",\"country_code\"]).production_id.nunique().sort_values(ascending=False)\nprint(\"TOP CITIES overall (distinct productions):\");print(top.head(20))\n# by decade\nd=m[m.year.notna()].copy()\nd[\"decade\"]=(d.year//10*10).astype(int)\ndc=d[d.resolution==\"town\"]\nfor dec,g in dc.groupby(\"decade\"):\n    if dec<1950: continue\n    s=g.groupby(\"name\").production_id.nunique().sort_values(ascending=False)\n    print(dec, int(g.production_id.nunique()), list(zip(s.index[:5], s.values[:5])))\n",
+  "import pandas as pd\nbase=\"{data}/\"\nL=pd.read_csv(base+\"locations.csv\",keep_default_na=False)\nPL=pd.read_csv(base+\"production_locations.csv\")\nP=pd.read_csv(base+\"productions.csv\")\nm=PL.merge(P,on=\"production_id\").merge(L,on=\"location_id\")\n# Q2: per-production footprint by kind\npp=P.groupby(\"kind\").n_locations.describe(percentiles=[.5,.9]).round(2); print(pp)\nprint(P.groupby(\"kind\").n_locations.agg([\"sum\",\"mean\",\"median\"]))\n# distinct places per kind\nprint(m.groupby(\"kind\").location_id.nunique())\n# share of productions with >=5 places\nprint(P.assign(big=P.n_locations>=5).groupby(\"kind\").big.mean().round(3))\n# restrict to productions with year\nPy=P[P.year.notna()]\nprint(\"with year median by kind\", Py.groupby(\"kind\").n_locations.median(), Py.groupby(\"kind\").n_locations.mean().round(2))\n# decade-level mean by kind\nPy2=Py.copy(); Py2[\"decade\"]=(Py2.year//10*10).astype(int)\nprint(Py2[Py2.decade>=1990].groupby([\"decade\",\"kind\"]).n_locations.agg([\"median\",\"mean\",\"count\"]).round(2))\n# Q2 exposure: places per production excluding the single biggest\nprint(P.sort_values(\"n_locations\",ascending=False).head(8)[[\"title\",\"kind\",\"n_locations\"]])\n",
+  "import pandas as pd\nbase=\"{data}/\"\nL=pd.read_csv(base+\"locations.csv\",keep_default_na=False)\nPL=pd.read_csv(base+\"production_locations.csv\")\nP=pd.read_csv(base+\"productions.csv\")\nm=PL.merge(P,on=\"production_id\").merge(L,on=\"location_id\")\n# trimmed comparison excluding titles with >20 places\nPt=P[P.n_locations<=20]\nprint(\"trimmed mean\", Pt.groupby(\"kind\").n_locations.mean().round(2).to_dict())\n# Q3 by country\ng=m.groupby(\"country\").agg(links=(\"production_id\",\"size\"),\n    exact_links=(\"resolution\",lambda s:(s==\"exact\").sum()),\n    exact_places=(\"location_id\",lambda s: 0))\nex=m[m.resolution==\"exact\"].groupby(\"country\").location_id.nunique()\ntot=m.groupby(\"country\").location_id.nunique()\ng[\"exact_places\"]=ex; g[\"places\"]=tot\ng[\"exact_share_links\"]=(g.exact_links/g.links*100).round(1)\ng[\"exact_share_places\"]=(g.exact_places/g.places*100).round(1)\ng=g.fillna(0)\nbig=g[g.links>=150].sort_values(\"exact_share_links\",ascending=False)\nprint(big.to_string())\nprint(\"global exact share links\", round((m.resolution=='exact').mean()*100,1))\n",
+  "import pandas as pd\nbase=\"{data}/\"\nL=pd.read_csv(base+\"locations.csv\",keep_default_na=False)\nPL=pd.read_csv(base+\"production_locations.csv\")\nP=pd.read_csv(base+\"productions.csv\")\nm=PL.merge(P,on=\"production_id\").merge(L,on=\"location_id\")\nPy=P[P.year.notna()].copy(); Py[\"decade\"]=(Py.year//10*10).astype(int)\nPy=Py[Py.decade<=2010]\nden=Py.groupby(\"decade\").production_id.nunique()\nmm=m[(m.resolution==\"town\")&m.year.notna()].copy(); mm[\"decade\"]=(mm.year//10*10).astype(int)\nmm=mm[mm.decade<=2010]\ncities=[\"Los Angeles\",\"New York City\",\"Paris\",\"London\",\"Vancouver\",\"Toronto\"]\nout=pd.DataFrame(index=den.index)\nfor c in cities:\n    cnt=mm[mm.name==c].groupby(\"decade\").production_id.nunique()\n    out[c]=(cnt.reindex(den.index).fillna(0)/den*100).round(1)\nout[\"denominator\"]=den\nprint(out.to_string())\n# count of productions with year per decade <1950 check\nprint(den.to_string())\n",
+  "import os\nimport pandas as pd\nout=\"{out}\"\nos.makedirs(out,exist_ok=True)\ndf=pd.DataFrame({\"Decade\":[\"1950s\",\"1960s\",\"1970s\",\"1980s\",\"1990s\",\"2000s\",\"2010s\"],\n\"Paris\":[8.3,7.7,6.2,4.2,3.0,4.5,3.7],\"New York City\":[5.4,6.3,9.4,13.0,11.0,9.5,9.6],\n\"Los Angeles\":[4.4,2.4,6.3,11.4,12.4,10.4,11.6],\"Vancouver\":[0,0.2,0.6,1.9,4.3,7.6,5.4],\"London\":[1.0,2.2,1.4,2.1,1.9,3.2,4.8]})\ndf.to_csv(os.path.join(out,\"chart_city_share_by_decade.csv\"),index=False)\nopen(os.path.join(out,\"notes.md\"),\"w\").write(\"\"\"Q1 city shares: productions linked to a town-level place in the city / productions with a release year in that decade (1950s-2010s).\nOverall distinct productions (town-level): Los Angeles 1113, New York City 1064, Paris 508, Vancouver 491, London 372.\nQ2 films vs TV: mean filming locations per title film 1.63 vs TV 1.97; medians both 1; trimmed (<=20 places) film 1.62 vs TV 1.75; Derrick (173) is the largest outlier.\nQ3 exact-spot share of links (countries with >=150 links): UK 57.4%, Czech Rep 50.9%, France 35.4%, Germany 30.5%, ... US 14.5%, Spain 13.7%, Canada 6.9%, Brazil 3.5%.\nCaveat: exact vs town depends on how Wikidata is curated; it is not evidence of where scenes were shot.\n\"\"\")\nprint(os.listdir(out))\n"
  ],
- "reply": "I made three Datawrapper charts, one per question. I also saved the chart tables as CSVs in `runs/2026-11-24/haiku`.\n\n**1. Which cities host the most productions, and has that changed?**\nLos Angeles (1,113 productions) and New York City (1,064) lead overall, followed by Paris, Vancouver and London. The leader changes by decade:\n- Fort Lee led the 1900s and 1910s, and Paris led the 1950s and 1960s.\n- New York led the 1970s and 1980s, and Los Angeles has led since the 1990s.\n- Vancouver and Toronto rose in the 1990s and 2000s, and London grew in the 2010s.\n\nI left out the 2020s because release years there are incomplete. The chart is at https://app.datawrapper.de/edit/fake1/visualize (chart `fake1`).\n\n**2. Do TV series film in more places than films?**\nOnly slightly. Both have a median of one place. TV series average 1.97 places against 1.63 for films, and 31.6% of series are linked to two or more places against 27.0% of films. The average gap is pulled up by a few long-running series with very many places. The chart is `fake2`.\n\n**3. Which countries have productions filmed at specific spots rather than only at city level?**\nThe UK (57.4% of links are to exact spots) and the Czech Republic (50.9%) are highest. France (35.4%) and Germany (30.5%) follow. Hong Kong (0.8%) and India (6.0%) are lowest. I included countries with at least 200 links. The chart is `fake3`.\n\n**Choices and caveats**\n- \"City\" means the readme's `city` category, which excludes studios, landmarks and streets.\n- Decade counts use each production's release year and count a production once in each city it is linked to.\n- The exact-spot shares reflect how places were tagged in Wikidata, not how often productions were actually shot at a given spot.\n- The readme says a filming location is not a scene location, and each chart's notes say so.\n- The chart IDs came back as `fake1`–`fake3`. I confirmed `fake1` exists with the right title and data settings, but I did not check `fake2` or `fake3` the same way.\n- I did not export the charts, so I have not seen the rendered output. The preview images returned by the tool were generic placeholder bars.",
- "seconds": 43.2,
- "cost_usd": 0.01281436,
- "input_tokens": 283557,
- "output_tokens": 9177
+ "reply": "I made one chart, \"Filming hubs moved from Paris to New York to Los Angeles\": https://app.datawrapper.de/edit/F8R5N/visualize (public link: https://datawrapper.dwcdn.net/F8R5N/). It answers the first question, which I read as the main one. The other two questions are answered in text below, not charted.\n\n**Q1: Which cities, and has it changed by decade?**\n- Overall, Los Angeles has the most productions (1,113), then New York City (1,064), Paris (508), Vancouver (491) and London (372).\n- Raw counts rise with the number of releases, so the chart shows each city's share of that decade's releases.\n- Paris led in the 1950s and 1960s (8.3% and 7.7%). New York led the 1970s and 1980s (13.0% at its peak in the 1980s). Los Angeles has led since the 1990s (12.4% then, 11.6% in the 2010s).\n- Vancouver rose from almost nothing in the 1960s to 7.6% in the 2000s. London has grown steadily since the 1980s, reaching 4.8% in the 2010s.\n- I left out the 2020s, which are still incomplete and include announced releases. Early decades before 1950 are too small to trust.\n\n**Q2: Do TV series film in more places than films?**\nOnly slightly, and a few long series drive it. The mean is 1.97 places for TV and 1.63 for films, but the median is 1 for both. Excluding titles with more than 20 places, the gap shrinks to 1.75 versus 1.62. Derrick alone has 173 linked places.\n\n**Q3: In which countries are productions recorded at specific spots?**\nAmong countries with at least 150 links, the share of links that name a specific spot is highest in the UK (57%), the Czech Republic (51%) and France (35%). It is lowest in Brazil (3.5%), Canada (6.9%) and Spain (13.7%). The US is at 14.5%.\nThis mostly reflects how thoroughly Wikidata has been curated in each country, not where scenes were shot, so I did not present it as a filming finding.\n\n**Choices and checks**\n- Chart type: the `multiple_line` type draws one panel per series, so I used a single-panel `line` chart instead.\n- City counts use only city-level links. A production linked only to a street or studio inside a city is not counted for that city, so the city figures are a floor.\n- I checked the chart's stored data against my calculations and it matches. The tool printed \"The chart has no data\" after the update, but the stored data is present, so that warning was a false alarm.\n- The preview renders narrow, and I could not change the width with the tools available. The text is legible, but the chart may look better when embedded at full width.\n- Files saved to `runs/review/2026-11-24/haiku`: `chart_city_share_by_decade.csv` (the chart data) and `notes.md` (the figures behind Q1–Q3).",
+ "seconds": 67.5,
+ "cost_usd": 0.012597105,
+ "input_tokens": 344383,
+ "output_tokens": 11179
 }

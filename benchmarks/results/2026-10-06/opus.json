@@ -5,491 +5,894 @@
   "chart_type": "scatter",
   "data": [
    {
-    "Palmitoleic acid": 1.0,
-    "Stearic acid": 2.6,
-    "Result": "Failed",
+    "Column": 1,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Avocado Oil",
+    "Batch": 1,
+    "Price": "$3.99",
+    "Size": "5.25 oz"
    },
    {
-    "Palmitoleic acid": 1.0,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 1,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Avocado Oil",
+    "Batch": 2,
+    "Price": "$6.59",
+    "Size": "22 oz"
    },
    {
-    "Palmitoleic acid": 2.3,
-    "Stearic acid": 2.7,
-    "Result": "Failed",
+    "Column": 2,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$4.99",
+    "Size": "5.5 oz"
    },
    {
-    "Palmitoleic acid": 4.9,
-    "Stearic acid": 1.3,
-    "Result": "Passed",
+    "Column": 2,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$4.99",
+    "Size": "5.5 oz"
    },
    {
-    "Palmitoleic acid": 6.9,
-    "Stearic acid": 1.0,
-    "Result": "Passed",
+    "Column": 3,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$6.99",
+    "Size": "7.5 oz"
    },
    {
-    "Palmitoleic acid": 2.0,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 3,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$6.99",
+    "Size": "7.5 oz"
    },
    {
-    "Palmitoleic acid": 1.4,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 4,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$4.99",
+    "Size": "6 oz"
    },
    {
-    "Palmitoleic acid": 1.5,
-    "Stearic acid": 2.6,
-    "Result": "Failed",
+    "Column": 4,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$4.50",
+    "Size": "6 oz"
    },
    {
-    "Palmitoleic acid": 0.6,
-    "Stearic acid": 2.8,
-    "Result": "Failed",
+    "Column": 5,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$4.99",
+    "Size": "6 oz"
    },
    {
-    "Palmitoleic acid": 0.7,
-    "Stearic acid": 3.1,
-    "Result": "Failed",
+    "Column": 5,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$4.50",
+    "Size": "6 oz"
    },
    {
-    "Palmitoleic acid": 1.0,
-    "Stearic acid": 3.0,
-    "Result": "Failed",
+    "Column": 6,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Avocado Oil",
+    "Batch": 1,
+    "Price": "$3.69",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 1.3,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 6,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Avocado Oil",
+    "Batch": 2,
+    "Price": "$4.99",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 7,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Only With Avocado Oil",
+    "Batch": 1,
+    "Price": "$4.99",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 7,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Only With Avocado Oil",
+    "Batch": 2,
+    "Price": "$3.99",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 1.0,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 8,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$4.99",
+    "Size": "9 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.8,
-    "Result": "Failed",
+    "Column": 8,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$4.50",
+    "Size": "9 oz"
    },
    {
-    "Palmitoleic acid": 1.2,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 9,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "100% Avocado Oil",
+    "Batch": 1,
+    "Price": "$3.99",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.7,
-    "Result": "Failed",
+    "Column": 9,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "100% Avocado Oil",
+    "Batch": 2,
+    "Price": "$3.99",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 4.0,
-    "Stearic acid": 1.7,
-    "Result": "Failed",
+    "Column": 10,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$3.89",
+    "Size": "6 oz"
    },
    {
-    "Palmitoleic acid": 1.5,
-    "Stearic acid": 2.1,
-    "Result": "Failed",
+    "Column": 10,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$3.79",
+    "Size": "6 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
+    "Column": 11,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "100% Avocado Oil",
+    "Batch": 1,
+    "Price": "$3.47",
+    "Size": "10 oz"
    },
    {
-    "Palmitoleic acid": 0.6,
-    "Stearic acid": 3.0,
-    "Result": "Failed",
+    "Column": 11,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "100% Avocado Oil",
+    "Batch": 2,
+    "Price": "$3.47",
+    "Size": "10 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.6,
-    "Result": "Failed",
+    "Column": 12,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Avocado Oil",
+    "Batch": 1,
+    "Price": "$8.99",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 1.0,
-    "Stearic acid": 2.6,
-    "Result": "Failed",
+    "Column": 12,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Avocado Oil",
+    "Batch": 2,
+    "Price": "$9.99",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 0.4,
-    "Stearic acid": 3.7,
-    "Result": "Failed",
+    "Column": 13,
+    "Position": -62,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Organic Avocado Oil",
+    "Batch": 1,
+    "Price": "$4.99",
+    "Size": "6 oz"
    },
    {
-    "Palmitoleic acid": 0.1,
-    "Stearic acid": 4.3,
-    "Result": "Failed",
+    "Column": 13,
+    "Position": -83,
+    "Result": "Passed: matches the oil on the label",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Organic Avocado Oil",
+    "Batch": 2,
+    "Price": "$4.99",
+    "Size": "6 oz"
    },
    {
-    "Palmitoleic acid": 0.8,
-    "Stearic acid": 2.9,
-    "Result": "Failed",
+    "Column": 14,
+    "Position": -62,
+    "Result": "Passed: matches the oil on the label",
     "Product": "Chips",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$4.69",
+    "Size": "7.5 oz"
    },
    {
-    "Palmitoleic acid": 0.8,
-    "Stearic acid": 2.8,
-    "Result": "Failed",
+    "Column": 14,
+    "Position": -83,
+    "Result": "Failed: does not match",
     "Product": "Chips",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$4.69",
+    "Size": "7.5 oz"
    },
    {
-    "Palmitoleic acid": 1.2,
-    "Stearic acid": 2.4,
-    "Result": "Failed",
+    "Column": 1,
+    "Position": -142,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "Made with 100% Pure Avocado Oil",
+    "Batch": 1,
+    "Price": "$10.49",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 1,
+    "Position": -163,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "Made with 100% Pure Avocado Oil",
+    "Batch": 2,
+    "Price": "$10.29",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 2,
+    "Position": -142,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "Made with 100% Pure Avocado Oil",
+    "Batch": 1,
+    "Price": "$10.49",
+    "Size": "11.25 oz"
+   },
+   {
+    "Column": 2,
+    "Position": -163,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "Made with 100% Pure Avocado Oil",
+    "Batch": 2,
+    "Price": "$9.69",
+    "Size": "32 oz"
+   },
+   {
+    "Column": 3,
+    "Position": -142,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$9.99",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 3,
+    "Position": -163,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$12.99",
+    "Size": "15 oz"
+   },
+   {
+    "Column": 4,
+    "Position": -142,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "Avocado Oil",
+    "Batch": 1,
+    "Price": "$10.99",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 4,
+    "Position": -163,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "Avocado Oil",
+    "Batch": 2,
+    "Price": "$10.99",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 5,
+    "Position": -142,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "100% Avocado Oil",
+    "Batch": 1,
+    "Price": "$6.97",
+    "Size": "15 oz"
+   },
+   {
+    "Column": 5,
+    "Position": -163,
+    "Result": "Failed: does not match",
+    "Product": "Mayonnaise",
+    "Claim": "100% Avocado Oil",
+    "Batch": 2,
+    "Price": "$8.97",
+    "Size": "15 oz"
+   },
+   {
+    "Column": 6,
+    "Position": -142,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Mayonnaise",
+    "Claim": "With Avocado Oil",
+    "Batch": 1,
+    "Price": "$12.99",
+    "Size": "7.95 oz"
+   },
+   {
+    "Column": 6,
+    "Position": -163,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Mayonnaise",
+    "Claim": "With Avocado Oil",
+    "Batch": 2,
+    "Price": "$12.99",
+    "Size": "7.95 oz"
+   },
+   {
+    "Column": 7,
+    "Position": -142,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Mayonnaise",
+    "Claim": "With Avocado Oil",
+    "Batch": 1,
+    "Price": "$12.99",
+    "Size": "7.95 oz"
+   },
+   {
+    "Column": 7,
+    "Position": -163,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Mayonnaise",
+    "Claim": "With Avocado Oil",
+    "Batch": 2,
+    "Price": "$12.99",
+    "Size": "7.95 oz"
+   },
+   {
+    "Column": 1,
+    "Position": -222,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$6.49",
+    "Size": "10 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.8,
-    "Result": "Failed",
+    "Column": 1,
+    "Position": -243,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$6.49",
+    "Size": "10 oz"
    },
    {
-    "Palmitoleic acid": 2.0,
-    "Stearic acid": 2.2,
-    "Result": "Failed",
+    "Column": 2,
+    "Position": -222,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$8.99",
+    "Size": "8 oz"
    },
    {
-    "Palmitoleic acid": 3.0,
-    "Stearic acid": 2.1,
-    "Result": "Failed",
+    "Column": 2,
+    "Position": -243,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$8.99",
+    "Size": "8 oz"
    },
    {
-    "Palmitoleic acid": 2.6,
-    "Stearic acid": 2.0,
-    "Result": "Failed",
+    "Column": 3,
+    "Position": -222,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 1
+    "Claim": "Made with Avocado Oil",
+    "Batch": 1,
+    "Price": "$6.89",
+    "Size": "8 oz"
    },
    {
-    "Palmitoleic acid": 1.8,
-    "Stearic acid": 2.3,
-    "Result": "Failed",
+    "Column": 3,
+    "Position": -243,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 2
+    "Claim": "Made with Avocado Oil",
+    "Batch": 2,
+    "Price": "$8.99",
+    "Size": "8 oz"
    },
    {
-    "Palmitoleic acid": 0.8,
-    "Stearic acid": 3.0,
-    "Result": "Failed",
+    "Column": 4,
+    "Position": -222,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 1
+    "Claim": "Made with 100% Pure Avocado Oil",
+    "Batch": 1,
+    "Price": "$5.89",
+    "Size": "8 oz"
    },
    {
-    "Palmitoleic acid": 0.7,
-    "Stearic acid": 3.2,
-    "Result": "Failed",
+    "Column": 4,
+    "Position": -243,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 2
+    "Claim": "Made with 100% Pure Avocado Oil",
+    "Batch": 2,
+    "Price": "$5.89",
+    "Size": "8 oz"
    },
    {
-    "Palmitoleic acid": 0.9,
-    "Stearic acid": 2.7,
-    "Result": "Failed",
+    "Column": 5,
+    "Position": -222,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 1
+    "Claim": "Made with 100% Pure Avocado Oil",
+    "Batch": 1,
+    "Price": "$6.99",
+    "Size": "8 oz"
    },
    {
-    "Palmitoleic acid": 1.0,
-    "Stearic acid": 2.7,
-    "Result": "Failed",
+    "Column": 5,
+    "Position": -243,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 2
+    "Claim": "Made with 100% Pure Avocado Oil",
+    "Batch": 2,
+    "Price": "$6.89",
+    "Size": "8 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.4,
-    "Result": "Failed",
+    "Column": 6,
+    "Position": -222,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 1
+    "Claim": "100% Avocado Oil",
+    "Batch": 1,
+    "Price": "$6.09",
+    "Size": "10 oz"
    },
    {
-    "Palmitoleic acid": 1.2,
-    "Stearic acid": 2.6,
-    "Result": "Failed",
+    "Column": 6,
+    "Position": -243,
+    "Result": "Failed: does not match",
     "Product": "Salad dressing",
-    "Lot": 2
+    "Claim": "100% Avocado Oil",
+    "Batch": 2,
+    "Price": "$5.99",
+    "Size": "10 oz"
    },
    {
-    "Palmitoleic acid": 0.8,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 1
+    "Column": 1,
+    "Position": -348,
+    "Result": "Failed: does not match",
+    "Product": "Chips",
+    "Claim": "Olive Oil",
+    "Batch": 1,
+    "Price": "$3.99",
+    "Size": "6.5 oz"
    },
    {
-    "Palmitoleic acid": 0.8,
-    "Stearic acid": 3.2,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 2
+    "Column": 1,
+    "Position": -369,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "Olive Oil",
+    "Batch": 2,
+    "Price": "$4.79",
+    "Size": "6.5 oz"
    },
    {
-    "Palmitoleic acid": 0.9,
-    "Stearic acid": 2.9,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 1
+    "Column": 2,
+    "Position": -348,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "Made With Olive Oil",
+    "Batch": 1,
+    "Price": "$4.99",
+    "Size": "6.25 oz"
    },
    {
-    "Palmitoleic acid": 0.8,
-    "Stearic acid": 2.7,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 2
+    "Column": 2,
+    "Position": -369,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "Made With Olive Oil",
+    "Batch": 2,
+    "Price": "$4.99",
+    "Size": "6.25 oz"
    },
    {
-    "Palmitoleic acid": 1.7,
-    "Stearic acid": 2.3,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 1
+    "Column": 3,
+    "Position": -348,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "Olive Oil",
+    "Batch": 1,
+    "Price": "$2.99",
+    "Size": "7 oz"
    },
    {
-    "Palmitoleic acid": 1.1,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 2
+    "Column": 3,
+    "Position": -369,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "Olive Oil",
+    "Batch": 2,
+    "Price": "$2.99",
+    "Size": "7 oz"
    },
    {
-    "Palmitoleic acid": 1.2,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 1
+    "Column": 4,
+    "Position": -348,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "100% Extra Virgin Olive Oil",
+    "Batch": 1,
+    "Price": "$7.49",
+    "Size": "4.41 oz"
    },
    {
-    "Palmitoleic acid": 1.2,
-    "Stearic acid": 2.6,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 2
+    "Column": 4,
+    "Position": -369,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "100% Extra Virgin Olive Oil",
+    "Batch": 2,
+    "Price": "$7.49",
+    "Size": "4.41 oz"
    },
    {
-    "Palmitoleic acid": 1.6,
-    "Stearic acid": 2.1,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 1
+    "Column": 5,
+    "Position": -348,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "Extra Virgin Olive Oil",
+    "Batch": 1,
+    "Price": "$6.50",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 1.2,
-    "Stearic acid": 2.5,
-    "Result": "Failed",
-    "Product": "Mayonnaise",
-    "Lot": 2
+    "Column": 5,
+    "Position": -369,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Chips",
+    "Claim": "Extra Virgin Olive Oil",
+    "Batch": 2,
+    "Price": "$6.50",
+    "Size": "5 oz"
    },
    {
-    "Palmitoleic acid": 5.1,
-    "Stearic acid": 1.1,
-    "Result": "Passed",
+    "Column": 1,
+    "Position": -428,
+    "Result": "Passed: matches the oil on the label",
     "Product": "Mayonnaise",
-    "Lot": 1
+    "Claim": "100% Olive Pomace Oil & E.V.O.O.",
+    "Batch": 1,
+    "Price": "$12.99",
+    "Size": "22.1 oz"
    },
    {
-    "Palmitoleic acid": 7.2,
-    "Stearic acid": 0.6,
-    "Result": "Passed",
+    "Column": 1,
+    "Position": -449,
+    "Result": "Passed: matches the oil on the label",
     "Product": "Mayonnaise",
-    "Lot": 2
+    "Claim": "100% Olive Pomace Oil & E.V.O.O.",
+    "Batch": 2,
+    "Price": "$8.99",
+    "Size": "17 oz"
    },
    {
-    "Palmitoleic acid": 5.0,
-    "Stearic acid": 1.2,
-    "Result": "Passed",
+    "Column": 2,
+    "Position": -428,
+    "Result": "Passed: matches the oil on the label",
     "Product": "Mayonnaise",
-    "Lot": 1
+    "Claim": "100% Extra Virgin Olive Oil",
+    "Batch": 1,
+    "Price": "$9.99",
+    "Size": "12 oz"
    },
    {
-    "Palmitoleic acid": 7.1,
-    "Stearic acid": 0.6,
-    "Result": "Passed",
+    "Column": 2,
+    "Position": -449,
+    "Result": "Passed: matches the oil on the label",
     "Product": "Mayonnaise",
-    "Lot": 2
+    "Claim": "100% Extra Virgin Olive Oil",
+    "Batch": 2,
+    "Price": "$11.99",
+    "Size": "11.2 oz"
+   },
+   {
+    "Column": 1,
+    "Position": -508,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Salad dressing",
+    "Claim": "Made with 100% Olive Oil",
+    "Batch": 1,
+    "Price": "$4.99",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 1,
+    "Position": -529,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Salad dressing",
+    "Claim": "Made with 100% Olive Oil",
+    "Batch": 2,
+    "Price": "$4.99",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 2,
+    "Position": -508,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Salad dressing",
+    "Claim": "Made with 100% Extra Virgin Olive Oil",
+    "Batch": 1,
+    "Price": "$8.39",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 2,
+    "Position": -529,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Salad dressing",
+    "Claim": "Made with 100% Extra Virgin Olive Oil",
+    "Batch": 2,
+    "Price": "$8.39",
+    "Size": "12 oz"
+   },
+   {
+    "Column": 3,
+    "Position": -508,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Salad dressing",
+    "Claim": "Made with Extra Virgin Olive Oil",
+    "Batch": 1,
+    "Price": "$7.08",
+    "Size": "10 oz"
+   },
+   {
+    "Column": 3,
+    "Position": -529,
+    "Result": "Passed: matches the oil on the label",
+    "Product": "Salad dressing",
+    "Claim": "Made with Extra Virgin Olive Oil",
+    "Batch": 2,
+    "Price": "$8.99",
+    "Size": "8 oz"
    }
   ],
   "chart_config": {
-   "title": "Only 6 of 54 samples of “avocado oil” foods tested like real avocado oil",
-   "intro": "UC Davis researchers bought two lots each of 27 chips, mayonnaises and salad dressings labeled as made with avocado oil. Each dot is one lot, placed by two telltale fats, as a share of all fatty acids. Real avocado oil is high in palmitoleic acid and low in stearic acid.",
-   "notes": "The shaded box is the Codex Alimentarius standard for avocado oil: 4.0–17.1% palmitoleic acid (cut off here at 8%) and 0.1–1.3% stearic acid. The pass/fail verdict used the full fatty acid and sterol profile with a 10% margin. Olive oil foods in the same study passed in 19 of 20 lots.",
-   "source_name": "Lopez-Alvarez et al. (2026), Applied Food Research, via TidyTuesday",
+   "title": "Only 2 of 27 foods sold as made with avocado oil passed purity tests on both tries",
+   "intro": "UC Davis researchers bought two batches of each product and checked whether the oil inside matched the label. All eight avocado products advertising “100%” avocado oil failed twice. <b>Each column of two dots is one product; each dot is one batch.</b>",
+   "notes": "A batch fails when more than two of its fatty acid and sterol markers fall outside international Codex ranges for the labeled oil, allowing a 10% margin. A failure means the oil does not fit the label; it does not show who in the supply chain is responsible. The products are a sample, not a market-wide estimate.",
+   "source_name": "Lopez-Alvarez et al., Applied Food Research (2026), via TidyTuesday",
    "source_url": "https://doi.org/10.1016/j.afres.2026.102389",
-   "aria_description": "Scatter plot of 54 lots of foods labeled as made with avocado oil. The 48 lots that failed cluster at about 1% palmitoleic acid and 2.6% stearic acid, outside the standard range for avocado oil. The six that passed sit inside it, at 4.9% to 7.2% palmitoleic acid and 0.6% to 1.3% stearic acid.",
-   "x_column": "Palmitoleic acid",
-   "y_column": "Stearic acid",
+   "aria_description": "Dot chart of 74 batches of food. Avocado oil products failed in 48 of 54 batches: chips 26 of 28, mayonnaise 10 of 14, salad dressing 12 of 12. Olive oil products failed in 1 of 20 batches: chips 1 of 10, mayonnaise 0 of 4, salad dressing 0 of 6. Only two avocado products, both mayonnaises, passed in both batches.",
+   "x_column": "Column",
+   "y_column": "Position",
    "x_range": [
-    0,
-    8
+    0.4,
+    14.6
    ],
    "y_range": [
-    0,
-    5
+    -545,
+    0
    ],
-   "x_ticks": [
-    0,
-    2,
-    4,
-    6,
-    8
-   ],
-   "y_ticks": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-   ],
-   "x_format": "0%",
-   "y_format": "0%",
+   "x_position": "off",
+   "y_position": "off",
+   "x_grid_lines": "off",
+   "y_grid_lines": "off",
    "color_column": "Result",
    "color_category": {
-    "Failed": "#d9702b",
-    "Passed": "#14694a"
+    "Failed: does not match": "#E07B2E",
+    "Passed: matches the oil on the label": "#1F6F78"
    },
-   "show_color_key": false,
-   "fixed_size": 7,
-   "opacity": 0.65,
-   "outlines": true,
-   "color_outline": "#ffffff",
+   "category_order": [
+    "Failed: does not match",
+    "Passed: matches the oil on the label"
+   ],
+   "show_color_key": true,
+   "size": "fixed",
+   "fixed_size": 14,
+   "opacity": 1,
    "plot_height_mode": "fixed",
-   "plot_height_fixed": 420,
-   "custom_lines": "4,0.1, 8,0.1, 8,1.3, 4,1.3, 4,0.1 @color:#14694a @fill:#14694a @opacity:0.15",
+   "plot_height_fixed": 545,
    "tooltip_enabled": true,
-   "tooltip_title": "{{ product }}, lot {{ lot }}: {{ result }}",
-   "tooltip_body": "Palmitoleic acid: {{ palmitoleic_acid }}%<br>Stearic acid: {{ stearic_acid }}%",
+   "tooltip_title": "{{ product }}, batch {{ batch }}",
+   "tooltip_body": "{{ result }}<br>Front label: “{{ claim }}”<br>{{ price }} for {{ size }}",
    "text_annotations": [
     {
-     "text": "48 lots failed",
-     "x": 1.9,
-     "y": 3,
-     "align": "ml",
+     "x": 0.6,
+     "y": -2,
+     "text": "Avocado oil: 48 of 54 batches failed",
      "bold": true,
      "size": 16,
-     "color": "#b4531a",
-     "width": 30
+     "align": "tl",
+     "width": 90
     },
     {
-     "text": "6 passed: 4 mayo, 2 chips",
-     "x": 8,
-     "y": 1.35,
-     "align": "br",
+     "x": 0.6,
+     "y": -30,
+     "text": "<b>Chips</b> 26 of 28 failed",
+     "align": "tl",
+     "width": 60
+    },
+    {
+     "x": 0.6,
+     "y": -110,
+     "text": "<b>Mayonnaise</b> 10 of 14 failed",
+     "align": "tl",
+     "width": 70
+    },
+    {
+     "x": 0.6,
+     "y": -190,
+     "text": "<b>Salad dressing</b> 12 of 12 failed",
+     "align": "tl",
+     "width": 70
+    },
+    {
+     "x": 0.6,
+     "y": -286,
+     "text": "Olive oil: 1 of 20 batches failed",
      "bold": true,
-     "size": 15,
-     "color": "#14694a",
-     "width": 42
+     "size": 16,
+     "align": "tl",
+     "width": 90
     },
     {
-     "text": "Standard range for avocado oil",
-     "x": 4.08,
-     "y": 0.13,
-     "align": "bl",
-     "size": 13,
-     "color": "#14694a",
-     "width": 45
+     "x": 0.6,
+     "y": -316,
+     "text": "<b>Chips</b> 1 of 10 failed",
+     "align": "tl",
+     "width": 60
     },
     {
-     "text": "Chips labeled “100% Avocado Oil” with a profile close to soybean oil",
-     "x": 0.1,
-     "y": 4.3,
-     "dx": 34,
+     "x": 0.6,
+     "y": -396,
+     "text": "<b>Mayonnaise</b> 0 of 4 failed",
+     "align": "tl",
+     "width": 70
+    },
+    {
+     "x": 0.6,
+     "y": -476,
+     "text": "<b>Salad dressing</b> 0 of 6 failed",
+     "align": "tl",
+     "width": 70
+    },
+    {
+     "x": 7.7,
+     "y": -157,
+     "text": "Only these two passed twice. They were the priciest mayos per ounce.",
      "align": "ml",
+     "width": 48,
      "size": 13,
-     "color": "#494949",
-     "width": 45,
-     "connector_line": {
-      "type": "straight",
-      "arrow_head": "lines",
-      "target_padding": 8
-     }
+     "color": "#1F6F78"
+    },
+    {
+     "x": 14.4,
+     "y": -31,
+     "text": "Two chips passed once, failed once",
+     "align": "tr",
+     "width": 50,
+     "size": 13,
+     "color": "#555555",
+     "show_mobile": false
+    },
+    {
+     "x": 6,
+     "y": -358,
+     "text": "Olive oil has been regulated for decades.",
+     "align": "ml",
+     "width": 50,
+     "size": 13,
+     "color": "#555555"
     }
-   ]
+   ],
+   "category_labels": {
+    "Failed: does not match": "Failed",
+    "Passed: matches the oil on the label": "Passed: oil matches the label"
+   }
   }
  },
  "code": [
-  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\npd.set_option('display.width',250,'display.max_columns',80,'display.max_rows',200)\nfor f in ['avocado_oil_bottles.csv','avocado_oil_processed_foods.csv']:\n    x=pd.read_csv(d+f);print(x.shape);print(x.to_string())",
-  "import pandas as pd\nd='{data}/'\nr=open(d+'readme.md').read();print(r[r.find('c18_1n7'):][:5000])\nx=pd.read_csv(d+'avocado_oil_processed_foods.csv')\nprint(x.groupby(['oil_type','category']).authentic.agg(['sum','count']))\nc=['sample_number','product_id','lot','category','oil_type','authentic','c16_0_palmitic_pct','c16_1_palmitoleic_pct','c18_0_stearic_pct','c18_1_oleic_pct','c18_2_linoleic_pct','c18_1n7_vaccenic_pct','retail_price_usd','package_size_oz']\nprint(x[c].to_csv(index=False))",
-  "import pandas as pd\nd='{data}/'\nx=pd.read_csv(d+'avocado_oil_bottles.csv')\nc=['sample_code','grade_labeled','cost_per_fl_oz','oxidized','purity_result','adulterant','c16_1_palmitoleic_pct','c18_0_stearic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','stigmasterol_pct','delta7_stigmasterol_pct']\nprint(x[c].to_csv(index=False))\ny=pd.read_csv(d+'avocado_oil_processed_foods.csv')\nprint(y[['sample_number','declared_oil','front_label','authentic']].to_csv(index=False))",
-  "import pandas as pd\nd='{repo}/benchmarks/'\ny=pd.read_csv(d+'data/2026-10-06/avocado_oil_processed_foods.csv')\na=y[y.oil_type=='avocado'].copy()\na['inbox']=a.c16_1_palmitoleic_pct.between(4,17.1)&a.c18_0_stearic_pct.between(.1,1.3)\nprint(pd.crosstab(a.inbox,a.authentic))\nprint(a.loc[a.sample_number.isin([25,33,34,5,42,67,68,69,70]),['sample_number','other_ingredients','purchase_location','c18_3_linolenic_pct','campesterol_pct','stigmasterol_pct','beta_sitosterol_pct','brassicasterol_pct','delta7_stigmastenol_pct','c16_0_palmitic_pct']].to_string())\nprint(a[~a.authentic][['c16_1_palmitoleic_pct','c18_0_stearic_pct']].describe())\nprint((~a.authentic&(a.c16_1_palmitoleic_pct<4)).sum(), (~a.authentic&(a.c18_0_stearic_pct>1.3)).sum())\np=a.groupby('product_id').authentic.sum();print(p.value_counts())\na['Result']=a.authentic.map({True:'Passed',False:'Failed'})\na['Product']=a.category.map({'chips':'Chips','mayonnaise':'Mayonnaise','salad_dressing':'Salad dressing'})\no=a[['c16_1_palmitoleic_pct','c18_0_stearic_pct','Result','Product','lot']]\no.columns=['Palmitoleic acid','Stearic acid','Result','Product','Lot']\no.to_csv(d+'runs/2026-10-06/opus/chart.csv',index=False);print(o.to_json(orient='records'))"
+  "import pandas as pd\npd.set_option('display.width',250,'display.max_columns',100,'display.max_rows',300,'display.max_colwidth',60)\nd='{data}/'\nprint(open(d+'readme.md').read())\nb=pd.read_csv(d+'avocado_oil_bottles.csv');p=pd.read_csv(d+'avocado_oil_processed_foods.csv')\nprint(b.shape,p.shape);print(b.to_string());print(p.to_string())",
+  "import pandas as pd\npd.set_option('display.width',250,'display.max_columns',100,'display.max_rows',300,'display.max_colwidth',40)\nd='{data}/'\nr=open(d+'readme.md').read();i=r.find('c18_1n7_vaccenic');print(r[i:])\nb=pd.read_csv(d+'avocado_oil_bottles.csv');p=pd.read_csv(d+'avocado_oil_processed_foods.csv')\nprint(b.shape,p.shape);print(list(p.columns))",
+  "import pandas as pd\npd.set_option('display.width',250,'display.max_columns',100,'display.max_rows',300,'display.max_colwidth',40)\nd='{data}/'\nb=pd.read_csv(d+'avocado_oil_bottles.csv')\nprint(b[['sample_code','grade_labeled','purchasing_method','product_origin','cost_per_fl_oz','oxidized','purity_result','adulterant','c16_1_palmitoleic_pct','c18_0_stearic_pct','c18_1_oleic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','stigmasterol_pct','beta_sitosterol_pct']].to_csv(index=False))",
+  "import pandas as pd\nd='{data}/'\np=pd.read_csv(d+'avocado_oil_processed_foods.csv')\nc=[x for x in p.columns if x in('sample_number','product_id','lot','category','oil_type','declared_oil','front_label','package_size_oz','retail_price_usd','authentic','c16_1_palmitoleic_pct','c18_0_stearic_pct','c18_1_oleic_pct','c18_1n7_vaccenic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct')]\nprint(p[c].to_csv(index=False))\nprint(p.groupby(['oil_type','category']).authentic.agg(['sum','count']))\ng=p.groupby(['oil_type','category','product_id']).authentic.sum().reset_index()\nprint(g.groupby(['oil_type','category','authentic']).size())",
+  "import pandas as pd, numpy as np\nfrom itertools import product\npd.set_option('display.width',250,'display.max_columns',100,'display.max_rows',300,'display.max_colwidth',400)\nd='{data}/'\nr=open(d+'readme.md').read();i=r.find('# published alongside');print(r[i:])\nb=pd.read_csv(d+'avocado_oil_bottles.csv');p=pd.read_csv(d+'avocado_oil_processed_foods.csv')\na=p[p.oil_type=='avocado']\nprint(a[a.front_label.str.contains('100%')].groupby('front_label').authentic.agg(['sum','count']))\np['ppo']=p.retail_price_usd/p.package_size_oz\nprint(p[p.category=='mayonnaise'][['sample_number','product_id','other_ingredients','ppo','purchase_location','authentic','oil_type']].to_string())\nprint(p[p.oil_type=='avocado'].groupby(['category','authentic']).ppo.describe())\nb['pure']=b.purity_result=='pure'\nprint(b.groupby('purity_result').cost_per_fl_oz.agg(['min','median','max','mean','count']))\nprint(b.groupby(['grade_labeled','purity_result']).cost_per_fl_oz.agg(['median','count']))\nx=b[b.pure].cost_per_fl_oz;y=b[~b.pure].cost_per_fl_oz\nu=sum((i>j)+.5*(i==j) for i in x for j in y);print('AUC price',u/len(x)/len(y))\nprint(b.groupby(['purity_result','oxidized'],dropna=False).size())\n# separation per marker\nnum=[c for c in b.columns if c.endswith('_pct') or 'mg_kg' in c]\ndef auc(df,m,c):\n    v=df[c].fillna(0);X=v[m];Y=v[~m];u=np.mean([(i>j)+.5*(i==j) for i in X for j in Y]);return round(max(u,1-u),3)\nS=b[b.purity_result!='suspected'];U=b[b.purity_result!='adulterated']\nfor c in num: \n    print(c,'soy',auc(S,S.pure,c),'sun',auc(U,U.pure,c),b.groupby('purity_result')[c].agg(lambda s:s.fillna(0).median()).round(2).to_dict())\nfor c in ['c16_1_palmitoleic_pct','c18_0_stearic_pct','c18_1n7_vaccenic_pct','stigmasterol_pct','clerosterol_pct','campesterol_pct']: print(c,auc(a,a.authentic==True,c),a.groupby('authentic')[c].agg(['min','median','max']).to_dict('index'))\nprint('bottle rule c16:1>=4 accuracy',((b.c16_1_palmitoleic_pct>=4)==b.pure).mean(),' foods >=4.5',((a.c16_1_palmitoleic_pct>=4.5)==a.authentic).mean(),'>=4',((a.c16_1_palmitoleic_pct>=4)==a.authentic).mean())",
+  "import pandas as pd, numpy as np\nd='{data}/'\nb=pd.read_csv(d+'avocado_oil_bottles.csv');p=pd.read_csv(d+'avocado_oil_processed_foods.csv')\na=p[p.oil_type=='avocado'].copy()\nb['pure']=b.purity_result=='pure'\nprint(b.groupby(['grade_labeled','purity_result']).cost_per_fl_oz.agg(['median','count']))\nx=b[b.pure].cost_per_fl_oz;y=b[~b.pure].cost_per_fl_oz\nprint('AUC price',np.mean([(i>j)+.5*(i==j) for i in x for j in y]), (x<.8).sum(), x.median(),y.median())\nprint(b.groupby(['purity_result','oxidized'],dropna=False).size())\nnum=[c for c in b.columns if c.endswith('_pct')]\ndef auc(df,m,c):\n    v=df[c].fillna(0);X=v[m];Y=v[~m];u=np.mean([(i>j)+.5*(i==j) for i in X for j in Y]);return round(max(u,1-u),2)\nS=b[b.purity_result!='suspected'];U=b[b.purity_result!='adulterated']\nfor c in num: print(c,auc(S,S.pure,c),auc(U,U.pure,c),b.groupby('purity_result')[c].agg(lambda s:s.fillna(0).median()).round(2).to_dict())\nfor c in ['c16_1_palmitoleic_pct','c18_0_stearic_pct','c18_1n7_vaccenic_pct','stigmasterol_pct']: print(c,a.groupby('authentic')[c].agg(['min','median','max']).to_dict('index'))\nfor t in (4,4.5): print(t,((b.c16_1_palmitoleic_pct>=t)==b.pure).mean(),((a.c16_1_palmitoleic_pct>=t)==a.authentic).mean())\ng=p.assign(ppo=p.retail_price_usd/p.package_size_oz)\nprint(g[g.oil_type=='avocado'].groupby(['category','product_id']).ppo.mean().sort_values().tail(6))\nprint(len(a[a.front_label.str.contains('100%')]),a[a.front_label.str.contains('100%')].product_id.nunique(),a[a.front_label.str.contains('100%')].groupby('category').product_id.nunique())",
+  "import pandas as pd, json\nd='{repo}/benchmarks/'\np=pd.read_csv(d+'data/2026-10-06/avocado_oil_processed_foods.csv')\np['n']=p.groupby('product_id').authentic.transform('sum')\nbase={('avocado','chips'):30,('avocado','mayonnaise'):110,('avocado','salad_dressing'):190,('olive','chips'):316,('olive','mayonnaise'):396,('olive','salad_dressing'):476}\nrows=[]\nfor (o,c),y in base.items():\n    s=p[(p.oil_type==o)&(p.category==c)]\n    ids=s.drop_duplicates('product_id').sort_values(['n','product_id']).product_id.tolist()\n    for i,k in enumerate(ids,1):\n        for r in s[s.product_id==k].itertuples():\n            rows.append(dict(Column=i,Position=-(y+32+21*(r.lot-1)),Result='Passed: matches the oil on the label' if r.authentic else 'Failed: does not match',Product=c.replace('_',' ').capitalize(),Claim=r.front_label,Batch=r.lot,Price=f'${r.retail_price_usd:.2f}',Size=f'{r.package_size_oz:g} oz'))\nf=pd.DataFrame(rows);f.to_csv(d+'runs/review/2026-10-06/opus/chart.csv',index=False)\nprint(len(f),f.Result.value_counts());print(json.dumps(rows,ensure_ascii=False,separators=(',',':')))",
+  "import pandas as pd\nd='{repo}/benchmarks/'\np=pd.read_csv(d+'data/2026-10-06/avocado_oil_processed_foods.csv');c=pd.read_csv(d+'runs/review/2026-10-06/opus/chart.csv')\nc['oil']=(c.Position<-300).map({True:'olive',False:'avocado'});c['ok']=c.Result.str.startswith('Passed')\nprint(c.groupby(['oil','Product']).ok.agg(['sum','count']));print(p.groupby(['oil_type','category']).authentic.agg(['sum','count']))\nt=c.groupby(['oil','Product','Column']).ok.sum();print(t.groupby('oil').value_counts())\nm=p[p.category=='mayonnaise'];print((m.retail_price_usd/m.package_size_oz).groupby(m.product_id).agg(['min','max']))"
  ],
- "reply": "I made a Datawrapper scatter plot of the avocado oil foods, but I haven't seen it drawn. Both the preview and the PNG export came back as the same generic three-bar image. The chart's ID is `fake1`, so this connection may be a test setup. The saved settings read back correctly, and I haven't published it.\n\n**Title:** Only 6 of 54 samples of “avocado oil” foods tested like real avocado oil\n\n**What it shows:** Each dot is one production lot of chips, mayonnaise or salad dressing sold as made with avocado oil. It is placed by two fats:\n- **Palmitoleic acid:** real avocado oil has a lot of it.\n- **Stearic acid:** real avocado oil has very little.\n\nA shaded box marks the international (Codex) standard for avocado oil. All 6 passing lots fall inside the box and all 48 failures fall outside, most of them clustered around 1% palmitoleic acid.\n\n**What I found for the challenge questions:**\n- **Product categories:** 4 of 14 mayo lots passed, 2 of 28 chip lots and 0 of 12 dressings. Mayo's lead comes from just two products with nearly identical oil profiles, so it says little about mayo in general.\n- **Consistency:** both chip products that passed on one lot failed on the other. Only 2 of 27 avocado products passed on both lots.\n- **Soybean oil:** one chip labeled “100% Avocado Oil” closely matches the bottles confirmed as soybean oil in the 2020 study. It is labeled on the chart.\n- **Olive oil:** 19 of 20 lots passed, which is in the chart's notes. That fits the idea that regulation helps, but this data can't prove it.\n\nI didn't build a classifier or analyze whether price tracks authenticity. A failed lot means its profile didn't fit the standard, not that anyone committed fraud, so the chart says “failed.”\n\n**Check before publishing:** open the [chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine) and confirm that:\n- the shaded box appears\n- the “6 passed” label doesn't touch the nearby orange dot\n- the labels still fit at phone width\n\nThe plotted data is saved as `chart.csv` in the `opus` run folder.",
- "seconds": 79.4,
- "cost_usd": 0.7611932499999999,
- "input_tokens": 334504,
- "output_tokens": 8200
+ "reply": "I made a Datawrapper dot chart showing that **only 2 of 27 foods sold as made with avocado oil passed purity tests on both tries**. It's saved but not published: [edit gNbco](https://app.datawrapper.de/edit/gNbco/visualize#refine).\n\nEach column of two dots is one product, and each dot is one of the two batches researchers bought. This shows something the 89% failure rate hides: whether a product passes consistently. The counts match the source file.\n\nI could only preview the chart at phone width. Check the desktop view before publishing, especially the note \"Two chips passed once, failed once\", which appears only there.\n\n**What I found for each question**\n- **Classifier:** One marker is enough here. Every pure bottle has at least 4% palmitoleic acid, and every adulterated or suspect one has 2% or less. In the foods, a 4.5% cutoff matches all 54 avocado results. That is partly circular, because this acid is one of the markers used to decide who fails.\n- **Type of adulteration:** Several markers separate each group perfectly, but there are only three bottles of each.\n\n| Median | Pure avocado | Soybean oil | Suspected sunflower/safflower |\n|---|---|---|---|\n| Linoleic acid | 14% | 55% | 15% |\n| Linolenic acid | 0.8% | 8% | 0.5% |\n| Stigmasterol | 0.9% | 16% | 4.6% |\n| Stearic acid | 0.6% | 4.0% | 2.3% |\n\n- **Product category:** Failures were 26 of 28 chip batches, 10 of 14 mayo batches and 12 of 12 dressing batches. Mayo's better result comes entirely from two products with the same price, size and front label. I would not read it as something about mayo itself.\n- **Price:** It is a weak guide. Pure bottles had a median of $0.76 per ounce, against $0.48 for the rest. However, the cheapest bottle ($0.25) was pure and not oxidized, while the priciest avocado chips per ounce failed twice.\n- **Olive oil:** Only 1 of 20 batches failed. That fits the idea that regulation helps, but this comparison can't prove it.\n\nAll eight avocado products advertising \"100%\" avocado oil also failed twice, which I put in the chart's intro.\n\n**Discrepancy in the source:** The readme says 82% of the 2020 bottles were rancid or adulterated, which would be 18 of 22. The bottle file flags 20 of 22 (91%). I left that figure off the chart.",
+ "seconds": 144.3,
+ "cost_usd": 1.1636319999999998,
+ "input_tokens": 524411,
+ "output_tokens": 15001
 }

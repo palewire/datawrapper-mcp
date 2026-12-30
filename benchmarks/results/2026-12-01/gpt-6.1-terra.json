@@ -2,85 +2,44 @@
  "task_id": "2026-12-01",
  "model": "gpt-6.1-terra",
  "chart": {
-  "chart_type": "stacked_bar",
+  "chart_type": "bar",
   "data": [
    {
-    "Country": "Italy",
-    "Marian apparitions": 388,
-    "Other categories": 88
+    "Status": "“No decision”",
+    "Claims": 446
    },
    {
-    "Country": "France",
-    "Marian apparitions": 208,
-    "Other categories": 72
+    "Status": "“Negative decision”",
+    "Claims": 50
    },
    {
-    "Country": "United States",
-    "Marian apparitions": 124,
-    "Other categories": 4
-   },
-   {
-    "Country": "Spain",
-    "Marian apparitions": 70,
-    "Other categories": 43
-   },
-   {
-    "Country": "Germany",
-    "Marian apparitions": 70,
-    "Other categories": 40
-   },
-   {
-    "Country": "Belgium",
-    "Marian apparitions": 51,
-    "Other categories": 15
-   },
-   {
-    "Country": "Poland",
-    "Marian apparitions": 27,
-    "Other categories": 12
-   },
-   {
-    "Country": "Austria",
-    "Marian apparitions": 25,
-    "Other categories": 10
-   },
-   {
-    "Country": "Canada",
-    "Marian apparitions": 28,
-    "Other categories": 0
-   },
-   {
-    "Country": "Switzerland",
-    "Marian apparitions": 22,
-    "Other categories": 5
+    "Status": "Other status wording",
+    "Claims": 59
    }
   ],
   "chart_config": {
-   "title": "Italy and France lead the records of documented Catholic miracles",
-   "intro": "The 10 countries with the most records in the TidyTuesday dataset, by category. Marian apparition claims make up most records in each.",
-   "notes": "Counts are dataset records, including claims with and without approval, rather than a census of miracles. Sources and selection differ by category; records may overlap. Country is as recorded in the dataset; for Lourdes healings it can refer to the healed person's home, not Lourdes. 191 of 1,990 records have no country and are excluded.",
-   "source_name": "TidyTuesday · Catholic miracles dataset; MiracleHunter, Carlo Acutis Exhibition, Lourdes Sanctuary",
+   "title": "Most modern apparition claims have no decision recorded",
+   "intro": "Among 555 Marian apparition records dated 1900 or later, 446 carry the exact status “No decision.”",
+   "notes": "Counts use the dataset’s exact status text. Other wording includes variants of no decision and negative decision, as well as other rulings; it is not a single approval category. These records are a curated, incomplete collection, not all claims. Event years were extracted from source text and may be approximate or misparsed.",
+   "source_name": "TidyTuesday / MiracleHunter.com",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-01",
-   "aria_description": "Stacked bars show Italy with 476 records, including 388 Marian apparitions, followed by France with 280, including 208 Marian apparitions. The remaining top countries have 128 records or fewer.",
-   "color_category": {
-    "Marian apparitions": "#57436f",
-    "Other categories": "#c7a765"
-   },
-   "totals_labels": true,
-   "show_value_labels": false,
-   "show_color_key": true,
-   "sort_bars": false
+   "base_color": "#536d79",
+   "show_value_labels": true,
+   "block_labels": true,
+   "sort_bars": false,
+   "thick_bars": true,
+   "aria_description": "Of 555 Marian apparition records dated 1900 onward, 446 have the exact status No decision, 50 have the exact status Negative decision, and 59 have other status wording."
   }
  },
  "code": [
   "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read()[:30000])",
-  "import pandas as pd\np='{data}/catholic_miracles.csv'\nd=pd.read_csv(p)\nprint(d.shape)\nprint(pd.crosstab(d.category,d.approval_status,dropna=False).to_string())\nprint('\\nModern Marian statuses:')\nm=d[(d.category=='Marian Apparition') & (d.year>=1900)]\nprint(len(m)); print(m.approval_status.value_counts(dropna=False).to_string())\nprint('\\nCountries by category:'); print(pd.crosstab(d.country,d.category).sum(axis=1).sort_values(ascending=False).head(15).to_string())",
-  "import pandas as pd\np='{data}/catholic_miracles.csv'\nd=pd.read_csv(p)\nprint('categories', d.category.value_counts().to_string())\nprint('countries',d.country.value_counts(dropna=False).head(20).to_string())\nprint('country per category',pd.crosstab(d.country,d.category).loc[lambda x:x.sum(axis=1).sort_values(ascending=False).head(10).index].to_string())\nm=d[(d.category=='Marian Apparition') & (d.year>=1900)]\nprint('modern',len(m),m.approval_status.value_counts(dropna=False).head(15).to_string())\nprint('countries missing',d.country.isna().sum()); print('unique countries',d.country.nunique())",
-  "import pandas as pd\np='{data}/catholic_miracles.csv'\nd=pd.read_csv(p)\nd=d[d.country.notna()]; t=d.groupby('country').size().nlargest(10)\nfor country,n in t.items():\n a=((d.country==country)&(d.category=='Marian Apparition')).sum(); print(country,int(a),int(n-a),int(n))\nprint('\\nLourdes samples:');print(d[d.category.eq('Lourdes Healing')][['city','country','details']].head(6).to_string(index=False,max_colwidth=80))"
+  "import pandas as pd\np='{data}/catholic_miracles.csv'\nd=pd.read_csv(p)\nprint(d.shape); print(d.groupby('category',dropna=False).size()); print(pd.crosstab(d.category,d.approval_status,dropna=False).to_string()); print(d.columns.tolist()); print(d[d.category.eq('Marian Apparition')].groupby('approval_status',dropna=False).year.agg(['size','min','max']).to_string()); print(d.country.value_counts().head(20).to_string())",
+  "import pandas as pd\np='{data}/catholic_miracles.csv'; d=pd.read_csv(p)\nfor cat,g in d.groupby('category'):\n print('\\n',cat,len(g),'missing status',g.approval_status.isna().sum()); print(g.approval_status.value_counts().head(10).to_string()); print('year',g.year.min(),g.year.max());print('countries',g.country.value_counts().head(5).to_dict())\nm=d[(d.category=='Marian Apparition') & (d.year>=1900)]; print('\\nModern Marian',len(m)); print(m.approval_status.value_counts(dropna=False).head(20).to_string()); print('missing years',d.year.isna().sum()); print('century top',d.century.value_counts().head().to_dict())",
+  "import pandas as pd\np='{data}/catholic_miracles.csv'\nd=pd.read_csv(p); m=d.loc[(d.category=='Marian Apparition')&(d.year>=1900)]; a=(m.approval_status=='No decision').sum(); b=(m.approval_status=='Negative decision').sum(); print('total',len(m),'no decision',a,'negative decision',b,'other',len(m)-a-b,'percentage',round(a/len(m)*100,1)); print('duplicates event_id',m.event_id.duplicated().sum()); print('other status examples',m.loc[~m.approval_status.isin(['No decision','Negative decision']),'approval_status'].value_counts().head(8).to_dict())"
  ],
- "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It shows Italy and France leading the dataset’s country counts, with Marian apparition claims making up most records in both.",
- "seconds": 28.5,
+ "reply": "[View the Datawrapper chart](https://app.datawrapper.de/edit/Nw9LZ/visualize#refine).\n\nOf 555 Marian apparition records dated 1900 onward, 446 have the exact status “No decision.” I checked the counts and reviewed the preview. The chart remains unpublished.",
+ "seconds": 31.4,
  "cost_usd": null,
- "input_tokens": 133950,
- "output_tokens": 1533
+ "input_tokens": 108122,
+ "output_tokens": 1443
 }

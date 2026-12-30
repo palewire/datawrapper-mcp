@@ -5,1409 +5,6996 @@
   "chart_type": "multiple_line",
   "data": [
    {
-    "year": 1970,
-    "Spain": 0.14,
-    "Belgium": 0.0,
-    "Norway": 0.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1970,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 12.1
    },
    {
-    "year": 1971,
-    "Spain": 0.14,
-    "Belgium": 0.0,
-    "Norway": 0.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1971,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 12.1
    },
    {
-    "year": 1972,
-    "Spain": 0.14,
-    "Belgium": 0.0,
-    "Norway": 0.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1972,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 12.1
    },
    {
-    "year": 1973,
-    "Spain": 0.14,
-    "Belgium": 0.0,
-    "Norway": 0.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1973,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 12.1
    },
    {
-    "year": 1974,
-    "Spain": 0.14,
-    "Belgium": 0.0,
-    "Norway": 0.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1974,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 12.1
    },
    {
-    "year": 1975,
-    "Spain": 0.14,
-    "Belgium": 0.0,
-    "Norway": 0.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1975,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 12.1
    },
    {
-    "year": 1976,
-    "Spain": 0.29,
-    "Belgium": 0.0,
-    "Norway": 0.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1976,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1977,
-    "Spain": 0.29,
-    "Belgium": 0.0,
-    "Norway": 0.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1977,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1978,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1978,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1979,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 0.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1979,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1980,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1980,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1981,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1981,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1982,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1982,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1983,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 0.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1983,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1984,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1984,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1985,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1985,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1986,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1986,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1987,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1987,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1988,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1988,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 14.3
    },
    {
-    "year": 1989,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1989,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1990,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1990,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1991,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 1.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1991,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1992,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 2.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 1.0,
-    "Greece": 0.0,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1992,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1993,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.14,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1993,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1994,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.14,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1994,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1995,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.14,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1995,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1996,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.14,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1996,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1997,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.14,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1997,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1998,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 4.0,
-    "Finland": 3.0,
-    "Greece": 0.14,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1998,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 1999,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 4.0,
-    "Finland": 3.0,
-    "Greece": 0.14,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 1999,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 2000,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 4.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.0,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2000,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 2001,
-    "Spain": 0.29,
-    "Belgium": 0.6,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 4.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 0.0,
-    "France": 0.0,
-    "Hungary": 0.0,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2001,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 2002,
-    "Spain": 0.29,
-    "Belgium": 2.0,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 0.0,
-    "United Kingdom": 0.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2002,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 2003,
-    "Spain": 0.29,
-    "Belgium": 2.0,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 2.14,
-    "United Kingdom": 2.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2003,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 2004,
-    "Spain": 0.29,
-    "Belgium": 2.0,
-    "Norway": 6.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 4.29,
-    "United Kingdom": 2.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2004,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 2005,
-    "Spain": 0.29,
-    "Belgium": 2.0,
-    "Norway": 7.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 0.0,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2005,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 2006,
-    "Spain": 0.29,
-    "Belgium": 2.0,
-    "Norway": 8.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2006,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 16.3
    },
    {
-    "year": 2007,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 8.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2007,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2008,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 8.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2008,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2009,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 12.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 0.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2009,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2010,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 12.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 1.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2010,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2011,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 14.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 1.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2011,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2012,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 14.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 3.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 0.0,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2012,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2013,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 16.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 0.14,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2013,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2014,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 12.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 0.14,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2014,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2015,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 12.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 12.86,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 0.14,
-    "Ireland": 0.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2015,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2016,
-    "Spain": 2.14,
-    "Belgium": 2.0,
-    "Norway": 12.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 10.0,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 0.29,
-    "Ireland": 2.0,
-    "Austria": 0.0,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2016,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 18.1
    },
    {
-    "year": 2017,
-    "Spain": 4.0,
-    "Belgium": 2.0,
-    "Norway": 12.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 7.14,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 0.29,
-    "Ireland": 2.0,
-    "Austria": 4.35,
-    "Czechia": 0.0,
-    "Slovakia": 0.0
+    "Year": 2017,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 20.0
    },
    {
-    "year": 2018,
-    "Spain": 5.0,
-    "Belgium": 2.0,
-    "Norway": 17.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 0.29,
-    "Netherlands": 0.29,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 4.29,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 0.57,
-    "Ireland": 2.0,
-    "Austria": 4.35,
-    "Czechia": 1.0,
-    "Slovakia": 0.0
+    "Year": 2018,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 21.0
    },
    {
-    "year": 2019,
-    "Spain": 8.0,
-    "Belgium": 2.0,
-    "Norway": 21.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 0.29,
-    "Netherlands": 1.0,
-    "Estonia": 2.0,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 4.29,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 0.71,
-    "Ireland": 2.0,
-    "Austria": 4.35,
-    "Czechia": 1.0,
-    "Slovakia": 0.0
+    "Year": 2019,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 24.0
    },
    {
-    "year": 2020,
-    "Spain": 12.0,
-    "Belgium": 2.0,
-    "Norway": 21.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 0.29,
-    "Netherlands": 6.0,
-    "Estonia": 4.29,
-    "France": 2.17,
-    "Hungary": 0.71,
-    "Slovenia": 4.29,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 1.0,
-    "Ireland": 2.0,
-    "Austria": 4.35,
-    "Czechia": 1.0,
-    "Slovakia": 0.0
+    "Year": 2020,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 28.0
    },
    {
-    "year": 2021,
-    "Spain": 16.0,
-    "Belgium": 3.0,
-    "Norway": 21.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 9.0,
-    "Greece": 2.0,
-    "Netherlands": 6.0,
-    "Estonia": 4.29,
-    "France": 4.17,
-    "Hungary": 0.71,
-    "Slovenia": 4.29,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 1.43,
-    "Ireland": 2.0,
-    "Austria": 4.35,
-    "Czechia": 1.0,
-    "Slovakia": 0.0
+    "Year": 2021,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 32.0
    },
    {
-    "year": 2022,
-    "Spain": 16.0,
-    "Belgium": 3.0,
-    "Norway": 19.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 2.0,
-    "Netherlands": 6.0,
-    "Estonia": 4.29,
-    "France": 4.17,
-    "Hungary": 0.71,
-    "Slovenia": 4.29,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 1.43,
-    "Ireland": 2.0,
-    "Austria": 4.35,
-    "Czechia": 2.0,
-    "Slovakia": 28.0
+    "Year": 2022,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 32.0
    },
    {
-    "year": 2023,
-    "Spain": 16.0,
-    "Belgium": 4.0,
-    "Norway": 19.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 2.0,
-    "Netherlands": 6.0,
-    "Estonia": 4.29,
-    "France": 4.17,
-    "Hungary": 1.43,
-    "Slovenia": 2.14,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 1.43,
-    "Ireland": 2.0,
-    "Austria": 4.35,
-    "Czechia": 2.0,
-    "Slovakia": 28.0
+    "Year": 2023,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 32.0
    },
    {
-    "year": 2024,
-    "Spain": 16.0,
-    "Belgium": 4.0,
-    "Norway": 19.0,
-    "Sweden": 2.0,
-    "Denmark": 2.0,
-    "Finland": 0.0,
-    "Greece": 2.0,
-    "Netherlands": 6.0,
-    "Estonia": 4.29,
-    "France": 4.17,
-    "Hungary": 1.43,
-    "Slovenia": 2.14,
-    "United Kingdom": 2.0,
-    "Lithuania": 4.35,
-    "Poland": 2.0,
-    "Italy": 1.43,
-    "Ireland": 2.0,
-    "Austria": 4.35,
-    "Czechia": 2.0,
-    "Slovakia": 28.0
+    "Year": 2024,
+    "Country": "Spain by 1970",
+    "Before co-parent leave": null,
+    "After it began": 32.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": 14.6,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1979,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1980,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1981,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1982,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1983,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1984,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1985,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1986,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1987,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1988,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1989,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1990,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 14.6
+   },
+   {
+    "Year": 1991,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 15.6
+   },
+   {
+    "Year": 1992,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 15.6
+   },
+   {
+    "Year": 1993,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 15.6
+   },
+   {
+    "Year": 1994,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 15.6
+   },
+   {
+    "Year": 1995,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 15.6
+   },
+   {
+    "Year": 1996,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 15.6
+   },
+   {
+    "Year": 1997,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 15.6
+   },
+   {
+    "Year": 1998,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 41.7
+   },
+   {
+    "Year": 1999,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 41.7
+   },
+   {
+    "Year": 2000,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 41.7
+   },
+   {
+    "Year": 2001,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 41.7
+   },
+   {
+    "Year": 2002,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2003,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2004,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2005,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2006,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2007,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2008,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2009,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2010,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2011,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 43.1
+   },
+   {
+    "Year": 2012,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2013,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2014,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2015,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2016,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2017,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2018,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2019,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2020,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 51.8
+   },
+   {
+    "Year": 2021,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2022,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2023,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 53.8
+   },
+   {
+    "Year": 2024,
+    "Country": "Belgium 1978",
+    "Before co-parent leave": null,
+    "After it began": 53.8
+   },
+   {
+    "Year": 1970,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Norway 1978",
+    "Before co-parent leave": 20.0,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1979,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1980,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1981,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1982,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1983,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1984,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1985,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1986,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 20.0
+   },
+   {
+    "Year": 1987,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 22.0
+   },
+   {
+    "Year": 1988,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 24.0
+   },
+   {
+    "Year": 1989,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 32.0
+   },
+   {
+    "Year": 1990,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 37.0
+   },
+   {
+    "Year": 1991,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 42.0
+   },
+   {
+    "Year": 1992,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 46.4
+   },
+   {
+    "Year": 1993,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 1994,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 1995,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 1996,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 1997,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 1998,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 1999,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2000,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2001,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2002,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2003,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2004,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2005,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 55.0
+   },
+   {
+    "Year": 2006,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 56.0
+   },
+   {
+    "Year": 2007,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 56.0
+   },
+   {
+    "Year": 2008,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 56.0
+   },
+   {
+    "Year": 2009,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 58.0
+   },
+   {
+    "Year": 2010,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 58.0
+   },
+   {
+    "Year": 2011,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 59.0
+   },
+   {
+    "Year": 2012,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 59.0
+   },
+   {
+    "Year": 2013,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 2014,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 2015,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 2016,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 2017,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 2018,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 63.0
+   },
+   {
+    "Year": 2019,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 2020,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 2021,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 2022,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 59.0
+   },
+   {
+    "Year": 2023,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 59.0
+   },
+   {
+    "Year": 2024,
+    "Country": "Norway 1978",
+    "Before co-parent leave": null,
+    "After it began": 61.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 31.7,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 31.7,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 31.7,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 31.7,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 31.7,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 36.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 36.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 36.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 44.6,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 44.6,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": 59.4,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1981,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1982,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1983,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1984,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1985,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1986,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1987,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1988,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1989,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 1990,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 1991,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 1992,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 1993,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 1994,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 59.4
+   },
+   {
+    "Year": 1995,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 80.3
+   },
+   {
+    "Year": 1996,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 80.3
+   },
+   {
+    "Year": 1997,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 80.3
+   },
+   {
+    "Year": 1998,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 80.3
+   },
+   {
+    "Year": 1999,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 80.3
+   },
+   {
+    "Year": 2000,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 80.3
+   },
+   {
+    "Year": 2001,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 80.3
+   },
+   {
+    "Year": 2002,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2003,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2004,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2005,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2006,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2007,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2008,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2009,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2010,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2011,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2012,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2013,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2014,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2015,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2016,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2017,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2018,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2019,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2020,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2021,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2022,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2023,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 2024,
+    "Country": "Sweden 1980",
+    "Before co-parent leave": null,
+    "After it began": 84.6
+   },
+   {
+    "Year": 1970,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": 26.0,
+    "After it began": 26.0
+   },
+   {
+    "Year": 1985,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1986,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1987,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1988,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1989,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1990,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1991,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1992,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1993,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1994,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1995,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1996,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1997,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1998,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 32.0
+   },
+   {
+    "Year": 1999,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 32.0
+   },
+   {
+    "Year": 2000,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 32.0
+   },
+   {
+    "Year": 2001,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 32.0
+   },
+   {
+    "Year": 2002,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2003,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2004,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2005,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2006,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2007,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2008,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2009,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2010,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2011,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2012,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2013,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2014,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2015,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2016,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2017,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2018,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2019,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2020,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2021,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 66.0
+   },
+   {
+    "Year": 2022,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 52.0
+   },
+   {
+    "Year": 2023,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 52.0
+   },
+   {
+    "Year": 2024,
+    "Country": "Denmark 1984",
+    "Before co-parent leave": null,
+    "After it began": 52.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 9.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 29.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 29.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 29.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 29.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 31.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 31.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 33.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 33.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.0,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.0,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.0,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.0,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.0,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.8,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.8,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.8,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 43.8,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Finland 1991",
+    "Before co-parent leave": 46.8,
+    "After it began": 46.8
+   },
+   {
+    "Year": 1992,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 1993,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 1994,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 1995,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 1996,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 1997,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 1998,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 1999,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2000,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2001,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2002,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2003,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2004,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2005,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2006,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2007,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2008,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2009,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2010,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2011,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2012,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 46.8
+   },
+   {
+    "Year": 2013,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2014,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2015,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2016,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2017,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2018,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2019,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2020,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2021,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 52.8
+   },
+   {
+    "Year": 2022,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 60.0
+   },
+   {
+    "Year": 2023,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 60.0
+   },
+   {
+    "Year": 2024,
+    "Country": "Finland 1991",
+    "Before co-parent leave": null,
+    "After it began": 60.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Greece 1993",
+    "Before co-parent leave": 16.1,
+    "After it began": 16.1
+   },
+   {
+    "Year": 1994,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 16.1
+   },
+   {
+    "Year": 1995,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 16.1
+   },
+   {
+    "Year": 1996,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 16.1
+   },
+   {
+    "Year": 1997,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 16.1
+   },
+   {
+    "Year": 1998,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 16.1
+   },
+   {
+    "Year": 1999,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 16.1
+   },
+   {
+    "Year": 2000,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2001,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2002,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2003,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2004,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2005,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2006,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2007,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2008,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2009,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2010,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2011,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2012,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2013,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2014,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2015,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2016,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2017,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2018,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2019,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2020,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 17.3
+   },
+   {
+    "Year": 2021,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 36.4
+   },
+   {
+    "Year": 2022,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 36.4
+   },
+   {
+    "Year": 2023,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 36.4
+   },
+   {
+    "Year": 2024,
+    "Country": "Greece 1993",
+    "Before co-parent leave": null,
+    "After it began": 36.4
+   },
+   {
+    "Year": 1970,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": 16.3,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2002,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2003,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2004,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2005,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2006,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2007,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2008,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2009,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2010,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2011,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2012,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2013,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2014,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2015,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2016,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2017,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2018,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 16.3
+   },
+   {
+    "Year": 2019,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 17.0
+   },
+   {
+    "Year": 2020,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 22.0
+   },
+   {
+    "Year": 2021,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 22.0
+   },
+   {
+    "Year": 2022,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 40.0
+   },
+   {
+    "Year": 2023,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 40.0
+   },
+   {
+    "Year": 2024,
+    "Country": "Netherlands 2001",
+    "Before co-parent leave": null,
+    "After it began": 40.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 68.2,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 68.2,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 68.2,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 68.2,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 68.2,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 68.2,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 68.2,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 94.3,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 94.3,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": 178.5,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2003,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2004,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2005,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2006,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2007,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2008,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2009,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2010,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2011,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2012,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2013,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2014,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2015,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2016,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2017,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2018,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 178.5
+   },
+   {
+    "Year": 2019,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 84.1
+   },
+   {
+    "Year": 2020,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 86.4
+   },
+   {
+    "Year": 2021,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 86.4
+   },
+   {
+    "Year": 2022,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 86.4
+   },
+   {
+    "Year": 2023,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 86.4
+   },
+   {
+    "Year": 2024,
+    "Country": "Estonia 2002",
+    "Before co-parent leave": null,
+    "After it began": 86.4
+   },
+   {
+    "Year": 1970,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "France 2002",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "France 2002",
+    "Before co-parent leave": 18.2,
+    "After it began": 18.2
+   },
+   {
+    "Year": 2003,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 18.2
+   },
+   {
+    "Year": 2004,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2005,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2006,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2007,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2008,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2009,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2010,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2011,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2012,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2013,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2014,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 44.3
+   },
+   {
+    "Year": 2015,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 70.3
+   },
+   {
+    "Year": 2016,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 70.3
+   },
+   {
+    "Year": 2017,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 70.3
+   },
+   {
+    "Year": 2018,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 70.3
+   },
+   {
+    "Year": 2019,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 70.3
+   },
+   {
+    "Year": 2020,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 70.3
+   },
+   {
+    "Year": 2021,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 2022,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 2023,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 2024,
+    "Country": "France 2002",
+    "Before co-parent leave": null,
+    "After it began": 72.3
+   },
+   {
+    "Year": 1970,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 174.5,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 156.5,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 156.5,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 156.5,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 156.5,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 156.5,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 156.5,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": 157.2,
+    "After it began": 157.2
+   },
+   {
+    "Year": 2003,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 157.2
+   },
+   {
+    "Year": 2004,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 157.2
+   },
+   {
+    "Year": 2005,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 157.2
+   },
+   {
+    "Year": 2006,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 105.1
+   },
+   {
+    "Year": 2007,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 105.1
+   },
+   {
+    "Year": 2008,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 105.1
+   },
+   {
+    "Year": 2009,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 105.1
+   },
+   {
+    "Year": 2010,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 105.1
+   },
+   {
+    "Year": 2011,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 105.1
+   },
+   {
+    "Year": 2012,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 105.1
+   },
+   {
+    "Year": 2013,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 105.1
+   },
+   {
+    "Year": 2014,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 52.9
+   },
+   {
+    "Year": 2015,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 52.9
+   },
+   {
+    "Year": 2016,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 26.8
+   },
+   {
+    "Year": 2017,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 26.8
+   },
+   {
+    "Year": 2018,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 26.8
+   },
+   {
+    "Year": 2019,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 26.8
+   },
+   {
+    "Year": 2020,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 26.8
+   },
+   {
+    "Year": 2021,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 26.8
+   },
+   {
+    "Year": 2022,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 26.8
+   },
+   {
+    "Year": 2023,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 45.1
+   },
+   {
+    "Year": 2024,
+    "Country": "Hungary 2002",
+    "Before co-parent leave": null,
+    "After it began": 45.1
+   },
+   {
+    "Year": 1970,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 15.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 35.1,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 52.1,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": 54.3,
+    "After it began": 54.3
+   },
+   {
+    "Year": 2004,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 56.4
+   },
+   {
+    "Year": 2005,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2006,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2007,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2008,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2009,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2010,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2011,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2012,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2013,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2014,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2015,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 65.0
+   },
+   {
+    "Year": 2016,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 62.1
+   },
+   {
+    "Year": 2017,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 59.3
+   },
+   {
+    "Year": 2018,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 56.4
+   },
+   {
+    "Year": 2019,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 56.4
+   },
+   {
+    "Year": 2020,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 56.4
+   },
+   {
+    "Year": 2021,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 56.4
+   },
+   {
+    "Year": 2022,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 56.4
+   },
+   {
+    "Year": 2023,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 62.9
+   },
+   {
+    "Year": 2024,
+    "Country": "Slovenia 2003",
+    "Before co-parent leave": null,
+    "After it began": 62.9
+   },
+   {
+    "Year": 1970,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "UK 2003",
+    "Before co-parent leave": 6.0,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "UK 2003",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "UK 2003",
+    "Before co-parent leave": 29.0,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "UK 2003",
+    "Before co-parent leave": 29.0,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "UK 2003",
+    "Before co-parent leave": 29.0,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "UK 2003",
+    "Before co-parent leave": 29.0,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "UK 2003",
+    "Before co-parent leave": 54.0,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2004,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2005,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2006,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2007,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2008,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2009,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2010,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2011,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2012,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2013,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2014,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2015,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2016,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2017,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2018,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2019,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2020,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2021,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2022,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2023,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 2024,
+    "Country": "UK 2003",
+    "Before co-parent leave": null,
+    "After it began": 41.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 86.3,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 86.3,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 166.5,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 166.5,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 166.5,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 166.5,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 2004,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 2005,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 62.2,
+    "After it began": null
+   },
+   {
+    "Year": 2006,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": 66.5,
+    "After it began": 66.5
+   },
+   {
+    "Year": 2007,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 66.5
+   },
+   {
+    "Year": 2008,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2009,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2010,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2011,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2012,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2013,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2014,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2015,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2016,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2017,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2018,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2019,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2020,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2021,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2022,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2023,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 2024,
+    "Country": "Lithuania 2006",
+    "Before co-parent leave": null,
+    "After it began": 118.7
+   },
+   {
+    "Year": 1970,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 20.0,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 26.0,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2004,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2005,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 16.0,
+    "After it began": null
+   },
+   {
+    "Year": 2006,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 2007,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 2008,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 2009,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 20.0,
+    "After it began": null
+   },
+   {
+    "Year": 2010,
+    "Country": "Poland 2010",
+    "Before co-parent leave": 23.0,
+    "After it began": 23.0
+   },
+   {
+    "Year": 2011,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 23.0
+   },
+   {
+    "Year": 2012,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 26.0
+   },
+   {
+    "Year": 2013,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2014,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2015,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2016,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2017,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2018,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2019,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2020,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2021,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2022,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2023,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 63.0
+   },
+   {
+    "Year": 2024,
+    "Country": "Poland 2010",
+    "Before co-parent leave": null,
+    "After it began": 63.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2004,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2005,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2006,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2007,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2008,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2009,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2010,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2011,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2012,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 47.8,
+    "After it began": null
+   },
+   {
+    "Year": 2013,
+    "Country": "Italy 2013",
+    "Before co-parent leave": 48.0,
+    "After it began": 48.0
+   },
+   {
+    "Year": 2014,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 48.0
+   },
+   {
+    "Year": 2015,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 48.0
+   },
+   {
+    "Year": 2016,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 48.1
+   },
+   {
+    "Year": 2017,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 48.1
+   },
+   {
+    "Year": 2018,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 48.4
+   },
+   {
+    "Year": 2019,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 48.5
+   },
+   {
+    "Year": 2020,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 48.8
+   },
+   {
+    "Year": 2021,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 49.3
+   },
+   {
+    "Year": 2022,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 49.3
+   },
+   {
+    "Year": 2023,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 62.3
+   },
+   {
+    "Year": 2024,
+    "Country": "Italy 2013",
+    "Before co-parent leave": null,
+    "After it began": 62.3
+   },
+   {
+    "Year": 1970,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 12.0,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 18.0,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 26.0,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 26.0,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 26.0,
+    "After it began": null
+   },
+   {
+    "Year": 2004,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 26.0,
+    "After it began": null
+   },
+   {
+    "Year": 2005,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 26.0,
+    "After it began": null
+   },
+   {
+    "Year": 2006,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 34.0,
+    "After it began": null
+   },
+   {
+    "Year": 2007,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2008,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2009,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2010,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2011,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2012,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2013,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2014,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2015,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 42.0,
+    "After it began": null
+   },
+   {
+    "Year": 2016,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": 44.0,
+    "After it began": 44.0
+   },
+   {
+    "Year": 2017,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": null,
+    "After it began": 44.0
+   },
+   {
+    "Year": 2018,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": null,
+    "After it began": 44.0
+   },
+   {
+    "Year": 2019,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": null,
+    "After it began": 48.0
+   },
+   {
+    "Year": 2020,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": null,
+    "After it began": 48.0
+   },
+   {
+    "Year": 2021,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": null,
+    "After it began": 54.0
+   },
+   {
+    "Year": 2022,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": null,
+    "After it began": 58.0
+   },
+   {
+    "Year": 2023,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": null,
+    "After it began": 58.0
+   },
+   {
+    "Year": 2024,
+    "Country": "Ireland 2016",
+    "Before co-parent leave": null,
+    "After it began": 62.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 60.2,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 112.4,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2004,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2005,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2006,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2007,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2008,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2009,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2010,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2011,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2012,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2013,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2014,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2015,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2016,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.5,
+    "After it began": null
+   },
+   {
+    "Year": 2017,
+    "Country": "Austria 2017",
+    "Before co-parent leave": 164.2,
+    "After it began": 164.2
+   },
+   {
+    "Year": 2018,
+    "Country": "Austria 2017",
+    "Before co-parent leave": null,
+    "After it began": 164.2
+   },
+   {
+    "Year": 2019,
+    "Country": "Austria 2017",
+    "Before co-parent leave": null,
+    "After it began": 164.2
+   },
+   {
+    "Year": 2020,
+    "Country": "Austria 2017",
+    "Before co-parent leave": null,
+    "After it began": 164.2
+   },
+   {
+    "Year": 2021,
+    "Country": "Austria 2017",
+    "Before co-parent leave": null,
+    "After it began": 164.2
+   },
+   {
+    "Year": 2022,
+    "Country": "Austria 2017",
+    "Before co-parent leave": null,
+    "After it began": 164.2
+   },
+   {
+    "Year": 2023,
+    "Country": "Austria 2017",
+    "Before co-parent leave": null,
+    "After it began": 164.2
+   },
+   {
+    "Year": 2024,
+    "Country": "Austria 2017",
+    "Before co-parent leave": null,
+    "After it began": 164.2
+   },
+   {
+    "Year": 1970,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 26.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 56.2,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 56.2,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 214.7,
+    "After it began": null
+   },
+   {
+    "Year": 2004,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2005,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2006,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2007,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2008,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2009,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2010,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2011,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2012,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2013,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2014,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2015,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2016,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2017,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2018,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": 29.0,
+    "After it began": 29.0
+   },
+   {
+    "Year": 2019,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": null,
+    "After it began": 29.0
+   },
+   {
+    "Year": 2020,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": null,
+    "After it began": 29.0
+   },
+   {
+    "Year": 2021,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": null,
+    "After it began": 29.0
+   },
+   {
+    "Year": 2022,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 2023,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 2024,
+    "Country": "Czechia 2018",
+    "Before co-parent leave": null,
+    "After it began": 30.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 26.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 108.4,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 56.2,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 56.2,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2004,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2005,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2006,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2007,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2008,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2009,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2010,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 162.5,
+    "After it began": null
+   },
+   {
+    "Year": 2011,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2012,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2013,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2014,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2015,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2016,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2017,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2018,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2019,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2020,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2021,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 28.0,
+    "After it began": null
+   },
+   {
+    "Year": 2022,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": 56.0,
+    "After it began": 56.0
+   },
+   {
+    "Year": 2023,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": null,
+    "After it began": 56.0
+   },
+   {
+    "Year": 2024,
+    "Country": "Slovakia 2022",
+    "Before co-parent leave": null,
+    "After it began": 56.0
+   },
+   {
+    "Year": 1970,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1971,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1972,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1973,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1974,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1975,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1976,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1977,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1978,
+    "Country": "Germany: none",
+    "Before co-parent leave": 14.0,
+    "After it began": null
+   },
+   {
+    "Year": 1979,
+    "Country": "Germany: none",
+    "Before co-parent leave": 31.4,
+    "After it began": null
+   },
+   {
+    "Year": 1980,
+    "Country": "Germany: none",
+    "Before co-parent leave": 31.4,
+    "After it began": null
+   },
+   {
+    "Year": 1981,
+    "Country": "Germany: none",
+    "Before co-parent leave": 31.4,
+    "After it began": null
+   },
+   {
+    "Year": 1982,
+    "Country": "Germany: none",
+    "Before co-parent leave": 31.4,
+    "After it began": null
+   },
+   {
+    "Year": 1983,
+    "Country": "Germany: none",
+    "Before co-parent leave": 31.4,
+    "After it began": null
+   },
+   {
+    "Year": 1984,
+    "Country": "Germany: none",
+    "Before co-parent leave": 31.4,
+    "After it began": null
+   },
+   {
+    "Year": 1985,
+    "Country": "Germany: none",
+    "Before co-parent leave": 31.4,
+    "After it began": null
+   },
+   {
+    "Year": 1986,
+    "Country": "Germany: none",
+    "Before co-parent leave": 49.5,
+    "After it began": null
+   },
+   {
+    "Year": 1987,
+    "Country": "Germany: none",
+    "Before co-parent leave": 49.5,
+    "After it began": null
+   },
+   {
+    "Year": 1988,
+    "Country": "Germany: none",
+    "Before co-parent leave": 58.2,
+    "After it began": null
+   },
+   {
+    "Year": 1989,
+    "Country": "Germany: none",
+    "Before co-parent leave": 71.2,
+    "After it began": null
+   },
+   {
+    "Year": 1990,
+    "Country": "Germany: none",
+    "Before co-parent leave": 84.3,
+    "After it began": null
+   },
+   {
+    "Year": 1991,
+    "Country": "Germany: none",
+    "Before co-parent leave": 84.3,
+    "After it began": null
+   },
+   {
+    "Year": 1992,
+    "Country": "Germany: none",
+    "Before co-parent leave": 84.3,
+    "After it began": null
+   },
+   {
+    "Year": 1993,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 1994,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 1995,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 1996,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 1997,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 1998,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 1999,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 2000,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 2001,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 2002,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 2003,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 2004,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 2005,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 2006,
+    "Country": "Germany: none",
+    "Before co-parent leave": 110.4,
+    "After it began": null
+   },
+   {
+    "Year": 2007,
+    "Country": "Germany: none",
+    "Before co-parent leave": 74.9,
+    "After it began": null
+   },
+   {
+    "Year": 2008,
+    "Country": "Germany: none",
+    "Before co-parent leave": 74.9,
+    "After it began": null
+   },
+   {
+    "Year": 2009,
+    "Country": "Germany: none",
+    "Before co-parent leave": 74.9,
+    "After it began": null
+   },
+   {
+    "Year": 2010,
+    "Country": "Germany: none",
+    "Before co-parent leave": 74.9,
+    "After it began": null
+   },
+   {
+    "Year": 2011,
+    "Country": "Germany: none",
+    "Before co-parent leave": 74.9,
+    "After it began": null
+   },
+   {
+    "Year": 2012,
+    "Country": "Germany: none",
+    "Before co-parent leave": 74.9,
+    "After it began": null
+   },
+   {
+    "Year": 2013,
+    "Country": "Germany: none",
+    "Before co-parent leave": 74.9,
+    "After it began": null
+   },
+   {
+    "Year": 2014,
+    "Country": "Germany: none",
+    "Before co-parent leave": 74.9,
+    "After it began": null
+   },
+   {
+    "Year": 2015,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2016,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2017,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2018,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2019,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2020,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2021,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2022,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2023,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
+   },
+   {
+    "Year": 2024,
+    "Country": "Germany: none",
+    "Before co-parent leave": 135.8,
+    "After it began": null
    }
   ],
   "chart_config": {
-   "title": "Spain, Belgium and Norway were first with co-parent leave. Four countries now offer less than they once did",
-   "intro": "Maximum weeks of leave for fathers or co-parents, 1970–2024. Countries appear in the order they introduced it, with the year in each heading. <b style=\"color:#c8501e\">Orange</b> marks countries where leave was shorter in 2024 than at its peak.",
-   "notes": "Spain already offered one day in 1970, when the data begin. Germany, also in the dataset, had no co-parent leave in any year. Parental leave is not counted: when Finland's co-parent leave ended in 2022, the parental leave set aside for a second parent rose from 0 to 16 weeks. Slovenia's 2023 cut came with a similar rise, from 0 to 9 weeks.",
-   "source_name": "S. Spitzer et al., European Parenting Leave Policies (EPLP) Dataset, Zenodo, 2025",
+   "title": "Five of Europe’s six longest family leaves have been cut since their peak",
+   "intro": "Maximum weeks of maternity, co-parent and paid parental leave per couple, 1970–2024. Czechia, Hungary, Slovakia, Estonia and Lithuania have all pulled back. Panels are ordered by the year co-parent leave arrived, shown beside each name: Spain already gave one day in 1970; Belgium and Norway began in 1978.",
+   "notes": "Covers 21 countries. Some maternity weeks may be unpaid. The data lists no paid parental leave in Czechia since 2004 or Slovakia since 2011, though jobs stay protected for three years in both. The UK’s 2015 dip comes as maternity weeks move into shared parental leave; job-protected leave did not fall. Finland folded co-parent leave into parental leave in 2022.",
+   "source_name": "Spitzer et al., European Parenting Leave Policies Dataset (2025)",
    "source_url": "https://doi.org/10.5281/zenodo.17648712",
-   "aria_description": "Twenty small line charts of maximum co-parent leave in weeks from 1970 to 2024, ordered by the year of introduction. Spain had one day by 1970, Belgium three days and Norway two weeks in 1978, Sweden two weeks in 1980. Slovakia is highest in 2024 at 28 weeks, followed by Norway at 19 and Spain at 16. Leave is below its peak in Norway (21 to 19 weeks), Denmark (4 to 2), Finland (9 to 0) and Slovenia (13 to 2).",
-   "grid_layout": "fixedCount",
-   "grid_column": 4,
-   "grid_column_mobile": 2,
-   "grid_row_height_mode": "fixed",
-   "grid_row_height": 100,
+   "dataset_type": "grouped",
    "interpolation": "step-after",
-   "base_color": "#4f7f99",
-   "color_category": {
-    "Norway": "#c8501e",
-    "Denmark": "#c8501e",
-    "Finland": "#c8501e",
-    "Slovenia": "#c8501e"
-   },
-   "area_fill": {
-    "enabled": true,
-    "use_line_color": true,
-    "opacity": 0.25
-   },
+   "grid_column": 4,
+   "grid_column_mobile": 3,
+   "grid_row_height": 95,
    "custom_range_y": [
     0,
-    30
+    220
    ],
    "custom_ticks_y": [
     0,
-    10,
-    20,
-    30
+    100,
+    200
    ],
    "custom_ticks_x": [
     "1970",
-    "1990",
-    "2010"
+    "2000",
+    "2020"
    ],
    "x_grid_format": "YYYY",
-   "y_grid_format": "0",
    "tooltip_x_format": "YYYY",
    "tooltip_number_format": "0.[0]",
-   "sync_multiple_tooltips": true,
-   "panels": [
-    {
-     "column": "Spain",
-     "title": "Spain, by 1970"
+   "color_category": {
+    "Before co-parent leave": "#8a8a8a",
+    "After it began": "#c8501e"
+   },
+   "area_fill": {
+    "enabled": false
+   },
+   "aria_description": "Small multiple line charts of maximum weeks of family leave per couple in 21 European countries from 1970 to 2024. Czechia, Hungary, Slovakia, Estonia and Lithuania all fell sharply from peaks above 160 weeks; Austria stayed near its peak of 164 weeks. Most other countries rose.",
+   "lines": {
+    "Before co-parent leave": {
+     "width": "style1"
     },
-    {
-     "column": "Belgium",
-     "title": "Belgium, 1978"
-    },
-    {
-     "column": "Norway",
-     "title": "Norway, 1978"
-    },
-    {
-     "column": "Sweden",
-     "title": "Sweden, 1980"
-    },
-    {
-     "column": "Denmark",
-     "title": "Denmark, 1984"
-    },
-    {
-     "column": "Finland",
-     "title": "Finland, 1991"
-    },
-    {
-     "column": "Greece",
-     "title": "Greece, 1993"
-    },
-    {
-     "column": "Netherlands",
-     "title": "Netherlands, 2001"
-    },
-    {
-     "column": "Estonia",
-     "title": "Estonia, 2002"
-    },
-    {
-     "column": "France",
-     "title": "France, 2002"
-    },
-    {
-     "column": "Hungary",
-     "title": "Hungary, 2002"
-    },
-    {
-     "column": "Slovenia",
-     "title": "Slovenia, 2003"
-    },
-    {
-     "column": "United Kingdom",
-     "title": "UK, 2003"
-    },
-    {
-     "column": "Lithuania",
-     "title": "Lithuania, 2006"
-    },
-    {
-     "column": "Poland",
-     "title": "Poland, 2010"
-    },
-    {
-     "column": "Italy",
-     "title": "Italy, 2013"
-    },
-    {
-     "column": "Ireland",
-     "title": "Ireland, 2016"
-    },
-    {
-     "column": "Austria",
-     "title": "Austria, 2017"
-    },
-    {
-     "column": "Czechia",
-     "title": "Czechia, 2018"
-    },
-    {
-     "column": "Slovakia",
-     "title": "Slovakia, 2022"
+    "After it began": {
+     "width": "style2"
     }
-   ]
+   }
   }
  },
  "code": [
-  "d='{data}/'\nprint(open(d+'readme.md').read())\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv');print(df.shape);print(df.dtypes.to_string());print(df.head(3).T.to_string())",
-  "d='{data}/'\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv')\nfor v in ['co_ld','par1_ld','jp_ld_m','jp_ld_co','par1_second_parent','mat_v_ld_ab','mat_m_ld_ab']:\n  print('=====',v)\n  for c,g in df.groupby('country'):\n    g=g.sort_values('year');s=[];p='x'\n    for y,x in zip(g.year,g[v]):\n      x=None if pd.isna(x) else round(x,1)\n      if x!=p: s.append(f\"{y}:{x}\");p=x\n    print(c,' '.join(s))\nprint(df.groupby('country').year.agg(['min','max','count']))\nprint(df.par1_for_whom.value_counts())",
-  "d='{data}/'\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv')\nprint(df.co_ld.isna().sum(),(df.co_ld<0).sum())\ng=df.assign(p=df.groupby('country').co_ld.diff())\nprint(g[g.p<0][['country','year','co_ld','p','par1_ld','par1_second_parent','jp_ld_co','user_note']])\np=df.pivot(index='year',columns='country',values='co_ld')\nprint(pd.DataFrame({'first':(p>0).idxmax(),'firstval':[p[c][p[c]>0].min() if (p[c]>0).any() else None for c in p],'peak':p.max(),'last':p.loc[2024]}).sort_values('first'))\nprint(p.loc[2024].median(), (p.loc[[1990,2000,2010,2024]]>0).sum(axis=1))",
-  "d='{repo}/benchmarks/'\nimport pandas as pd\ndf=pd.read_csv(d+'data/2026-06-02/eplp.csv')\nN=dict(AT='Austria',BE='Belgium',CZ='Czechia',DE='Germany',DK='Denmark',EE='Estonia',ES='Spain',FI='Finland',FR='France',GR='Greece',HU='Hungary',IE='Ireland',IT='Italy',LT='Lithuania',NL='Netherlands',NO='Norway',PL='Poland',SE='Sweden',SI='Slovenia',SK='Slovakia',UK='United Kingdom')\np=df.assign(country=df.country.map(N)).pivot(index='year',columns='country',values='co_ld')\nf=(p>0).idxmax()[(p>0).any()]\no=sorted(f.index,key=lambda c:(f[c],c))\np=p[o].round(2).reset_index(); p['year']=p.year.astype(str)\np.to_csv(d+'runs/2026-06-02/opus/coparent_leave.csv',index=False)\nprint([(c,int(f[c])) for c in o]);print(p.to_json(orient='records'))"
+  "\nd='{data}/'\nprint(open(d+'readme.md').read())\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv');print(df.shape);print(df.head(3).T.to_string())\n",
+  "\nd='{data}/'\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv')\ndef runs(c):\n    print('=====',c)\n    for k,g in df.groupby('country'):\n        out=[];p='x'\n        for y,v in zip(g.year,g[c]):\n            v='NA' if pd.isna(v) else round(v,1) if not isinstance(v,str) else v\n            if v!=p: out.append(f'{y}:{v}');p=v\n        print(k,g.year.min(),' '.join(out))\nfor c in ['co_ld','par1_ld','jp_ld_m','jp_ld_co','par1_for_whom','par1_second_parent','mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab']: runs(c)\n",
+  "\nd='{data}/'\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv')\ndef runs(c,df=df):\n    print('=====',c)\n    for k,g in df.groupby('country'):\n        out=[];p='x'\n        for y,v in zip(g.year,g[c]):\n            v='NA' if pd.isna(v) else round(v,1) if not isinstance(v,str) else v\n            if v!=p: out.append(f'{y}:{v}');p=v\n        print(k,' '.join(out))\nfor c in ['par2_ld','par3_ld','par1_rr','par3_rr','par2_second_parent','par3_second_parent']: runs(c)\nprint(df[df.country.isin(['CZ','SK'])&df.year.isin([1995,2003,2004,2010,2011,2012,2024])].T.to_string())\nc=df.replace(-98,0)\nc['mat']=c[[x for x in c if x.startswith('mat_')]].sum(axis=1,min_count=4)\nc['parmax']=c[['par1_ld','par2_ld','par3_ld']].max(axis=1)\nc['mother']=c.mat+c.parmax\nruns('mat',c);runs('parmax',c);runs('mother',c)\nprint(df[df.user_note=='yes'].groupby('country').year.apply(list).to_string())\n",
+  "\nd='{data}/'\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv')\nc=df.copy()\nnum=c.select_dtypes('number').columns\nprint(c[['mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab','co_ld','par1_ld','jp_ld_m','jp_ld_co']].isna().sum())\nc[num]=c[num].replace(-98,0)\nc['mat']=c[[x for x in c if x.startswith('mat_')]].sum(axis=1,min_count=4)\nc['mother']=c.mat+c.par1_ld\nc['total']=c.mother+c.par1_second_parent.fillna(0)+c.co_ld\nfor m in ['mother','total','jp_ld_m','jp_ld_co','co_ld']:\n    print('==',m)\n    for k,g in c.groupby('country'):\n        g=g.set_index('year')[m]\n        dif=g.diff(); cuts=[(y,round(v,1)) for y,v in dif.items() if v<-0.05]\n        print(k,'70:',round(g[1970],1),'peak',round(g.max(),1),g.idxmax(),'-',g[g==g.max()].index.max(),'2024',round(g[2024],1),'diff',round(g[2024]-g.max(),1),'cuts',cuts)\nfor k,g in c.groupby('country'):\n    p='x';o=[]\n    for y,v in zip(g.year,g.total):\n        v=round(v,1)\n        if v!=p:o.append(f'{y}:{v}');p=v\n    print(k,' '.join(o))\n",
+  "\nd='{data}/'\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv')\nprint(df[df.par1_second_parent.isna()].groupby('country').year.agg(['min','max','count']))\nfor k in ['HU','CZ','SK','EE','LT','DK','UK']:\n    g=df[df.country==k]\n    m=g[['par1_work','par1_ld','par1_for_whom','user_note']].astype(str).ne(g[['par1_work','par1_ld','par1_for_whom','user_note']].astype(str).shift()).any(axis=1)\n    print(k);print(g[m][['year','par1_work','par1_ld','par1_for_whom','user_note']].to_string(index=False))\n",
+  "\nd='{data}/'\no='{out}/'\nimport pandas as pd\ndf=pd.read_csv(d+'eplp.csv')\nN=dict(AT='Austria',BE='Belgium',CZ='Czechia',DE='Germany',DK='Denmark',EE='Estonia',ES='Spain',FI='Finland',FR='France',GR='Greece',HU='Hungary',IE='Ireland',IT='Italy',LT='Lithuania',NL='Netherlands',NO='Norway',PL='Poland',SE='Sweden',SI='Slovenia',SK='Slovakia',UK='UK')\nnum=df.select_dtypes('number').columns\ndf[num]=df[num].replace(-98,0)\ndf['total']=df[['mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab','co_ld','par1_ld','par1_second_parent']].sum(axis=1)\nst=df[df.co_ld>0].groupby('country').year.min()\nprint((df[(df.country=='ES')].co_ld*7).iloc[[0,6]].tolist(),(df[(df.country=='BE')&(df.year==1978)].co_ld*7).tolist())\nkeys=sorted(N,key=lambda k:(st.get(k,9999),N[k]))\nprint([(N[k],st.get(k)) for k in keys])\nrows=[]\nfor k in keys:\n    s=st.get(k,9999); lab=N[k]+(' (before 1970)' if s==1970 else ' (none)' if s==9999 else f' ({s})')\n    for y,v in df[df.country==k][['year','total']].itertuples(index=False):\n        v=round(v,1)\n        rows.append((int(y),lab,v if y<=s and s>1970 else None,v if y>=s else None))\nout=pd.DataFrame(rows,columns=['Year','Country','Before co-parent leave','Since co-parent leave was introduced'])\nout.to_csv(o+'leave.csv',index=False);print(len(out),o)\n",
+  "\np='{out}/leave.csv'\ns=open(p).read().replace('before 1970','by 1970');open(p,'w').write(s);print(s[:300])\n",
+  "\nimport re\np='{out}/leave.csv'\ns=open(p).read()\ns=re.sub(r' \\((by 1970|\\d{4}|none)\\)',r' \\1',s).replace('Germany none','Germany: none').replace('Since co-parent leave was introduced','After it began')\nopen(p,'w').write(s)\nimport pandas as pd\nd=pd.read_csv(p);print(d.columns.tolist(),d.Country.unique(),len(d))\n",
+  "\nb='{repo}/benchmarks/'\nimport pandas as pd\nc=pd.read_csv(b+'runs/review/2026-06-02/opus/leave.csv')\nc['v']=c['After it began'].fillna(c['Before co-parent leave'])\ng=c.groupby('Country').v\nr=pd.DataFrame({'peak':g.max(),'y2024':c[c.Year==2024].set_index('Country').v}).sort_values('peak',ascending=False)\nr['d']=r.y2024-r.peak\nprint(c.v.isna().sum());print(r)\n"
  ],
- "reply": "I made a Datawrapper chart that answers both questions, but I haven't seen it drawn. The preview and the PNG export both returned the same generic three-bar placeholder. The saved settings are correct, but check the layout in the editor before you share it. It's unpublished.\n\n**[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)**\n\nIt has 20 small line charts, one per country, showing the maximum weeks of co-parent leave from 1970 to 2024. They run in the order countries introduced it, with the year in each heading. Orange marks the countries where leave is now shorter than at its peak.\n\n**Which countries were first?**\n- **Spain** already had one day in 1970, when the data begin, so its true start date is unknown.\n- **Belgium** (three days) and **Norway** (two weeks) followed in 1978.\n- **Sweden** came next in 1980, then **Denmark** in 1984, each with two weeks.\n- **Germany** never had any in this dataset, so it's mentioned in the chart's notes instead of getting its own panel.\n\n**Has leave decreased anywhere?** Co-parent leave is below its peak in four countries:\n\n| Country | Peak (weeks) | 2024 (weeks) |\n|---|---|---|\n| Slovenia | 12.9 | 2.1 |\n| Finland | 9 | 0 |\n| Denmark | 4 | 2 |\n| Norway | 21 | 19 |\n\nFinland's drop is not a simple cut. When its co-parent leave ended in 2022, the parental leave set aside for a second parent rose from 0 to 16 weeks. Slovenia's 2023 cut came with a similar rise, from 0 to 9 weeks. The chart notes explain both.\n\n**What the chart leaves out:** it covers co-parent leave only, so it doesn't fully answer the second question for other types of leave. For example, job-protected leave for mothers fell in Austria in 2023 (104 to 96 weeks) and in Denmark in 2022 (60 to 56). Paid parental leave also drops sharply in the data for Czechia, Slovakia and Hungary. I left that out because I couldn't tell real cuts from changes in how the schemes were recorded.\n\nThe chart data is saved as `coparent_leave.csv` in your `runs/2026-06-02/opus` folder.",
- "seconds": 70.8,
- "cost_usd": 0.6831015,
- "input_tokens": 313194,
- "output_tokens": 7163
+ "reply": "I made a set of 21 small line charts in Datawrapper, one per country, titled \"Five of Europe's six longest family leaves have been cut since their peak\". It isn't published. The plotted figures match the dataset, and I checked the narrow preview, but image export was off, so please glance at the desktop layout.\n\n[Edit the chart in Datawrapper](https://app.datawrapper.de/edit/SxUWi/visualize#refine)\n\n**How it works:** each line shows the maximum weeks of maternity, co-parent and paid parental leave a couple could take each year. The line turns from grey to orange when co-parent leave begins, and the panels run in that order.\n\n**Which countries were first with co-parent leave?**\n- Spain already gave one day in 1970, when the data starts, so its true start date isn't visible.\n- Belgium (about four days) and Norway (two weeks) followed in 1978, then Sweden in 1980 and Denmark in 1984.\n- Germany is the only country with no separate co-parent leave in the data.\n\n**Has leave decreased?** Yes, most sharply where it had been longest:\n\n| Country | Peak (weeks) | 2024 (weeks) |\n|---|---|---|\n| Czechia | 215 | 30 |\n| Estonia | 179 | 86 |\n| Hungary | 175 | 45 |\n| Lithuania | 167 | 119 |\n| Slovakia | 163 | 56 |\n\nAustria, the other country in the top six, held at about 164 weeks. Denmark also fell, from 66 to 52. Twelve countries were at their highest level in 2024.\n\n**Cautions**\n- **Paid leave, not job protection:** in all five countries in the table, the job is still protected for three years. The drop is in paid leave.\n- **Czechia and Slovakia:** the data lists no paid parental leave after 2004 and 2011. From my own background knowledge, parents there still get an allowance that is no longer tied to being on leave. Something similar may explain part of Hungary's fall. The chart notes the missing paid leave, but not this explanation.\n- **UK:** its 13-week drop in 2015 looks like maternity weeks being reclassified as shared parental leave, so I didn't count it as a cut. The chart says so.\n- **My combined measure:** adding the leave types together is my choice. It avoids showing a false cut where weeks were moved to fathers, as in Norway, but it may include some unpaid maternity weeks.",
+ "seconds": 165.0,
+ "cost_usd": 1.1339975,
+ "input_tokens": 635934,
+ "output_tokens": 15058
 }

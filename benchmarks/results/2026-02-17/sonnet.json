@@ -5,137 +5,103 @@
   "chart_type": "bar",
   "data": [
    {
-    "Industry": "Sheep",
-    "Change": -59,
-    "Group": "Livestock (number of animals)",
-    "Direction": "Shrank"
-   },
-   {
-    "Industry": "Pigs",
-    "Change": -38,
-    "Group": "Livestock (number of animals)",
-    "Direction": "Shrank"
-   },
-   {
-    "Industry": "Deer",
-    "Change": -27,
-    "Group": "Livestock (number of animals)",
-    "Direction": "Shrank"
-   },
-   {
-    "Industry": "Beef cattle",
-    "Change": -20,
-    "Group": "Livestock (number of animals)",
-    "Direction": "Shrank"
-   },
-   {
-    "Industry": "Laying hens",
-    "Change": 26,
-    "Group": "Livestock (number of animals)",
-    "Direction": "Grew"
+    "Industry": "Meat chickens",
+    "Change": 148,
+    "Group": "Farm animals (number of head)",
+    "Kind": "Grew"
    },
    {
     "Industry": "Dairy cattle",
     "Change": 70,
-    "Group": "Livestock (number of animals)",
-    "Direction": "Grew"
+    "Group": "Farm animals (number of head)",
+    "Kind": "Grew"
    },
    {
-    "Industry": "Meat chickens",
-    "Change": 148,
-    "Group": "Livestock (number of animals)",
-    "Direction": "Grew"
+    "Industry": "Beef cattle",
+    "Change": -20,
+    "Group": "Farm animals (number of head)",
+    "Kind": "Shrank"
    },
    {
-    "Industry": "Barley (harvest)",
-    "Change": -18,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Shrank"
+    "Industry": "Deer",
+    "Change": -27,
+    "Group": "Farm animals (number of head)",
+    "Kind": "Shrank"
    },
    {
-    "Industry": "Kiwifruit (area)",
-    "Change": -17,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Shrank"
+    "Industry": "Pigs",
+    "Change": -38,
+    "Group": "Farm animals (number of head)",
+    "Kind": "Shrank"
    },
    {
-    "Industry": "Apples (area)",
-    "Change": -16,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Shrank"
+    "Industry": "Sheep",
+    "Change": -59,
+    "Group": "Farm animals (number of head)",
+    "Kind": "Sheep"
    },
    {
-    "Industry": "Potatoes (area)",
-    "Change": 2,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Grew"
-   },
-   {
-    "Industry": "Exotic tree plantations (area)",
-    "Change": 42,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Grew"
-   },
-   {
-    "Industry": "Onions (area)",
-    "Change": 119,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Grew"
-   },
-   {
-    "Industry": "Wheat (harvest)",
-    "Change": 147,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Grew"
-   },
-   {
-    "Industry": "Avocados (area)",
-    "Change": 220,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Grew"
-   },
-   {
-    "Industry": "Cherries (area)",
-    "Change": 374,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Grew"
+    "Industry": "Goats*",
+    "Change": -92,
+    "Group": "Farm animals (number of head)",
+    "Kind": "Shrank"
    },
    {
     "Industry": "Wine grapes (area)",
     "Change": 596,
-    "Group": "Crops and forestry (harvest or area)",
-    "Direction": "Grew"
+    "Group": "Fastest-growing major crops",
+    "Kind": "Grew"
+   },
+   {
+    "Industry": "Avocados (area)",
+    "Change": 220,
+    "Group": "Fastest-growing major crops",
+    "Kind": "Grew"
+   },
+   {
+    "Industry": "Wheat (tonnes)",
+    "Change": 147,
+    "Group": "Fastest-growing major crops",
+    "Kind": "Grew"
+   },
+   {
+    "Industry": "Onions (area)",
+    "Change": 119,
+    "Group": "Fastest-growing major crops",
+    "Kind": "Grew"
    }
   ],
   "chart_config": {
-   "title": "Sheep aren't the only herd shrinking on New Zealand's farms",
-   "intro": "Change from 1990 to 2024. Pig, deer and beef cattle numbers also fell, while dairy cattle and meat chickens grew. Among the crops shown, the area planted in wine grapes rose the most, to about seven times its 1990 size.",
+   "title": "Sheep aren't New Zealand's only shrinking herd. Chickens, dairy and wine have boomed",
+   "intro": "Change from 1990 to 2024, years ending June. Sheep numbers are down 59% over that span, and 66% from their 1982 peak",
+   "notes": "*Goats to 2022. 1990 is the first year with meat chicken data. Peaks differ: deer are down 60% since 2004, dairy cattle 13% since 2014. Head counts are not meat output: lambs per ewe put to the ram rose from 0.91 in 1982 to 1.30 in 2024. Crops are the four fastest growers among the main grains, and fruit and vegetables with at least 4,000 hectares in 2024.",
+   "source_name": "Stats NZ via Figure.NZ",
+   "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
    "label_column": "Industry",
    "bar_column": "Change",
    "groups_column": "Group",
-   "color_column": "Direction",
+   "color_column": "Kind",
    "color_category": {
-    "Shrank": "#c8553d",
-    "Grew": "#2a7f8e"
+    "Grew": "#1d81a2",
+    "Shrank": "#e59a8c",
+    "Sheep": "#b2182b"
    },
+   "show_color_key": false,
+   "sort_bars": false,
    "value_label_format": "+0%",
-   "axis_label_format": "+0%",
    "thick_bars": false,
-   "notes": "Years end 30 June. A selection of industries. Animal counts and planted area do not measure how much meat or fruit was produced. Meat chickens are the average number of broilers on farms. Since their peaks, sheep are down 66% (1982), deer 60% (2004), pigs 56% (1971, the first year of data), beef cattle 42% (1975) and dairy cattle 13% (2014).",
-   "source_name": "Stats NZ via Figure.NZ",
-   "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
-   "aria_description": "Bar chart of change from 1990 to 2024. Livestock: sheep down 59%, pigs down 38%, deer down 27%, beef cattle down 20%, laying hens up 26%, dairy cattle up 70%, meat chickens up 148%. Crops and forestry: barley down 18%, kiwifruit down 17%, apples down 16%, potatoes up 2%, exotic tree plantations up 42%, onions up 119%, wheat up 147%, avocados up 220%, cherries up 374%, wine grapes up 596%."
+   "aria_description": "Bar chart of change from 1990 to 2024. Farm animals: meat chickens up 148%, dairy cattle up 70%, beef cattle down 20%, deer down 27%, pigs down 38%, sheep down 59%, goats down 92% (to 2022). Crops: wine grape area up 596%, avocado area up 220%, wheat harvest up 147%, onion area up 119%."
   }
  },
  "code": [
-  "import pandas as pd\nd='{data}'\nprint(open(d+'/readme.md').read())\ndf=pd.read_csv(d+'/dataset.csv')\nprint(df.shape, df.dtypes, df.head())\nfor c in df.columns:\n    print(c, df[c].nunique(), df[c].unique()[:80])\nprint(df.groupby(['measure']).year_ended_june.agg(['min','max','count']).to_string())",
-  "import pandas as pd\npd.set_option('display.width',250)\nd='{data}'\ndf=pd.read_csv(d+'/dataset.csv')\nkeys=['Total Sheep','Total Cattle','Total Beef Cattle','Total Dairy Cattle (including Bobby Calves)','Total Pigs','Total Deer','Total goats','Total Goats','All other poultry','Wine grapes','Kiwifruit','Apples','Avocados']\nm=df.measure.unique()\nimport re\nkeys+= [x for x in m if re.search('chick|hen|poultry|egg|meat|broiler|deer|goat|milk|wool|forest|timber|grape|kiwi|dairy|total',x,re.I) and x not in keys]\nfor k in keys:\n    s=df[df.measure==k].sort_values('year_ended_june')\n    if len(s)==0: continue\n    print('\\n##',k,s.value_label.unique(),len(s))\n    print(' '.join(f'{y}:{v}' for y,v in zip(s.year_ended_june,s.value)))\nprint(df.duplicated(['year_ended_june','measure']).sum())",
-  "import pandas as pd\nd='{data}'\ndf=pd.read_csv(d+'/dataset.csv')\ng=df.sort_values('year_ended_june').groupby(['measure','value_label'])\nt=g.agg(n=('value','size'),y0=('year_ended_june','first'),y1=('year_ended_june','last'),v0=('value','first'),v1=('value','last'),mx=('value','max')).reset_index()\nprint(t.to_csv(index=False))",
-  "import pandas as pd\nd='{data}'\ndf=pd.read_csv(d+'/dataset.csv')\np=df.pivot(index='year_ended_june',columns='measure',values='value')\na=p.loc[[1990,2024]].T.dropna()\na['chg']=(a[2024]/a[1990]-1)*100\nprint(a.sort_values('chg',ascending=False).round(0).to_string())\nfor m in ['Mean average number of broilers on the farm','Plantations of Exotic Trees','Wine grapes','Avocados','Total Dairy Cattle (including Bobby Calves)','Maize (yield)','Wheat (yield)','Barley (yield)','Onions','Potatoes']:\n    s=p[m].dropna(); print(m, {int(k):int(v) for k,v in s[s.index>=1986].items()})"
+  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\ndf=pd.read_csv(d+'dataset.csv')\nprint(df.head(20).to_string());print(df.dtypes);print(df.shape)\nfor c in df.columns:\n    print(c, df[c].nunique(), df[c].unique()[:80])",
+  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'dataset.csv')\ns=df.groupby('measure').agg(n=('year_ended_june','count'),a=('year_ended_june','min'),b=('year_ended_june','max'),u=('value_label','unique'))\npd.set_option('display.width',200)\nprint(s.to_string())\ndups=df[df.duplicated(['year_ended_june','measure'],keep=False)]\nprint(len(dups)); print(dups.sort_values(['measure','year_ended_june']).head(60).to_string())",
+  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'dataset.csv')\nprint(df[df.duplicated(['year_ended_june','measure'],keep=False)].head(20))\nw=df.pivot_table(index='year_ended_june',columns='measure',values='value')\ncols=[c for c in w.columns if any(k in c for k in ['Total','Deer','Pig','Goat','goat','broiler','Chickens','Hens','Wine','Kiwi','Avocado','Apple','Dairy Cows','(yield)','Eggs','Exotic','horticulture','Milk'])]\nprint(len(w.columns))\nfor c in w.columns[w.columns.str.contains('Total|broiler|meat|Deer|deer|Hens|Wine|Kiwi|Avocado|horticulture|Dairy Cows|Timber|Urea|All Fert',case=False)]:\n    s=w[c].dropna()\n    print('\\n##',c,'peak',s.idxmax(),s.max(),'last',s.index[-1],s.iloc[-1])\n    print({int(y):int(v) for y,v in s.items() if y%3==0 or y>=2019 or y==s.index[0]})",
+  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'dataset.csv')\nw=df.pivot_table(index='year_ended_june',columns='measure',values='value')\nm=['Total Sheep','Total Beef Cattle','Total Pigs','Total Deer','Total goats','Mean average number of broilers on the farm','Chickens for meat production/broilers','Total Dairy Cattle (including Bobby Calves)','Dairy Cows and Heifers, in Milk or Calf','Wine grapes','Avocados','Kiwifruit','Apples','Land used for horticulture','Hens for Egg Production','Onions','Blueberries','Total Lambs Marked and/or Tailed','Breeding Ewes 2 Tooth and Over put to Ram','Ewe Hoggets put to Ram','Wheat (yield)','Barley (yield)','Maize (yield)','Area of Exotic Timber Harvested in cubic metres']\nfor c in m:\n    s=w[c].dropna()\n    g=lambda y: s.get(y,None)\n    print(c,'| first',s.index[0],s.iloc[0],'| 1982',g(1982),'1990',g(1990),'1994',g(1994),'2002',g(2002),'| last',s.index[-1],s.iloc[-1],'| missing', [y for y in range(s.index[0],s.index[-1]+1) if y not in s.index])\nr=w['Total Lambs Marked and/or Tailed']/w['Breeding Ewes 2 Tooth and Over put to Ram']\nprint(r.loc[[1982,1990,2024]])\nfor c in w.columns:\n    s=w[c].dropna()\n    if 1990 in s.index and s.index[-1]>=2022 and s[1990]>0:\n        print(round((s.iloc[-1]/s[1990]-1)*100), c, s[1990], s.iloc[-1], s.index[-1])"
  ],
- "reply": "I made a draft bar chart in Datawrapper, **\"Sheep aren't the only herd shrinking on New Zealand's farms\"**. It shows the change from 1990 to 2024 for 7 livestock types and 10 crop and forestry categories: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine). It isn't published. I checked the saved data and settings, but not the chart's final layout, so look over that before sharing.\n\n**Is sheep's decline unique?** No, though it's the steepest of the livestock shown.\n\n| Animal | 1990 to 2024 | Peak to 2024 |\n|---|---|---|\n| Sheep | -59% | -66% (peak 1982) |\n| Pigs | -38% | -56% (peak 1971, where its data starts) |\n| Deer | -27% | -60% (peak 2004) |\n| Beef cattle | -20% | -42% (peak 1975) |\n| Dairy cattle | +70% | -13% (peak 2014) |\n| Meat chickens | +148% | close to its peak (2021) |\n\n**What grew the most?** Among the larger industries shown, wine grapes lead: planted area rose 596%. Cherries (+374%), avocados (+220%), meat chickens (+148%) and wheat harvest (+147%) follow.\n\n**Before you share it**\n- **Not meat output:** the data counts animals and has no meat tonnage. Fewer sheep doesn't necessarily mean proportionally less lamb and mutton.\n- **Not always production:** for most crops the data gives planted area, not harvest. Kiwifruit area fell 17%, which says nothing about how much fruit was picked.\n- **My selection:** I left out fertilisers, subcategories such as breeding ewes, and many smaller crops. Some of those grew a lot: capsicums (+485%, measured in square metres) and cucumbers under cover (+250%) would rank near the top.\n- **Start year matters:** 1990 hides that deer numbers rose until 2004 before falling. The chart's footnote gives the declines from each peak.",
- "seconds": 64.4,
- "cost_usd": 0.57894975,
- "input_tokens": 256275,
- "output_tokens": 8000
+ "reply": "I made the chart, a grouped bar chart of change from 1990 to 2024: [Sheep aren't New Zealand's only shrinking herd](https://app.datawrapper.de/edit/bvBgx/visualize#refine). It's saved in Datawrapper but not published.\n\n**Is sheep the only meat industry in decline? No.**\n\n| Animals | Change 1990–2024 | From its peak |\n|---|---|---|\n| Sheep | −59% | −66% since 1982 |\n| Goats (to 2022) | −92% | −93% since 1988 |\n| Pigs | −38% | −56% since 1971, where the pig figures start |\n| Deer | −27% | −60% since 2004 |\n| Beef cattle | −20% | −42% since 1975 |\n| Meat chickens | **+148%** | close to its 2021 high |\n\nThe shapes differ. Deer and goats boomed and then fell back, while sheep have fallen steadily since the early 1980s. Chickens are the clear exception.\n\n**What grew most?** Among larger industries, wine grape area grew about sevenfold (+596%), followed by avocado area (+220%), meat chickens (+148%) and the wheat harvest (+147%). Dairy cattle rose 70%, though they're down 13% since 2014.\n\n**Cautions before quoting it**\n- **Head counts aren't meat output.** Lambs per ewe put to the ram rose from 0.91 in 1982 to 1.30 in 2024, so lamb production has fallen less than the breeding flock. The data has no meat tonnage to measure output directly.\n- **The measures are mixed.** Animals are head counts, most crops are planted area and wheat is tonnes harvested. A larger area doesn't necessarily mean an equally larger harvest.\n- **The start year matters.** I used 1990 because the meat chicken figures begin then. Wheat had a low year in 1990, so its growth looks bigger than it would from 1982 (about +59%).\n- **The crop list is a choice I made.** It shows the four fastest growers among the main grains, and fruit and vegetables with at least 4,000 hectares. This leaves out small crops with large percentage gains, such as cherries (+374%) and indoor capsicums (+485%).",
+ "seconds": 75.3,
+ "cost_usd": 0.51505275,
+ "input_tokens": 178870,
+ "output_tokens": 9535
 }

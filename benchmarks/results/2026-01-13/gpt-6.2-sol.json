@@ -4,61 +4,53 @@
  "chart": {
   "chart_type": "bar",
   "data": {
-   "Country": [
-    "Cameroon",
-    "Congo",
-    "Nigeria",
-    "Sudan",
-    "Burkina Faso",
-    "Ghana",
-    "Chad",
-    "Namibia",
-    "South Sudan",
-    "Angola",
-    "Mali",
-    "South Africa",
-    "Zambia"
+   "Language": [
+    "Arabic",
+    "Fulani",
+    "Mooré",
+    "Soninke",
+    "Gourmanché",
+    "Lozi",
+    "Bariba",
+    "Khwe",
+    "Mampruli",
+    "Portuguese",
+    "Swahili"
    ],
-   "Languages listed": [
-    95,
-    79,
-    73,
-    40,
-    36,
-    34,
-    24,
-    24,
-    23,
-    22,
-    22,
-    21,
-    21
+   "Country labels": [
+    12,
+    10,
+    8,
+    8,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5
    ]
   },
   "chart_config": {
-   "title": "Cameroon leads the TidyTuesday dataset with 95 languages listed",
-   "intro": "The 13 country labels with the most distinct languages in the dataset, out of 51 represented.",
-   "notes": "Each language is counted once per country label. The source uses “Congo” as a single label. The dataset covers selected languages from Wikipedia and does not provide national totals.",
-   "source_name": "TidyTuesday · Wikipedia, Languages of Africa",
+   "title": "Arabic and Fulani top the list of shared languages",
+   "intro": "In this snapshot of African languages, 155 of 502 language names (31%) appear under more than one country label. The bars count country labels for languages listed under at least five.",
+   "notes": "Country labels come from Wikipedia’s “Official status per country” column. Cameroon leads with 95 distinct language names in the extract, which covers a selection of languages. The label “Congo” may merge references to the two Congos.<br><br>Niger–Congo has the largest summed native-speaker estimate at about 452 million. The calculation uses one Africa-wide estimate per language name and omits seven names with conflicting records. The dataset has no denominator for speaker density.",
+   "source_name": "TidyTuesday, January 13, 2026 · Wikipedia’s Languages of Africa",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
    "show_value_labels": true,
-   "value_label_format": "0",
    "sort_bars": false,
-   "label_alignment": "left",
-   "base_color": "#418478",
-   "color_category": {
-    "Cameroon": "#13594E"
-   },
-   "aria_description": "Horizontal bars rank 13 country labels by distinct languages listed. Cameroon leads with 95, followed by Congo with 79 and Nigeria with 73. The remaining labels have 21 to 40 languages listed."
+   "base_color": "#16766E",
+   "aria_description": "Bar chart of languages listed under at least five country labels in the TidyTuesday extract. Arabic leads with 12, followed by Fulani with 10, Mooré and Soninke with 8 each, Gourmanché and Lozi with 6 each, and five languages with 5 each."
   }
  },
  "code": [
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print((p/'readme.md').read_text()); d=pd.read_csv(p/'africa.csv'); print(d.shape); print(d.head(12).to_string())",
-  "import pandas as pd\np='{data}/africa.csv'; d=pd.read_csv(p); a=d.groupby('country').language.nunique().sort_values(ascending=False); print(a.head(16)); print(len(a),d.language.nunique())"
+  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()); import pandas as pd; d=pd.read_csv(p/'africa.csv'); print(d.shape,d.head(12).to_string(index=False),d.isna().sum())",
+  "import pandas as p\nx=p.read_csv('{data}/africa.csv'); d=x.drop_duplicates(); l=d.groupby('language').agg(n=('country','nunique'),f=('family','nunique'),s=('native_speakers','nunique')); print(len(d),d.country.nunique(),len(l),sum(l.n>1));print(l.sort_values('n',ascending=False).head(20));print(l[(l.f>1)|(l.s>1)]);print(d.groupby('country').language.nunique().nlargest(12));print(d.drop(columns='country').drop_duplicates().groupby('family').native_speakers.sum().sort_values(ascending=False));print(d[d.language.isin(l.nlargest(5,'n').index)].groupby('language').country.agg(', '.join))",
+  "import pandas as pd\nx=pd.read_csv('{data}/africa.csv'); p=x[['language','country']].drop_duplicates(); c=p.groupby('language').country.nunique(); print(c[c>=5].sort_values(ascending=False).to_dict()); print(p[p.language.isin(['Arabic','Fulani'])].sort_values(['language','country']).groupby('language').country.agg(', '.join)); s=x[['language','family','native_speakers']].drop_duplicates(); print(s[~s.language.duplicated(keep=False)].groupby('family').native_speakers.sum().nlargest(3))"
  ],
- "reply": "I created a Datawrapper bar chart ranking the 13 country labels with the most distinct languages in the TidyTuesday dataset. **Cameroon leads with 95**, followed by “Congo” with 79 and Nigeria with 73. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nI counted each language once per country label and kept “Congo” as it appears in the source. The counts reflect the dataset’s selection of languages from Wikipedia. [Source data](https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13)",
- "seconds": 25.7,
+ "reply": "I created a Datawrapper bar chart showing the 11 languages listed under at least five country labels. Arabic leads with 12, followed by Fulani with 10. In all, 155 of 502 language names (31%) appear under multiple country labels. [Open the Datawrapper draft](https://app.datawrapper.de/edit/OWyh8/visualize#refine)\n\n- **Country coverage:** Cameroon has the most distinct language names in the extract, at 95. The source uses Wikipedia’s official-status column and covers a selection of languages, so it cannot establish which country has the most spoken languages overall.\n- **Native speakers:** Niger–Congo leads with about 452 million estimated native speakers across the included languages. I counted each Africa-wide estimate once and excluded seven language names with conflicting records. The dataset has no denominator for measuring speaker density.\n\nI checked all 11 bar values against the CSV and shortened the headline after reviewing the preview. The revised preview showed the expected bars and labels, but Datawrapper returned a 404 when I tried to reopen the draft through the connector, so I couldn’t independently confirm the editor link.",
+ "seconds": 44.9,
  "cost_usd": null,
- "input_tokens": 77486,
- "output_tokens": 736
+ "input_tokens": 157079,
+ "output_tokens": 1552
 }

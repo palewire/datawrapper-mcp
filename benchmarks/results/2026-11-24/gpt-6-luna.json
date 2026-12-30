@@ -2,154 +2,146 @@
  "task_id": "2026-11-24",
  "model": "gpt-6-luna",
  "chart": {
-  "chart_type": "bar",
+  "chart_type": "line",
   "data": [
    {
-    "Country": "United Kingdom",
-    "Exact spot share (%)": 57.4,
-    "Exact links": 1109,
-    "Town-level links": 824,
-    "Total place links": 1933
+    "Decade": "1950s",
+    "Los Angeles": 4.4,
+    "New York City": 5.4,
+    "Paris": 8.3,
+    "Vancouver": 0.0,
+    "Toronto": 0.0,
+    "London": 1.0
    },
    {
-    "Country": "Czech Republic",
-    "Exact spot share (%)": 50.9,
-    "Exact links": 252,
-    "Town-level links": 243,
-    "Total place links": 495
+    "Decade": "1960s",
+    "Los Angeles": 2.4,
+    "New York City": 6.3,
+    "Paris": 7.7,
+    "Vancouver": 0.2,
+    "Toronto": 0.8,
+    "London": 2.2
    },
    {
-    "Country": "France",
-    "Exact spot share (%)": 35.4,
-    "Exact links": 836,
-    "Town-level links": 1523,
-    "Total place links": 2359
+    "Decade": "1970s",
+    "Los Angeles": 6.3,
+    "New York City": 9.4,
+    "Paris": 6.2,
+    "Vancouver": 0.6,
+    "Toronto": 1.0,
+    "London": 1.4
    },
    {
-    "Country": "Germany",
-    "Exact spot share (%)": 30.5,
-    "Exact links": 229,
-    "Town-level links": 522,
-    "Total place links": 751
+    "Decade": "1980s",
+    "Los Angeles": 11.4,
+    "New York City": 13.0,
+    "Paris": 4.2,
+    "Vancouver": 1.9,
+    "Toronto": 3.1,
+    "London": 2.1
    },
    {
-    "Country": "Sweden",
-    "Exact spot share (%)": 26.3,
-    "Exact links": 103,
-    "Town-level links": 289,
-    "Total place links": 392
+    "Decade": "1990s",
+    "Los Angeles": 12.4,
+    "New York City": 11.0,
+    "Paris": 3.0,
+    "Vancouver": 4.3,
+    "Toronto": 4.7,
+    "London": 1.9
    },
    {
-    "Country": "Finland",
-    "Exact spot share (%)": 22.6,
-    "Exact links": 93,
-    "Town-level links": 319,
-    "Total place links": 412
+    "Decade": "2000s",
+    "Los Angeles": 10.4,
+    "New York City": 9.5,
+    "Paris": 4.5,
+    "Vancouver": 7.6,
+    "Toronto": 5.7,
+    "London": 3.2
    },
    {
-    "Country": "Australia",
-    "Exact spot share (%)": 22.6,
-    "Exact links": 67,
-    "Town-level links": 230,
-    "Total place links": 297
-   },
-   {
-    "Country": "Russia",
-    "Exact spot share (%)": 20.4,
-    "Exact links": 85,
-    "Town-level links": 331,
-    "Total place links": 416
-   },
-   {
-    "Country": "Italy",
-    "Exact spot share (%)": 20.3,
-    "Exact links": 152,
-    "Town-level links": 595,
-    "Total place links": 747
-   },
-   {
-    "Country": "United States",
-    "Exact spot share (%)": 14.5,
-    "Exact links": 845,
-    "Town-level links": 4977,
-    "Total place links": 5822
-   },
-   {
-    "Country": "Poland",
-    "Exact spot share (%)": 14.2,
-    "Exact links": 42,
-    "Town-level links": 254,
-    "Total place links": 296
-   },
-   {
-    "Country": "Spain",
-    "Exact spot share (%)": 13.7,
-    "Exact links": 160,
-    "Town-level links": 1008,
-    "Total place links": 1168
-   },
-   {
-    "Country": "Canada",
-    "Exact spot share (%)": 6.9,
-    "Exact links": 104,
-    "Town-level links": 1394,
-    "Total place links": 1498
-   },
-   {
-    "Country": "Turkey",
-    "Exact spot share (%)": 6.7,
-    "Exact links": 16,
-    "Town-level links": 222,
-    "Total place links": 238
-   },
-   {
-    "Country": "India",
-    "Exact spot share (%)": 6.0,
-    "Exact links": 15,
-    "Town-level links": 237,
-    "Total place links": 252
-   },
-   {
-    "Country": "Hong Kong",
-    "Exact spot share (%)": 0.8,
-    "Exact links": 2,
-    "Town-level links": 235,
-    "Total place links": 237
+    "Decade": "2010s",
+    "Los Angeles": 11.6,
+    "New York City": 9.6,
+    "Paris": 3.7,
+    "Vancouver": 5.4,
+    "Toronto": 2.8,
+    "London": 4.8
    }
   ],
   "chart_config": {
-   "title": "The U.K. leads in specific filming-location records",
-   "intro": "Exact spots account for 57% of recorded production–place links in the U.K., compared with 15% in the U.S. Countries shown have at least 200 links.",
-   "notes": "Share is exact-place links divided by all production–place links in each country. “Exact” means a specific spot such as a building, street, park or studio; “town” means a whole city, town or district. One production may contribute multiple links. These Wikidata P915 links identify filming places, not scenes.",
-   "source_name": "Movie Scene Map / TidyTuesday",
+   "title": "Paris, then New York, then Los Angeles",
+   "intro": "Share of productions in this dataset linked to each of the six busiest city-level locations, by decade (1950–2019).",
+   "notes": "TV series average 1.97 linked places per production vs 1.63 for films; the median is one for both. Among countries with ≥50 production-country pairs, an exact-spot link appears in 61% of UK pairs, 59% of Japan pairs and 59% of Denmark pairs—the highest shares. These links identify filming places, not scenes; 2020s are incomplete.",
+   "source_name": "TidyTuesday / Movie Scene Map (CC0)",
    "source_url": "https://moviescenemap.com/data/",
-   "bar_column": "Exact spot share (%)",
-   "label_column": "Country",
-   "show_value_labels": true,
-   "value_label_format": "0.0%",
-   "axis_label_format": "0%",
-   "custom_range": [
+   "aria_description": "Line chart showing the share of productions in the dataset linked to each of six busy city-level locations per decade, from the 1950s to the 2010s. Paris leads in the 1950s and 1960s, New York City in the 1970s and 1980s, and Los Angeles from the 1990s through the 2010s. Vancouver peaks in the 2000s.",
+   "x_grid": "off",
+   "y_grid": "lines",
+   "y_grid_format": "0%",
+   "tooltip_number_format": "0.0%",
+   "custom_range_y": [
     0,
-    60
+    15
    ],
-   "base_color": "#1C7C78",
-   "sort_bars": false,
-   "reverse_order": false,
-   "force_grid": true,
-   "show_color_key": false,
-   "aria_description": "Horizontal bar chart comparing the percentage of Wikidata filming-location links that point to specific places in 16 countries with at least 200 links. The United Kingdom is highest at 57.4%, followed by the Czech Republic at 50.9%; the United States is at 14.5%."
+   "lines": [
+    {
+     "column": "Los Angeles",
+     "title": "Los Angeles",
+     "color": "#B23A48",
+     "direct_label": true
+    },
+    {
+     "column": "New York City",
+     "title": "New York City",
+     "color": "#264653",
+     "direct_label": true
+    },
+    {
+     "column": "Paris",
+     "title": "Paris",
+     "color": "#6C757D",
+     "direct_label": true
+    },
+    {
+     "column": "Vancouver",
+     "title": "Vancouver",
+     "color": "#2A9D8F",
+     "direct_label": true
+    },
+    {
+     "column": "Toronto",
+     "title": "Toronto",
+     "color": "#D28B26",
+     "direct_label": true
+    },
+    {
+     "column": "London",
+     "title": "London",
+     "color": "#7851A9",
+     "direct_label": true
+    }
+   ],
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 450,
+   "custom_ticks_y": [
+    0,
+    5,
+    10,
+    15
+   ]
   }
  },
  "code": [
-  "from pathlib import Path\nbase=Path('{data}')\nprint('exists',base.exists())\nif base.exists():\n print([(p.name,p.stat().st_size) for p in base.iterdir()])\n for name in ['readme.md']:\n  p=base/name\n  print('\\n---',name,'---\\n',p.read_text()[:12000])\n",
-  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nloc=pd.read_csv(base/'locations.csv')\npl=pd.read_csv(base/'production_locations.csv')\nprod=pd.read_csv(base/'productions.csv')\nprint('shapes',loc.shape,pl.shape,prod.shape)\nprint('\\ncolumns',loc.columns.tolist(),pl.columns.tolist(),prod.columns.tolist())\nprint('\\nproduction kinds',prod.kind.value_counts(dropna=False).to_dict())\nprint('\\nyear summary',prod.year.describe(percentiles=[.1,.25,.5,.75,.9]).to_dict(), 'missing',prod.year.isna().sum())\nprint('\\nlocations per kind')\nprint(prod.groupby('kind').n_locations.agg(['count','mean','median','std',lambda s:s.quantile(.75), 'max']))\nprint('\\nmost common towns')\nprint(loc.query(\"resolution == 'town'\").nlargest(20,'n_productions')[['name','country','n_productions']].to_string(index=False))\nprint('\\nresolution values',loc.resolution.value_counts(dropna=False).to_dict())\n",
-  "x=pl.merge(prod[['production_id','year']],on='production_id').merge(loc[['location_id','name','country','resolution']],on='location_id')\nx=x[(x.resolution=='town') & x.year.notna() & (x.year<2030)].copy()\nx['decade']=(x.year//10*10).astype(int)\nby=x.groupby(['decade','name','country']).production_id.nunique().rename('productions').reset_index()\nfor d in sorted(by.decade.unique()):\n t=by[by.decade==d].nlargest(8,'productions')\n print('\\n',d, 'links',x[x.decade==d].production_id.nunique())\n print(t[['name','country','productions']].to_string(index=False))\nprint('\\nCountry exact/town links at place level')\ny=pl.merge(loc[['location_id','country','resolution']],on='location_id')\nc=y.groupby(['country','resolution']).production_id.nunique().unstack(fill_value=0)\nc['n_total']=c.sum(axis=1);c['exact_share']=c.get('exact',0)/c.n_total\nprint(c[c.n_total>=100].sort_values('exact_share',ascending=False).head(20).to_string())\nprint('\\nKind distribution bins')\np=prod.copy();p['loc_bin']=pd.cut(p.n_locations,[-1,1,2,3,5,10,float('inf')],labels=['1','2','3','4–5','6–10','11+'])\nprint(pd.crosstab(p.kind,p.loc_bin,normalize='index').round(3))",
-  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nloc=pd.read_csv(base/'locations.csv');pl=pd.read_csv(base/'production_locations.csv');prod=pd.read_csv(base/'productions.csv')\nx=pl.merge(prod[['production_id','year']],on='production_id').merge(loc[['location_id','name','country','resolution']],on='location_id')\nx=x[(x.resolution=='town') & x.year.notna() & (x.year<2027)].copy()\nx['decade']=(x.year//10*10).astype(int)\nby=x.groupby(['decade','name','country']).production_id.nunique().rename('productions').reset_index()\nfor d in sorted(by.decade.unique()):\n t=by[by.decade==d].nlargest(8,'productions')\n print('\\n',d, 'known production links',x[x.decade==d].production_id.nunique())\n print(t[['name','country','productions']].to_string(index=False))\ny=pl.merge(loc[['location_id','country','resolution']],on='location_id')\nc=y.groupby(['country','resolution']).production_id.nunique().unstack(fill_value=0)\nc['n_total']=c.sum(axis=1);c['exact_share']=c.get('exact',0)/c.n_total\nprint('\\nCountry exact/town distinct productions; >=100')\nprint(c[c.n_total>=100].sort_values('exact_share',ascending=False).head(20).to_string())\np=prod.copy();p['loc_bin']=pd.cut(p.n_locations,[-1,1,2,3,5,10,float('inf')],labels=['1','2','3','4–5','6–10','11+'])\nprint('\\nKind distribution bins')\nprint(pd.crosstab(p.kind,p.loc_bin,normalize='index').round(3))",
-  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nloc=pd.read_csv(base/'locations.csv'); pl=pd.read_csv(base/'production_locations.csv')\ny=pl.merge(loc[['location_id','country','resolution']],on='location_id')\nt=y.groupby(['country','resolution']).size().unstack(fill_value=0)\nt['links']=t.sum(axis=1);t['exact_share']=t.get('exact',0)/t.links\nprint(t[t.links>=200].sort_values('exact_share',ascending=False).to_string())\nprint('\\nHighest exact share all countries, >50 links')\nprint(t[t.links>=50].sort_values('exact_share',ascending=False).head(25).to_string())\n"
+  "from pathlib import Path\np=Path('{data}')\nprint('exists:', p.exists())\nif p.exists():\n    print('\\n'.join(f'{x.name} ({x.stat().st_size} bytes)' for x in sorted(p.iterdir())))\n    for name in ['readme.md']:\n        f=p/name\n        print('\\n---',name,'---')\n        print(f.read_text()[:12000])",
+  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nloc=pd.read_csv(base/'locations.csv')\npl=pd.read_csv(base/'production_locations.csv')\nprod=pd.read_csv(base/'productions.csv')\nprint('shapes',loc.shape,pl.shape,prod.shape)\nprint('\\ncolumns',loc.columns.tolist(),pl.columns.tolist(),prod.columns.tolist())\nprint('\\nresolution',loc.resolution.value_counts(dropna=False).to_dict())\nprint('\\ncategory',loc.category.value_counts(dropna=False).head(15).to_dict())\nprint('\\nkinds',prod.kind.value_counts(dropna=False).to_dict())\nprint('\\nyears',prod.year.describe().to_dict())\nprint('\\nnulls',prod[['year','kind','n_locations']].isna().sum().to_dict())\nprint('\\ncounts',prod.groupby('kind').agg(n=('production_id','nunique'),mean_places=('n_locations','mean'),median_places=('n_locations','median'),p75=('n_locations',lambda s:s.quantile(.75)),multi_place=('n_locations',lambda s:(s>1).mean())).to_string())\n# production-place linked data\njoined=pl.merge(loc[['location_id','name','category','resolution','country']],on='location_id',how='left').merge(prod[['production_id','title','kind','year']],on='production_id',how='left')\nprint('\\nlink unmatched',joined[['resolution','country','kind']].isna().sum().to_dict())\nprint('\\nTop cities (category city and/or resolution town)')\nprint(loc[(loc.resolution=='town')].nlargest(20,'n_productions')[['name','country','n_productions']].to_string(index=False))\nprint('\\nTop cities all categories?')\nprint(loc[loc.category=='city'].nlargest(20,'n_productions')[['name','country','resolution','n_productions']].to_string(index=False))\n",
+  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nloc=pd.read_csv(base/'locations.csv'); pl=pd.read_csv(base/'production_locations.csv'); prod=pd.read_csv(base/'productions.csv')\nlinks=pl.merge(loc[['location_id','name','resolution','category','country']],on='location_id').merge(prod[['production_id','kind','year','n_locations']],on='production_id')\nlinks=links[links.year.notna()].copy(); links['decade']=(links.year//10*10).astype(int)\n# City counts per decade: city-level town location statements; uniq production per city/decade\ncity=links[links.resolution.eq('town')].groupby(['decade','name','country']).production_id.nunique().rename('productions').reset_index()\nfor dec in sorted(city.decade.unique()):\n    s=city[city.decade.eq(dec)].nlargest(8,'productions')\n    nprod=prod[(prod.year//10*10)==dec].production_id.nunique()\n    print('\\n',dec,'N production',nprod,'tops')\n    print(s[['name','country','productions']].to_string(index=False))\n# top cities trajectory top 8 aggregate\nprint('\\ntrajectory top all-time')\ntop=loc[loc.resolution.eq('town')].nlargest(12,'n_productions').name\nprint(city[city.name.isin(top)].pivot(index='decade',columns='name',values='productions').fillna(0).to_string())\n# exact-location breadth by country: production count with at least one exact, any town, both\nbyprod=links.groupby(['production_id','kind','year']).agg(any_exact=('resolution',lambda s:(s=='exact').any()), any_town=('resolution',lambda s:(s=='town').any()), nplaces=('location_id','nunique')).reset_index()\nbyprod['decade']=(byprod.year//10*10)\nprint('\\nAll overall locations type proportions productions exact')\nprint(byprod.groupby('kind').agg(n=('production_id','nunique'),atleast_exact=('any_exact','mean'),atleast_town=('any_town','mean'),both=('any_exact',lambda x: ((x)&(byprod.loc[x.index,'any_town'])).mean()),mean_places=('nplaces','mean')).to_string())\n# country: share of location productions exact spot count; avoid counting same production multiple locations? summarize exact and town distinct locations or production per country\nct=links.groupby(['country','resolution']).production_id.nunique().unstack(fill_value=0)\nct['total']=ct.sum(axis=1); ct['exact_share']=ct.get('exact',0)/ct.total\nprint('\\nCountries >=100 linked productions sorted exact share')\nprint(ct[ct.total>=100].sort_values('exact_share',ascending=False).head(30).to_string())\nprint('\\nCountries highest exact counts')\nprint(ct.sort_values('exact',ascending=False).head(25).to_string())\n# exact share of places by country, weighted count vs linked production count? location records exact / all unique places\nplaces=loc.groupby(['country','resolution']).location_id.nunique().unstack(fill_value=0)\nplaces['total']=places.sum(axis=1); places['exact_share']=places.get('exact',0)/places.total\nprint('\\nCountries location counts >100 highest exact share')\nprint(places[places.total>=100].sort_values('exact_share',ascending=False).head(25).to_string())\n",
+  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nloc=pd.read_csv(base/'locations.csv'); pl=pd.read_csv(base/'production_locations.csv'); prod=pd.read_csv(base/'productions.csv')\njoined=pl.merge(loc[['location_id','name','resolution','country']],on='location_id').merge(prod[['production_id','kind','year']],on='production_id')\njoined['decade']=(joined.year//10*10)\npop=prod[prod.year.notna()].assign(decade=lambda d:(d.year//10*10)).groupby('decade').production_id.nunique()\ncity=joined[joined.resolution=='town'].groupby(['decade','name']).production_id.nunique().rename('n').reset_index()\ncity['decade_n']=city.decade.map(pop); city['share']=city.n/city.decade_n\nprint('TOP TOWN LOCATIONS AS SHARE OF LISTED PRODUCTIONS PER DECADE (1950-2019)')\nfor d in range(1950,2020,10):\n    print('\\n',d,'n=',int(pop.get(d,0)))\n    print(city[city.decade==d].nlargest(8,'share')[['name','n','share']].to_string(index=False,formatters={'share':'{:.1%}'.format}))\n# rank trajectory main cities\nfor nm in ['Los Angeles','New York City','Paris','Vancouver','Toronto','London']:\n    print('\\n',nm)\n    print(city[city.name.eq(nm)].set_index('decade').loc[1950:2010,['n','decade_n','share']].to_string(float_format=lambda x:f'{x:.1%}' if x<1 else f'{x:.0f}'))\n# country production-country pairs classified at exact if any exact place in country, else town\ncountry_prod=joined.dropna(subset=['country']).groupby(['country','production_id']).resolution.agg(lambda x:'specific spot' if (x=='exact').any() else 'city level')\ncountry_summary=country_prod.groupby(['country',country_prod]).size().unstack(fill_value=0)\ncountry_summary['total']=country_summary.sum(axis=1)\ncountry_summary['spot_share']=country_summary.get('specific spot',0)/country_summary.total\nprint('\\nCountry pairs: country production pairs classified if at least one exact location. min 50 pairs')\nprint(country_summary[country_summary.total>=50].sort_values('spot_share',ascending=False).head(30).to_string(float_format=lambda x:f'{x:.1%}' if x<=1 else f'{x:.0f}'))\nprint('\\nLargest pair volumes')\nprint(country_summary.sort_values('total',ascending=False).head(20).to_string(float_format=lambda x:f'{x:.1%}' if x<=1 else f'{x:.0f}'))\n# TV film on n_locations distribution and list source consistency\nprint('\\nsize stats incl zero?')\nprint(prod.groupby('kind').n_locations.agg(['count','mean','median','max']).to_string())\nprint('annual coverage by decade')\nprint(pop.to_string())\n",
+  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nloc=pd.read_csv(base/'locations.csv'); pl=pd.read_csv(base/'production_locations.csv'); prod=pd.read_csv(base/'productions.csv')\nj=pl.merge(loc[['location_id','name','resolution']],on='location_id').merge(prod[['production_id','year']],on='production_id'); j=j[j.year.between(1950,2019)&(j.resolution=='town')]\nprint(j.groupby('name').production_id.nunique().sort_values(ascending=False).head(18).to_string())",
+  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nloc=pd.read_csv(base/'locations.csv'); links=pd.read_csv(base/'production_locations.csv'); p=pd.read_csv(base/'productions.csv')\ncity_names=['Los Angeles','New York City','Paris','Vancouver','Toronto','London']\nx=links.merge(loc[['location_id','name','resolution']],on='location_id').merge(p[['production_id','year','kind','n_locations']],on='production_id')\nx=x[(x.year>=1950)&(x.year<2020)]\nx['decade']=(x.year//10*10).astype(int)\ncohort=p[p.year.between(1950,2019)].assign(decade=lambda d:(d.year//10*10).astype(int)).groupby('decade').production_id.nunique()\ncity_counts=x[(x.resolution=='town')&x.name.isin(city_names)].groupby(['decade','name']).production_id.nunique().unstack(fill_value=0)\nshares=city_counts.div(cohort,axis=0)*100\nprint('cohorts',cohort.to_dict())\nprint('six city share percentages\\n',shares.round(1).to_string())\nalltown=x[x.resolution=='town'].groupby(['decade','name']).production_id.nunique()\nprint('decade leader counts',alltown.groupby(level=0).idxmax().map(lambda z:(z[1],int(alltown.loc[z]))).to_dict())\nprint('means and medians\\n',p.groupby('kind').n_locations.agg(['mean','median']).round(6).to_string())\ncp=x.dropna(subset=['name'])\ny=links.merge(loc[['location_id','country','resolution']],on='location_id').merge(p[['production_id','year']],on='production_id')\nyp=y.dropna(subset=['country']).groupby(['country','production_id']).resolution.agg(lambda s:(s=='exact').any()).groupby(level=0).agg(['sum','count'])\nyp['share']=100*yp['sum']/yp['count']\nprint('country exact-production pair shares n>=50\\n',yp[yp['count']>=50].sort_values('share',ascending=False).head(5).round(2).to_string())"
  ],
- "reply": "Created a Datawrapper bar chart comparing the share of exact-spot filming-location links across 16 countries with at least 200 links. The U.K. leads at 57.4%; the U.S. is at 14.5%. The chart notes that these links identify filming places, not scenes.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine) (chart ID: `fake1`). It is unpublished.",
- "seconds": 71.8,
+ "reply": "Created the [Datawrapper draft](https://app.datawrapper.de/edit/t5y2L/visualize#refine). The chart shows Paris leading in the 1950s–60s, New York City in the 1970s–80s, and Los Angeles from the 1990s through the 2010s. I reviewed the preview and reduced the crowded percentage axis to four ticks.\n\nI checked the plotted shares and supporting figures against the CSVs: TV series average 1.97 listed places per production versus 1.63 for films, with a median of one for both. Among countries with at least 50 production-country pairs, exact-spot links are most common in the UK (61%), Japan (59%) and Denmark (59%). The chart notes that these links identify filming places, not scenes.",
+ "seconds": 131.9,
  "cost_usd": null,
- "input_tokens": 180721,
- "output_tokens": 5529
+ "input_tokens": 370950,
+ "output_tokens": 12110
 }

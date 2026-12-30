@@ -5,68 +5,77 @@
   "chart_type": "stacked_bar",
   "data": [
    {
-    "Product": "Salad dressing (12)",
-    "Oil": "Made with avocado oil",
+    "Food": "Salad dressing: 12 of 12 failed",
+    "Oil": "Labeled as avocado oil",
     "Failed": 100,
     "Passed": 0
    },
    {
-    "Product": "Chips (28)",
-    "Oil": "Made with avocado oil",
+    "Food": "Chips: 26 of 28 failed",
+    "Oil": "Labeled as avocado oil",
     "Failed": 92.9,
     "Passed": 7.1
    },
    {
-    "Product": "Mayonnaise (14)",
-    "Oil": "Made with avocado oil",
+    "Food": "Mayonnaise: 10 of 14 failed",
+    "Oil": "Labeled as avocado oil",
     "Failed": 71.4,
     "Passed": 28.6
    },
    {
-    "Product": "Salad dressing (6)",
-    "Oil": "Made with olive oil",
-    "Failed": 0,
-    "Passed": 100
-   },
-   {
-    "Product": "Chips (10)",
-    "Oil": "Made with olive oil",
+    "Food": "Chips: 1 of 10 failed",
+    "Oil": "Labeled as olive oil",
     "Failed": 10,
     "Passed": 90
    },
    {
-    "Product": "Mayonnaise (4)",
-    "Oil": "Made with olive oil",
+    "Food": "Salad dressing: 0 of 6 failed",
+    "Oil": "Labeled as olive oil",
+    "Failed": 0,
+    "Passed": 100
+   },
+   {
+    "Food": "Mayonnaise: 0 of 4 failed",
+    "Oil": "Labeled as olive oil",
     "Failed": 0,
     "Passed": 100
    }
   ],
   "chart_config": {
-   "title": "Most avocado oil foods failed a purity test, while olive oil foods mostly passed",
-   "intro": "Share of samples whose chemical profile did or did not match the oil declared on the label. Number of samples tested in parentheses.",
+   "title": "Most avocado oil foods failed an authenticity test. Olive oil foods mostly passed",
+   "intro": "Share of samples whose fats and plant sterols did not match the oil named on the package. Researchers tested two batches of each product.",
    "groups_column": "Oil",
+   "show_group_labels": true,
    "color_category": {
-    "Failed": "#c0392b",
-    "Passed": "#b8c4a0"
+    "Failed": "#b2452f",
+    "Passed": "#d9d6cf"
    },
    "show_color_key": true,
    "show_value_labels": true,
-   "value_label_format": "0\"%\"",
-   "thick_bars": true,
-   "notes": "Two lots were tested per product. All four passing avocado mayonnaise samples came from just two of seven products. \"Failed\" means the fatty acid and sterol profile fell outside Codex Alimentarius standards, allowing a 10% margin. Olive oil sample sizes are small.",
-   "source_name": "UC Davis (2026), via TidyTuesday",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-06",
-   "aria_description": "Stacked bar chart. Among foods made with avocado oil, 100% of salad dressing samples, 93% of chips and 71% of mayonnaise failed authenticity testing. Among foods made with olive oil, 10% of chips failed and no salad dressing or mayonnaise samples failed."
+   "value_label_format": "0%",
+   "block_labels": true,
+   "thick_bars": false,
+   "custom_range": [
+    0,
+    100
+   ],
+   "notes": "A sample failed if more than two chemical markers fell outside international (Codex) ranges, allowing a 10% margin; this rule is the dataset's reconstruction, which matches the study's counts. 47 of the 48 failed avocado oil samples had less than 4% palmitoleic acid, the Codex minimum for avocado oil; all six that passed had at least 4.9%. Mayonnaise's better result comes down to two of seven products.",
+   "source_name": "Lopez-Alvarez et al., Applied Food Research (2026), via TidyTuesday",
+   "source_url": "https://doi.org/10.1016/j.afres.2026.102389",
+   "aria_description": "Stacked bar chart. Avocado oil foods failing: salad dressing 12 of 12, chips 26 of 28, mayonnaise 10 of 14. Olive oil foods failing: chips 1 of 10, salad dressing 0 of 6, mayonnaise 0 of 4."
   }
  },
  "code": [
-  "\nd='{data}/'\nprint(open(d+'readme.md').read())\nimport pandas as pd\nfor f in ['avocado_oil_bottles.csv','avocado_oil_processed_foods.csv']:\n    df=pd.read_csv(d+f)\n    print(f,df.shape); print(df.head(10).to_string()); print(df.dtypes); print(df.isna().sum())\n",
-  "\nd='{data}/'\nimport pandas as pd\npd.set_option('display.width',250)\nb=pd.read_csv(d+'avocado_oil_bottles.csv')\np=pd.read_csv(d+'avocado_oil_processed_foods.csv')\nprint(b[['sample_code','grade_labeled','purchasing_method','cost_per_fl_oz','oxidized','purity_result','adulterant','c16_1_palmitoleic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','stigmasterol_pct','campesterol_pct','c18_0_stearic_pct','expiration_date','product_origin']].to_string())\nprint(b.purity_result.value_counts(), b.oxidized.value_counts(dropna=False))\nprint(pd.crosstab([p.oil_type,p.category],p.authentic,margins=True))\ng=p.groupby(['oil_type','category','product_id']).authentic.agg(['sum','count']); print(g.to_string())\n",
-  "\nd='{data}/'\nimport pandas as pd, numpy as np\nb=pd.read_csv(d+'avocado_oil_bottles.csv')\np=pd.read_csv(d+'avocado_oil_processed_foods.csv')\nb['pure']=b.purity_result=='pure'\nprint(b.groupby('purity_result').cost_per_fl_oz.agg(['median','mean','min','max','count']))\nprint(b.groupby('pure').cost_per_fl_oz.median())\ncols=[c for c in b.columns if c.endswith('_pct') or 'tocopherol' in c]\nb['g']=b.adulterant.fillna('pure')\nprint(b.groupby('g')[cols].median().T.to_string())\nfor c in cols:\n    a,z=b[b.pure][c].dropna(),b[~b.pure][c].dropna()\n    if len(a) and len(z) and (a.min()>z.max() or a.max()<z.min()): print('separates',c,a.min(),a.max(),z.min(),z.max())\n# leave-one-out, single best threshold\nok=0\nfor i in range(len(b)):\n    t=b.drop(i); c='c16_1_palmitoleic_pct'\n    th=(t[t.pure][c].min()+t[~t.pure][c].max())/2\n    ok+=(b.loc[i,c]>th)==b.loc[i,'pure']\nprint('loo',ok,len(b))\np['ppo']=p.retail_price_usd/p.package_size_oz\nprint(p.groupby(['oil_type','category','authentic']).ppo.median())\nprint(p[p.product_id.isin([34,35])][['product_id','front_label','declared_oil','purchase_location','ppo']].to_string())\n"
+  "\nd='{data}/'\nprint(open(d+'readme.md').read())\nimport pandas as pd\nfor f in ['avocado_oil_bottles.csv','avocado_oil_processed_foods.csv']:\n    x=pd.read_csv(d+f);print(f,x.shape);print(x.head(10).to_string());print(x.dtypes);print(x.isna().sum())\n",
+  "\nd='{data}/'\ns=open(d+'readme.md').read();i=s.find('c18_1n7_vaccenic');print(s[i-200:])\nimport pandas as pd\npd.set_option('display.width',250)\nb=pd.read_csv(d+'avocado_oil_bottles.csv');p=pd.read_csv(d+'avocado_oil_processed_foods.csv')\nprint(b[['sample_code','grade_labeled','purchasing_method','product_origin','cost_per_fl_oz','oxidized','purity_result','adulterant','c16_1_palmitoleic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','c18_0_stearic_pct','stigmasterol_pct','campesterol_pct','delta7_stigmasterol_pct']].to_string())\nprint(p[['sample_number','product_id','lot','category','oil_type','front_label','authentic','retail_price_usd','package_size_oz','purchase_location','c16_1_palmitoleic_pct','c18_2_linoleic_pct']].to_string())\n",
+  "\nd='{data}/'\nimport pandas as pd\npd.set_option('display.width',250)\nb=pd.read_csv(d+'avocado_oil_bottles.csv')\nprint(b[['sample_code','purchasing_method','product_origin','cost_per_fl_oz','oxidized','purity_result','adulterant','c16_1_palmitoleic_pct','c18_1_oleic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','c18_0_stearic_pct','stigmasterol_pct','campesterol_pct','beta_sitosterol_pct','delta7_stigmasterol_pct','delta7_avenasterol_pct','delta_tocopherol_mg_kg']].to_string(index=False))\n",
+  "\nd='{data}/'\ns=open(d+'readme.md').read();print(s[s.find('# A marker counts as a violation')-100:])\nimport pandas as pd\npd.set_option('display.width',250)\np=pd.read_csv(d+'avocado_oil_processed_foods.csv')\np['ppo']=p.retail_price_usd/p.package_size_oz\nprint(p.groupby(['oil_type','category']).authentic.agg(['sum','count']))\ng=p.groupby(['oil_type','category','product_id']).authentic.sum()\nprint(g.groupby(level=[0,1]).value_counts())\nprint(p[['sample_number','category','oil_type','front_label','authentic','ppo','c16_1_palmitoleic_pct','c18_1n7_vaccenic_pct','c18_2_linoleic_pct','c18_3_linolenic_pct','c18_1_oleic_pct','stigmasterol_pct','campesterol_pct']].to_string(index=False))\n",
+  "\nd='{data}/'\nimport pandas as pd, numpy as np\nfrom math import comb\nb=pd.read_csv(d+'avocado_oil_bottles.csv');p=pd.read_csv(d+'avocado_oil_processed_foods.csv')\na=p[p.oil_type=='avocado']\nprint(a.groupby('authentic').c16_1_palmitoleic_pct.describe())\nprint(a.groupby('authentic').c18_1n7_vaccenic_pct.describe())\nfor t in [3.6,4.0]:\n    print(t,(a.c16_1_palmitoleic_pct<t).groupby([a.category,a.authentic]).sum(), (a.c16_1_palmitoleic_pct<t).sum())\nprint(a[a.authentic | (a.c16_1_palmitoleic_pct>=3.6)][['sample_number','product_id','category','authentic','c16_1_palmitoleic_pct','c18_1n7_vaccenic_pct','c18_0_stearic_pct','c18_2_linoleic_pct','stigmasterol_pct','campesterol_pct','other_ingredients']].to_string())\nf=a[~a.authentic]\nprint('soy-like (linoleic>40)',(f.c18_2_linoleic_pct>40).sum(),'linoleic<=19',(f.c18_2_linoleic_pct<=19*1.1).sum(),'oleic>=65',(f.c18_1_oleic_pct>=65).sum(),len(f))\nprint(f.c18_2_linoleic_pct.describe())\nb['bad']=b.purity_result!='pure'\nprint(b.groupby('bad').cost_per_fl_oz.describe()); print(b.groupby('purity_result').cost_per_fl_oz.median())\nr=b.cost_per_fl_oz.rank();print('spearman',np.corrcoef(r,b.bad.astype(int))[0,1],'pearson',np.corrcoef(b.cost_per_fl_oz,b.bad.astype(int))[0,1])\n# permutation test\nrng=np.random.default_rng(0);x=b.cost_per_fl_oz.values;y=b.bad.values\nobs=x[~y].mean()-x[y].mean()\nperm=[]\nfor i in range(20000):\n    z=rng.permutation(y);perm.append(x[~z].mean()-x[z].mean())\nprint(obs,np.mean(np.abs(perm)>=abs(obs)))\np['ppo']=p.retail_price_usd/p.package_size_oz\nprint(p.groupby(['oil_type','authentic']).ppo.median())\n# fisher mayo vs rest (brand level)\ndef hyp(k,N,K,n): return comb(K,k)*comb(N-K,n-k)/comb(N,n)\ng=a.groupby(['category','product_id']).authentic.sum();print(g)\nN=27;K=(g>0).sum();n=7;k=(g['mayonnaise']>0).sum()\nprint(K,k,sum(hyp(i,N,K,n) for i in range(0,n+1) if i<=K and hyp(i,N,K,n)<=hyp(k,N,K,n)+1e-12))\n# bottles: best single thresholds\nfor c in b.columns[10:]:\n    v=b[c]\n    if v.dtype!=float: continue\n    g_,h=v[~b.bad],v[b.bad]\n    print(c,'pure',g_.min(),g_.max(),g_.count(),'bad',h.min(),h.max(),h.count())\n",
+  "\nd='{data}/'\nimport pandas as pd\np=pd.read_csv(d+'avocado_oil_processed_foods.csv');b=pd.read_csv(d+'avocado_oil_bottles.csv')\nt=p.groupby(['oil_type','category']).authentic.agg(n='size',passed='sum');t['failed']=t.n-t.passed;t['pct_failed']=(100*t.failed/t.n).round(1);print(t)\na=p[p.oil_type=='avocado'];print(((~a.authentic)&(a.c16_1_palmitoleic_pct<4)).sum(),(~a.authentic).sum(),a[a.authentic].c16_1_palmitoleic_pct.min())\nprint(b.oxidized.value_counts(dropna=False),(b.purity_result!='pure').sum(),((b.purity_result!='pure')|(b.oxidized==True)).sum())\n"
  ],
- "reply": "I made a Datawrapper chart comparing authenticity test results for foods made with avocado oil and with olive oil. It's an unpublished draft: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine). I checked its data and settings, but the preview showed only plain bars, so look over the labels and layout before publishing.\n\n**Most avocado oil foods failed a purity test, while olive oil foods mostly passed**\n\n| Product | Avocado oil: failed | Olive oil: failed |\n|---|---|---|\n| Salad dressing | 12 of 12 (100%) | 0 of 6 |\n| Chips | 26 of 28 (93%) | 1 of 10 (10%) |\n| Mayonnaise | 10 of 14 (71%) | 0 of 4 |\n\n**The organizers' questions**\n\n- **Classifier:** one rule is enough on this data. Calling a bottle pure when palmitoleic acid is above about 3% gets all 22 right, including when each bottle is left out in turn. This is less impressive than it sounds: there are only 6 non-pure bottles, and the purity labels were themselves based on chemistry.\n- **Soybean markers:** high linoleic acid (median 55% vs. 14% in pure oil), linolenic acid (8% vs. 0.8%) and stigmasterol (16% vs. 1%). Delta-tocopherol also shows up in the soybean samples.\n- **Sunflower/safflower markers:** raised stearic acid (2.3% vs. 0.6%) and stigmasterol (4.6%), with low palmitoleic acid (1.7% vs. 6.5%). Linoleic acid looks normal, so it won't catch these. All three samples are only \"suspected\".\n- **Why mayo did better:** all 4 passes are both lots of just 2 products, so this looks like a brand difference more than a mayonnaise one. Those two cost about $1.63 per ounce, against a median of $0.86 for the mayo that failed. The data doesn't say why they passed.\n- **Price of bottled oils:** pure oils had a higher median price ($0.76 vs. $0.48 per fluid ounce), but the ranges overlap. Some pure oil cost as little as $0.25, so price is a poor guarantee.\n- **Regulation:** 19 of 20 olive oil foods passed, against 6 of 54 avocado oil foods. That fits the idea that regulation helps, but this comparison can't show that it's the cause.\n\n**Before you post:** the challenge text says 82% of bottled oils were rancid or adulterated. Counting every bottle in this file that is adulterated, suspected or oxidized gives 20 of 22 (91%). The study may define it differently, so I left that figure off the chart.",
- "seconds": 46.3,
- "cost_usd": 0.36224225,
- "input_tokens": 134012,
- "output_tokens": 5960
+ "reply": "I made a bar chart comparing failure rates for avocado oil and olive oil foods: **[open it in Datawrapper](https://app.datawrapper.de/edit/NYkrB/visualize#refine)**. It's saved but not published.\n\n**Headline:** Most avocado oil foods failed an authenticity test. Olive oil foods mostly passed.\n\nIn the 2026 data, 48 of 54 samples labeled as avocado oil failed, against 1 of 20 labeled as olive oil. I checked the chart's counts against the data and looked over the preview.\n\n**The five questions**\n\n- **Classifier:** one rule is enough on the bottles. All 16 pure oils have 4.2–8.6% palmitoleic acid, and all 6 adulterated or suspected ones have 2.0% or less. This doesn't show real predictive accuracy, because the purity labels were themselves assigned from the chemistry and there's no independent test set.\n- **Soybean markers:** linoleic acid (54–55%, against 10–19% in pure oil), linolenic acid (8–10%), stigmasterol (15–16% of sterols), campesterol (20–23%) and delta-tocopherol (found in none of the pure oils).\n- **Sunflower/safflower markers:** these are subtler. Stearic acid (2.1–2.8%, against 0.5–1.6%) and stigmasterol (3.8–4.8%, against 2.5% or less) are the clearest. Each adulterant group has only three bottles.\n- **Why mayo did better:** 4 of 14 mayo samples passed, but they are just two products. Their ingredient lists are so alike that they may come from one brand, though the data doesn't name brands. I wouldn't treat this as something about mayonnaise.\n- **Price:** the adulterated or suspected bottles were cheaper (median $0.48 per fl oz, against $0.76 for pure ones), and none cost more than $0.80. But some pure oils cost as little as $0.25, and with 22 bottles the gap could be chance.\n- **Olive oil and regulation:** the contrast fits the idea that enforced standards help, but it can't prove it. The olive group is smaller, and the study doesn't isolate regulation from other differences.\n\n**Cautions before you share it**\n\n- **Pass/fail rule:** the dataset's curators rebuilt it (more than two markers out of range) and chose the threshold to match the study's counts. The chart's footnote says so.\n- **The \"82%\" bottle figure:** I left it off. The data marks 17 bottles as oxidized, which makes 20 of 22 (91%) rancid or adulterated, not 82%.\n- **\"The problem had spread\":** the dataset description says this, but the 2020 and 2026 studies tested different kinds of products, so they don't show a trend.",
+ "seconds": 84.7,
+ "cost_usd": 0.6703387500000001,
+ "input_tokens": 309620,
+ "output_tokens": 11000
 }

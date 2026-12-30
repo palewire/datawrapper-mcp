@@ -5,96 +5,73 @@
   "chart_type": "bar",
   "data": [
    {
-    "pair": "Germany – Poland",
-    "links": 344,
-    "group": "Germany"
+    "Countries": "Germany – Poland",
+    "Links": 344
    },
    {
-    "pair": "Japan – United States",
-    "links": 213,
-    "group": "Other"
+    "Countries": "Japan – US",
+    "Links": 213
    },
    {
-    "pair": "Germany – United States",
-    "links": 150,
-    "group": "Germany"
+    "Countries": "Mexico – US",
+    "Links": 150
    },
    {
-    "pair": "Mexico – United States",
-    "links": 150,
-    "group": "Other"
+    "Countries": "Germany – US",
+    "Links": 150
    },
    {
-    "pair": "China – Japan",
-    "links": 139,
-    "group": "Other"
+    "Countries": "China – Japan",
+    "Links": 139
    },
    {
-    "pair": "Germany – Hungary",
-    "links": 129,
-    "group": "Germany"
+    "Countries": "Germany – Hungary",
+    "Links": 129
    },
    {
-    "pair": "China – United States",
-    "links": 110,
-    "group": "Other"
+    "Countries": "China – US",
+    "Links": 110
    },
    {
-    "pair": "Hungary – Romania",
-    "links": 106,
-    "group": "Other"
+    "Countries": "Hungary – Romania",
+    "Links": 106
    },
    {
-    "pair": "Czechia – Germany",
-    "links": 98,
-    "group": "Germany"
+    "Countries": "Czechia – Germany",
+    "Links": 98
    },
    {
-    "pair": "Hungary – Poland",
-    "links": 92,
-    "group": "Other"
-   },
-   {
-    "pair": "Czechia – Poland",
-    "links": 79,
-    "group": "Other"
-   },
-   {
-    "pair": "Germany – United Kingdom",
-    "links": 74,
-    "group": "Germany"
+    "Countries": "Hungary – Poland",
+    "Links": 92
    }
   ],
   "chart_config": {
    "title": "Germany and Poland share the most twin-city links",
-   "intro": "Twinnings between cities, for the 12 most connected pairs of countries. <b style=\"color:#c0561f\">Germany</b> is in five of them.<br><br>Chains of twinnings connect all 191 countries and territories in the data. The best-connected city is Saint Petersburg, with 96 partners, just ahead of Rio de Janeiro with 94.",
-   "notes": "Only links between cities are counted, not those of towns or villages. Counts are not adjusted for country size. One network holds 4,553 of the 5,470 cities (83%); the rest are in 363 smaller, separate clusters.",
-   "source_name": "Wikidata via bothness/twin-cities, TidyTuesday",
+   "intro": "The 10 country pairs with the most links between their cities. All 191 countries in the data are also joined in one network of twin cities, and Saint Petersburg has the most partners of any city: 96, just ahead of Rio de Janeiro with 94.",
+   "notes": "Links within a single country are not counted. A country counts as connected if at least one of its cities is in the largest network, which holds 4,553 of 5,470 cities; the rest sit in smaller, separate clusters. The data covers cities, not towns or villages, and may be incomplete.",
+   "source_name": "Wikidata, via bothness/twin-cities and TidyTuesday",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-05-12",
-   "label_column": "pair",
-   "bar_column": "links",
-   "color_column": "group",
-   "color_by_column": true,
+   "base_color": "#b8b8b8",
    "color_category": {
-    "Germany": "#c0561f",
-    "Other": "#a9b4bd"
+    "Germany – Poland": "#c0392b"
    },
+   "color_column": "Countries",
    "show_color_key": false,
    "show_value_labels": true,
    "value_label_format": "0,0",
    "sort_bars": false,
    "thick_bars": false,
-   "aria_description": "Bar chart of twin-city links between country pairs. Germany and Poland lead with 344, followed by Japan and the United States with 213, then Germany and the United States and Mexico and the United States with 150 each."
+   "aria_description": "Bar chart of the ten country pairs with the most twin-city links. Germany and Poland lead with 344, followed by Japan and the United States with 213."
   }
  },
  "code": [
-  "\nimport pandas as pd\nd='{data}'\nprint(open(d+'/readme.md').read())\nc=pd.read_csv(d+'/cities.csv');l=pd.read_csv(d+'/links.csv')\nfor x in (c,l):\n    print(x.shape);print(x.head(10).to_string());print(x.isna().sum());print(x.nunique())\n",
-  "\nimport pandas as pd, numpy as np\nfrom collections import Counter, deque\nd='{data}'\nc=pd.read_csv(d+'/cities.csv',keep_default_na=False,na_values=[]);l=pd.read_csv(d+'/links.csv')\nids=set(c.id)\nprint(l.source.isin(ids).mean(),l.target.isin(ids).mean(),(l.source==l.target).sum())\npairs={tuple(sorted(p)) for p in zip(l.source,l.target) if p[0]!=p[1] and p[0] in ids and p[1] in ids}\nprint(len(pairs))\nadj={i:set() for i in ids}\nfor a,b in pairs: adj[a].add(b);adj[b].add(a)\nseen=set();comps=[]\nfor i in ids:\n    if i in seen: continue\n    q=[i];seen.add(i)\n    for x in q:\n        for y in adj[x]:\n            if y not in seen: seen.add(y);q.append(y)\n    comps.append(q)\ncomps.sort(key=len,reverse=True)\nprint(len(comps),[len(x) for x in comps[:10]], sum(len(adj[i])==0 for i in ids))\ncm=c.set_index('id')\nallc=set(c.country); main=set(cm.loc[comps[0]].country)\nprint(len(allc),len(main),sorted(allc-main))\nfor k in comps[1:]:\n    s=set(cm.loc[k].country)\n    if s&(allc-main): print(cm.loc[k][['name','country']].values.tolist())\ndeg=pd.Series({i:len(adj[i]) for i in ids}).sort_values(ascending=False)\nprint(cm.loc[deg.head(25).index][['name','country']].assign(deg=deg.head(25).values).to_string())\ncp=Counter();dom=0\nfor a,b in pairs:\n    x,y=cm.country[a],cm.country[b]\n    if x==y: dom+=1\n    else: cp[tuple(sorted((x,y)))]+=1\nprint('domestic',dom,'intl',sum(cp.values()))\nfor k,v in cp.most_common(30): print(k,v)\ncn=Counter()\nfor (x,y),v in cp.items(): cn[x]+=v;cn[y]+=v\nprint(cn.most_common(20))\nprint(c[c.country.str.contains('China|Taiwan|Korea|Kingdom|United')].country.value_counts())\n",
-  "\nimport pandas as pd\nd='{data}'\nc=pd.read_csv(d+'/cities.csv',keep_default_na=False);l=pd.read_csv(d+'/links.csv')\nprint(sorted(c.country.unique()))\nm=dict(zip(c.id,c.country))\ns=pd.Series([' – '.join(sorted((m[a],m[b]))) for a,b in zip(l.source,l.target) if m[a]!=m[b]]).value_counts().head(12)\nout=s.rename_axis('pair').reset_index(name='links')\nout['pair']=out.pair.str.replace('United States of America','United States')\nout.to_csv('{out}/top_pairs.csv',index=False)\nprint(out.to_json(orient='records'))\n"
+  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\nc=pd.read_csv(d+'cities.csv');l=pd.read_csv(d+'links.csv')\nfor x in (c,l):\n    print(x.shape);print(x.head(10).to_string());print(x.dtypes);print(x.isna().sum());print(x.nunique())",
+  "import pandas as pd, numpy as np\nd='{data}/'\nc=pd.read_csv(d+'cities.csv',keep_default_na=False,na_values=[''])\nl=pd.read_csv(d+'links.csv')\nids=set(c.id)\nprint('missing',(~l.source.isin(ids)).sum(),(~l.target.isin(ids)).sum(),'self',(l.source==l.target).sum(),'dupid',c.id.duplicated().sum())\np=pd.DataFrame(np.sort(l[['source','target']].values,axis=1),columns=['a','b'])\nprint('dup pairs',p.duplicated().sum())\np=p.drop_duplicates();p=p[p.a!=p.b];p=p[p.a.isin(ids)&p.b.isin(ids)]\nprint(len(p))\ndeg=pd.concat([p.a,p.b]).value_counts()\nt=c.set_index('id').join(deg.rename('deg')).fillna({'deg':0})\nprint(t.sort_values('deg',ascending=False).head(25)[['name','country','deg']].to_string())\nprint('isolated cities',(t.deg==0).sum())\n# components\npar={i:i for i in ids}\ndef f(x):\n    while par[x]!=x: par[x]=par[par[x]];x=par[x]\n    return x\nfor a,b in p.values: par[f(a)]=f(b)\nt['comp']=[f(i) for i in t.index]\ns=t.comp.value_counts();print(len(s),s.head(10))\nmain=s.index[0]\nallc=set(t.country);inm=set(t[t.comp==main].country)\nprint(len(allc),len(inm),sorted(allc-inm))\nfor k in allc-inm:\n    x=t[t.country==k];print(k,x[['name','deg','comp']].to_string());\n    for comp in x.comp.unique(): print(t[t.comp==comp][['name','country']].to_string())\n# country level\ncn=t.country.to_dict()\nq=p.assign(x=p.a.map(cn),y=p.b.map(cn))\ndom=(q.x==q.y).sum();print('domestic',dom,len(q))\nq=q[q.x!=q.y]\nk=pd.DataFrame(np.sort(q[['x','y']].values,axis=1),columns=['x','y']).value_counts()\nprint(k.head(30))\nprint(pd.concat([q.x,q.y]).value_counts().head(15))\nprint(t.country.value_counts().head(20))\n# country graph partners\nkk=k.reset_index()\nprint(pd.concat([kk.x,kk.y]).value_counts().head(10))\nprint(t[t.countrycd.isna()][['name','country']])\nfor n in ['China','Taiwan','People']:\n    print([z for z in allc if n in z])",
+  "import pandas as pd\nd='{data}/'\no='{out}/'\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv')\nm=dict(zip(c.id,c.country))\nq=pd.DataFrame([sorted([m[a],m[b]])+[a,b] for a,b in l.values],columns=['x','y','a','b'])\ni=q[q.x!=q.y]\ntop=i.groupby(['x','y']).size().sort_values(ascending=False).head(11);print(top,len(i),len(q)-len(i))\nfor city in ['Q656','Q8678']:\n    n=list(l[l.source==city].target)+list(l[l.target==city].source)\n    print(city,len(set(n)),len({m[z] for z in n}))\nimport os;os.makedirs(o,exist_ok=True)\nshort={'United States of America':'United States'}\nout=pd.DataFrame([(f\"{short.get(x,x)} – {short.get(y,y)}\",v) for (x,y),v in top.head(10).items()],columns=['Countries','Links'])\nout.to_csv(o+'country_pairs.csv',index=False);print(out.to_json(orient='records'))"
  ],
- "reply": "I made a bar chart of the 12 country pairs with the most twin-city links, with Germany's five pairs highlighted. The intro answers the other two questions. It's saved as an unpublished draft: [edit it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Check how it looks before using it.** The preview and PNG export showed only three unlabelled bars, not my 12 rows or any text. The stored data and settings read back correctly, but I haven't seen the finished chart.\n\n**Title:** Germany and Poland share the most twin-city links\n\n**Answers to the three questions**\n- **Is every country connected?** Yes. All 191 countries and territories in the data are linked through chains of twinnings. Not every city is: 4,553 of 5,470 (83%) are in the main network, and the rest sit in 363 small separate clusters.\n- **Which city is most connected?** Saint Petersburg, with 96 partner cities, just ahead of Rio de Janeiro with 94. Istanbul is a distant third with 65.\n- **Which countries are most connected to each other?** Germany and Poland, with 344 links. Japan and the United States follow with 213. Germany–United States and Mexico–United States tie at 150.\n\n**Keep in mind when reading it**\n- The data covers only links between cities, not towns or villages. The ranking could look quite different if those were included.\n- The counts are raw totals, so countries with many cities in the data have more chances to rank high.\n\nThe chart's data is in `top_pairs.csv` in `{out}/`.",
- "seconds": 42.4,
- "cost_usd": 0.32972875,
- "input_tokens": 144904,
- "output_tokens": 5140
+ "reply": "I made a bar chart of the 10 country pairs with the most twin-city links, headlined **\"Germany and Poland share the most twin-city links\"**. It's saved as an unpublished draft: [edit it in Datawrapper](https://app.datawrapper.de/edit/bEJWz/visualize#refine).\n\n**Answers to the three questions**\n- **Is every country connected?** Yes. All 191 countries have at least one city in the same network. Not every city does: that network holds 4,553 of 5,470 cities (83%), and the other 917 are in 363 small, separate clusters.\n- **Which city is the most connected?** Saint Petersburg, with 96 partner cities in 60 countries. Rio de Janeiro is close behind, with 94 partners in 53 countries.\n- **Which countries are most connected to each other?** Germany and Poland, with 344 links. Japan and the US are second with 213, followed by a tie at 150 between Mexico–US and Germany–US.\n\n**Why the chart leads with country pairs:** Germany–Poland's lead is the clearest finding, about 60% more links than the next pair. The other two answers are each a fact or two, so they're in the intro text.\n\n**Checks:** I recomputed the pair counts and the top two cities' partner counts in a second pass, and they matched. The links file has no duplicate pairs or self-links. I checked the chart in its narrow preview and shortened \"United States\" to \"US\" to stop labels wrapping. Image export is turned off here, so I haven't seen it at a wider size.\n\n**Caveats before you share it**\n- **Raw counts:** the ranking isn't adjusted for country size or number of cities.\n- **Uneven city coverage:** Germany has 1,086 cities in the data, about 20% of the total, while China has 183. This may reflect what gets classed as a city, and it could push Germany up the ranking.\n- **No explanation of why:** the data has no dates or reasons for the links, so the chart doesn't suggest why Germany and Poland are so closely tied.",
+ "seconds": 52.6,
+ "cost_usd": 0.2885335,
+ "input_tokens": 103825,
+ "output_tokens": 5963
 }

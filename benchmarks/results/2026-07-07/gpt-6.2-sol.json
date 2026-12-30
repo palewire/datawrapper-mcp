@@ -2,84 +2,91 @@
  "task_id": "2026-07-07",
  "model": "gpt-6.2-sol",
  "chart": {
-  "chart_type": "stacked_column",
-  "data": {
-   "Outcome": [
-    "Decision",
-    "KO/TKO",
-    "Submission",
-    "Other"
-   ],
-   "1994–99": [
-    15.62,
-    45.09,
-    37.95,
-    1.34
-   ],
-   "2000–04": [
-    32.84,
-    43.78,
-    20.9,
-    2.48
-   ],
-   "2005–09": [
-    35.16,
-    37.48,
-    26.75,
-    0.61
-   ],
-   "2010–14": [
-    47.95,
-    30.9,
-    19.41,
-    1.74
-   ],
-   "2015–19": [
-    49.69,
-    31.41,
-    17.7,
-    1.2
-   ],
-   "2020–25": [
-    49.64,
-    31.51,
-    17.47,
-    1.38
-   ]
-  },
+  "chart_type": "line",
   "chart_config": {
-   "title": "About half of UFC bouts now end in a decision",
-   "intro": "Judges decided 16% of recorded UFC bouts in 1994–99 and 50% in 2020–25. Over the same span, submissions fell from 38% to 17%.",
-   "notes": "Each column shows the share of bouts in its period. The chart covers 8,474 bouts from 1994 through 2025. KO/TKO includes doctor stoppages. Other includes overturned outcomes, disqualifications and bouts recorded as “Could Not Continue” or “Other.”",
-   "source_name": "TidyTuesday · fightr (UFCStats)",
+   "title": "Half of UFC bouts now go to decision",
+   "intro": "Share of UFC bouts by outcome. In 2022–25, 50% went to decision and 18% ended by submission, compared with 11% and 46% in 1994–97.",
+   "notes": "Shares cover 8,359 bouts ending by decision, KO/TKO or submission, pooled into four-year periods. KO/TKO includes doctor stoppages. Excludes 115 other outcomes and incomplete 2026 data.",
+   "source_name": "TidyTuesday · fightr / UFCStats",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07",
-   "aria_description": "Columns show the share of bouts by outcome across six periods. Decisions rose from 16% in 1994–99 to about half in both periods since 2015. Submissions fell from 38% to 17%, and KO/TKO fell from 45% to 32%.",
-   "color_category": {
-    "Decision": "#255C91",
-    "KO/TKO": "#B44433",
-    "Submission": "#DDA945",
-    "Other": "#ADB6BE"
-   },
-   "show_color_key": true,
-   "show_value_labels": "hover",
-   "value_labels_format": "0.0%",
+   "aria_description": "Line chart of UFC bout outcomes from 1994 to 2025. Decisions rose from 11% to 50%, submissions fell from 46% to 18%, and knockouts and technical knockouts fell from 43% to 32%.",
    "y_grid_format": "0%",
+   "tooltip_number_format": "0.0%",
    "custom_range_y": [
     0,
-    100
+    60
    ],
-   "sort_values": false,
-   "get_the_data": true
+   "custom_ticks_y": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "color_category": {
+    "Decision": "#2455A4",
+    "KO/TKO": "#A95716",
+    "Submission": "#62717D"
+   },
+   "label_colors": true,
+   "show_tooltips": true,
+   "get_the_data": true,
+   "custom_ticks_x": []
+  },
+  "data": {
+   "Period": [
+    "1994–97",
+    "1998–01",
+    "2002–05",
+    "2006–09",
+    "2010–13",
+    "2014–17",
+    "2018–21",
+    "2022–25"
+   ],
+   "Decision": [
+    10.53,
+    32.21,
+    29.1,
+    36.44,
+    48.33,
+    49.53,
+    51.25,
+    50.1
+   ],
+   "KO/TKO": [
+    43.42,
+    44.3,
+    48.15,
+    36.84,
+    31.72,
+    31.93,
+    31.88,
+    31.57
+   ],
+   "Submission": [
+    46.05,
+    23.49,
+    22.75,
+    26.72,
+    19.95,
+    18.55,
+    16.87,
+    18.33
+   ]
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}'); print(list(p.glob('*'))); print((p/'readme.md').read_text()[:13000])",
-  "import pandas as pd\np='{data}/ufc_fights.csv'; d=pd.read_csv(p); print(d.date.min(),d.date.max(),d.fight_url.duplicated().sum()); print(d.method.value_counts(dropna=False)); print(d.groupby(d.date.str[:4]).size().to_string())",
-  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{repo}/benchmarks'); d=pd.read_csv(base/'data/2026-07-07/ufc_fights.csv'); y=pd.to_datetime(d.date).dt.year; d=d[y.between(1994,2025)].copy(); d['Period']=pd.cut(y,[1993,1999,2004,2009,2014,2019,2025],labels=['1994–99','2000–04','2005–09','2010–14','2015–19','2020–25']); d['Outcome']=d.method.replace({r'^Decision.*':'Decision',r\"^TKO - Doctor's Stoppage$\":'KO/TKO'},regex=True).where(lambda s:s.isin(['Decision','KO/TKO','Submission']),'Other'); t=pd.crosstab(d.Outcome,d.Period).reindex(['Decision','KO/TKO','Submission','Other']); print(t); print(t.sum()); s=t.div(t.sum())*100; print(s.round(2).to_dict('list')); out=base/'runs/2026-07-07/gpt-6.2-sol'; out.mkdir(parents=True,exist_ok=True); s.round(4).to_csv(out/'ufc-bout-outcomes.csv'); print(out)"
+  "from pathlib import Path\np=Path('{data}'); print(p.exists()); print(list(p.glob('*'))); print(Path.cwd()); print(list(Path.cwd().iterdir())[:20])",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); r=(p/'readme.md').read_text(); print(r[:3500]);\nfor f in p.glob('*.csv'):\n d=pd.read_csv(f); print(f.name,d.shape, list(d.columns)[:55]); print(d.iloc[0,:12].to_dict())\nprint('\\n'.join(l for l in r.splitlines() if any(k in l for k in ['r_ev','b_ev','reach_dif','age_dif','finish','accuracy','rank'])))",
+  "import pandas as pd,numpy as np\nfrom pathlib import Path\np=Path('{data}'); load=lambda n:pd.read_csv(p/(n+'.csv')); f=load('ufc_fights'); print(f.method.value_counts(dropna=False), f.f1_result.value_counts(),f.fight_url.duplicated().sum(),f.date.min(),f.date.max()); print(pd.crosstab(f.date.str[:4],f.method).to_string()); d=load('ultimate_ufc_dataset'); print(d.winner.value_counts(), d.title_bout.value_counts()); d=d[d.winner.isin(['Red','Blue'])];\nfor x,y,reverse in [('r_height_cms','b_height_cms',False),('r_reach_cms','b_reach_cms',False),('r_age','b_age',True),('r_ev','b_ev',True)]:\n a=d.dropna(subset=[x,y]); a=a[a[x]!=a[y]]; a=a[a.title_bout] if x=='r_ev' else a; w=(a[x]<a[y] if reverse else a[x]>a[y])==a.winner.eq('Red'); print(x,len(w),w.sum(),w.mean())\nr=load('ufc_rankings_dataset'); print(r.weightclass.unique(),r['rank'].describe()); s=load('ufcstats_data'); print('duplicate names',s.name.duplicated(keep=False).sum()); q=r[~r.weightclass.str.contains('Pound',case=False,na=False)].groupby('fighter')['rank'].min().rename('peak').reset_index().merge(s.drop_duplicates('name',keep=False),left_on='fighter',right_on='name'); print(q.shape); print(q[['str_acc','td_acc']].head()); print(q[['str_acc','td_acc']].apply(lambda c:pd.to_numeric(c.str.rstrip('%'),errors='coerce')).assign(peak=q.peak).corr(method='spearman'))",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); f=pd.read_csv(p/'ufc_fights.csv'); y=pd.to_datetime(f.date).dt.year; f=f[y<2026].copy(); y=y.loc[f.index]; start=1994+((y-1994)//4)*4; f['Period']=start.astype(str)+'–'+(start+3).astype(str).str[-2:]; m=f.method; f['category']=m.where(~m.str.startswith('Decision'),'Decision').replace({\"TKO - Doctor's Stoppage\":'KO/TKO'}); c=pd.crosstab(f.Period,f.category); cols=['Decision','KO/TKO','Submission']; total=c[cols].sum(axis=1); d=c[cols].div(total,axis=0).mul(100).round(2); print(d.reset_index().to_json(orient='records',force_ascii=False)); print(c.to_string());print(total.sum(),len(f)-total.sum()); d.to_csv('ufc-outcome-shares.csv')"
  ],
- "reply": "Created a Datawrapper chart showing how **8,474 UFC bouts ended from 1994 through 2025**. The share decided by judges rose from 16% in 1994–99 to 50% in 2020–25, while submissions fell from 38% to 17%.\n\nI grouped the bouts into six periods and excluded 2026 because the dataset ends in June.\n\n[Open the Datawrapper draft](https://app.datawrapper.de/edit/fake1/visualize#refine) · [View the chart data]({out}/ufc-bout-outcomes.csv)",
- "seconds": 22.7,
+ "reply": "Decisions rose from **11% of recorded UFC bouts in 1994–97 to 50% in 2022–25**. The share was already 48% by 2010–13 and stayed near half in each subsequent four-year period. Over the same span, submissions fell from 46% to 18%, and KO/TKO fell from 43% to 32%. [View the Datawrapper draft](https://app.datawrapper.de/edit/F1xbr/visualize#refine)\n\nI checked the chart’s figures against the underlying counts and reviewed the rendered preview. The narrow preview skips some axis labels, so I put both endpoint periods in the subtitle. The chart pools 8,359 bouts into four-year periods, counts doctor stoppages as TKOs, and excludes 115 other outcomes and incomplete 2026 data.\n\nThe other questions yielded weaker patterns. Among bouts with a winner and unequal measurements, younger fighters won 57.4% of the time, while taller fighters and fighters with longer reach each won about 52%. The betting favorite won 212 of 318 title bouts with a winner and unequal listed payouts. Among 609 ranked fighters matched by name to UFCStats, career striking and takedown accuracy had weak correlations with peak divisional rank.",
+ "seconds": 53.1,
  "cost_usd": null,
- "input_tokens": 102975,
- "output_tokens": 1235
+ "input_tokens": 162705,
+ "output_tokens": 2302
 }

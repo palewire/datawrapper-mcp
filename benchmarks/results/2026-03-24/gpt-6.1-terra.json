@@ -3,68 +3,75 @@
  "model": "gpt-6.1-terra",
  "chart": {
   "chart_type": "bar",
-  "chart_config": {
-   "title": "How evenly are π’s first million decimal digits distributed?",
-   "intro": "Every digit appears nearly 100,000 times. Bars show the difference from that equal-share benchmark.",
-   "notes": "Counts cover the first 1,000,000 digits after the decimal point; the leading 3 is excluded. A difference of 100 corresponds to 0.01 percentage points. Equal frequencies in this sample do not prove π is normal.",
-   "source_name": "TidyTuesday · One Million Digits of Pi",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-03-24",
-   "label_column": "Digit",
-   "bar_column": "Difference from 100,000",
-   "show_value_labels": true,
-   "sort_bars": false,
-   "aria_description": "Differences from 100,000 occurrences for digits 0 through 9: −41, −242, +26, +229, +230, +359, −452, −200, −15, and +106. Digit 5 is most frequent and digit 6 least frequent."
-  },
   "data": [
    {
     "Digit": "0",
-    "Difference from 100,000": -41
+    "Difference": -41
    },
    {
     "Digit": "1",
-    "Difference from 100,000": -242
+    "Difference": -242
    },
    {
     "Digit": "2",
-    "Difference from 100,000": 26
+    "Difference": 26
    },
    {
     "Digit": "3",
-    "Difference from 100,000": 229
+    "Difference": 229
    },
    {
     "Digit": "4",
-    "Difference from 100,000": 230
+    "Difference": 230
    },
    {
     "Digit": "5",
-    "Difference from 100,000": 359
+    "Difference": 359
    },
    {
     "Digit": "6",
-    "Difference from 100,000": -452
+    "Difference": -452
    },
    {
     "Digit": "7",
-    "Difference from 100,000": -200
+    "Difference": -200
    },
    {
     "Digit": "8",
-    "Difference from 100,000": -15
+    "Difference": -15
    },
    {
     "Digit": "9",
-    "Difference from 100,000": 106
+    "Difference": 106
    }
-  ]
+  ],
+  "chart_config": {
+   "title": "A million digits of π, almost evenly split",
+   "intro": "Each digit would appear 100,000 times in a perfectly even split. Here’s how far the first million decimal digits stray from that mark.",
+   "label_column": "Digit",
+   "bar_column": "Difference",
+   "show_value_labels": true,
+   "value_label_format": "+0,0;-0,0;0",
+   "custom_range": [
+    -550,
+    550
+   ],
+   "base_color": "#246a73",
+   "sort_bars": false,
+   "notes": "Excludes the leading 3 before the decimal point. Digit 6 appears 99,548 times (9.9548%); 5 appears 100,359 times (10.0359%). An even-looking sample does not prove that π’s digits are uniformly distributed indefinitely.",
+   "source_name": "TidyTuesday · One Million Digits of Pi",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-03-24",
+   "aria_description": "Diverging bar chart showing how often each digit appears above or below 100,000 in the first million digits after pi's decimal point. Six is least frequent at 452 below 100,000 and five most frequent at 359 above."
+  }
  },
  "code": [
-  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read()[:16000])\nprint('\\nCSV preview:')\nwith open(p+'/pi_digits.csv') as f:\n for _ in range(8): print(f.readline().rstrip())",
-  "import pandas as pd\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p)\nprint('rows',len(df),'positions',df.digit_position.min(),df.digit_position.max(),'missing',df.isna().sum().to_dict())\nd=df[df.digit_position>1]\nprint('decimal digits',len(d))\nprint(d.digit.value_counts().sort_index().to_string())"
+  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read()[:16000])\nimport pandas as pd\nx=pd.read_csv(p+'/pi_digits.csv')\nprint(x.shape); print(x.head(12).to_string()); print(x.tail().to_string()); print(x.dtypes)",
+  "import pandas as pd, numpy as np\np='{data}/pi_digits.csv'\ndf=pd.read_csv(p); a=df.digit.to_numpy()[1:]; n=len(a)\nprint('decimal digits',n, 'positions sequential', (df.digit_position.to_numpy()==np.arange(1,len(df)+1)).all())\nc=np.bincount(a,minlength=10); print('counts',c,'shares',c/n*100,'chi2',((c-n/10)**2/(n/10)).sum())\nfrom scipy.stats import chisquare\nprint('chisquare',chisquare(c))\nchanges=np.r_[True,a[1:]!=a[:-1],True]; starts=np.flatnonzero(changes); lengths=np.diff(starts); inds=np.argsort(lengths)[-15:][::-1]; print('longest runs',[(int(a[starts[i]]),int(lengths[i]),int(starts[i]+1)) for i in inds])\nfor N in [10,100,1000,10000,100000,1000000]:\n b=np.bincount(a[:N],minlength=10); print(N, b.tolist(), 'max deviation pp',max(abs(b/N*100-10)))\n# thresholds and last violations\nfor tol in [1,.5,.2,.1]:\n cnt=np.zeros(10,dtype=int); last=0; first=None\n for i,v in enumerate(a,1):\n  cnt[v]+=1\n  if np.max(np.abs(cnt/i*100-10))>tol: last=i\n  elif first is None:first=i\n print('tol',tol,'first',first,'last violation',last,'thereafter',last+1 if last<n else None)",
+  "import pandas as pd,numpy as np\np='{data}/pi_digits.csv'; a=pd.read_csv(p).digit.to_numpy()[1:]; n=len(a)\ns=np.flatnonzero(np.r_[True,a[1:]!=a[:-1],True]); l=np.diff(s); ids=np.argsort(l)[-10:][::-1]; print('longest runs (digit,length,decimal start)',[(int(a[s[i]]),int(l[i]),int(s[i]+1)) for i in ids]); print('max len',max(l))\nfor N in [10,100,1000,10000,100000,1000000]:\n c=np.bincount(a[:N],minlength=10); print(N,'counts',c.tolist(),'max deviation percentage points',round(max(abs(c/N*100-10)),5))\nnn=np.arange(1,n+1); worst=np.zeros(n)\nfor d in range(10): worst=np.maximum(worst,np.abs(np.cumsum(a==d)/nn*100-10))\nfor tol in [1,.5,.2,.1]:\n v=np.flatnonzero(worst>tol); good=np.flatnonzero(worst<=tol); print(tol,'first',int(good[0]+1) if len(good) else None,'last violation',int(v[-1]+1) if len(v) else None,'remains through sample',int(v[-1]+2) if len(v) and v[-1]+1<n else None)\nprint('sum',np.bincount(a,minlength=10).sum())"
  ],
- "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It shows how each digit’s count differs from 100,000 across π’s first million decimal places.",
- "seconds": 16.3,
+ "reply": "[View and edit the Datawrapper chart](https://app.datawrapper.de/edit/qpqtT/visualize#refine).\n\nThe first million decimal digits are close to evenly distributed: 6 appears 99,548 times and 5 appears 100,359 times. I checked the chart’s figures and preview.",
+ "seconds": 31.0,
  "cost_usd": null,
- "input_tokens": 55588,
- "output_tokens": 880
+ "input_tokens": 83097,
+ "output_tokens": 1726
 }

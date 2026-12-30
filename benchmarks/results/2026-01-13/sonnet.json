@@ -2,140 +2,61 @@
  "task_id": "2026-01-13",
  "model": "sonnet",
  "chart": {
-  "chart_type": "table",
+  "chart_type": "grouped_bar",
   "data": [
    {
-    "Language": "Arabic",
-    "Countries": 12,
-    "Native speakers": 150000000,
-    "Family": "Afroasiatic",
-    "Where": "Algeria, Chad, Comoros, Djibouti, Egypt, Libya, Mauritania, Morocco, Somalia, Sudan, Tanzania, Tunisia"
+    "Family": "Niger–Congo (384 languages)",
+    "Share of languages": 76,
+    "Share of native speakers": 49.7
    },
    {
-    "Language": "Fulani",
-    "Countries": 10,
-    "Native speakers": 40000000,
-    "Family": "Niger–Congo",
-    "Where": "Benin, Burkina Faso, Cameroon, Gambia, Ghana, Guinea, Mali, Niger, Nigeria, Senegal"
+    "Family": "Afroasiatic (21)",
+    "Share of languages": 4.2,
+    "Share of native speakers": 38.2
    },
    {
-    "Language": "Mooré",
-    "Countries": 8,
-    "Native speakers": 12000000,
-    "Family": "Niger–Congo",
-    "Where": "Benin, Burkina Faso, Ghana, Ivory Coast, Mali, Niger, Senegal, Togo"
+    "Family": "Nilo-Saharan (70)",
+    "Share of languages": 13.9,
+    "Share of native speakers": 5.1
    },
    {
-    "Language": "Soninke",
-    "Countries": 8,
-    "Native speakers": 2300000,
-    "Family": "Niger–Congo",
-    "Where": "Burkina Faso, Gambia, Ghana, Guinea, Ivory Coast, Mali, Mauritania, Senegal"
-   },
-   {
-    "Language": "Gourmanché",
-    "Countries": 6,
-    "Native speakers": 1500000,
-    "Family": "Niger–Congo",
-    "Where": "Benin, Burkina Faso, Ghana, Niger, Nigeria, Togo"
-   },
-   {
-    "Language": "Lozi",
-    "Countries": 6,
-    "Native speakers": 725000,
-    "Family": "Niger–Congo",
-    "Where": "Angola, Botswana, Namibia, South Africa, Zambia, Zimbabwe"
-   },
-   {
-    "Language": "Portuguese",
-    "Countries": 5,
-    "Native speakers": 17000000,
-    "Family": "Indo-European",
-    "Where": "Angola, Cape Verde, Equatorial Guinea, Guinea-Bissau, Mozambique"
-   },
-   {
-    "Language": "Swahili",
-    "Countries": 5,
-    "Native speakers": 5300000,
-    "Family": "Niger–Congo",
-    "Where": "DR Congo, Kenya, Rwanda, Tanzania, Uganda"
-   },
-   {
-    "Language": "Bariba",
-    "Countries": 5,
-    "Native speakers": 1100000,
-    "Family": "Niger–Congo",
-    "Where": "Benin, Burkina Faso, Niger, Nigeria, Togo"
-   },
-   {
-    "Language": "Mampruli",
-    "Countries": 5,
-    "Native speakers": 230000,
-    "Family": "Niger–Congo",
-    "Where": "Burkina Faso, Ghana, Ivory Coast, Mali, Togo"
-   },
-   {
-    "Language": "Khwe",
-    "Countries": 5,
-    "Native speakers": 8000,
-    "Family": "Khoe–Kwadi",
-    "Where": "Angola, Botswana, Namibia, South Africa, Zambia"
+    "Family": "All others (30)",
+    "Share of languages": 5.9,
+    "Share of native speakers": 7
    }
   ],
   "chart_config": {
-   "title": "Arabic and Fulani cross the most borders in Africa",
-   "intro": "Languages named for five or more African countries. Reach and size don’t always go together: Khwe, with 8,000 native speakers, is named for as many countries as Swahili, with 5.3 million.",
-   "notes": "Based on Wikipedia’s table of popular African languages, which is not a full census; 347 of its 502 language names appear with only one country. Native speakers are first-language speakers within Africa. The dataset labels both Congos “Congo”; Swahili’s entry is shown here as DR Congo, and Portuguese’s “Guinea” as Guinea-Bissau.",
-   "source_name": "Wikipedia, via TidyTuesday",
-   "source_url": "https://en.wikipedia.org/wiki/Languages_of_Africa",
-   "mobile_fallback": true,
-   "columns": [
-    {
-     "column": "Language",
-     "width": 0.17,
-     "style": {
-      "bold": true
-     }
-    },
-    {
-     "column": "Countries",
-     "width": 0.17,
-     "bar": {
-      "color": "#c2571a",
-      "range_max": 12
-     }
-    },
-    {
-     "column": "Native speakers",
-     "width": 0.2,
-     "format": "0.[0]a",
-     "bar": {
-      "color": "#8a8a8a"
-     }
-    },
-    {
-     "column": "Family",
-     "show_on_desktop": false,
-     "show_on_mobile": false
-    },
-    {
-     "column": "Where",
-     "width": 0.46,
-     "style": {
-      "font_size": 0.85
-     }
-    }
-   ]
+   "title": "Afroasiatic: 4% of the languages, 38% of the speakers",
+   "intro": "Each language family's share of 505 African languages listed on Wikipedia, and of their combined native speakers in Africa",
+   "color_category": {
+    "Share of languages": "#b5b5b5",
+    "Share of native speakers": "#c2571a"
+   },
+   "value_label_format": "0\"%\"",
+   "show_value_labels": true,
+   "show_color_key": true,
+   "block_labels": true,
+   "custom_range": [
+    0,
+    80
+   ],
+   "notes": "Arabic, at 150 million, is nearly half of the Afroasiatic total; without it, the family still has 25% of the remaining speakers. The list is a selection, not a census: estimates of how many languages Africa has start at about 1,250. Repeated rows and five alternate names (such as Mossi for Mooré) are counted once. Percentages may not add to 100 because of rounding.",
+   "source_name": "Wikipedia, “Languages of Africa”, via TidyTuesday",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
+   "aria_description": "Grouped bar chart. Niger–Congo has 76% of listed languages and 50% of native speakers; Afroasiatic 4% and 38%; Nilo-Saharan 14% and 5%; all other families 6% and 7%."
   }
  },
  "code": [
-  "import pandas as pd\nd=\"{data}/\"\nprint(open(d+\"readme.md\").read())\ndf=pd.read_csv(d+\"africa.csv\")\nprint(df.shape, df.dtypes)\nprint(df.head(30).to_string())\nprint(df.nunique())\nprint(df.family.value_counts())\nprint(df.country.value_counts().to_string())",
-  "import pandas as pd\nd=\"{data}/\"\ndf=pd.read_csv(d+\"africa.csv\")\nprint(\"exact dup rows\",df.duplicated().sum())\nu=df.drop_duplicates()\nprint(len(u), u.language.nunique())\ng=u.groupby('language').agg(n=('country','nunique'),sp=('native_speakers','nunique'),s=('native_speakers','max'),fam=('family','first'),c=('country',lambda x:', '.join(x)))\nprint(g.sort_values('n',ascending=False).head(30).to_string())\nprint(g[g.sp>1].to_string())\nprint(g.sort_values('s',ascending=False).head(30).to_string())\nfor c in ['Niger','Nigeria','Congo','Guinea']:\n    print(c, u[u.country==c].language.tolist())\nprint(u.groupby('country').language.nunique().sort_values(ascending=False).head(15))",
-  "import pandas as pd\nd=\"{data}/\"\nu=pd.read_csv(d+\"africa.csv\").drop_duplicates()\ng=u.groupby('language').agg(n=('country','nunique'),sp=('native_speakers','max'),fam=('family','first'),c=('country',lambda x:sorted(set(x))))\nprint((g.n==1).sum(), len(g), (g.n>=2).sum())\nt=g[g.n>=5].sort_values(['n','sp'],ascending=False).copy()\ndef fix(l,c):\n    if l=='Portuguese': c=['Guinea-Bissau' if x=='Guinea' else x for x in c]\n    if l=='Swahili': c=['DR Congo' if x=='Congo' else x for x in c]\n    return ', '.join(sorted(c))\nt['Where']=[fix(l,c) for l,c in zip(t.index,t.c)]\nout=t.reset_index()[['language','n','sp','fam','Where']]\nout.columns=['Language','Countries','Native speakers','Family','Where']\nprint(out.to_json(orient='records',force_ascii=False))\nout.to_csv(\"{out}/cross_border_languages.csv\",index=False)"
+  "\nimport pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\ndf=pd.read_csv(d+'africa.csv')\nprint(df.shape); print(df.dtypes); print(df.head(30).to_string())\nprint(df.nunique())\nprint(df.isna().sum())\n",
+  "\nimport pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'africa.csv')\nprint(\"exact dup rows\",df.duplicated().sum())\nu=df.drop_duplicates()\nprint(len(u), u.language.nunique(), u[['language','country']].drop_duplicates().shape)\n# languages with inconsistent family/speakers\ng=u.groupby('language')[['family','native_speakers']].nunique()\nprint(g[(g>1).any(axis=1)])\nprint(u[u.language.isin(g[(g>1).any(axis=1)].index)].sort_values('language').to_string())\nc=u.groupby('country').language.nunique().sort_values(ascending=False); print(c.to_string())\nl=u.drop_duplicates(['language'])\nprint(l.family.value_counts())\nprint(l.groupby('family').native_speakers.agg(['count','sum','median','mean']).sort_values('sum',ascending=False))\nn=u.groupby('language').country.nunique().sort_values(ascending=False); print(n.head(30), n.value_counts().sort_index())\nprint(u.drop_duplicates('language').sort_values('native_speakers',ascending=False).head(40).to_string())\nprint(sorted(df.country.unique()))\n",
+  "\nimport pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'africa.csv').drop_duplicates()\nfor L in ['Arabic','Fulani','Soninke','Mooré','Mossi','Swahili','Hausa','Berber','Sotho','Sesotho','Portuguese','French','English','Lozi','Gourmanché']:\n    s=df[df.language==L]; print(L, sorted(s.family.unique()), sorted(s.native_speakers.unique()), sorted(s.country.unique()))\ne=df.drop_duplicates(['language','family','native_speakers'])\nprint(len(e))\nbig=e[e.native_speakers>=500000]\ng=big.groupby('native_speakers').language.apply(list); print(g[g.str.len()>1].to_string())\nprint(e[~e.family.isin(['Niger–Congo','Nilo-Saharan','Afroasiatic'])].sort_values('family').to_string())\nprint(e[e.family.isin(['Afroasiatic','Afro-Asiatic'])].sort_values('native_speakers',ascending=False).to_string())\n",
+  "\nimport pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'africa.csv').drop_duplicates()\ne=df.groupby(['language','family','native_speakers']).country.apply(lambda s:tuple(sorted(set(s)))).reset_index()\ng=e.groupby(['native_speakers','country']).language.apply(list); print(g[g.str.len()>1].to_string())\nimport re\nfor pat in ['Tsonga','Nyanja','Chewa','Ndebele','Fula','Pulaar','Kikuyu','Gikuyu','Ganda','Sotho','Venda','Sepedi','Swati','Swazi','Dyula','Jula','Berber','Tamazight','Arabic','Kabyle','Tuareg','Tamasheq','Fon','Mandinka','Malinke','Ewe']:\n    print(pat, e[e.language.str.contains(pat)][['language','native_speakers']].values.tolist())\nsyn={'Mossi':'Mooré','Sesotho':'Sotho','Venda':'Tshivenda','Sepedi':'Northern Sotho'}\ne=e[~e.language.isin(syn)].copy()\ne['fam']=e.family.replace({'Afro-Asiatic':'Afroasiatic'})\ne.loc[~e.fam.isin(['Niger–Congo','Afroasiatic','Nilo-Saharan']),'fam']='All other'\na=e.groupby('fam').native_speakers.agg(['count','sum','mean','median'])\na['lang%']=a['count']/a['count'].sum()*100; a['spk%']=a['sum']/a['sum'].sum()*100\nprint(a, len(e), e.native_speakers.sum())\nx=e[(e.language!='Arabic')]\nprint(x.groupby('fam').native_speakers.agg(['count','sum','mean']).assign(s=lambda t:t['sum']/t['sum'].sum()*100))\n",
+  "\nimport pandas as pd\nd='{data}/'\nout='{out}/'\nimport os; os.makedirs(out,exist_ok=True)\ndf=pd.read_csv(d+'africa.csv').drop_duplicates()\ne=df.drop_duplicates(['language','family','native_speakers'])\ne=e[~e.language.isin(['Mossi','Sesotho','Venda','Sepedi','Ndebele'])].copy()\ne['fam']=e.family.replace({'Afro-Asiatic':'Afroasiatic'})\ne.loc[~e.fam.isin(['Niger–Congo','Afroasiatic','Nilo-Saharan']),'fam']='All others'\na=e.groupby('fam').native_speakers.agg(['count','sum','median']).loc[['Niger–Congo','Afroasiatic','Nilo-Saharan','All others']]\na['Share of languages']=(a['count']/a['count'].sum()*100).round(1)\na['Share of native speakers']=(a['sum']/a['sum'].sum()*100).round(1)\nprint(a, len(e), a['sum'].sum(), (a.loc['Afroasiatic','sum']-150e6)/(a['sum'].sum()-150e6))\na[['Share of languages','Share of native speakers']].rename_axis('Family').to_csv(out+'family_shares.csv')\n",
+  "\nimport pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'africa.csv')\ndf=df[~df.language.isin(['Mossi','Sesotho','Venda','Sepedi','Ndebele'])].drop_duplicates()\n# Mossi/Mooré etc. merged under one name\nprint(df.groupby('country').language.nunique().nlargest(4))\nprint(df.groupby('language').country.nunique().nlargest(5))\n"
  ],
- "reply": "I made a table of the 11 languages named for five or more African countries, titled **\"Arabic and Fulani cross the most borders in Africa\"**. It's an unpublished draft: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n- **Widest reach:** Arabic is named for 12 countries, Fulani for 10, and Mooré and Soninke for 8 each.\n- **Reach versus size:** Khwe has 8,000 native speakers and Swahili 5.3 million, yet each is named for 5 countries.\n- **Most languages stay in one country:** 347 of the 502 language names do.\n\n**Why not a map of languages per country:** it's the obvious answer to the first question, but I think it would mislead. Cameroon tops this dataset with 95, while Tanzania shows only 9, although from general knowledge it has over 100. This is a list of popular languages, not a census.\n\n**Check before publishing**\n- **Country names:** the cleaning script labels both Congos \"Congo\". I showed Swahili's entry as DR Congo, and changed Portuguese's \"Guinea\" to Guinea-Bissau. Both changes come from my own knowledge, not the data.\n- **What \"named for\" means:** the country names were pulled from a Wikipedia column about official status, so they don't show everywhere a language is spoken.\n- **Layout:** the preview that came back didn't show the table, so I haven't checked how it looks.\n\nThe table's data is saved as `cross_border_languages.csv` in your `runs/2026-01-13/sonnet` folder.",
- "seconds": 50.4,
- "cost_usd": 0.471299,
- "input_tokens": 141230,
- "output_tokens": 6655
+ "reply": "I made a grouped bar chart comparing each language family's share of languages with its share of native speakers: [**Afroasiatic: 4% of the languages, 38% of the speakers**](https://app.datawrapper.de/edit/zKPtt/visualize#refine). It's saved as a draft, not published. I checked the preview, and the figures match my calculations from `africa.csv`.\n\n**Why I led with families.** Niger–Congo accounts for 76% of the listed languages but 50% of native speakers. Just 21 Afroasiatic languages account for 38% of speakers. Of the three questions, this finding seemed the least distorted by gaps in the data.\n\n**The organizers' questions**\n\n| Question | What the data says | How far to trust it |\n|---|---|---|\n| Which country has the most languages? | Cameroon (95), then \"Congo\" (79) and Nigeria (73) | Poorly. \"Congo\" merges two countries, and Nigeria is usually credited with 500 or more languages (from my background knowledge, not checked here). |\n| Which family has the highest density of speakers? | Afroasiatic, at about 15.9 million speakers per listed language, against 1.1 million for Niger–Congo and 0.64 million for Nilo-Saharan | The direction holds in this list, but the size of the gap depends on which languages Wikipedia included. |\n| Do languages cross borders? | Yes: Arabic appears in 12 countries, Fulani in 10, Mooré and Soninke in 8 each | These are probably incomplete. The country names were pulled from a column about official status, and Hausa shows only 3. |\n\n**Cleaning choices behind the chart**\n- **Duplicates:** I removed repeated rows and counted each language once, so its speakers aren't added again for every country.\n- **Alternate names:** I merged five pairs, such as Mossi and Mooré or Sepedi and Northern Sotho. There may be others I missed.\n- **Shared names:** where one name came with different families or speaker figures, such as Fang or Tonga, I kept separate entries.\n- **Families:** I combined \"Afro-Asiatic\" with \"Afroasiatic\". \"All others\" covers everything outside the three families shown, including Malagasy, Portuguese, Afrikaans and the creoles.\n\n**Before you post it:** \"4% of the languages\" means 4% of this list of 505, not of all African languages. The subtitle and footnote say so, but the headline alone doesn't. The footnote also notes that Arabic is nearly half of the Afroasiatic total.\n\nThe chart's table is also saved as `family_shares.csv` in your `runs/review/2026-01-13/sonnet` folder.",
+ "seconds": 80.9,
+ "cost_usd": 0.57154975,
+ "input_tokens": 223927,
+ "output_tokens": 10025
 }

@@ -2,294 +2,121 @@
  "task_id": "2026-02-17",
  "model": "gpt-6-luna",
  "chart": {
-  "chart_type": "line",
+  "chart_type": "bar",
   "data": [
    {
-    "Year": 2002,
-    "Sheep": 100.0,
-    "Beef cattle": 100.0,
-    "Dairy cattle": 100.0,
-    "Pigs": 100.0,
-    "Deer": 100.0,
-    "Broilers": 100.0
+    "Indicator": "Total sheep",
+    "% change": -40.4,
+    "Group": "Livestock counts",
+    "Direction": "Decrease"
    },
    {
-    "Year": 2003,
-    "Sheep": 100.0,
-    "Beef cattle": 103.0,
-    "Dairy cattle": 98.8,
-    "Pigs": 110.3,
-    "Deer": 102.5,
-    "Broilers": 109.2
+    "Indicator": "Beef cattle",
+    "% change": -18.1,
+    "Group": "Livestock counts",
+    "Direction": "Decrease"
    },
    {
-    "Year": 2004,
-    "Sheep": 99.2,
-    "Beef cattle": 99.0,
-    "Dairy cattle": 99.8,
-    "Pigs": 113.6,
-    "Deer": 106.6,
-    "Broilers": 115.3
+    "Indicator": "Deer",
+    "% change": -57.0,
+    "Group": "Livestock counts",
+    "Direction": "Decrease"
    },
    {
-    "Year": 2005,
-    "Sheep": 100.8,
-    "Beef cattle": 98.5,
-    "Dairy cattle": 98.6,
-    "Pigs": 99.8,
-    "Deer": 103.5,
-    "Broilers": 121.5
+    "Indicator": "Pigs",
+    "% change": -28.8,
+    "Group": "Livestock counts",
+    "Direction": "Decrease"
    },
    {
-    "Year": 2006,
-    "Sheep": 101.3,
-    "Beef cattle": 98.8,
-    "Dairy cattle": 100.2,
-    "Pigs": 103.9,
-    "Deer": 96.3,
-    "Broilers": 116.8
+    "Indicator": "Dairy cattle",
+    "% change": 13.1,
+    "Group": "Livestock counts",
+    "Direction": "Increase"
    },
    {
-    "Year": 2007,
-    "Sheep": 97.2,
-    "Beef cattle": 97.8,
-    "Dairy cattle": 101.9,
-    "Pigs": 107.2,
-    "Deer": 84.7,
-    "Broilers": 113.8
+    "Indicator": "Meat chickens (broilers)",
+    "% change": 12.3,
+    "Group": "Livestock counts",
+    "Direction": "Increase"
    },
    {
-    "Year": 2008,
-    "Sheep": 86.1,
-    "Beef cattle": 92.1,
-    "Dairy cattle": 108.1,
-    "Pigs": 94.9,
-    "Deer": 74.2,
-    "Broilers": 111.3
+    "Indicator": "Eggs from hens (dozens)",
+    "% change": 67.6,
+    "Group": "Output",
+    "Direction": "Increase"
    },
    {
-    "Year": 2009,
-    "Sheep": 81.8,
-    "Beef cattle": 91.3,
-    "Dairy cattle": 113.5,
-    "Pigs": 94.4,
-    "Deer": 69.5,
-    "Broilers": 103.3
+    "Indicator": "Maize yield (tonnes)",
+    "% change": 64.2,
+    "Group": "Output",
+    "Direction": "Increase"
    },
    {
-    "Year": 2010,
-    "Sheep": 82.3,
-    "Beef cattle": 87.9,
-    "Dairy cattle": 114.6,
-    "Pigs": 98.0,
-    "Deer": 68.1,
-    "Broilers": 104.2
+    "Indicator": "Wheat yield (tonnes)",
+    "% change": 54.1,
+    "Group": "Output",
+    "Direction": "Increase"
    },
    {
-    "Year": 2011,
-    "Sheep": 78.7,
-    "Beef cattle": 85.6,
-    "Dairy cattle": 119.6,
-    "Pigs": 95.5,
-    "Deer": 66.1,
-    "Broilers": 108.2
+    "Indicator": "Cherries planted (hectares)",
+    "% change": 144.0,
+    "Group": "Planted area",
+    "Direction": "Increase"
    },
    {
-    "Year": 2012,
-    "Sheep": 79.0,
-    "Beef cattle": 83.1,
-    "Dairy cattle": 124.9,
-    "Pigs": 91.7,
-    "Deer": 64.4,
-    "Broilers": 114.2
-   },
-   {
-    "Year": 2013,
-    "Sheep": 77.8,
-    "Beef cattle": 82.3,
-    "Dairy cattle": 125.6,
-    "Pigs": 87.0,
-    "Deer": 62.4,
-    "Broilers": 115.0
-   },
-   {
-    "Year": 2014,
-    "Sheep": 75.3,
-    "Beef cattle": 81.7,
-    "Dairy cattle": 129.8,
-    "Pigs": 83.9,
-    "Deer": 58.1,
-    "Broilers": 123.7
-   },
-   {
-    "Year": 2015,
-    "Sheep": 73.6,
-    "Beef cattle": 79.0,
-    "Dairy cattle": 125.6,
-    "Pigs": 78.4,
-    "Deer": 54.6,
-    "Broilers": 132.8
-   },
-   {
-    "Year": 2016,
-    "Sheep": 69.7,
-    "Beef cattle": 78.7,
-    "Dairy cattle": 128.2,
-    "Pigs": 74.4,
-    "Deer": 50.6,
-    "Broilers": 145.1
-   },
-   {
-    "Year": 2017,
-    "Sheep": 69.6,
-    "Beef cattle": 80.5,
-    "Dairy cattle": 126.5,
-    "Pigs": 80.1,
-    "Deer": 50.8,
-    "Broilers": 150.0
-   },
-   {
-    "Year": 2018,
-    "Sheep": 69.0,
-    "Beef cattle": 82.9,
-    "Dairy cattle": 123.7,
-    "Pigs": 83.9,
-    "Deer": 51.7,
-    "Broilers": 154.2
-   },
-   {
-    "Year": 2019,
-    "Sheep": 67.8,
-    "Beef cattle": 86.6,
-    "Dairy cattle": 121.3,
-    "Pigs": 74.8,
-    "Deer": 49.2,
-    "Broilers": 158.0
-   },
-   {
-    "Year": 2020,
-    "Sheep": 65.8,
-    "Beef cattle": 86.4,
-    "Dairy cattle": 120.1,
-    "Pigs": 68.6,
-    "Deer": 50.6,
-    "Broilers": 156.5
-   },
-   {
-    "Year": 2021,
-    "Sheep": 65.0,
-    "Beef cattle": 88.3,
-    "Dairy cattle": 119.8,
-    "Pigs": 72.7,
-    "Deer": 49.4,
-    "Broilers": 164.3
-   },
-   {
-    "Year": 2022,
-    "Sheep": 63.5,
-    "Beef cattle": 85.1,
-    "Dairy cattle": 114.9,
-    "Pigs": 80.5,
-    "Deer": 48.2,
-    "Broilers": 153.0
-   },
-   {
-    "Year": 2023,
-    "Sheep": 61.6,
-    "Beef cattle": 81.4,
-    "Dairy cattle": 114.0,
-    "Pigs": 73.0,
-    "Deer": 45.0,
-    "Broilers": 156.0
-   },
-   {
-    "Year": 2024,
-    "Sheep": 59.6,
-    "Beef cattle": 81.9,
-    "Dairy cattle": 113.1,
-    "Pigs": 71.2,
-    "Deer": 43.0,
-    "Broilers": 158.2
+    "Indicator": "Wine grapes planted (hectares)",
+    "% change": 117.5,
+    "Group": "Planted area",
+    "Direction": "Increase"
    }
   ],
   "chart_config": {
-   "title": "Sheep aren’t the only herd shrinking",
-   "intro": "Since 2002, sheep, beef cattle, pigs and deer counts have fallen. Dairy cattle and average broiler numbers have grown.",
+   "title": "Sheep aren’t the only livestock in decline",
+   "intro": "From 2002 to 2024, New Zealand’s sheep count fell 40%. Beef cattle, pigs and deer also declined, while dairy cattle and broiler counts rose. Egg and grain output grew; cherry and wine grape area expanded fastest among the indicators shown.",
+   "notes": "Percent change from 2002 to 2024. Livestock and broiler figures are animal counts, not meat tonnage. Egg and crop figures are output; cherry and wine grape figures are planted hectares, not fruit production. Years ended June.",
    "source_name": "Stats NZ via Figure.NZ",
    "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
-   "notes": "Index: 2002 = 100. These are animal counts, not meat tonnage; broilers are the mean number on farm. Herd totals have gaps in 1997–98 and 2000–01, so this comparison starts in 2002.",
-   "aria_description": "Indexed New Zealand livestock counts from 2002 to 2024. By 2024, sheep were at 59.6, beef cattle 81.9, dairy cattle 113.1, pigs 71.2, deer 43.0 and mean broiler numbers 158.2, with 2002 equal to 100.",
-   "x_column": "Year",
-   "y_grid": "on",
-   "x_grid": "off",
-   "custom_range_y": [
-    0,
-    180
+   "label_column": "Indicator",
+   "bar_column": "% change",
+   "groups_column": "Group",
+   "show_group_labels": true,
+   "show_value_labels": true,
+   "value_label_format": "+0%",
+   "axis_label_format": "0%",
+   "custom_range": [
+    -70,
+    160
    ],
-   "custom_ticks_y": [
+   "custom_grid_lines": [
+    -50,
     0,
     50,
     100,
     150
    ],
-   "y_grid_format": "0",
-   "tooltip_number_format": "0.[0]",
-   "base_color": "#737C85",
+   "color_column": "Direction",
    "color_category": {
-    "Sheep": "#C74C3C",
-    "Beef cattle": "#536B7A",
-    "Dairy cattle": "#19866E",
-    "Pigs": "#8E98A1",
-    "Deer": "#9A7953",
-    "Broilers": "#D28A27"
+    "Increase": "#2878A5",
+    "Decrease": "#9B5A4D"
    },
-   "lines": [
-    {
-     "column": "Sheep",
-     "direct_label": true,
-     "width": "style2"
-    },
-    {
-     "column": "Beef cattle",
-     "direct_label": true
-    },
-    {
-     "column": "Dairy cattle",
-     "direct_label": true
-    },
-    {
-     "column": "Pigs",
-     "direct_label": true
-    },
-    {
-     "column": "Deer",
-     "direct_label": true
-    },
-    {
-     "column": "Broilers",
-     "title": "Broilers (mean on-farm count)",
-     "direct_label": true,
-     "width": "style2"
-    }
-   ],
-   "interpolation": "linear",
-   "show_tooltips": true
+   "sort_bars": false,
+   "rules": true,
+   "thick_bars": false,
+   "base_color": "#2878A5",
+   "aria_description": "Percent change in New Zealand livestock counts and agricultural indicators from 2002 to 2024. Total sheep fell 40 percent. Deer fell 57 percent, pigs 29 percent, and beef cattle 18 percent. Dairy cattle rose 13 percent and broiler chickens 12 percent. Egg output rose 68 percent, maize yields 64 percent, wheat yields 54 percent. Cherry planted area increased 144 percent, and wine grape area 118 percent."
   }
  },
  "code": [
-  "import pandas as pd\nfrom pathlib import Path\nbase=Path('{data}')\nprint((base/'readme.md').read_text())\ndf=pd.read_csv(base/'dataset.csv')\nprint('\\nSHAPE',df.shape)\nprint('\\nCOLUMNS',df.columns.tolist())\nprint('\\nDTYPES\\n',df.dtypes)\nprint('\\nSAMPLE\\n',df.head(12).to_string(index=False))",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('~/Code/datawrapper-mcp/.claude/worktrees/benchmarks/data/2026-02-17/dataset.csv')\n",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/dataset.csv')\ndf=pd.read_csv(p)\nprint('MEASURES',df.measure.nunique())\nfor m,g in df.groupby('measure'):\n print(f'{m} | {g.value_label.dropna().unique().tolist()} | {g.year_ended_june.min()}-{g.year_ended_june.max()} | n={len(g)}')",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/dataset.csv')\ndf=pd.read_csv(p)\nms=['Total Sheep','Total Beef Cattle','Total Dairy Cattle (including Bobby Calves)','Total Pigs','Total Deer','Total goats','Total poultry','Chickens for meat production/broilers','Breeding Ewes 2 Tooth and Over put to Ram','Kiwifruit','Wine grapes','Avocados','Apples','Total Area of Farms','Wheat (yield)','Maize (yield)','Barley (yield)','Total All Fertilisers','Land used for horticulture','New Area Planted in Production Forest','Total female deer']\nfor m in ms:\n g=df[df.measure.eq(m)].set_index('year_ended_june').value.sort_index()\n start=g.get(1990); end=g.get(2024)\n if start is None or end is None: continue\n print(f'{m:58} {start:>12,} -> {end:>12,} {end/start*100:7.1f} idx | {(end/start-1)*100:+7.1f}%')\n print('  intermediate',[(y,int(g[y])) for y in [1990,2000,2010,2020,2024] if y in g.index])",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/dataset.csv')\ndf=pd.read_csv(p)\nfor start_year,end_year in [(1990,2024),(2002,2024)]:\n rows=[]\n for measure,g in df.groupby('measure'):\n  d=g.set_index('year_ended_june').value\n  if start_year in d.index and end_year in d.index and d[start_year]>0:\n   rows.append((measure,g.value_label.iloc[0],d[start_year],d[end_year],(d[end_year]/d[start_year]-1)*100))\n out=pd.DataFrame(rows,columns=['measure','unit','start','end','pct']).sort_values('pct',ascending=False)\n print('\\n',start_year,end_year,'matched count',len(out))\n print(out.head(30).to_string(index=False))\n print('\\nBOTTOM\\n',out.tail(15).to_string(index=False))",
-  "import pandas as pd, json\nfrom pathlib import Path\np=Path('{data}/dataset.csv')\ndf=pd.read_csv(p)\nline_map={\n 'Sheep':'Total Sheep',\n 'Beef cattle':'Total Beef Cattle',\n 'Dairy cattle':'Total Dairy Cattle (including Bobby Calves)',\n 'Pigs':'Total Pigs',\n 'Deer':'Total Deer',\n 'Broilers (mean on-farm count)':'Mean average number of broilers on the farm'\n}\nwide=pd.DataFrame({'Year':list(range(1990,2025))})\nfor label,measure in line_map.items():\n s=df[df.measure.eq(measure)].set_index('year_ended_june').value\n years=wide.Year\n missing=years[~years.isin(s.index)].tolist()\n if missing: print('MISSING',measure,missing)\n base=s.loc[1990]\n wide[label]=[round(float(s.loc[y]/base*100),1) for y in years]\nprint('LINE_DATA='+json.dumps(wide.to_dict(orient='records')))\ngrowth_measures={\n 'Wine grapes (area, ha)':'Wine grapes',\n 'Capsicums/peppers (area, m²)':'Capsicum/Peppers',\n 'Cherries (area, ha)':'Cherries',\n 'Cucumbers (area, m²)':'Cucumbers',\n 'Avocados (area, ha)':'Avocados',\n 'Broilers (mean on-farm count)':'Mean average number of broilers on the farm',\n 'Wheat (yield, tonnes)':'Wheat (yield)'\n}\nrows=[]\nfor label,m in growth_measures.items():\n s=df[df.measure.eq(m)].set_index('year_ended_june').value\n a,b=s.loc[1990],s.loc[2024]\n rows.append({'Indicator':label,'Growth since 1990 (%)':round((b/a-1)*100,1),'1990':int(a),'2024':int(b)})\nrows.sort(key=lambda x:x['Growth since 1990 (%)'])\nprint('BAR_DATA='+json.dumps(rows))",
-  "import pandas as pd, json\nfrom pathlib import Path\np=Path('{data}/dataset.csv')\ndf=pd.read_csv(p)\nline_map={'Sheep':'Total Sheep','Beef cattle':'Total Beef Cattle','Dairy cattle':'Total Dairy Cattle (including Bobby Calves)','Pigs':'Total Pigs','Deer':'Total Deer','Broilers (mean on-farm count)':'Mean average number of broilers on the farm'}\nwide=pd.DataFrame({'Year':list(range(1990,2025))})\nfor label,measure in line_map.items():\n s=df[df.measure.eq(measure)].set_index('year_ended_june').value\n missing=[y for y in wide.Year if y not in s.index]\n if missing: print('MISSING',measure,missing)\n base=s.loc[1990]\n wide[label]=[None if y not in s.index else round(float(s.loc[y]/base*100),1) for y in wide.Year]\nprint('LINE_DATA='+json.dumps(wide.to_dict(orient='records')))\ngrowth_measures={'Wine grapes (area, ha)':'Wine grapes','Capsicums/peppers (area, m²)':'Capsicum/Peppers','Cherries (area, ha)':'Cherries','Cucumbers (area, m²)':'Cucumbers','Avocados (area, ha)':'Avocados','Broilers (mean on-farm count)':'Mean average number of broilers on the farm','Wheat (yield, tonnes)':'Wheat (yield)'}\nrows=[]\nfor label,m in growth_measures.items():\n s=df[df.measure.eq(m)].set_index('year_ended_june').value\n a,b=s.loc[1990],s.loc[2024]\n rows.append({'Indicator':label,'Growth since 1990 (%)':round((b/a-1)*100,1),'1990':int(a),'2024':int(b)})\nrows.sort(key=lambda x:x['Growth since 1990 (%)'])\nprint('BAR_DATA='+json.dumps(rows))",
-  "import pandas as pd, json\nfrom pathlib import Path\np=Path('{data}/dataset.csv')\ndf=pd.read_csv(p)\nline_map={'Sheep':'Total Sheep','Beef cattle':'Total Beef Cattle','Dairy cattle':'Total Dairy Cattle (including Bobby Calves)','Pigs':'Total Pigs','Deer':'Total Deer','Broilers':'Mean average number of broilers on the farm'}\nrows=[]\nfor y in range(1990,2025):\n r={'Year':y}\n for label,m in line_map.items():\n  s=df[df.measure.eq(m)].set_index('year_ended_june').value\n  r[label]=None if y not in s.index else round(float(s.loc[y]/s.loc[1990]*100),1)\n rows.append(r)\nprint(json.dumps(rows,allow_nan=False,separators=(',',':')))\n",
-  "import pandas as pd,json\nfrom pathlib import Path\np=Path('{data}/dataset.csv')\ndf=pd.read_csv(p)\nm={'Sheep':'Total Sheep','Beef cattle':'Total Beef Cattle','Dairy cattle':'Total Dairy Cattle (including Bobby Calves)','Pigs':'Total Pigs','Deer':'Total Deer','Broilers':'Mean average number of broilers on the farm'}\nrows=[]\nfor y in range(2002,2025):\n r={'Year':y}\n for label,measure in m.items():\n  s=df[df.measure.eq(measure)].set_index('year_ended_june').value\n  r[label]=round(float(s.loc[y]/s.loc[2002]*100),1)\n rows.append(r)\nprint(json.dumps(rows,separators=(',',':')))\nprint('END',json.dumps({k:v[-1] for k,v in {label:[r[label] for r in rows] for label in m}.items()}))"
+  "from pathlib import Path\np = Path('{data}')\nprint('exists:', p.exists())\nprint('files:', list(x.name for x in p.iterdir()) if p.exists() else 'unavailable')\nfor name in ['readme.md','dataset.csv']:\n    f=p/name\n    if f.exists():\n        print(f'\\n--- {name} ---')\n        if name.endswith('.md'):\n            print(f.read_text())\n        else:\n            import pandas as pd\n            df=pd.read_csv(f)\n            print(df.shape)\n            print(df.dtypes)\n            print(df.head(12).to_string(index=False))\n            print('columns:', list(df.columns))",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/dataset.csv')\ndf=pd.read_csv(p)\nprint('years',df.year_ended_june.min(),df.year_ended_june.max(),'n',df.year_ended_june.nunique())\nprint('units:',df.value_label.value_counts(dropna=False).to_string())\nsummary=df.groupby(['measure','value_label']).agg(n=('value','count'),first_year=('year_ended_june','min'),last_year=('year_ended_june','max'),first=('value','first'),last=('value','last'),minimum=('value','min'),maximum=('value','max')).reset_index()\nprint(summary.to_string(index=False,max_rows=300))",
+  "import pandas as pd\np='{data}/dataset.csv'\ndf=pd.read_csv(p)\nfor label in ['Number of sheep','Number of cattle','Number of pigs','Number of deer','Number of chickens','Number of poultry','Tonnes','Hectares','Dozens']:\n    sub=df[df.value_label.eq(label)]\n    print('\\n###',label)\n    print('\\n'.join(sorted(sub.measure.unique())))",
+  "import pandas as pd, numpy as np\np='{data}/dataset.csv'\ndf=pd.read_csv(p)\n# measures with actual values in both specified years\nfor start,end in [(2002,2024),(1982,2024),(1990,2024)]:\n    a=df[df.year_ended_june.eq(start)].set_index('measure')\n    b=df[df.year_ended_june.eq(end)].set_index('measure')\n    common=a.index.intersection(b.index)\n    out=[]\n    for m in common:\n        av=a.loc[m,'value']; bv=b.loc[m,'value']\n        if np.isscalar(av) and np.isscalar(bv) and av>0:\n            out.append((m,a.loc[m,'value_label'],av,bv,(bv/av-1)*100))\n    print('\\n',start,'to',end,'n=',len(out))\n    print(pd.DataFrame(out,columns=['measure','unit','start','end','pct']).sort_values('pct',ascending=False).to_string(index=False))",
+  "import pandas as pd\np='{data}/dataset.csv'\ndf=pd.read_csv(p)\nchecks=['Total Sheep','Total Beef Cattle','Total Pigs','Total Deer','Total Dairy Cattle (including Bobby Calves)','Chickens for meat production/broilers','Eggs from hens','Maize (yield)','Wheat (yield)','Cherries','Wine grapes']\nfor m in checks:\n s=df[df.measure.eq(m)].set_index('year_ended_june')\n a=s.loc[2002,'value']; b=s.loc[2024,'value']\n print(f'{m}\\t{s.loc[2002,\"value_label\"]}\\t{a}\\t{b}\\t{(b/a-1)*100:.1f}%')"
  ],
- "reply": "Created two unpublished Datawrapper charts:\n\n- [Livestock trends, 2002–2024](https://app.datawrapper.de/edit/fake1/visualize#refine): sheep, beef cattle, pigs and deer counts fell; dairy cattle and average broiler numbers rose. The chart uses an index with 2002 = 100.\n- [Growth in selected agricultural indicators, 1990–2024](https://app.datawrapper.de/edit/fake2/visualize#refine): wine-grape area grew 596%, capsicum and pepper area 485%, and cherry area 374%.\n\nThe dataset mixes animal counts, planted area and crop yields, so the growth chart compares percentage changes within each measure and notes that they aren’t equivalent measures of output.",
- "seconds": 162.5,
+ "reply": "Created the chart and reviewed its preview: [Open it in Datawrapper](https://app.datawrapper.de/edit/beoFS/visualize#refine).\n\nThe comparison shows sheep counts fell 40% from 2002 to 2024, alongside declines in deer, pigs, and beef cattle. Dairy cattle and broiler counts rose. Egg output and maize and wheat yields also grew; cherry and wine grape planted area had the largest increases among the indicators shown.\n\nI checked the percentages against the CSV and corrected the preview’s increase/decrease colors. The notes clarify that livestock figures are headcounts, not meat tonnage, and planted area is not crop production. The chart is a draft and has not been published.",
+ "seconds": 99.1,
  "cost_usd": null,
- "input_tokens": 622058,
- "output_tokens": 13263
+ "input_tokens": 242769,
+ "output_tokens": 8384
 }

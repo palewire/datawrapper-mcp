@@ -5,46 +5,52 @@
   "chart_type": "table",
   "data": [
    {
+    "Observation ID": "25238",
     "Logbook entry": "Subantarctic skua AD",
-    "Derived field": "Age: juvenile",
-    "Observation IDs": "25238, 28499"
+    "Derived field": "Age: juvenile"
    },
    {
+    "Observation ID": "28499",
+    "Logbook entry": "Subantarctic skua AD",
+    "Derived field": "Age: juvenile"
+   },
+   {
+    "Observation ID": "3820",
     "Logbook entry": "Arctic / Common tern",
-    "Derived field": "Age: adult",
-    "Observation IDs": "3820"
+    "Derived field": "Age: adult"
    },
    {
+    "Observation ID": "22845",
     "Logbook entry": "Antarctic fulmar",
-    "Derived field": "Age: subadult",
-    "Observation IDs": "22845"
+    "Derived field": "Age: subadult"
    },
    {
+    "Observation ID": "8625",
     "Logbook entry": "Wandering albatross sensu lato",
-    "Derived field": "Wandering plumage: white patch on wing",
-    "Observation IDs": "8625"
+    "Derived field": "Plumage: white patch on wing"
    }
   ],
   "chart_config": {
-   "title": "When seabird logbook entries and derived fields diverge",
-   "intro": "Most explicit age codes agree: 6,541 of 6,543 entries marked “AD” are classified as adult. These five records show exceptions or extra detail in the derived fields.",
-   "notes": "Each row groups identical logbook text and derived values. AD means adult. Entries without a visible age or plumage code may reflect information unavailable in the supplied text; they are not necessarily errors. This is a targeted check, not a complete audit of every field. Observation IDs identify rows in birds.csv.",
-   "source_name": "Te Papa Tongarewa / TidyTuesday, Bird Sightings at Sea",
+   "title": "Five seabird records where the split fields raise questions",
+   "intro": "Two entries marked AD (adult) are classified as juvenile. Three others have an age or plumage phase in the split fields without a corresponding code in the displayed logbook entry.",
+   "notes": "Audit of recognizable age, sex and plumage codes in 49,019 observation records. Of 10,180 age-coded entries, 10,178 match the derived age; all 9,574 PL-coded entries, 81 other plumage-coded entries and 4 sex-coded entries match their derived fields. The three unmarked entries may reflect information not visible in the logbook field. Scientific names also retain an age, sex or plumage code in all 19,817 coded records with a nonmissing scientific name. Counts are records, not birds.",
+   "source_name": "Te Papa Tongarewa, via TidyTuesday (14 April 2026)",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
-   "striped": true,
    "pagination": false,
-   "sort_table": false
+   "searchable": false,
+   "sort_table": false,
+   "striped": true,
+   "mobile_fallback": true
   }
  },
  "code": [
-  "import pandas as pd, os\np='{data}'\nprint(open(p+'/readme.md').read()[:22000])\ndf=pd.read_csv(p+'/birds.csv', low_memory=False)\nprint('SHAPE',df.shape)\nprint('COLUMNS',df.columns.tolist())\nprint(df.head(5).to_string())",
-  "import pandas as pd\np='{data}/birds.csv'\nd=pd.read_csv(p,low_memory=False)\ncols=['species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex']\nprint('rows',len(d)); print('nulls',d[cols].isna().sum().to_string());print('distinct',d[cols].nunique().to_string())\nfor col in cols[2:]:\n print('\\n',col);print(d.loc[d[col].notna(),cols].value_counts().head(25).to_string())\ng=d.groupby('species_common_name',dropna=True)['species_scientific_name'].nunique();print('\\ncommon to multiple scientific',g[g>1].sort_values(ascending=False).head(30).to_string())\nprint('\\ncommon names examples',d.species_common_name.value_counts().head(50).to_string())",
-  "import pandas as pd\np='{data}/birds.csv';d=pd.read_csv(p,low_memory=False)\ncols=['species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex']\nfor c in cols[2:]:\n print('\\n',c); print(d[d[c].notna()].groupby(['species_common_name',c],dropna=False).size().sort_values(ascending=False).head(30).to_string())\nprint('\\nmissing science names');print(d[d.species_common_name.notna() & d.species_scientific_name.isna()].species_common_name.value_counts().to_string())\nprint('\\nAGE tokens');\nfor token in ['JUV','IMM','SUBAD','AD','PL1','PL2','PL3','PL4','PL5']:\n mask=d.species_common_name.fillna('').str.contains(r'\\b'+token+r'\\b',case=False,regex=True); col='age' if token in ['JUV','IMM','SUBAD','AD'] else 'wan_plumage_phase';print(token,mask.sum(),d.loc[mask,col].fillna('[missing]').value_counts().to_dict())",
-  "import pandas as pd\np='{data}/birds.csv';d=pd.read_csv(p,low_memory=False)\ncols=['bird_observation_id','species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex']\na=d.species_common_name.fillna('');print(d[a.str.contains(r'\\bAD\\b') & (d.age!='adult')][cols].to_string(index=False));print(d[(d.wan_plumage_phase.notna()) & ~a.str.contains(r'\\bPL\\d\\b')][cols].to_string(index=False));print(d[a.str.contains('ADF| PL6',regex=True)][cols].to_string(index=False));print('age non standard',d[d.age.notna() & ~a.str.contains(r'\\b(JUV|IMM|SUBAD|AD)\\b')][cols].to_string(index=False))\nprint('first scientific distinctions',d[['species_common_name','species_scientific_name']].drop_duplicates().head(15).to_string(index=False))"
+  "import pandas as pd, os\np='{data}'\nprint(open(p+'/readme.md').read()[:24000])\ndf=pd.read_csv(p+'/birds.csv',low_memory=False)\nprint('SHAPE',df.shape)\nprint('COLUMNS',df.columns.tolist())\nprint(df.head(4).to_string())",
+  "import pandas as pd\np='{data}/birds.csv'\nd=pd.read_csv(p,low_memory=False); c=['species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex']; print('rows',len(d)); print('non-null',d[c].notna().sum()); print('unique',d[c].nunique());\nfor x in c[2:]:\n print('\\n',x, d[x].value_counts().to_string()); print(d.loc[d[x].notna(),c].drop_duplicates().head(45).to_string(index=False))\nprint('\\nMost frequent names');print(d.species_common_name.value_counts().head(35).to_string())",
+  "import pandas as pd, re\np='{data}/birds.csv'; d=pd.read_csv(p,low_memory=False); s=d.species_common_name.fillna('');\nfor field,pat,mapping in [('age',r'\\b(SUBAD|AD|JUV|IMM|ADF)\\b',{'SUBAD':'subadult','AD':'adult','JUV':'juvenile','IMM':'immature','ADF':'adult'}),('wan_plumage_phase',r'\\b(PL[1-6])\\b',{'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white','PL6':'white'}),('plumage_phase',r'\\b(DRK|LGHT|INT|WHITE)\\b',{'DRK':'dark','LGHT':'light','INT':'intermediate','WHITE':'white'}),('sex',r'\\b(ADF|M)\\b',{'ADF':'female','M':'male'})]:\n code=s.str.extract(pat,expand=False); expected=code.map(mapping); flagged=code.notna(); print('\\n',field,'code rows',flagged.sum(),'matched',((expected==d[field])&flagged).sum(),'mismatch',((expected!=d[field])&flagged).sum(),'field filled w/o code', (d[field].notna()&~flagged).sum()); print(d.loc[(flagged & (expected!=d[field])) | (d[field].notna()&~flagged), ['bird_observation_id','species_common_name',field]].to_string(index=False))\npat=r'\\b(?:SUBAD|AD|JUV|IMM|ADF|PL[1-6]|DRK|LGHT|INT|WHITE|M)\\b'; coded=s.str.contains(pat,regex=True); sc=d.species_scientific_name.fillna(''); print('\\nany coded',coded.sum(),'coded plus scientific', (coded & sc.ne('')).sum(),'scientific still code', (coded & sc.str.contains(pat,regex=True)).sum()); print('uncoded classified',d.loc[(d.wan_plumage_phase.notna()) & ~s.str.contains(r'\\bPL[1-6]\\b'), ['bird_observation_id','species_common_name','species_scientific_name','wan_plumage_phase']].to_string(index=False)); print('royal phase',d.loc[d.wan_plumage_phase.notna()&s.str.contains('royal',case=False),'species_common_name'].value_counts().to_string())"
  ],
- "reply": "Created the [Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nTwo entries marked “AD” are classified as juvenile; three other records contain derived details absent from the visible logbook text.",
- "seconds": 25.6,
+ "reply": "[View the Datawrapper graphic](https://app.datawrapper.de/edit/ZHcOc/visualize#refine)\n\nThe codes mostly match, but two adult-coded entries are classified as juvenile. Three other records have derived details absent from the displayed logbook entry. I checked the figures and reviewed the preview.",
+ "seconds": 32.3,
  "cost_usd": null,
- "input_tokens": 94137,
- "output_tokens": 1558
+ "input_tokens": 83053,
+ "output_tokens": 1978
 }
