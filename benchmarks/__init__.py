@@ -1,6 +1,8 @@
-"""Compare the charts that AI models make with this MCP server.
+"""Ask AI models for charts with this server and compare what they make.
 
-The requests are 30 questions from the Text2Vis dataset
-(https://huggingface.co/datasets/mizanurr/Text2Vis, listed as MIT). Run it with
-``make benchmark ARGS="--help"``.
+Each model gets one week of TidyTuesday (https://github.com/rfordatascience/tidytuesday)
+from each month of 2026: its instructions, the week's text and the data files.
+
+Run it with ``make benchmark ARGS="run"``. It needs Docker, so the models' code
+runs sealed off from this computer. Datawrapper is faked while models work.
 """
