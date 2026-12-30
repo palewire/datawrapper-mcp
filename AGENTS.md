@@ -101,7 +101,8 @@ datawrapper_mcp/
     ├── export.py        # Chart export handler
     ├── retrieve.py      # Chart retrieval handler
     ├── folders.py       # Folder listing/creation and chart moving handlers
-    └── schema.py        # Schema retrieval handler
+    ├── schema.py        # Schema retrieval handler
+    └── search.py        # Chart search handler
 ```
 
 ## Available MCP Tools
@@ -117,6 +118,7 @@ datawrapper_mcp/
 | `export_chart` | Export as PNG, SVG or PDF (only on explicit user request) |
 | `duplicate_chart` | Duplicate a chart, optionally with a new title or folder |
 | `list_folders` | List personal and team folders and their paths |
+| `search_charts` | Find charts by title, folder or team, drafts included |
 | `create_folder` | Create a folder |
 | `move_chart` | Move a chart into a folder |
 

@@ -892,6 +892,108 @@
       },
       "title": "Publish chart from the preview"
     },
+    "search_charts": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": true,
+        "read_only_hint": true
+      },
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nFind existing charts when you do not have a chart ID. Published and\nunpublished charts both come back. Use the chart_id of a result with\nget_chart, update_chart, duplicate_chart or move_chart.\n\nOnly the title is searched, not the data or notes. Give a search word or a\nfolder: listing a large account with neither can be slow and may time out.\nThis cannot filter by chart type; each result shows its type, so check it.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional Datawrapper API token. When provided, uses the\n          caller's account. When omitted, falls back to the server's\n          DATAWRAPPER_ACCESS_TOKEN env var."
+          },
+          "ascending": {
+            "default": false,
+            "description": "Oldest or A-to-Z first. By default the newest come first.",
+            "type": "boolean"
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Path of a folder to look in, such as \"Newsroom / Elections\".\n    Use list_folders to see the choices."
+          },
+          "limit": {
+            "default": 10,
+            "description": "How many charts to return, from 1 to 50. Default 10.",
+            "type": "integer"
+          },
+          "order_by": {
+            "default": "modified",
+            "description": "\"modified\" (default), \"created\" or \"title\"",
+            "enum": [
+              "modified",
+              "created",
+              "title"
+            ],
+            "type": "string"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Words to look for in chart titles"
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only charts that belong to this team"
+          }
+        },
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "name": "search_charts",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Search charts"
+    },
     "update_chart": {
       "annotations": {
         "destructive_hint": false,

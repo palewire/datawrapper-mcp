@@ -8,6 +8,7 @@ from .folders import create_folder, list_folders, move_chart
 from .publish import publish_chart, publish_for_preview
 from .retrieve import get_chart_info
 from .schema import get_chart_schema
+from .search import search_charts
 from .update import update_chart
 from .whoami import check_datawrapper_connection
 
@@ -25,5 +26,6 @@ __all__ = [
     "move_chart",
     "publish_chart",
     "publish_for_preview",
+    "search_charts",
     "update_chart",
 ]

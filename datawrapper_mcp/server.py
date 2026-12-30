@@ -26,6 +26,7 @@ from .handlers import list_folders as list_folders_handler
 from .handlers import move_chart as move_chart_handler
 from .handlers import publish_chart as publish_chart_handler
 from .handlers import publish_for_preview as publish_for_preview_handler
+from .handlers import search_charts as search_charts_handler
 from .handlers import update_chart as update_chart_handler
 from .icon import server_icon
 from .middleware import (
@@ -47,6 +48,7 @@ from .types import (
     ListFoldersArgs,
     MoveChartArgs,
     PublishChartArgs,
+    SearchChartsArgs,
     UpdateChartArgs,
 )
 from .utils import server_version
@@ -1009,6 +1011,70 @@ async def move_chart(
     if access_token:
         args["access_token"] = access_token
     result = await move_chart_handler(cast("MoveChartArgs", args))
+    return result[0].text
+
+
+@mcp.tool(
+    title="Search charts",
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
+)
+async def search_charts(
+    search: str | None = None,
+    folder: str | None = None,
+    team_id: str | None = None,
+    order_by: Literal["modified", "created", "title"] = "modified",
+    ascending: bool = False,
+    limit: int = 10,
+    access_token: str | None = None,
+) -> str:
+    """⚠️ DATAWRAPPER MCP TOOL ⚠️
+    This is part of the Datawrapper MCP server integration.
+
+    ---
+
+    Find existing charts when you do not have a chart ID. Published and
+    unpublished charts both come back. Use the chart_id of a result with
+    get_chart, update_chart, duplicate_chart or move_chart.
+
+    Only the title is searched, not the data or notes. Give a search word or a
+    folder: listing a large account with neither can be slow and may time out.
+    This cannot filter by chart type; each result shows its type, so check it.
+
+    Args:
+        search: Words to look for in chart titles
+        folder: Path of a folder to look in, such as "Newsroom / Elections".
+                Use list_folders to see the choices.
+        team_id: Only charts that belong to this team
+        order_by: "modified" (default), "created" or "title"
+        ascending: Oldest or A-to-Z first. By default the newest come first.
+        limit: How many charts to return, from 1 to 50. Default 10.
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+
+    Returns:
+        JSON with "total" (all matches) and "charts", each with its chart_id,
+        title, type, folder_id, dates and whether it is published
+    """
+    args: dict[str, Any] = {
+        "order_by": order_by,
+        "ascending": ascending,
+        "limit": limit,
+    }
+    if search:
+        args["search"] = search
+    if folder:
+        args["folder"] = folder
+    if team_id:
+        args["team_id"] = team_id
+    if access_token:
+        args["access_token"] = access_token
+    result = await search_charts_handler(cast("SearchChartsArgs", args))
     return result[0].text
 
 
