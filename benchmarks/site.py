@@ -8,7 +8,7 @@ from pathlib import Path
 from .models import MODELS, Model
 from .results import LIBRARY, ResultStore, RunResult
 from .scoring import Scorer
-from .tasks import Task, load_tasks
+from .tasks import INSTRUCTION, Task, load_tasks
 
 DOCS = Path(__file__).parents[1] / "docs"
 DATASET = "https://huggingface.co/datasets/mizanurr/Text2Vis"
@@ -208,7 +208,8 @@ class SiteBuilder:
             )
         parts = [
             f"# {task.title}",
-            f'<p class="bm-prompt">{html.escape(task.question)}</p>',
+            f'<p class="bm-prompt">\u201c{html.escape(INSTRUCTION)} '
+            f"{html.escape(task.question)}\u201d</p>",
         ]
         # A blank line would end the HTML block, so write line breaks as entities.
         table = "&#10;".join(html.escape(line) for line in task.table.splitlines())

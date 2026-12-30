@@ -6,6 +6,8 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 TASKS_FILE = Path(__file__).with_name("tasks.json")
+INSTRUCTION = "Make a Datawrapper chart that answers this question."
+"""What every request starts with."""
 
 
 class Task(BaseModel):
@@ -39,10 +41,7 @@ class Task(BaseModel):
             >>> task.request
             'Make a Datawrapper chart that answers this question.\n\nWhy?\n\nData:\n\na,b'
         """
-        return (
-            "Make a Datawrapper chart that answers this question.\n\n"
-            f"{self.question}\n\nData:\n\n{self.table}"
-        )
+        return f"{INSTRUCTION}\n\n{self.question}\n\nData:\n\n{self.table}"
 
 
 def load_tasks(path: Path = TASKS_FILE) -> list[Task]:
