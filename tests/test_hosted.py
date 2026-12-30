@@ -102,10 +102,26 @@ def handlers() -> Iterator[dict[str, AsyncMock]]:
         "list_folders": [TextContent(type="text", text="[]")],
         "create_folder": [TextContent(type="text", text="{}")],
         "move_chart": [TextContent(type="text", text="{}")],
+        "search_charts": [TextContent(type="text", text="{}")],
     }
     mocks = {name: AsyncMock(return_value=reply) for name, reply in replies.items()}
+    modules = {
+        "get_chart_info": "retrieve",
+        "download_chart": "export",
+        "export_chart": "export",
+        "publish_for_preview": "publish",
+        "publish_chart": "publish",
+        "check_datawrapper_connection": "whoami",
+        "list_folders": "folders",
+        "create_folder": "folders",
+        "move_chart": "folders",
+        "search_charts": "search",
+    }
     patches = [
-        patch(f"datawrapper_mcp.server.{name}_handler", mock)
+        patch(
+            f"datawrapper_mcp.handlers.{modules.get(name, name.split('_')[0])}.{name}",
+            mock,
+        )
         for name, mock in mocks.items()
     ]
     for p in patches:

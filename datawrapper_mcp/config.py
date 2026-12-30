@@ -1,40 +1,11 @@
 """Configuration and constants for the Datawrapper MCP server."""
 
 import difflib
+import importlib
 import inspect
 from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Any
-
-from datawrapper import (
-    AreaChart,
-    ArrowChart,
-    BarChart,
-    BulletBarChart,
-    ChoroplethMap,
-    ColumnChart,
-    DonutChart,
-    DotPlot,
-    DualAxisChart,
-    ElectionDonutChart,
-    GroupedBarChart,
-    GroupedColumnChart,
-    LineChart,
-    LocatorMap,
-    MultipleColumnChart,
-    MultipleDonutChart,
-    MultipleLineChart,
-    MultiplePieChart,
-    PieChart,
-    RangePlot,
-    ScatterPlot,
-    SplitBarChart,
-    StackedBarChart,
-    StackedColumnChart,
-    SymbolMap,
-    TableChart,
-    WaterfallChart,
-)
 
 from datawrapper_mcp.samples import SAMPLES, ChartSample
 
@@ -52,10 +23,14 @@ class ChartType:
 
     Attributes:
         name: The simplified name agents use, such as ``"stacked_bar"``.
-        chart_class: The datawrapper chart class for this type.
+        chart_ref: The datawrapper chart class for this type, or just its name,
+            such as ``"BarChart"``. A name is looked up only when the class is
+            first needed, so the server starts without loading the library.
 
     Examples:
-        >>> bar = ChartType("bar", BarChart)
+        >>> bar = ChartType("bar", "BarChart")
+        >>> bar.chart_class.__name__
+        'BarChart'
         >>> bar.api_id
         'd3-bars'
         >>> bar.description
@@ -67,7 +42,17 @@ class ChartType:
     """
 
     name: str
-    chart_class: type[Any]
+    chart_ref: type[Any] | str
+
+    @property
+    def chart_class(self) -> type[Any]:
+        """The datawrapper chart class for this type.
+
+        The first call loads the datawrapper library, which takes a moment.
+        """
+        if isinstance(self.chart_ref, str):
+            return getattr(importlib.import_module("datawrapper"), self.chart_ref)
+        return self.chart_ref
 
     @property
     def api_id(self) -> str:
@@ -184,32 +169,32 @@ class ChartTypes:
 
 CHART_TYPES = ChartTypes(
     [
-        ChartType("bar", BarChart),
-        ChartType("line", LineChart),
-        ChartType("area", AreaChart),
-        ChartType("arrow", ArrowChart),
-        ChartType("column", ColumnChart),
-        ChartType("multiple_column", MultipleColumnChart),
-        ChartType("scatter", ScatterPlot),
-        ChartType("stacked_bar", StackedBarChart),
-        ChartType("stacked_column", StackedColumnChart),
-        ChartType("grouped_bar", GroupedBarChart),
-        ChartType("grouped_column", GroupedColumnChart),
-        ChartType("bullet_bar", BulletBarChart),
-        ChartType("split_bar", SplitBarChart),
-        ChartType("pie", PieChart),
-        ChartType("donut", DonutChart),
-        ChartType("multiple_pie", MultiplePieChart),
-        ChartType("multiple_donut", MultipleDonutChart),
-        ChartType("election_donut", ElectionDonutChart),
-        ChartType("multiple_line", MultipleLineChart),
-        ChartType("dual_axis", DualAxisChart),
-        ChartType("waterfall", WaterfallChart),
-        ChartType("dot_plot", DotPlot),
-        ChartType("range_plot", RangePlot),
-        ChartType("table", TableChart),
-        ChartType("choropleth_map", ChoroplethMap),
-        ChartType("symbol_map", SymbolMap),
-        ChartType("locator_map", LocatorMap),
+        ChartType("bar", "BarChart"),
+        ChartType("line", "LineChart"),
+        ChartType("area", "AreaChart"),
+        ChartType("arrow", "ArrowChart"),
+        ChartType("column", "ColumnChart"),
+        ChartType("multiple_column", "MultipleColumnChart"),
+        ChartType("scatter", "ScatterPlot"),
+        ChartType("stacked_bar", "StackedBarChart"),
+        ChartType("stacked_column", "StackedColumnChart"),
+        ChartType("grouped_bar", "GroupedBarChart"),
+        ChartType("grouped_column", "GroupedColumnChart"),
+        ChartType("bullet_bar", "BulletBarChart"),
+        ChartType("split_bar", "SplitBarChart"),
+        ChartType("pie", "PieChart"),
+        ChartType("donut", "DonutChart"),
+        ChartType("multiple_pie", "MultiplePieChart"),
+        ChartType("multiple_donut", "MultipleDonutChart"),
+        ChartType("election_donut", "ElectionDonutChart"),
+        ChartType("multiple_line", "MultipleLineChart"),
+        ChartType("dual_axis", "DualAxisChart"),
+        ChartType("waterfall", "WaterfallChart"),
+        ChartType("dot_plot", "DotPlot"),
+        ChartType("range_plot", "RangePlot"),
+        ChartType("table", "TableChart"),
+        ChartType("choropleth_map", "ChoroplethMap"),
+        ChartType("symbol_map", "SymbolMap"),
+        ChartType("locator_map", "LocatorMap"),
     ]
 )

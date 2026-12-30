@@ -23,7 +23,8 @@ async def update_chart(
             and an optional Datawrapper access token.
 
     Returns:
-        A tuple of (metadata_dict, preview_images).
+        A tuple of (metadata_dict, preview_images). The metadata has a
+        "warnings" list when `chart.check()` finds likely mistakes.
 
     Raises:
         ConfigError: If the chart configuration is invalid.
@@ -75,6 +76,10 @@ async def update_chart(
             # Report every bad setting at once, not just the first.
             raise ConfigError(problems)
 
+    # Look for likely mistakes. This never blocks the save: some charts do these
+    # things on purpose, so the assistant sees the list and decides.
+    warnings = [str(problem) for problem in chart.check()]
+
     # Update using Pydantic instance method
     await asyncio.to_thread(chart.update, access_token=token)
 
@@ -83,6 +88,8 @@ async def update_chart(
         "title": chart.title,
         "edit_url": chart.get_editor_url(),
     }
+    if warnings:
+        metadata["warnings"] = warnings
 
     images: list[ImageContent] = []
     # A chart that sizes its own height needs a new one after new data or text.

@@ -65,6 +65,7 @@ Here's a more complete example showing how to create, publish, update, and displ
 | `export_chart`     | Export a chart as a PNG image, or an SVG or PDF file        |
 | `duplicate_chart`  | Duplicate a chart, optionally with a new title or folder    |
 | `list_folders`     | List personal and team folders and their paths              |
+| `search_charts`    | Find charts by title, folder or team, drafts included       |
 | `create_folder`    | Create a folder, optionally inside another folder (by path) |
 | `move_chart`       | Move a chart into a folder (by path)                        |
 

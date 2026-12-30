@@ -89,6 +89,18 @@ class ListFoldersArgs(TypedDict):
     access_token: NotRequired[str]
 
 
+class SearchChartsArgs(TypedDict):
+    """Arguments for search_charts handler."""
+
+    search: NotRequired[str]
+    folder: NotRequired[str]
+    team_id: NotRequired[str]
+    order_by: NotRequired[Literal["modified", "created", "title"]]
+    ascending: NotRequired[bool]
+    limit: NotRequired[int]
+    access_token: NotRequired[str]
+
+
 class CreateFolderArgs(TypedDict):
     """Arguments for create_folder handler."""
 

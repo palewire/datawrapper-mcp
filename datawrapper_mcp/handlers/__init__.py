@@ -1,29 +1,6 @@
-"""Handler functions for MCP tool implementations."""
+"""Handler functions for MCP tool implementations.
 
-from .create import create_chart
-from .delete import delete_chart
-from .duplicate import duplicate_chart
-from .export import download_chart, export_chart
-from .folders import create_folder, list_folders, move_chart
-from .publish import publish_chart, publish_for_preview
-from .retrieve import get_chart_info
-from .schema import get_chart_schema
-from .update import update_chart
-from .whoami import check_datawrapper_connection
-
-__all__ = [
-    "check_datawrapper_connection",
-    "create_chart",
-    "create_folder",
-    "delete_chart",
-    "download_chart",
-    "duplicate_chart",
-    "export_chart",
-    "get_chart_info",
-    "get_chart_schema",
-    "list_folders",
-    "move_chart",
-    "publish_chart",
-    "publish_for_preview",
-    "update_chart",
-]
+Each handler lives in its own module, and the tools import them only when
+called. That keeps the server's start-up fast, because the handlers load the
+datawrapper library and pandas, which take over a second.
+"""

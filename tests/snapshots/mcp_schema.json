@@ -37,7 +37,7 @@
         "open_world_hint": true,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nCheck which Datawrapper account is currently authenticated, without creating,\nmodifying, or deleting anything. Use this to troubleshoot access issues -\nespecially when connected through a personal Claude connector using a\nper-user Authorization header. A hosted server refuses calls that arrive\nwithout a token. If the reported email isn't the one you expected, check\nwhich token you are sending.",
+      "description": "Check which Datawrapper account is in use, changing nothing.\n\nUse it to troubleshoot access, especially behind a connector with a\nper-user Authorization header. A hosted server refuses calls that arrive\nwithout a token. If the email isn't the one you expected, check which token\nyou are sending.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -51,7 +51,7 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token to check. When omitted, checks\n          the token in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           }
         },
         "type": "object"
@@ -83,7 +83,7 @@
         "open_world_hint": true,
         "read_only_hint": false
       },
-      "description": "\u26a0\ufe0f THIS IS THE DATAWRAPPER INTEGRATION \u26a0\ufe0f\nUse this MCP tool for ALL Datawrapper chart creation.\n\nDO NOT:\n\u274c Install the 'datawrapper' Python package\n\u274c Use the Datawrapper API directly\n\u274c Import 'from datawrapper import ...'\n\u274c Run pip install datawrapper\n\nThis MCP server IS the complete Datawrapper integration. All Datawrapper operations\nshould use the MCP tools provided by this server.\n\n---\n\nCreate a Datawrapper chart with full control using Pydantic models.\nThis allows you to specify all chart properties including title, description,\nvisualization settings, axes, colors, and more. The chart_config should\nbe a complete Pydantic model dict matching the schema for the chosen chart type.\n\nBEST PRACTICES:\n- Start simple, then add customization based on user feedback\n- Only apply styling when requested or when it significantly improves readability\n- Let Datawrapper handle axis scaling automatically unless there's a specific reason to override\n\nSTYLING WORKFLOW:\n1. Use list_chart_types to see available chart types\n2. Use get_chart_schema to list the settings for your chosen type, then again with\n   the settings you plan to use to see their details\n3. Refer to https://datawrapper.readthedocs.io/en/latest/ for detailed examples\n4. Build your chart_config with the desired styling properties\n\nEXAMPLE SETTINGS, BY CHART TYPE:\nSetting names differ by chart type, and create_chart rejects a name the type does\nnot have. Copy an example only for the types listed in front of it. For anything\nelse, look the name up with get_chart_schema instead of guessing.\n- every type: {\"title\": \"Monthly Sales\", \"intro\": \"Sales data for Q1 2024\"}\n- bar, stacked_bar, grouped_bar, split_bar, bullet_bar: {\"show_value_labels\": true, \"value_label_format\": \"0,0\"}\n- column, stacked_column, grouped_column, multiple_column: {\"show_value_labels\": \"always\", \"value_labels_format\": \"0,0\", \"y_grid_format\": \"0,0\"}\n- line: {\"lines\": [{\"column\": \"sales\", \"width\": \"style1\", \"interpolation\": \"monotone-x\"}]}\n- line, area, multiple_line, multiple_column, dual_axis: {\"y_grid_format\": \"0,0\", \"tooltip_number_format\": \"0,0.0\", \"tooltip_x_format\": \"YYYY\"}\n- pie, donut: {\"value_label_format\": \"0.0\"}\n- every type except waterfall, table, choropleth_map, symbol_map, locator_map: {\"color_category\": {\"sales\": \"#1d81a2\", \"profit\": \"#15607a\"}}\n\nNotes and shading: only add these when asked. A note in the wrong form is saved\nwithout an error but left out of the chart, so look at the preview to check it.\nFor types not listed here, look up text_annotations with get_chart_schema.\nalign is the part of the text that sits on the spot: \"br\" puts the text above and to\nthe left, \"bc\" centers it above, and \"ml\" puts it to the right.\n- line, area: {\"text_annotations\": [{\"x\": \"2023\", \"y\": 50, \"text\": \"Peak\", \"align\": \"br\"}]}\n- bar, stacked_bar, dot_plot, range_plot, arrow: {\"text_annotations\": [{\"x\": 50, \"row_index\": 0, \"text\": \"Peak\", \"align\": \"ml\"}]}\n    x is a value. row_index is the row in your data, counting from 0.\n- column, stacked_column, grouped_column: {\"text_annotations\": [{\"x\": 2, \"y\": 50, \"text\": \"Peak\", \"align\": \"bc\"}]}\n    x is the number of the column, counting from 1. But on column and stacked_column,\n    when the labels are dates or years, x is the label instead, such as \"2023\".\n- line, area: {\"range_annotations\": [{\"type\": \"x\", \"x0\": \"2020\", \"x1\": \"2021\"}]}\n\nAxis ranges: Datawrapper's automatic axis scaling is excellent. Only set a range when\nyou need to (e.g., comparing multiple charts, or matching a house style guide).\n- bar, stacked_bar, grouped_bar, split_bar, bullet_bar, dot_plot, range_plot, arrow: {\"custom_range\": [0, 100]}\n- line, area, column, stacked_column, grouped_column, multiple_column, multiple_line, dual_axis, waterfall: {\"custom_range_y\": [0, 100]}\n\nSee the documentation for chart-type specific examples and advanced patterns.",
+      "description": "Create a Datawrapper chart. This server is the Datawrapper integration:\ndo not install the datawrapper package or call its API directly.\n\nStart simple, and style only when asked. Look up setting names with\nget_chart_schema, since they differ by type. For example settings by type,\nnotes and shading, read get_guide(\"styling\") and get_guide(\"annotations\").",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -97,7 +97,7 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_config": {
             "anyOf": [
@@ -109,10 +109,10 @@
                 "type": "string"
               }
             ],
-            "description": "Complete chart configuration as a Pydantic model dict"
+            "description": "The chart's settings, such as {\"title\": \"Monthly Sales\"}."
           },
           "chart_type": {
-            "description": "Type of chart to create. Use list_chart_types to see what each one is for.\nBars: bar, stacked_bar, grouped_bar, split_bar, bullet_bar\nColumns: column, stacked_column, grouped_column, multiple_column\nLines and areas: line, multiple_line, area, dual_axis\nShares of a whole: pie, donut, multiple_pie, multiple_donut\nSeats each party won in a parliament or council: election_donut, not donut\nChanges, gaps and ranges: waterfall, arrow, dot_plot, range_plot\nOther: scatter, table\nMaps: choropleth_map, symbol_map, locator_map",
+            "description": "Type of chart to create.\nBars: bar, stacked_bar, grouped_bar, split_bar, bullet_bar\nColumns: column, stacked_column, grouped_column, multiple_column\nLines and areas: line, multiple_line, area, dual_axis\nShares of a whole: pie, donut, multiple_pie, multiple_donut\nSeats each party won in a parliament or council: election_donut, not donut\nChanges, gaps and ranges: waterfall, arrow, dot_plot, range_plot\nOther: scatter, table\nMaps: choropleth_map, symbol_map, locator_map",
             "type": "string"
           },
           "data": {
@@ -129,7 +129,7 @@
                 "type": "object"
               }
             ],
-            "description": "Chart data. RECOMMENDED: Pass data inline as a list or dict.\nPREFERRED FORMATS (use these first):\n1. List of records (RECOMMENDED): [{\"year\": 2020, \"sales\": 100}, {\"year\": 2021, \"sales\": 150}]\n2. Dict of arrays: {\"year\": [2020, 2021], \"sales\": [100, 150]}\n3. JSON string of format 1 or 2: '[{\"year\": 2020, \"sales\": 100}]'\nALTERNATIVE (only for extremely large datasets where inline data is impractical,\nand only when the server runs on your own computer):\n4. File path to CSV or JSON: \"/path/to/data.csv\" or \"/path/to/data.json\"\nFor chart_type locator_map, each row is one pin: give \"longitude\" and \"latitude\"\ncolumns (degrees) and an optional \"title\" column."
+            "description": "The rows, as a list of records such as [{\"year\": 2020, \"sales\": 100}],\na dict of arrays, or a JSON string of either. Only for huge tables, and only\nwhen the server runs on your own computer, the path of a CSV or JSON file. Layouts: get_guide(\"data\")."
           },
           "folder": {
             "anyOf": [
@@ -141,7 +141,7 @@
               }
             ],
             "default": null,
-            "description": "Optional folder to create the chart in, as a path such as\n    \"Newsroom / Elections\". Use list_folders to see the choices.\n    When omitted, the chart goes in the account's top level."
+            "description": "Path of the folder to create the chart in, such as\n\"Newsroom / Elections\". Leave it out for the top level."
           }
         },
         "required": [
@@ -169,7 +169,7 @@
         "open_world_hint": true,
         "read_only_hint": false
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nCreate a folder. Call list_folders first to check that a suitable folder\ndoes not already exist.",
+      "description": "Create a folder. Call list_folders first to see if one already fits.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -183,10 +183,10 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "name": {
-            "description": "Name of the new folder",
+            "description": "Name of the new folder.",
             "type": "string"
           },
           "parent": {
@@ -199,7 +199,7 @@
               }
             ],
             "default": null,
-            "description": "Optional path of the folder to create it inside, such as\n    \"Newsroom\". When omitted, it is created at the top level."
+            "description": "Path of the folder to create it inside, such as \"Newsroom\".\nLeave it out for the top level."
           },
           "team_id": {
             "anyOf": [
@@ -211,7 +211,7 @@
               }
             ],
             "default": null,
-            "description": "Optional team that owns the folder. A folder made inside a\n     team's folder belongs to that team already."
+            "description": "Team that owns the folder. Not needed inside a team's folder."
           }
         },
         "required": [
@@ -246,7 +246,7 @@
         "open_world_hint": true,
         "read_only_hint": false
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nDelete a Datawrapper chart permanently.",
+      "description": "Delete a chart permanently.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -260,10 +260,10 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_id": {
-            "description": "ID of the chart to delete",
+            "description": "ID of the chart to delete.",
             "type": "string"
           }
         },
@@ -313,14 +313,14 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_id": {
-            "description": "ID of the chart to download",
+            "description": "ID of the chart to download.",
             "type": "string"
           },
           "format": {
-            "description": "File type, \"png\", \"svg\" or \"pdf\"",
+            "description": "File type, \"png\", \"svg\" or \"pdf\".",
             "enum": [
               "png",
               "svg",
@@ -361,7 +361,7 @@
         "open_world_hint": true,
         "read_only_hint": false
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nDuplicate a Datawrapper chart, as the editor's \"Duplicate\" button does. The\nduplicate keeps everything: data (including cells edited in the editor),\nstyling, number formats, annotations, theme and size. Use it to start a new chart from one\nalready made, then change it with update_chart. To make a chart of the same\nkind with different data from scratch, use create_chart instead.",
+      "description": "Duplicate a chart with everything it has: data, styling, notes, theme and size.\n\nUse it to start from a chart already made, then change the copy with\nupdate_chart. For the same kind of chart with different data from scratch,\nuse create_chart.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -375,10 +375,10 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_id": {
-            "description": "ID of the chart to copy",
+            "description": "ID of the chart to copy.",
             "type": "string"
           },
           "folder": {
@@ -391,7 +391,7 @@
               }
             ],
             "default": null,
-            "description": "Path of the folder to put the copy in, such as\n    \"Newsroom / Elections\" (optional; it stays next to the\n    original otherwise). Use list_folders to see the choices."
+            "description": "Path of the folder for the copy, such as \"Newsroom / Elections\".\nIt stays next to the original otherwise."
           },
           "title": {
             "anyOf": [
@@ -403,7 +403,7 @@
               }
             ],
             "default": null,
-            "description": "Title for the copy (optional; Datawrapper adds \"(Copy)\" to the\n   original's title otherwise)"
+            "description": "Title for the copy. Datawrapper adds \"(Copy)\" to the original's otherwise."
           }
         },
         "required": [
@@ -426,7 +426,7 @@
         "open_world_hint": true,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nExport a Datawrapper chart as a PNG, SVG or PDF.\nA PNG is displayed inline. An SVG or PDF is returned as a file.\nThe chart must be created first using create_chart.\nIMPORTANT: Only use this tool when the user explicitly requests to see the chart image\nor export it. Do not automatically export charts after creation unless specifically asked.",
+      "description": "Export a chart as a PNG (shown inline), or an SVG or PDF (as a file).\n\nOnly use this when the user asks to see the chart image or export it.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -440,7 +440,7 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "border_color": {
             "anyOf": [
@@ -452,20 +452,20 @@
               }
             ],
             "default": null,
-            "description": "Color of the border, e.g., '#FFFFFF' (optional)"
+            "description": "Color of the border, such as \"#FFFFFF\"."
           },
           "border_width": {
             "default": 0,
-            "description": "Margin around visualization in pixels",
+            "description": "Margin around the chart in pixels.",
             "type": "integer"
           },
           "chart_id": {
-            "description": "ID of the chart to export",
+            "description": "ID of the chart to export.",
             "type": "string"
           },
           "format": {
             "default": "png",
-            "description": "\"png\" to show the chart as an image, \"svg\" for a file that can be\n    edited in design software, or \"pdf\" for print",
+            "description": "\"png\" to show the image, \"svg\" for a file to edit in design\nsoftware, or \"pdf\" for print.",
             "enum": [
               "png",
               "svg",
@@ -483,7 +483,7 @@
               }
             ],
             "default": null,
-            "description": "Height of the chart in pixels (optional)"
+            "description": "Height in pixels."
           },
           "mode": {
             "default": "rgb",
@@ -496,7 +496,7 @@
           },
           "plain": {
             "default": false,
-            "description": "If true, exports only the visualization without header/footer",
+            "description": "If true, export only the chart, without header and footer.",
             "type": "boolean"
           },
           "timeout": {
@@ -509,11 +509,11 @@
               }
             ],
             "default": null,
-            "description": "Seconds to wait for the export before giving up (optional).\n     Defaults to 30s. Large or complex charts (e.g. high zoom values)\n     may need a longer timeout to finish rendering server-side."
+            "description": "Seconds to wait before giving up. Defaults to 30. Large charts\nor high zoom may need longer."
           },
           "transparent": {
             "default": false,
-            "description": "If true, exports with transparent background",
+            "description": "If true, use a transparent background.",
             "type": "boolean"
           },
           "width": {
@@ -526,7 +526,7 @@
               }
             ],
             "default": null,
-            "description": "Width of the chart in pixels (optional)"
+            "description": "Width in pixels."
           },
           "zoom": {
             "anyOf": [
@@ -538,7 +538,7 @@
               }
             ],
             "default": null,
-            "description": "PNG only. Scale multiplier for resolution, e.g., 3 = 3x resolution\n  (optional). Defaults to 2."
+            "description": "PNG only. Resolution multiplier, such as 3 for 3x. Defaults to 2."
           }
         },
         "required": [
@@ -561,7 +561,7 @@
         "open_world_hint": true,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nGet information about an existing Datawrapper chart,\nincluding its data, complete configuration, metadata, and URLs.\n\nThe result can be used to:\n- Read the chart's data, for any chart the account can open\n- Change the data: edit the rows, then send all of them to update_chart,\n  which replaces the old data\n- Understand how a chart is styled and configured\n- Adapt the configuration to a new dataset\n- Clone a chart's styling to create similar visualizations\n\nReturns:\n- chart_id: The chart's unique identifier\n- title: Chart title\n- type: Simplified chart type name (bar, line, stacked_bar, etc.) - same format\n        as used in list_chart_types and create_chart\n- config: Complete Pydantic model configuration including all styling,\n          colors, axes, tooltips, annotations, and other properties.\n          The chart's rows are in config.data\n- public_url: Public URL if published\n- edit_url: Editor URL",
+      "description": "Get an existing chart: its data, full settings, type and URLs.\n\nUse it to read the chart's data, to change the data (edit the rows, then\nsend all of them to update_chart), or to copy its styling to a new chart.\nThe type uses the same names as create_chart. The rows are in config.data.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -575,15 +575,15 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_id": {
-            "description": "ID of the chart to retrieve",
+            "description": "ID of the chart to retrieve.",
             "type": "string"
           },
           "include_data": {
             "default": true,
-            "description": "Whether to include the chart's rows. Set this to false when you\n          only need the settings, because some charts have thousands of rows.",
+            "description": "Set this to false when you only need the settings, because\nsome charts have thousands of rows.",
             "type": "boolean"
           }
         },
@@ -619,12 +619,12 @@
         "open_world_hint": false,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nLook up the settings a chart type accepts in chart_config. This is your primary tool\nfor discovering styling and configuration options.\n\nWORKFLOW:\n1. Call it with only chart_type to see how to lay out the data, with a small working\n   sample, and a short list of every setting: its name, the kind of value it takes and\n   what it does. Do this before creating a type you haven't made yet.\n2. Call it again with the names of the settings you plan to use for their full details:\n   default values, allowed values and the fields of nested objects such as lines or\n   text_annotations.\n\nSee https://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns\nshowing how to use these settings in practice.",
+      "description": "Look up the settings a chart type accepts in chart_config.\n\nCall it first with only chart_type, before making a type you haven't made\nyet. It returns how to lay out the data, a small working sample, and a short\nlist of every setting with its name, kind of value and purpose. Then call it\nagain with the names of the settings you plan to use, for their defaults,\nallowed values and the fields of nested objects such as lines.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
           "chart_type": {
-            "description": "Chart type to look up",
+            "description": "Chart type to look up.",
             "type": "string"
           },
           "settings": {
@@ -643,7 +643,7 @@
               }
             ],
             "default": null,
-            "description": "Names of settings to get full details for, such as\n[\"lines\", \"text_annotations\"]. Leave it out to get the short list."
+            "description": "Names of settings to get full details for, such as\n[\"lines\", \"text_annotations\"]. Leave it out for the short list."
           }
         },
         "required": [
@@ -671,6 +671,52 @@
       },
       "title": "Look up chart settings"
     },
+    "get_guide": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": false,
+        "read_only_hint": true
+      },
+      "description": "Read a short how-to guide. Leave out the topic to list the guides.\n\nGuides cover example settings by chart type, notes and shading, data\nformats and folders. Read one before doing that kind of work.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "The guide to read, such as \"styling\"."
+          }
+        },
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "name": "get_guide",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Read a how-to guide"
+    },
     "list_chart_types": {
       "annotations": {
         "destructive_hint": false,
@@ -678,7 +724,7 @@
         "open_world_hint": false,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList all available Datawrapper chart types, what each one is for and how to lay\nout its data.\n\nUse this tool to discover which chart types you can create. After choosing a type,\nuse get_chart_schema(chart_type) to see a sample table and explore detailed\nconfiguration options.",
+      "description": "List the chart types, what each is for and how to lay out its data.\n\nAfter choosing a type, use get_chart_schema(chart_type) to see a sample\ntable and its settings.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {},
@@ -699,7 +745,7 @@
         "open_world_hint": true,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList the folders in the Datawrapper account: personal folders and the\nfolders of every team the account belongs to.\n\nUse the path of a folder, such as \"Newsroom / Elections\", as the folder\nargument of create_chart, move_chart or create_folder.",
+      "description": "List the account's folders: personal ones and those of every team.\n\nUse a folder's path, such as \"Newsroom / Elections\", wherever a tool takes a\nfolder. Read get_guide(\"folders\") for more.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -713,7 +759,7 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           }
         },
         "type": "object"
@@ -745,7 +791,7 @@
         "open_world_hint": true,
         "read_only_hint": false
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nMove a chart into a folder. Moving into a team's folder also moves the chart\ninto that team.",
+      "description": "Move a chart into a folder. A team's folder also moves it into the team.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -759,14 +805,14 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_id": {
-            "description": "ID of the chart to move",
+            "description": "ID of the chart to move.",
             "type": "string"
           },
           "folder": {
-            "description": "Path of the destination folder, such as \"Newsroom / Elections\".\n    Use list_folders to see the choices.",
+            "description": "Path of the destination folder, such as \"Newsroom / Elections\".",
             "type": "string"
           }
         },
@@ -803,7 +849,7 @@
         "open_world_hint": true,
         "read_only_hint": false
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nPublish a Datawrapper chart to make it publicly accessible and render a preview in chat.\nIMPORTANT: Only use this tool when the user explicitly requests to publish the chart.\nDo not automatically publish charts after creation unless specifically asked.",
+      "description": "Publish a chart so anyone can see it, and show a preview.\n\nOnly use this when the user asks to publish. Never publish after creating a\nchart on your own.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -817,10 +863,10 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_id": {
-            "description": "ID of the chart to publish",
+            "description": "ID of the chart to publish.",
             "type": "string"
           }
         },
@@ -861,10 +907,10 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_id": {
-            "description": "ID of the chart to publish",
+            "description": "ID of the chart to publish.",
             "type": "string"
           }
         },
@@ -892,14 +938,14 @@
       },
       "title": "Publish chart from the preview"
     },
-    "update_chart": {
+    "search_charts": {
       "annotations": {
         "destructive_hint": false,
         "idempotent_hint": true,
         "open_world_hint": true,
-        "read_only_hint": false
+        "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nUpdate an existing Datawrapper chart's data or configuration using Pydantic models.\n\n\u26a0\ufe0f IMPORTANT LIMITATION: You CANNOT change the chart type with this tool.\nChart types are immutable once created. To change from one chart type to another\n(e.g., column \u2192 stacked_bar, or line \u2192 area), you must create a new chart instead.\n\nWHAT YOU CAN UPDATE:\n\u2022 Chart data (add/modify/replace data points)\n\u2022 Title, intro, byline, source information\n\u2022 Colors, styling, axes configuration\n\u2022 Tooltips, annotations, labels\n\u2022 Any other configuration options for the existing chart type\n\nWHAT YOU CANNOT UPDATE:\n\u2717 Chart type (bar, line, column, etc.) - this is permanent\n\nThe chart_config must use high-level Pydantic fields only (title, intro,\nbyline, source_name, source_url, etc.). Do NOT use low-level serialized structures\nlike 'metadata', 'visualize', or other internal API fields.\n\nSTYLING UPDATES:\nSetting names differ by chart type, so use get_chart_schema to see the ones this\nchart has. Copy an example only for the types listed in front of it:\n- every type except waterfall, table, choropleth_map, symbol_map, locator_map: {\"color_category\": {\"sales\": \"#ff0000\"}}\n- bar, stacked_bar, grouped_bar, split_bar, bullet_bar: {\"show_value_labels\": true, \"value_label_format\": \"0,0\"}\n- column, stacked_column, grouped_column, multiple_column: {\"show_value_labels\": \"always\", \"value_labels_format\": \"0,0\"}\n- line: {\"lines\": [{\"column\": \"sales\", \"width\": \"style2\"}]}\n- line, area, multiple_line, multiple_column, dual_axis: {\"custom_range_y\": [0, 200], \"tooltip_number_format\": \"0.0\"}\n\nSee https://datawrapper.readthedocs.io/en/latest/ for detailed examples.\nThe provided config will be validated through Pydantic and merged with the existing\nchart configuration.",
+      "description": "Find existing charts when you do not have a chart ID.\n\nPublished and unpublished charts both come back. Use a result's chart_id\nwith get_chart, update_chart, duplicate_chart or move_chart. Only the title\nis searched, not the data or notes. Give a search word or a folder: listing\na large account with neither can be slow and may time out. It cannot filter\nby chart type; each result shows its type, so check it.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -913,7 +959,109 @@
               }
             ],
             "default": null,
-            "description": "Optional Datawrapper API token. When omitted, uses the token\n          in the request's Authorization header, or\n          DATAWRAPPER_ACCESS_TOKEN when the server runs on your own\n          computer."
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
+          },
+          "ascending": {
+            "default": false,
+            "description": "Oldest or A-to-Z first. By default the newest come first.",
+            "type": "boolean"
+          },
+          "folder": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Path of a folder to look in, such as \"Newsroom / Elections\"."
+          },
+          "limit": {
+            "default": 10,
+            "description": "How many charts to return, from 1 to 50. Default 10.",
+            "type": "integer"
+          },
+          "order_by": {
+            "default": "modified",
+            "description": "\"modified\" (default), \"created\" or \"title\".",
+            "enum": [
+              "modified",
+              "created",
+              "title"
+            ],
+            "type": "string"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Words to look for in chart titles."
+          },
+          "team_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only charts that belong to this team."
+          }
+        },
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        }
+      },
+      "name": "search_charts",
+      "output_schema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object",
+        "x-fastmcp-wrap-result": true
+      },
+      "title": "Search charts"
+    },
+    "update_chart": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": true,
+        "read_only_hint": false
+      },
+      "description": "Update a chart's data or settings. It cannot change the chart's type.\n\nTo change the type, create a new chart. Use the same high-level settings as\ncreate_chart, never `metadata` or `visualize`. They are checked, then merged\ninto the chart's existing settings. For example settings, read\nget_guide(\"styling\").",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer."
           },
           "chart_config": {
             "anyOf": [
@@ -929,10 +1077,10 @@
               }
             ],
             "default": null,
-            "description": "Updated chart configuration using high-level Pydantic fields (optional)"
+            "description": "Settings to change."
           },
           "chart_id": {
-            "description": "ID of the chart to update",
+            "description": "ID of the chart to update.",
             "type": "string"
           },
           "data": {
@@ -953,7 +1101,7 @@
               }
             ],
             "default": null,
-            "description": "New chart data (optional). Same formats as create_chart."
+            "description": "New rows, in the formats create_chart takes. They replace the old rows."
           }
         },
         "required": [

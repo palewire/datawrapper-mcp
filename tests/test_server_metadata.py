@@ -16,6 +16,7 @@ from datawrapper_mcp.utils import UNKNOWN_VERSION, server_version
 EXPECTED_TOOL_ORDER = [
     "list_chart_types",
     "get_chart_schema",
+    "get_guide",
     "check_datawrapper_connection",
     "create_chart",
     "publish_chart",
@@ -23,12 +24,13 @@ EXPECTED_TOOL_ORDER = [
     "update_chart",
     "delete_chart",
     "export_chart",
+    "duplicate_chart",
     "download_chart",
     "publish_for_preview",
-    "duplicate_chart",
     "list_folders",
     "create_folder",
     "move_chart",
+    "search_charts",
 ]
 
 
