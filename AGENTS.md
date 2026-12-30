@@ -95,6 +95,14 @@ datawrapper_mcp/
 ├── folders.py           # Folders: find a folder by its path
 ├── preview_app.py       # Chart preview shown inside apps such as Claude
 ├── utils.py             # Server version lookup
+├── sign_in/             # Sign-in page for hosted servers (see deployment/app.py)
+│   ├── settings.py      # SIGN_IN_SECRET, PUBLIC_URL, SIGN_IN_EXTRA_APPS
+│   ├── provider.py      # The OAuth server: registration, codes and tokens
+│   ├── sealing.py       # Encrypts and reads what apps are handed
+│   ├── redirects.py     # Which apps may use the page
+│   ├── page.py          # The page people paste their token into
+│   ├── check.py         # Asks Datawrapper whether a token works
+│   └── tokens.py        # The signed-in caller, as tools see it
 └── handlers/            # Handler modules for each operation
     ├── create.py        # Chart creation handler
     ├── update.py        # Chart update handler
@@ -153,6 +161,16 @@ A new tool with an `access_token` parameter must be added to
 `BearerTokenMiddleware`'s `inject_for` list in `server.py`; a test checks this.
 
 Note: over SSE/HTTP the transport should use TLS to protect tokens in transit.
+
+### Sign-in page
+
+When `SIGN_IN_SECRET` is set, `deployment/app.py` turns on a sign-in page where
+people paste their token (see
+[INSTALLATION.md](INSTALLATION.md#turning-on-the-sign-in-page)). The header then
+holds an encrypted value starting `dwmcp_`, and `bearer_token()` returns the
+Datawrapper token found inside it. A header without that prefix is still a
+Datawrapper token. The server saves no tokens. Never send an encrypted value to
+Datawrapper, log a token or put one in `claims`.
 
 ## Supported Chart Types
 
