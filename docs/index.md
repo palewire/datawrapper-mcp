@@ -10,15 +10,22 @@ You can provide a data file and simply ask for the chart you want. The draft wil
 
 Here's a more complete example showing how to create, publish, update, and display a chart by chatting with the assistant:
 
-| You say                                                                                               | What happens                                                  |
-| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Make a line chart of these temperatures: 15.5°C in 2020, 16.0 in 2021, 16.5 in 2022 and 17.0 in 2023. | Creates the chart and gives you its ID.                       |
-| Publish it.                                                                                           | Publishes it and gives you the public link.                   |
-| Add 2024, at 17.2°C.                                                                                  | Updates the chart with the new data point.                    |
-| Make the line dodger blue.                                                                            | Changes the line color.                                       |
-| Show me the editor link.                                                                              | Gives you the link to view and edit the chart in Datawrapper. |
-| Show me the PNG.                                                                                      | Shows an image of the chart in the conversation.              |
-| Suggest five ways to improve the chart.                                                               | See what happens!                                             |
+<div class="chat">
+<p class="you"><span class="speaker">You: </span>Make a line chart of these temperatures:<br>2020, 15.5<br>2021, 16.0<br>2022, 16.5<br>2023, 17.0</p>
+<p class="assistant"><span class="speaker">Assistant: </span>Done. Your line chart is ready as a draft.</p>
+<p class="you"><span class="speaker">You: </span>Publish it.</p>
+<p class="assistant"><span class="speaker">Assistant: </span>It’s published. Here’s the public link.</p>
+<p class="you"><span class="speaker">You: </span>Add 2024, at 17.2°C.</p>
+<p class="assistant"><span class="speaker">Assistant: </span>I added the new point to the chart.</p>
+<p class="you"><span class="speaker">You: </span>Make the line dodger blue.</p>
+<p class="assistant"><span class="speaker">Assistant: </span>The line is now dodger blue.</p>
+<p class="you"><span class="speaker">You: </span>Show me the editor link.</p>
+<p class="assistant"><span class="speaker">Assistant: </span>Here’s where you can view and edit it in Datawrapper.</p>
+<p class="you"><span class="speaker">You: </span>Show me the PNG.</p>
+<p class="assistant"><span class="speaker">Assistant: </span>Here’s an image of the chart.</p>
+<p class="you"><span class="speaker">You: </span>Suggest five ways to improve the chart.</p>
+<p class="assistant"><span class="speaker">Assistant: </span>Sure. Try it and see what you get!</p>
+</div>
 
 ## Getting started
 

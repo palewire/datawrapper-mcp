@@ -1,0 +1,37 @@
+/* The example conversation on the home page, laid out like a chat app. */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  margin: 1.5em 0;
+}
+
+div.body .chat p {
+  position: relative;
+  margin: 0;
+  max-width: 80%;
+  padding: 0.6em 1em;
+  border-radius: 1.2em;
+}
+
+div.body .chat p.you {
+  align-self: flex-end;
+  background: #f0ede6;
+  border-bottom-right-radius: 0.3em;
+}
+
+div.body .chat p.assistant {
+  align-self: flex-start;
+  border: 1px solid #ddd;
+  border-bottom-left-radius: 0.3em;
+}
+
+/* Names the speaker for screen readers without showing it. */
+.chat .speaker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
