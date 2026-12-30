@@ -98,21 +98,21 @@ conventions, and the like — without forking the server:
 
 ## Tools
 
-| Tool               | Description                                                 |
-| ------------------ | ----------------------------------------------------------- |
-| `list_chart_types` | List the chart types and the data each one needs            |
-| `get_chart_schema` | Show a chart type's sample data and explain its settings    |
-| `create_chart`     | Create a new chart with data and configuration              |
-| `update_chart`     | Update an existing chart's data or styling                  |
-| `publish_chart`    | Publish a chart to make it publicly accessible              |
-| `get_chart`        | Retrieve a chart's data, configuration and metadata         |
-| `delete_chart`     | Permanently delete a chart                                  |
-| `export_chart`     | Export a chart as a PNG image, or an SVG or PDF file        |
-| `duplicate_chart`  | Duplicate a chart, optionally with a new title or folder    |
-| `list_folders`     | List personal and team folders and their paths              |
-| `search_charts`    | Find charts by title, folder or team, drafts included       |
-| `create_folder`    | Create a folder, optionally inside another folder (by path) |
-| `move_chart`       | Move a chart into a folder (by path)                        |
+| Tool                                                                           | Description                                                 |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| {py:func}`list_chart_types <datawrapper_mcp.tools.discovery.list_chart_types>` | List the chart types and the data each one needs            |
+| {py:func}`get_chart_schema <datawrapper_mcp.tools.discovery.get_chart_schema>` | Show a chart type's sample data and explain its settings    |
+| {py:func}`create_chart <datawrapper_mcp.tools.charts.create_chart>`            | Create a new chart with data and configuration              |
+| {py:func}`update_chart <datawrapper_mcp.tools.charts.update_chart>`            | Update an existing chart's data or styling                  |
+| {py:func}`publish_chart <datawrapper_mcp.tools.charts.publish_chart>`          | Publish a chart to make it publicly accessible              |
+| {py:func}`get_chart <datawrapper_mcp.tools.charts.get_chart>`                  | Retrieve a chart's data, configuration and metadata         |
+| {py:func}`delete_chart <datawrapper_mcp.tools.charts.delete_chart>`            | Permanently delete a chart                                  |
+| {py:func}`export_chart <datawrapper_mcp.tools.charts.export_chart>`            | Export a chart as a PNG image, or an SVG or PDF file        |
+| {py:func}`duplicate_chart <datawrapper_mcp.tools.charts.duplicate_chart>`      | Duplicate a chart, optionally with a new title or folder    |
+| {py:func}`list_folders <datawrapper_mcp.tools.folders.list_folders>`           | List personal and team folders and their paths              |
+| {py:func}`search_charts <datawrapper_mcp.tools.folders.search_charts>`         | Find charts by title, folder or team, drafts included       |
+| {py:func}`create_folder <datawrapper_mcp.tools.folders.create_folder>`         | Create a folder, optionally inside another folder (by path) |
+| {py:func}`move_chart <datawrapper_mcp.tools.folders.move_chart>`               | Move a chart into a folder (by path)                        |
 
 In apps that can show previews and save files from them, the preview of a new, updated or published chart has buttons to download it as a PNG, SVG or PDF.
 
