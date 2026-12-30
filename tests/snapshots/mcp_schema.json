@@ -112,7 +112,7 @@
             "description": "Complete chart configuration as a Pydantic model dict"
           },
           "chart_type": {
-            "description": "Type of chart to create. Use list_chart_types to see all available types.\nCommon types: bar, line, area, arrow, column, multiple_column, scatter, stacked_bar,\npie, donut, stacked_column, grouped_column, waterfall",
+            "description": "Type of chart to create. Use list_chart_types to see what each one is for.\nBars: bar, stacked_bar, grouped_bar, split_bar, bullet_bar\nColumns: column, stacked_column, grouped_column, multiple_column\nLines and areas: line, multiple_line, area, dual_axis\nShares of a whole: pie, donut, multiple_pie, multiple_donut\nSeats each party won in a parliament or council: election_donut, not donut\nChanges, gaps and ranges: waterfall, arrow, dot_plot, range_plot\nOther: scatter, table\nMaps: choropleth_map, symbol_map, locator_map",
             "type": "string"
           },
           "data": {

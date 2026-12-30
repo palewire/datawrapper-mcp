@@ -92,3 +92,9 @@ def test_example_works(chart_type, config):
         ).apply_to(chart)
         # Some values are only checked when the chart is prepared for sending.
         chart.serialize_model()
+
+
+def test_every_chart_type_is_named():
+    """Models often pick from this list without looking further."""
+    listed = create_chart.__doc__.split("chart_type: ")[1].split("chart_config: ")[0]
+    assert set(ALL_TYPES) <= set(re.findall(r"\w+", listed))
