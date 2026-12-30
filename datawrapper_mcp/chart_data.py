@@ -9,6 +9,16 @@ import pandas as pd
 from datawrapper import LocatorMap, Marker, PointMarker
 from datawrapper.charts import BaseChart
 
+from datawrapper_mcp.utils import is_hosted
+
+HOSTED_TEXT_ERROR = (
+    "This hosted server can't open files or read CSV text. Send the rows "
+    "themselves, as a list of records or a dict of arrays.\n\n"
+    "Examples:\n"
+    '  [{"year": 2020, "value": 100}, {"year": 2021, "value": 150}]\n'
+    '  {"year": [2020, 2021], "value": [100, 150]}'
+)
+
 
 class ChartData:
     """The data an agent sends for a chart, read into a table.
@@ -38,7 +48,8 @@ class ChartData:
 
         Args:
             data: One of:
-                - File path to CSV or JSON file (e.g., "/path/to/data.csv")
+                - File path to CSV or JSON file (e.g., "/path/to/data.csv"),
+                  only when the server runs on the caller's own computer
                 - List of records: [{"col1": val1, "col2": val2}, ...]
                 - Dict of arrays: {"col1": [val1, val2], "col2": [val3, val4]}
                 - JSON string in either format above
@@ -46,7 +57,8 @@ class ChartData:
 
         A ValueError is raised if the data is empty, is raw CSV text, is not
         valid JSON, is a file of an unsupported type, or is not a list of
-        records or a dict of arrays.
+        records or a dict of arrays. Over HTTP, text that is not JSON is
+        refused without looking at the server's disk.
         """
         self.table: pd.DataFrame | None = None if data is None else self._read(data)
         if self.table is not None and isinstance(data, list | dict):
@@ -87,15 +99,23 @@ class ChartData:
 
         Args:
             data: A file path, a list of records, a dict of arrays, or a JSON
-                string of either.
+                string of either. File paths only work over stdio.
 
         Returns:
             The data as a table.
 
         Raises:
             ValueError: If the data cannot be read as a table.
+
+        Examples:
+            >>> ChartData._read('[{"a": 1}]').shape
+            (1, 1)
         """
         if isinstance(data, str):
+            # This must come before anything that looks at the disk.
+            if is_hosted():
+                return ChartData._read_hosted_text(data)
+
             # Check if it's a file path that exists
             if Path(data).is_file():
                 if data.endswith(".csv"):
@@ -176,6 +196,33 @@ class ChartData:
             '  2. Dict of arrays: {"year": [2020, 2021], "value": [100, 150]}\n'
             "  3. JSON string in either format above"
         )
+
+    @staticmethod
+    def _read_hosted_text(text: str) -> pd.DataFrame:
+        """Read text sent over HTTP, which may only be JSON.
+
+        The server's disk is never looked at, so the answer is the same whether
+        or not the text names a file that exists.
+
+        Args:
+            text: A JSON string of a list of records or a dict of arrays.
+
+        Returns:
+            The data as a table.
+
+        Raises:
+            ValueError: If the text is not JSON, or cannot be read as a table.
+
+        Examples:
+            >>> ChartData._read_hosted_text('{"a": [1, 2]}').shape
+            (2, 1)
+        """
+        try:
+            data = json.loads(text)
+        except json.JSONDecodeError:
+            raise ValueError(HOSTED_TEXT_ERROR) from None
+        # JSON may hold more text, which comes back through the same check.
+        return ChartData._read(data)
 
     def apply_to(self, chart: BaseChart, replace: bool = False) -> None:
         """Put the data on a chart.

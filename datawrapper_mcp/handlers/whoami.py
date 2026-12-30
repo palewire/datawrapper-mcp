@@ -1,14 +1,10 @@
 """Handler for checking which Datawrapper account is currently authenticated.
 
-Exists to make a specific class of misconfiguration debuggable: on a
-personal Claude connector using a "No sign-in" + "Request headers"
-Authorization header (see INSTALLATION.md), a missing "Bearer " prefix, an
-optional-instead-of-required header, or a wrong header name all cause the
-same silent failure - calls quietly fall back to the server's own
-DATAWRAPPER_ACCESS_TOKEN instead of the caller's personal token, with no
-error at all. Asking "who am I connected as?" surfaces that immediately:
-if the account isn't the one you expected, the header isn't actually
-reaching the server.
+Exists to make connection problems easy to sort out. Over HTTP, a call with no
+token is refused, so a missing "Bearer " prefix or a wrong header name on a
+personal Claude connector (see INSTALLATION.md) shows up as an error. Asking
+"who am I connected as?" then confirms that the token works and belongs to the
+account you expected.
 """
 
 import asyncio
@@ -30,8 +26,9 @@ async def check_datawrapper_connection(
     """Report which Datawrapper account the current token authenticates as.
 
     Args:
-        arguments: An optional Datawrapper access token. Without one, the
-            DATAWRAPPER_ACCESS_TOKEN environment variable is used.
+        arguments: A Datawrapper access token. It may be left out only over
+            stdio, where the DATAWRAPPER_ACCESS_TOKEN environment variable is
+            used instead. Over HTTP, BearerTokenMiddleware always fills it in.
 
     Returns:
         A one-item list holding text that names the account.

@@ -19,6 +19,7 @@ from playwright.sync_api import (
     ConsoleMessage,
     FrameLocator,
     Page,
+    Route,
     expect,
     sync_playwright,
 )
@@ -34,6 +35,7 @@ SCREENSHOTS = ROOT / "browser-screenshots"
 # The built host page has this address written into it, so it cannot move.
 SANDBOX_PORT = 8081
 TITLE = "Browser test chart"
+CALLER_TOKEN = "fake-token-of-the-person-in-the-browser"
 
 
 @contextmanager
@@ -121,6 +123,17 @@ def watch_for_problems(page: Page) -> list[str]:
     return problems
 
 
+def send_token(route: Route) -> None:
+    """Add a person's own token to a request, as an app they set up would.
+
+    The example host has no setting for this, and the server refuses calls
+    over HTTP that arrive without one.
+    """
+    route.continue_(
+        headers=route.request.headers | {"authorization": f"Bearer {CALLER_TOKEN}"}
+    )
+
+
 @contextmanager
 def open_preview(
     host_url: str, options: str = ""
@@ -135,6 +148,7 @@ def open_preview(
         browser = playwright.chromium.launch()
         page = browser.new_page()
         problems = watch_for_problems(page)
+        page.route("**/mcp", send_token)
         try:
             page.goto(f"{host_url}/?tool=create_chart&theme=hide{options}")
             # The host fills in the tool's defaults when it picks the tool, so

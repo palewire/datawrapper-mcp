@@ -113,6 +113,9 @@ everyone. Each person does this once, for their own account:
 6. Mark the header **Required**, then click **Add**
 7. In a chat, click **+** > **Connectors**, and enable it
 
+The server never lends out a token of its own. If the header is missing or
+misspelled, chart tools answer that they need your Datawrapper token.
+
 Claude stores the header value securely and never displays it again. Note: the
 **Request headers** option is currently in beta and may not be visible to every
 account yet — if you don't see it, only the shared-credential option below is
@@ -281,6 +284,9 @@ requires a running streamable-http deployment (see
 4. Choose an auth method (OAuth, API key, or none) and click **Save**
 5. In a chat, click **+** > **More** > **Developer Mode** and select the connector
 
+The server needs your own Datawrapper token in the header
+`Authorization: Bearer <token>`. Chart tools refuse calls that arrive without it.
+
 ## OpenAI Codex
 
 **CLI with uvx**
@@ -408,15 +414,18 @@ docker build -t datawrapper-mcp:latest .
 
 ```bash
 docker run -p 8501:8501 \
-  -e DATAWRAPPER_ACCESS_TOKEN=your-token-here \
   -e MCP_SERVER_HOST=0.0.0.0 \
   -e MCP_SERVER_PORT=8501 \
   datawrapper-mcp:latest
 ```
 
+The server needs no Datawrapper token of its own. Each person who connects sends
+theirs in the header `Authorization: Bearer <token>`. Over HTTP the server never
+uses a token from its own settings and never opens files on its disk. Serve it
+over HTTPS so tokens are protected on the way.
+
 ### Environment Variables
 
-- `DATAWRAPPER_ACCESS_TOKEN`: Your Datawrapper API token (required)
 - `MCP_SERVER_HOST`: Server host (default: `0.0.0.0`)
 - `MCP_SERVER_PORT`: Server port (default: `8501`)
 - `MCP_SERVER_NAME`: Server name (default: `datawrapper-mcp`)
@@ -460,12 +469,6 @@ spec:
           image: datawrapper-mcp:latest
           ports:
             - containerPort: 8501
-          env:
-            - name: DATAWRAPPER_ACCESS_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: datawrapper-secrets
-                  key: access-token
           livenessProbe:
             httpGet:
               path: /healthz

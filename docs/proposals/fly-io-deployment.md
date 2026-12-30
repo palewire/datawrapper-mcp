@@ -1,5 +1,9 @@
 # Deploying datawrapper-mcp on Fly.io for a Conference Demo
 
+> **Note:** The shared-token demo described below no longer works. A server
+> reached over HTTP never uses its own `DATAWRAPPER_ACCESS_TOKEN`, so each
+> attendee needs to send their own token in the `Authorization` header.
+
 ## Overview
 
 Host a single shared instance of the Datawrapper MCP server on Fly.io so conference attendees can connect with just a URL — no local installs, no Python, no tokens to manage.
