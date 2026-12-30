@@ -79,7 +79,7 @@ def mock_get_chart(mock_chart):
 @pytest.fixture
 def mock_bar_chart_class():
     """Mock the BarChart class for validation."""
-    with patch("datawrapper_mcp.config.BarChart") as mock_class:
+    with patch("datawrapper.BarChart") as mock_class:
         # Create a mock instance that will be returned by model_validate
         mock_instance = MagicMock(spec=BarChart)
         mock_instance.chart_id = None

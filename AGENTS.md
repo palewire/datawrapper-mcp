@@ -85,7 +85,9 @@ See `make help` for the complete list of available commands.
 ```
 datawrapper_mcp/
 ├── __init__.py          # Package initialization
-├── server.py            # Main MCP server implementation
+├── server.py            # Builds the server, middleware and registers the tools
+├── tools/               # The MCP tools, one module per topic (each has register())
+├── guides/              # Short how-to guides (Markdown) read through get_guide
 ├── config.py            # ChartType and the CHART_TYPES registry
 ├── samples.py           # SAMPLES: a tiny working table for each chart type
 ├── chart_data.py        # ChartData: reads rows and puts them on a chart
@@ -110,6 +112,7 @@ datawrapper_mcp/
 | Tool | Description |
 |------|-------------|
 | `create_chart` | Create chart with full Pydantic config |
+| `get_guide` | Read a short how-to guide (styling, annotations, data, folders) |
 | `get_chart_schema` | Show the data layout, a sample and the settings of a chart type, or get full details for the ones you name |
 | `get_chart` | Retrieve a chart's data and complete configuration |
 | `update_chart` | Update chart data or configuration |
@@ -211,7 +214,9 @@ Do NOT pass:
    - Handle Datawrapper API interactions
    - Perform Pydantic validation
 
-2. **Tools** (in `server.py`): Thin MCP wrappers
+2. **Tools** (in `tools/`): Thin MCP wrappers. Import handlers inside the tool
+   function, not at the top, so the server starts without loading datawrapper
+   and pandas (a test guards this)
    - Return `Sequence[TextContent | ImageContent]`
    - Pass through handler results
    - Wrap exceptions in TextContent
@@ -220,7 +225,7 @@ Do NOT pass:
 
 Write Google-style docstrings with `Args`, `Returns` and `Raises` sections.
 Ruff enforces this (the `D` and `DOC` rules). Tests are exempt. So are the
-tool functions in `server.py`, because their docstrings are the descriptions
+tool functions in `tools/`, because their docstrings are the descriptions
 models read; the schema snapshot test guards them.
 
 ### Pydantic-Only Implementation
@@ -310,8 +315,8 @@ mock_get_chart.side_effect = FailedRequestError(mock_response)
 
 Setting names differ by chart type. For example, number labels are
 `value_label_format` on a bar chart but `value_labels_format` on a column chart,
-and bar and column charts have no `tooltip_number_format`. The `create_chart`
-description in `server.py` has examples labelled with the chart types they work
+and bar and column charts have no `tooltip_number_format`. The
+guides in `guides/` have examples labelled with the chart types they work
 for, and `tests/test_docstring_examples.py` checks those labels.
 
 ## Common Issues

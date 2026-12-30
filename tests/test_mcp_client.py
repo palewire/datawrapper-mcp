@@ -113,7 +113,7 @@ def mock_create_flow(mock_chart_instance):
     """Mock the datawrapper library calls used by create_chart handler."""
     with (
         patch(
-            "datawrapper_mcp.config.BarChart.model_validate",
+            "datawrapper.BarChart.model_validate",
             return_value=mock_chart_instance,
         ),
         patch(
@@ -161,7 +161,7 @@ def mock_existing_chart_flow(mock_chart_instance):
             return_value=None,
         ),
         patch(
-            "datawrapper_mcp.config.BarChart.model_validate",
+            "datawrapper.BarChart.model_validate",
             return_value=mock_chart_instance,
         ),
     ):
@@ -177,7 +177,7 @@ def mock_create_flow_with_preview(mock_chart_instance):
     of the ``None`` the other fixtures force.
     """
     with patch(
-        "datawrapper_mcp.config.BarChart.model_validate",
+        "datawrapper.BarChart.model_validate",
         return_value=mock_chart_instance,
     ):
         yield mock_chart_instance
@@ -196,7 +196,7 @@ def mock_existing_chart_flow_with_preview(mock_chart_instance):
             return_value=mock_chart_instance,
         ),
         patch(
-            "datawrapper_mcp.config.BarChart.model_validate",
+            "datawrapper.BarChart.model_validate",
             return_value=mock_chart_instance,
         ),
     ):

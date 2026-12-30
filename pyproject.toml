@@ -74,7 +74,7 @@ datawrapper-mcp = "datawrapper_mcp.server:main"
 include = ["datawrapper_mcp*"]
 
 [tool.setuptools.package-data]
-datawrapper_mcp = ["py.typed", "icon.png"]
+datawrapper_mcp = ["py.typed", "icon.png", "guides/*.md"]
 
 [tool.setuptools_scm]
 
@@ -164,7 +164,7 @@ convention = "google"
     "SIM105",  # contextlib.suppress isn't required for test setup/teardown
     "TC001",   # TypedDict variable annotations are evaluated at runtime here
 ]
-"datawrapper_mcp/server.py" = [
+"datawrapper_mcp/tools/*.py" = [
     "D",       # Tool docstrings are the descriptions models read; the schema snapshot guards them
     "DOC",     # Same reason: changing section layout changes the tool text
     "TC001",   # These types are consumed at runtime by FastMCP's schema introspection

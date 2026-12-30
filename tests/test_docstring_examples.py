@@ -1,4 +1,4 @@
-"""Try every example config in the tool instructions on the real chart classes.
+"""Try every example config in the how-to guides on the real chart classes.
 
 Agents copy these examples, so one the library rejects or ignores causes
 failed or wrong charts. Each example names the chart types it is for, and
@@ -14,7 +14,8 @@ import pytest
 
 from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.config import CHART_TYPES
-from datawrapper_mcp.server import create_chart, update_chart
+from datawrapper_mcp.guides import Guides
+from datawrapper_mcp.tools.charts import create_chart
 
 DATA = pd.DataFrame({"year": [2020, 2021], "sales": [100, 150], "profit": [10, 20]})
 ALL_TYPES = [chart_type.name for chart_type in CHART_TYPES]
@@ -33,13 +34,10 @@ PLACES_NOTES_BY_ROW = {
 }
 
 
-def find_examples(docstring: str) -> list[tuple[str, str]]:
-    """Split each "- chart types: {...}" line into its two parts.
-
-    Only looks before "Args:". The examples after it are data, not chart_config.
-    """
+def find_examples(guide: str) -> list[tuple[str, str]]:
+    """Split each "- chart types: {...}" line of a guide into its two parts."""
     examples = []
-    for line in docstring.split("Args:")[0].splitlines():
+    for line in guide.splitlines():
         if "{" in line:
             match = re.fullmatch(r"\s*- ([^{]+): (\{.*\})", line)
             assert match, f"Example doesn't name its chart types: {line}"
@@ -60,8 +58,8 @@ def named_types(label: str) -> list[str]:
 
 CASES = [
     (name, config)
-    for tool in (create_chart, update_chart)
-    for label, config in find_examples(tool.__doc__)
+    for topic in ("styling", "annotations")
+    for label, config in find_examples(Guides().read(topic))
     for name in named_types(label)
 ]
 
