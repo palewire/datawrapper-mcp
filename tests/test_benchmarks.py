@@ -18,7 +18,7 @@ from benchmarks.harnesses import (
 )
 from benchmarks.models import MODELS
 from benchmarks.render import Renderer, build_chart
-from benchmarks.results import LIBRARY, OLD_LIBRARY, ResultStore, RunResult
+from benchmarks.results import LIBRARY, ResultStore, RunResult
 from benchmarks.runner import Job, Runner, Throttle, to_result
 from benchmarks.scoring import RULES, Scorer
 from benchmarks.site import SiteBuilder
@@ -273,11 +273,10 @@ def test_build_chart_ignores_folders_and_never_reads_files(tmp_path):
         build_chart(RIGHT | {"data": str(path)})
 
 
-def test_site_shows_scores_pictures_and_missing_ones(tmp_path):
+def test_site_shows_pictures_and_model_names(tmp_path):
     store = ResultStore(tmp_path / "results")
     store.save(a_run())
     store.save(a_run(try_number=2, sent=None, accepted=None, seconds=30))
-    store.save(a_run(library=OLD_LIBRARY, sent=None, accepted=None))
     docs = tmp_path / "docs"
     image = docs / "_static/benchmarks/sonnet/1212.png"
     image.parent.mkdir(parents=True)
@@ -289,12 +288,10 @@ def test_site_shows_scores_pictures_and_missing_ones(tmp_path):
     assert "text2vis" in landing.lower()
     assert '<img src="../_static/benchmarks/sonnet/1212.png"' in landing
     assert "No image yet" in landing
-    assert "| Claude Sonnet 5.6 | 1 of 2 |" in landing
-    assert "| Claude Sonnet 5.6 | 0 of 1 | 1 of 1 |" in landing
+    assert "## Totals" not in landing
     page = (docs / "benchmarks/task-1212.md").read_text()
-    assert "1 of 2 right" in page
-    assert "Made no chart" in page
-    assert "Not run yet" in page
+    assert "<strong>Claude Sonnet 5.6</strong></figcaption>" in page
+    assert " right" not in page
     assert len(list((docs / "benchmarks").glob("task-*.md"))) == 30
 
 

@@ -4,11 +4,10 @@ import html
 from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
-from statistics import median
 
 from .models import MODELS, Model
-from .results import LIBRARY, OLD_LIBRARY, ResultStore, RunResult
-from .scoring import PROBLEMS, Scorer
+from .results import LIBRARY, ResultStore, RunResult
+from .scoring import Scorer
 from .tasks import Task, load_tasks
 
 DOCS = Path(__file__).parents[1] / "docs"
@@ -42,7 +41,7 @@ class SiteBuilder:
         pages.mkdir(parents=True, exist_ok=True)
         self._write(pages / "index.md", self.landing(runs))
         for task in self.tasks:
-            self._write(pages / f"task-{task.id}.md", self.task_page(task, runs))
+            self._write(pages / f"task-{task.id}.md", self.task_page(task))
 
     @staticmethod
     def _write(path: Path, text: str) -> None:
@@ -114,56 +113,6 @@ class SiteBuilder:
         """
         return Scorer(task).problems(run.sent, run.rejected, run.reply)
 
-    def _note(self, task: Task, runs: list[RunResult]) -> str:
-        """Say in a few words what went wrong.
-
-        Args:
-            task: The task.
-            runs: A model's tries.
-
-        Returns:
-            The note, or an empty string when nothing went wrong.
-
-        Examples:
-            >>> SiteBuilder()._note(load_tasks()[0], [])
-            'Not run yet'
-        """
-        if not runs:
-            return "Not run yet"
-        first = runs[0]
-        notes = []
-        if task.unanswerable:
-            notes.append("Made a chart" if first.sent else "Made no chart")
-        else:
-            seen: dict[str, None] = {}
-            for run in runs:
-                seen.update(dict.fromkeys(self._wrong(task, run)))
-            notes += [PROBLEMS[name] for name in seen]
-        if first.rejected and first.accepted:
-            notes.append("Picture shows a later, accepted attempt")
-        return ". ".join(notes)
-
-    def _score(self, task: Task, runs: list[RunResult]) -> str:
-        """Say how many tries were right.
-
-        Args:
-            task: The task.
-            runs: A model's tries.
-
-        Returns:
-            Such as "2 of 3 right".
-
-        Examples:
-            >>> SiteBuilder()._score(load_tasks()[0], [])
-            ''
-        """
-        if not runs:
-            return ""
-        if task.unanswerable:
-            return "Not scored"
-        right = sum(not self._wrong(task, run) for run in runs)
-        return f"{right} of {len(runs)} right"
-
     def landing(self, runs: dict[tuple[str, str], list[RunResult]]) -> str:
         """Write the landing page.
 
@@ -191,29 +140,13 @@ class SiteBuilder:
             )
         parts = [
             "# Benchmarks",
-            "We give the same questions, each with a small table of data, to "
-            "several AI models and see what charts they make with this MCP "
-            "server. Each model gets only this server's tools and no other "
-            "instructions, and tries each question three times.",
-            "A try counts as right when the first chart the model sends is "
-            "accepted, is a suitable type, has the figures against the right "
-            "labels and gives the right answer. The checks are done by code, "
-            "so treat them as a guide. The pictures are of each model's first "
-            "try.",
-            f"The questions and tables come from [Text2Vis]({DATASET}), which is "
-            "listed under the MIT license. We have not checked the rights to the "
-            "original tables. A few questions can't be answered from "
-            "their table; those are shown but not scored.",
-            "## Questions",
-            '<div class="bm-grid">\n' + "\n".join(cards) + "\n</div>",
-            "## Totals",
-            self.totals(runs),
-            "Each model ran with its maker's own command-line tool and default "
-            "effort setting. Times were measured with eight runs going at once. "
-            "Cost is Claude Code's own estimate; the tool used for the OpenAI "
-            "models does not report one.",
-            "## Datawrapper library releases",
-            self.comparison(runs),
+            "We gave 30 prompts, each with a small table of data, to a set of AI "
+            "models to see what charts they make with this MCP server.",
+            f"The prompts and tables came from [Text2Vis]({DATASET}), an open "
+            "source benchmark for measuring the quality of graphics produced by "
+            "AI agents.",
+            "## Prompts",
+            '<div class="bm-grid bm-gallery">\n' + "\n".join(cards) + "\n</div>",
         ]
         toctree = "\n".join(f"task-{task.id}" for task in self.tasks)
         parts.append(f"```{{toctree}}\n:hidden:\n\n{toctree}\n```")
@@ -246,26 +179,22 @@ class SiteBuilder:
             spare = spare or picture
         return spare
 
-    def task_page(
-        self, task: Task, runs: dict[tuple[str, str], list[RunResult]]
-    ) -> str:
+    def task_page(self, task: Task) -> str:
         """Write the page for one task.
 
         Args:
             task: The task.
-            runs: The runs, by model and task.
 
         Returns:
             The page as Markdown.
 
         Examples:
             >>> task = load_tasks()[0]
-            >>> SiteBuilder().task_page(task, {}).startswith("# Cable")
+            >>> SiteBuilder().task_page(task).startswith("# Cable")
             True
         """
         cards = []
         for model in self.models:
-            tries = runs.get((model.key, task.id), [])
             picture = self._image(model, task)
             alt = html.escape(f"Chart by {model.label}")
             inside = (
@@ -273,111 +202,18 @@ class SiteBuilder:
                 if picture
                 else '<span class="bm-empty">No image</span>'
             )
-            note = self._note(task, tries)
             cards.append(
                 f'<figure class="bm-card">{inside}<figcaption>'
-                f"<strong>{html.escape(model.label)}</strong> "
-                f"<span>{self._score(task, tries)}</span>"
-                f"{f'<p>{html.escape(note)}</p>' if note else ''}"
-                "</figcaption></figure>"
+                f"<strong>{html.escape(model.label)}</strong></figcaption></figure>"
             )
         parts = [
             f"# {task.title}",
             f'<p class="bm-prompt">{html.escape(task.question)}</p>',
         ]
-        if task.unanswerable:
-            parts.append(
-                f"```{{warning}}\n**Don't rely on these charts.** "
-                f"{task.unanswerable} Models may have filled the gap with guesses, "
-                "and may name sources they never opened.\n```"
-            )
         # A blank line would end the HTML block, so write line breaks as entities.
         table = "&#10;".join(html.escape(line) for line in task.table.splitlines())
         parts += [
             f"<details><summary>Data</summary><pre>{table}</pre></details>",
             '<div class="bm-grid">\n' + "\n".join(cards) + "\n</div>",
-            "[All questions](index.md)",
         ]
         return "\n\n".join(parts) + "\n"
-
-    def totals(self, runs: dict[tuple[str, str], list[RunResult]]) -> str:
-        """Write the table of totals.
-
-        Args:
-            runs: The runs, by model and task.
-
-        Returns:
-            A Markdown table.
-
-        Examples:
-            >>> "No runs yet" in SiteBuilder().totals({})
-            True
-        """
-        rows = [
-            "| Model | Tries right | Typical time | Cost |",
-            "| --- | --- | --- | --- |",
-        ]
-        for model in self.models:
-            done = [
-                (task, run)
-                for task in self.tasks
-                for run in runs.get((model.key, task.id), [])
-            ]
-            if not done:
-                continue
-            scored = [(t, r) for t, r in done if not t.unanswerable]
-            right = sum(not self._wrong(t, r) for t, r in scored)
-            prices = [r.cost_usd for _, r in done if r.cost_usd is not None]
-            cost = f"${sum(prices):.2f}" if prices else "not reported"
-            seconds = median(r.seconds for _, r in done)
-            rows.append(
-                f"| {model.label} | {right} of {len(scored)} | {seconds:.0f} seconds "
-                f"| {cost} |"
-            )
-        if len(rows) == 2:
-            return "No runs yet."
-        return "\n".join(rows)
-
-    def comparison(self, runs: dict[tuple[str, str], list[RunResult]]) -> str:
-        """Compare the two library releases on the tries both have.
-
-        Args:
-            runs: The runs with the current release, by model and task.
-
-        Returns:
-            A Markdown table with a short explanation.
-
-        Examples:
-            >>> builder = SiteBuilder(ResultStore(Path("nowhere")))
-            >>> "No comparison yet" in builder.comparison({})
-            True
-        """
-        old = self._runs(OLD_LIBRARY)
-        rows = [
-            f"| Model | {OLD_LIBRARY} | {LIBRARY} |",
-            "| --- | --- | --- |",
-        ]
-        for model in self.models:
-            before, after, count = 0, 0, 0
-            for task in self.tasks:
-                if task.unanswerable:
-                    continue
-                new = {r.try_number: r for r in runs.get((model.key, task.id), [])}
-                for run in old.get((model.key, task.id), []):
-                    if run.try_number not in new:
-                        continue
-                    count += 1
-                    before += not self._wrong(task, run)
-                    after += not self._wrong(task, new[run.try_number])
-            if count:
-                rows.append(
-                    f"| {model.label} | {before} of {count} | {after} of {count} |"
-                )
-        if len(rows) == 2:
-            return "No comparison yet."
-        return (
-            "The same server code, run with two releases of the `datawrapper` "
-            "Python library. The older release can't check charts for likely "
-            "mistakes, so those runs got no warnings. Version 3.0.0 has since come "
-            "out and was not tested here. Tries right:\n\n" + "\n".join(rows)
-        )
