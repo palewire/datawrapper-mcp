@@ -118,7 +118,7 @@ async def test_column_order_through_the_tools(tool, data, expected):
 
 async def test_null_text_means_no_new_data():
     """update_chart leaves the chart's data alone when data is the text "null"."""
-    with patch("datawrapper_mcp.server.update_chart_handler") as handler:
+    with patch("datawrapper_mcp.handlers.update.update_chart") as handler:
         handler.return_value = ({"chart_id": "abc12"}, [])
         async with Client(transport=mcp) as client:
             await client.call_tool(
