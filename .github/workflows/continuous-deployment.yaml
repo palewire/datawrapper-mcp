@@ -156,6 +156,7 @@ jobs:
   browser-test:
     name: Browser test (chart preview in an MCP Apps host)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -194,12 +195,25 @@ jobs:
           path: .cache/mcp-apps-host
           key: mcp-apps-host-${{ runner.os }}-${{ hashFiles('scripts/build_mcp_apps_host.sh') }}
 
+      - id: cache-browser
+        name: Cache the Chromium download
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+
+      # This step once hung for 11 minutes on a GitHub runner. A healthy run takes
+      # well under a minute, so give it a short limit and one retry.
       - id: install-browser
         name: Install Chromium and the system libraries it needs
-        run: uv run playwright install --with-deps chromium
+        timeout-minutes: 8
+        run: |
+          timeout 180 uv run playwright install --with-deps chromium \
+            || timeout 180 uv run playwright install --with-deps chromium
 
       - id: tests
         name: Run the browser test
+        timeout-minutes: 5
         run: make browser-test UV_PYTHON=3.13
 
       - id: screenshot
