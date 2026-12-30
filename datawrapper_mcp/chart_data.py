@@ -73,11 +73,13 @@ class ChartData:
             >>> list(ChartData._put_labels_first(table))
             ['Country', '2015', '2020']
         """
-        numbers = [bool(re.fullmatch(r"0|[1-9][0-9]*", str(c))) for c in table.columns]
-        if not any(numbers[:1]):
+        names = list(table.columns)
+        is_number = [bool(re.fullmatch(r"0|[1-9][0-9]*", str(n))) for n in names]
+        if not any(is_number[:1]):
             return table
-        # False sorts before True, and ties keep their order.
-        return table.iloc[:, sorted(range(len(numbers)), key=numbers.__getitem__)]
+        numbers = [n for n, number in zip(names, is_number, strict=True) if number]
+        others = [n for n, number in zip(names, is_number, strict=True) if not number]
+        return table.reindex(columns=others + numbers)
 
     @staticmethod
     def _read(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
