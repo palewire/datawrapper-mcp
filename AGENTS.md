@@ -61,6 +61,9 @@ make check
 # Run a command that needs the Datawrapper token from 1Password
 make run-with-secrets ARGS="datawrapper-mcp"
 
+# Create and delete one chart of every type in your real account (ask first)
+make live-test
+
 # Run any command in the project environment
 make run ARGS="pytest -x"
 
