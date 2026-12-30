@@ -1,10 +1,14 @@
 """Tests for the auto-preview helper and its integration with create/update handlers."""
 
 import base64
+import struct
 from unittest.mock import MagicMock, patch
+
+from datawrapper import BarChart
 
 from datawrapper_mcp.config import CHART_TYPES, ChartType
 from datawrapper_mcp.handlers.preview import (
+    PNG_SIGNATURE,
     PREVIEW_EXPORT_TIMEOUT,
     try_export_preview,
 )
@@ -37,6 +41,61 @@ class TestTryExportPreview:
         result = await try_export_preview(mock_chart)
 
         assert result is None
+
+    async def test_fit_height_draws_at_auto_height_and_saves_it(self):
+        """A fitted preview is drawn at auto height and the height is kept."""
+        chart = BarChart(title="Bars")
+        chart.chart_id = "abc12"
+        png = png_header(600, 735)
+
+        with (
+            patch.object(BarChart, "export_png", return_value=png) as export,
+            patch.object(BarChart, "update", autospec=True) as update,
+        ):
+            result = await try_export_preview(chart, "tok", fit_height=True)
+
+        assert result is not None
+        export.assert_called_once_with(
+            zoom=1, access_token="tok", timeout=PREVIEW_EXPORT_TIMEOUT, height="auto"
+        )
+        update.assert_called_once_with(chart, access_token="tok")
+        assert chart.raw_metadata["publish"]["embed-height"] == 735
+        assert chart.serialize_data() is None  # the data is not sent again
+
+    async def test_fit_height_keeps_the_preview_if_saving_fails(self):
+        """A failed height update does not cost the caller its preview."""
+        chart = BarChart(title="Bars")
+        chart.chart_id = "abc12"
+
+        with (
+            patch.object(BarChart, "export_png", return_value=png_header(600, 735)),
+            patch.object(BarChart, "update", side_effect=Exception("API down")),
+        ):
+            result = await try_export_preview(chart, fit_height=True)
+
+        assert result is not None
+
+    async def test_without_fit_height_nothing_is_saved(self):
+        """An ordinary preview does not touch the chart."""
+        chart = MagicMock()
+        chart.export_png.return_value = png_header(600, 735)
+
+        await try_export_preview(chart)
+
+        chart.update.assert_not_called()
+
+
+def png_header(width: int, height: int) -> bytes:
+    """Make the start of a PNG file: its signature and the first chunk.
+
+    Args:
+        width: The image width in pixels.
+        height: The image height in pixels.
+
+    Returns:
+        Bytes a PNG reader would take as the header.
+    """
+    return PNG_SIGNATURE + struct.pack(">I4sII", 13, b"IHDR", width, height)
 
 
 class TestCreateChartPreview:
