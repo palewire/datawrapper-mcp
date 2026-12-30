@@ -2,6 +2,8 @@
 
 from typing import Any
 
+from fastmcp.apps.config import UI_EXTENSION_ID, UI_MIME_TYPE
+from fastmcp.server.dependencies import get_context
 from mcp.types import ToolAnnotations
 
 from datawrapper_mcp.middleware import bearer_token
@@ -77,6 +79,26 @@ def can_offer_downloads(access_token: str | None) -> bool:
         True
     """
     return not access_token or access_token == bearer_token()
+
+
+def can_show_previews() -> bool:
+    """Say whether the client calling this tool can show the chart preview.
+
+    An app says so by naming the MCP Apps extension, and the preview's file
+    type, among the things it supports. Only call this while a tool is running.
+
+    Returns:
+        True if the client says it can show app previews.
+
+    Examples:
+        Inside a tool::
+
+            if can_show_previews():
+                ...
+    """
+    capabilities = get_context().session.client_capabilities
+    extensions = (capabilities.extensions if capabilities else None) or {}
+    return UI_MIME_TYPE in extensions.get(UI_EXTENSION_ID, {}).get("mimeTypes", [])
 
 
 def warnings_text(chart_data: dict[str, Any]) -> str:

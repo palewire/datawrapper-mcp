@@ -14,6 +14,8 @@ import pytest
 from datawrapper import BarChart, Folder
 from datawrapper.exceptions import FailedRequestError
 from fastmcp import Client
+from fastmcp.apps.config import UI_EXTENSION_ID
+from mcp.client.extension import advertise
 
 from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.server import mcp
@@ -21,7 +23,15 @@ from datawrapper_mcp.server import mcp
 
 @pytest.fixture
 async def client():
-    """Create an in-memory MCP client connected to the server."""
+    """A client that can show app previews, as Claude does."""
+    apps = advertise(UI_EXTENSION_ID, {"mimeTypes": ["text/html;profile=mcp-app"]})
+    async with Client(transport=mcp, extensions=[apps]) as c:
+        yield c
+
+
+@pytest.fixture
+async def text_client():
+    """A client that does not say it can show app previews."""
     async with Client(transport=mcp) as c:
         yield c
 
@@ -238,6 +248,49 @@ class TestCreateChart:
         assert not result.is_error
         # Apps-capable clients receive structured_content
         assert result.structured_content is not None
+
+    @pytest.mark.parametrize(
+        ("tool", "arguments"),
+        [
+            (
+                "create_chart",
+                {
+                    "data": [{"year": 2020, "value": 100}],
+                    "chart_type": "bar",
+                    "chart_config": {"title": "Test Chart"},
+                },
+            ),
+            (
+                "update_chart",
+                {"chart_id": "abc123", "chart_config": {"title": "New"}},
+            ),
+            ("publish_chart", {"chart_id": "abc123"}),
+        ],
+    )
+    async def test_other_clients_get_only_text_and_picture(
+        self,
+        text_client,
+        mock_api_token,
+        mock_existing_chart_flow_with_preview,
+        tool,
+        arguments,
+    ):
+        """Structured content would be given to the model in place of the picture."""
+        result = await text_client.call_tool(tool, arguments)
+
+        assert result.structured_content is None
+        assert [item.type for item in result.content] == ["text", "image"]
+        assert "abc123" in result.content[0].text
+
+    async def test_an_app_that_cannot_read_the_preview_gets_no_preview(
+        self, mock_api_token, mock_existing_chart_flow_with_preview
+    ):
+        """Naming the extension is not enough without the preview's file type."""
+        apps = advertise(UI_EXTENSION_ID, {"mimeTypes": ["text/plain"]})
+        async with Client(transport=mcp, extensions=[apps]) as other:
+            result = await other.call_tool("publish_chart", {"chart_id": "abc123"})
+
+        assert result.structured_content is None
 
     async def test_accepts_data_as_json_string(
         self, client, mock_api_token, mock_create_flow

@@ -123,14 +123,25 @@ def watch_for_problems(page: Page) -> list[str]:
     return problems
 
 
-def send_token(route: Route) -> None:
-    """Add a person's own token to a request, as an app they set up would.
+def act_like_an_app(route: Route) -> None:
+    """Make the example host behave like an app people use, such as Claude.
 
-    The example host has no setting for this, and the server refuses calls
-    over HTTP that arrive without one.
+    It adds a person's own token, which the server requires over HTTP and the
+    host has no setting for. It also says the host can show app previews,
+    which the host does without saying, and the server only sends a preview to
+    those that say so.
     """
+    request = route.request
+    body = request.post_data
+    message = json.loads(body) if body else None
+    if isinstance(message, dict) and message.get("method") == "initialize":
+        message["params"]["capabilities"]["extensions"] = {
+            "io.modelcontextprotocol/ui": {"mimeTypes": ["text/html;profile=mcp-app"]}
+        }
+        body = json.dumps(message)
     route.continue_(
-        headers=route.request.headers | {"authorization": f"Bearer {CALLER_TOKEN}"}
+        headers=request.headers | {"authorization": f"Bearer {CALLER_TOKEN}"},
+        post_data=body,
     )
 
 
@@ -148,7 +159,7 @@ def open_preview(
         browser = playwright.chromium.launch()
         page = browser.new_page()
         problems = watch_for_problems(page)
-        page.route("**/mcp", send_token)
+        page.route("**/mcp", act_like_an_app)
         try:
             page.goto(f"{host_url}/?tool=create_chart&theme=hide{options}")
             # The host fills in the tool's defaults when it picks the tool, so
