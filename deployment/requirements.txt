@@ -3,10 +3,7 @@ fastmcp[apps]==4.2.11
 mcp>=2.4.1,<3.0.0
 
 # Datawrapper API integration
-# Temporary: 3.0.0rc5 is only on TestPyPI. Only this one file comes from there, pinned
-# by its hash, so no other package can be pulled from TestPyPI. Replace the next line
-# with "datawrapper>=3.0.0" once 3.0.0 is on PyPI.
-datawrapper @ https://test-files.pythonhosted.org/packages/56/eb/03c3baaab8b6b93e90fdc3b3b54f1ada8cca85ede5529ddf772bd37e5096/datawrapper-3.0.0rc5-py3-none-any.whl#sha256=91b94db15b0669bd702a35457dd7b16fef24bce4022354d6ef014040e60f4055
+datawrapper>=3.0.0
 
 # Encrypts what the sign-in page hands out
 cryptography>=43
