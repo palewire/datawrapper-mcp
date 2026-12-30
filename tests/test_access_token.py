@@ -56,7 +56,9 @@ async def test_create_forwards_token(mock_chart):
         )
 
     mock_chart.create.assert_called_once_with(access_token=USER_TOKEN)
-    mock_preview.assert_called_once_with(mock_chart, access_token=USER_TOKEN)
+    mock_preview.assert_called_once_with(
+        mock_chart, access_token=USER_TOKEN, fit_height=True
+    )
 
 
 async def test_create_normalizes_empty_token(mock_chart):
@@ -79,7 +81,7 @@ async def test_create_normalizes_empty_token(mock_chart):
         )
 
     mock_chart.create.assert_called_once_with(access_token=None)
-    mock_preview.assert_called_once_with(mock_chart, access_token=None)
+    mock_preview.assert_called_once_with(mock_chart, access_token=None, fit_height=True)
 
 
 # -- update_chart --
@@ -104,7 +106,9 @@ async def test_update_forwards_token(mock_chart):
 
     mock_get.assert_called_once_with("tok_test", access_token=USER_TOKEN)
     mock_chart.update.assert_called_once_with(access_token=USER_TOKEN)
-    mock_preview.assert_called_once_with(mock_chart, access_token=USER_TOKEN)
+    mock_preview.assert_called_once_with(
+        mock_chart, access_token=USER_TOKEN, fit_height=mock_chart.sizes_own_height
+    )
 
 
 # -- publish_chart --

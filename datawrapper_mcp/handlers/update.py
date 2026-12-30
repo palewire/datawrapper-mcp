@@ -85,7 +85,10 @@ async def update_chart(
     }
 
     images: list[ImageContent] = []
-    preview = await try_export_preview(chart, access_token=token)
+    # A chart that sizes its own height needs a new one after new data or text.
+    preview = await try_export_preview(
+        chart, access_token=token, fit_height=chart.sizes_own_height
+    )
     if preview:
         images.append(preview)
 

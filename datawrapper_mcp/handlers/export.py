@@ -101,8 +101,8 @@ async def download_chart(arguments: ExportChartArgs) -> dict[str, str]:
     """Export a chart in the form the preview's download buttons need.
 
     Args:
-        arguments: The chart ID, "svg" or "pdf" as the format, and an optional
-            Datawrapper access token.
+        arguments: The chart ID, the file format (PNG if not given), and an
+            optional Datawrapper access token.
 
     Returns:
         The file's ``filename``, its ``mime_type``, and its contents as base64
@@ -115,7 +115,7 @@ async def download_chart(arguments: ExportChartArgs) -> dict[str, str]:
         >>> file["filename"]  # doctest: +SKIP
         'datawrapper-abc123.pdf'
     """
-    file_format = arguments.get("format", "svg")
+    file_format = arguments.get("format", "png")
     data = await _export({**arguments, "format": file_format})
     return {
         "filename": _file_name(arguments["chart_id"], file_format),

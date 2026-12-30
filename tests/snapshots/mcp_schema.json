@@ -320,8 +320,9 @@
             "type": "string"
           },
           "format": {
-            "description": "File type, \"svg\" or \"pdf\"",
+            "description": "File type, \"png\", \"svg\" or \"pdf\"",
             "enum": [
+              "png",
               "svg",
               "pdf"
             ],

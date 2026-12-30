@@ -23,7 +23,7 @@ from playwright.sync_api import (
     sync_playwright,
 )
 
-from tests.browser.fake_datawrapper_server import PNG_WIDTH, SVG
+from tests.browser.fake_datawrapper_server import PNG_WIDTH, SVG, make_png
 from tests.integration.conftest import free_port, wait_until_ready
 
 pytestmark = [pytest.mark.browser, pytest.mark.timeout(120)]
@@ -174,13 +174,15 @@ def test_preview_without_downloads(host_url: str) -> None:
 def test_preview_downloads_a_file(host_url: str) -> None:
     """The buttons save the file, and explain when the export fails."""
     with open_preview(host_url, "&downloads") as (page, preview):
-        svg = preview.get_by_role("button", name="Download SVG")
         pdf = preview.get_by_role("button", name="Download PDF")
-        with page.expect_download() as download:
-            svg.click()
-        assert download.value.suggested_filename == "datawrapper-fake1.svg"
-        assert Path(download.value.path()).read_bytes() == SVG
-        expect(svg).to_be_enabled()
+        for file_format, contents in [("png", make_png()), ("svg", SVG)]:
+            name = f"Download {file_format.upper()}"
+            with page.expect_download() as download:
+                preview.get_by_role("button", name=name).click()
+            file = download.value
+            assert file.suggested_filename == f"datawrapper-fake1.{file_format}"
+            assert Path(file.path()).read_bytes() == contents
+            expect(preview.get_by_role("button", name=name)).to_be_enabled()
 
         # The fake Datawrapper fails every PDF export.
         pdf.click()
