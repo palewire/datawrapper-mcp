@@ -47,7 +47,7 @@ async def create(chart_type, data, config):
     ("chart_type", "config"),
     [
         ("table", {"title": "Sales"}),
-        ("choropleth_map", {"title": "Turnout", "basemap": "usa-states"}),
+        ("choropleth_map", {"title": "Turnout", "basemap": "us-states"}),
         ("symbol_map", {"title": "Cities", "basemap": "world-2023"}),
     ],
 )

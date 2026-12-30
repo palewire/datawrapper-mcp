@@ -187,6 +187,9 @@ addopts = [
     "--tb=short",
     "--durations=10",
     "--durations-min=1.0",
+    # Live tests use a real account, so they only run when asked for.
+    "-m",
+    "not live",
 ]
 asyncio_mode = "auto"
 timeout = 60
@@ -197,6 +200,7 @@ markers = [
     "e2e: End-to-end tests",
     "integration: exercises a real subprocess or Docker container (slow; run once, not per Python version)",
     "browser: opens the chart preview in a real browser (run with make browser-test)",
+    "live: creates and deletes real charts in a Datawrapper account (run with make live-test)",
 ]
 
 [tool.coverage.run]
