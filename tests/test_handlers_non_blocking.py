@@ -16,6 +16,7 @@ import asyncio
 import time
 from unittest.mock import MagicMock, patch
 
+from datawrapper_mcp.config import CHART_TYPES, ChartType
 from datawrapper_mcp.handlers.create import create_chart
 from datawrapper_mcp.handlers.delete import delete_chart
 from datawrapper_mcp.handlers.publish import publish_chart
@@ -69,7 +70,7 @@ async def test_create_chart_runs_off_the_event_loop():
     mock_class.model_validate.return_value = mock_chart
 
     with (
-        patch("datawrapper_mcp.config.CHART_CLASSES", {"bar": mock_class}),
+        patch.object(CHART_TYPES, "get", return_value=ChartType("bar", mock_class)),
         patch("datawrapper_mcp.handlers.create.try_export_preview", return_value=None),
     ):
         await _assert_runs_off_the_event_loop(

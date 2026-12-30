@@ -4,9 +4,10 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
+from datawrapper_mcp.config import CHART_TYPES, ChartType
 from datawrapper_mcp.handlers.create import create_chart
 from datawrapper_mcp.handlers.delete import delete_chart
-from datawrapper_mcp.handlers.export import export_chart_png
+from datawrapper_mcp.handlers.export import export_chart
 from datawrapper_mcp.handlers.publish import publish_chart
 from datawrapper_mcp.handlers.retrieve import get_chart_info
 from datawrapper_mcp.handlers.update import update_chart
@@ -41,7 +42,7 @@ async def test_create_forwards_token(mock_chart):
     mock_class.model_validate.return_value = mock_chart
 
     with (
-        patch("datawrapper_mcp.config.CHART_CLASSES", {"bar": mock_class}),
+        patch.object(CHART_TYPES, "get", return_value=ChartType("bar", mock_class)),
         patch("datawrapper_mcp.handlers.create.try_export_preview") as mock_preview,
     ):
         mock_preview.return_value = None
@@ -66,7 +67,7 @@ async def test_create_normalizes_empty_token(mock_chart):
     mock_class.model_validate.return_value = mock_chart
 
     with (
-        patch("datawrapper_mcp.config.CHART_CLASSES", {"bar": mock_class}),
+        patch.object(CHART_TYPES, "get", return_value=ChartType("bar", mock_class)),
         patch("datawrapper_mcp.handlers.create.try_export_preview") as mock_preview,
     ):
         mock_preview.return_value = None
@@ -105,9 +106,8 @@ async def test_update_forwards_token(mock_chart):
 
     mock_get.assert_called_once_with("tok_test", access_token=USER_TOKEN)
     mock_chart.update.assert_called_once_with(access_token=USER_TOKEN)
-    # mock_chart is a bar chart, sized to its content.
     mock_preview.assert_called_once_with(
-        mock_chart, access_token=USER_TOKEN, fit_height=True
+        mock_chart, access_token=USER_TOKEN, fit_height=mock_chart.sizes_own_height
     )
 
 
@@ -172,20 +172,20 @@ async def test_retrieve_forwards_token(mock_chart):
     mock_get.assert_called_once_with("tok_test", access_token=USER_TOKEN)
 
 
-# -- export_chart_png --
+# -- export_chart --
 
 
-async def test_export_forwards_token(mock_chart):
-    """export_chart_png passes access_token to get_chart and chart.export_png()."""
+@pytest.mark.parametrize("file_format", ["png", "svg", "pdf"])
+async def test_export_forwards_token(mock_chart, file_format):
+    """export_chart passes access_token to get_chart and the export call."""
+    export = getattr(mock_chart, f"export_{file_format}")
+    export.return_value = b"<svg/>"
     with patch(
         "datawrapper_mcp.handlers.export.get_chart", return_value=mock_chart
     ) as mock_get:
-        await export_chart_png(
-            {
-                "chart_id": "tok_test",
-                "access_token": USER_TOKEN,
-            }
+        await export_chart(
+            {"chart_id": "tok_test", "format": file_format, "access_token": USER_TOKEN}
         )
 
     mock_get.assert_called_once_with("tok_test", access_token=USER_TOKEN)
-    mock_chart.export_png.assert_called_once_with(access_token=USER_TOKEN)
+    assert export.call_args.kwargs["access_token"] == USER_TOKEN

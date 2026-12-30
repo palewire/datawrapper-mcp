@@ -50,6 +50,54 @@ committing it.
 
 Before you release your package, be sure to customize the `setup.py` file to fit your project.
 
+### Browser test
+
+One test checks that the chart preview from `create_chart` really shows up in an
+MCP Apps host, the kind of app that draws the preview inside a chat. It opens
+the [example host](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-host)
+in Chromium, calls the tool and looks for the chart image. Datawrapper itself is
+faked, so no token is needed. You do need Node.js, an internet connection and
+port 8081 free.
+
+```sh
+make browser-test
+```
+
+The first run downloads and builds the host in `.cache/mcp-apps-host`. To update
+it, change the commit in `scripts/build_mcp_apps_host.sh`. Each run saves a
+picture of the page to `browser-screenshots/`. `make test` leaves this test out.
+
+### Keeping your token in 1Password
+
+The tests never need a Datawrapper token. To try your changes against the real
+Datawrapper, keep your token in a 1Password Environment (a named set of
+variables) and run:
+
+```bash
+make run-with-secrets ARGS="datawrapper-mcp"
+```
+
+Set up each computer once:
+
+1. Follow steps 1 to 3 of [the installation guide](INSTALLATION.md#keeping-your-token-in-1password)
+   to make an Environment and copy its ID.
+2. Save the ID, with yours in place of `YOUR_ID`:
+
+   ```bash
+   mkdir -p ~/.config/datawrapper-mcp && echo YOUR_ID > ~/.config/datawrapper-mcp/personal-environment-id
+   ```
+
+3. Optional: to skip the 1Password approval prompt, or to work over ssh, make a
+   [service account](https://www.1password.dev/service-accounts/get-started) (a
+   read-only key) that can open only that Environment. Copy the key, then save it:
+
+   ```bash
+   (umask 077; mkdir -p ~/.config/datawrapper-mcp; pbpaste > ~/.config/datawrapper-mcp/1password-key)
+   ```
+
+Any program that runs under your login can read a saved key, and so everything in
+the Environment it opens.
+
 ## Releasing
 
 # Releasing

@@ -1,4 +1,4 @@
-"""Tests for file path support in json_to_dataframe."""
+"""Tests for file path support in ChartData."""
 
 import json
 import tempfile
@@ -7,11 +7,11 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from datawrapper_mcp.utils import json_to_dataframe
+from datawrapper_mcp.chart_data import ChartData
 
 
 class TestFilePathSupport:
-    """Test file path support in json_to_dataframe."""
+    """Test file path support in ChartData."""
 
     def test_csv_file_path(self):
         """Test loading data from a CSV file."""
@@ -25,7 +25,7 @@ class TestFilePathSupport:
 
         try:
             # Load the CSV file
-            df = json_to_dataframe(csv_path)
+            df = ChartData(csv_path).table
 
             # Verify the data
             assert len(df) == 3
@@ -51,7 +51,7 @@ class TestFilePathSupport:
 
         try:
             # Load the JSON file
-            df = json_to_dataframe(json_path)
+            df = ChartData(json_path).table
 
             # Verify the data
             assert len(df) == 3
@@ -73,7 +73,7 @@ class TestFilePathSupport:
 
         try:
             # Load the JSON file
-            df = json_to_dataframe(json_path)
+            df = ChartData(json_path).table
 
             # Verify the data
             assert len(df) == 3
@@ -96,7 +96,7 @@ class TestFilePathSupport:
 
         try:
             # Load the JSON file
-            df = json_to_dataframe(json_path)
+            df = ChartData(json_path).table
 
             # Verify the data
             assert len(df) == 1006
@@ -124,7 +124,7 @@ class TestFilePathSupport:
 
         try:
             # Load the JSON file
-            df = json_to_dataframe(json_path)
+            df = ChartData(json_path).table
 
             # Verify the data
             assert len(df) == 3
@@ -146,7 +146,7 @@ class TestFilePathSupport:
 
         try:
             with pytest.raises(ValueError, match="Unsupported file type"):
-                json_to_dataframe(txt_path)
+                ChartData(txt_path)
         finally:
             # Clean up
             Path(txt_path).unlink()
@@ -155,7 +155,7 @@ class TestFilePathSupport:
         """Test that nonexistent file paths are treated as JSON strings."""
         # This should fail as invalid JSON, not as a missing file
         with pytest.raises(ValueError, match="Invalid JSON string"):
-            json_to_dataframe("/nonexistent/path/to/file.json")
+            ChartData("/nonexistent/path/to/file.json")
 
     def test_backward_compatibility_list_of_dicts(self):
         """Test that list of dicts still works (backward compatibility)."""
@@ -164,7 +164,7 @@ class TestFilePathSupport:
             {"year": 2021, "value": 150},
         ]
 
-        df = json_to_dataframe(data)
+        df = ChartData(data).table
 
         assert len(df) == 2
         assert list(df.columns) == ["year", "value"]
@@ -175,7 +175,7 @@ class TestFilePathSupport:
         """Test that dict of arrays still works (backward compatibility)."""
         data = {"year": [2020, 2021], "value": [100, 150]}
 
-        df = json_to_dataframe(data)
+        df = ChartData(data).table
 
         assert len(df) == 2
         assert list(df.columns) == ["year", "value"]
@@ -186,7 +186,7 @@ class TestFilePathSupport:
         """Test that JSON strings still work (backward compatibility)."""
         data = '[{"year": 2020, "value": 100}, {"year": 2021, "value": 150}]'
 
-        df = json_to_dataframe(data)
+        df = ChartData(data).table
 
         assert len(df) == 2
         assert list(df.columns) == ["year", "value"]

@@ -23,11 +23,19 @@ The MCP tools are the ONLY interface for Datawrapper chart operations.
 
 ## Environment Setup
 
+The Datawrapper API token lives in a 1Password Environment (a named set of
+variables). This runs one command with it, from any worktree, without a `.env`:
+
 ```bash
-# Required: Set your Datawrapper API token
-export DATAWRAPPER_ACCESS_TOKEN="your-token-here"
-# Get token from: https://app.datawrapper.de/account/api-tokens
+make run-with-secrets ARGS="datawrapper-mcp"
 ```
+
+Setup is in [CONTRIBUTING.md](CONTRIBUTING.md#keeping-your-token-in-1password).
+
+This uses a real token that can change live charts, so ask before running it.
+Tests never need it. Don't write a real token to a file, a command or the chat.
+Never read, print or copy the key file in `~/.config/datawrapper-mcp`, and don't
+use `op read`, `op environment secret` or `--no-masking` to show a value.
 
 ## Build and Test Commands
 
@@ -44,8 +52,20 @@ make test
 # Run tests with a coverage report
 make coverage
 
-# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor)
+# Check the chart preview renders in a real browser (needs Node.js)
+make browser-test
+
+# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor, suppression baseline)
 make check
+
+# Run a command that needs the Datawrapper token from 1Password
+make run-with-secrets ARGS="datawrapper-mcp"
+
+# Run any command in the project environment
+make run ARGS="pytest -x"
+
+# List finished worktrees that are safe to remove (add ARGS=--apply to remove them)
+make prune-worktrees
 
 # Full local verification suite (check + test + manifest + build)
 make verify
@@ -59,8 +79,11 @@ See `make help` for the complete list of available commands.
 datawrapper_mcp/
 ├── __init__.py          # Package initialization
 ├── server.py            # Main MCP server implementation
-├── config.py            # Configuration and chart type mappings
-├── utils.py             # Utility functions (data conversion, API token)
+├── config.py            # ChartType and the CHART_TYPES registry
+├── chart_data.py        # ChartData: reads rows and puts them on a chart
+├── errors.py            # ConfigError: plain-language config problems
+├── folders.py           # Folders: find a folder by its path
+├── utils.py             # Server version lookup
 └── handlers/            # Handler modules for each operation
     ├── create.py        # Chart creation handler
     ├── update.py        # Chart update handler
@@ -68,6 +91,7 @@ datawrapper_mcp/
     ├── publish.py       # Chart publishing handler
     ├── export.py        # Chart export handler
     ├── retrieve.py      # Chart retrieval handler
+    ├── folders.py       # Folder listing/creation and chart moving handlers
     └── schema.py        # Schema retrieval handler
 ```
 
@@ -76,14 +100,18 @@ datawrapper_mcp/
 | Tool | Description |
 |------|-------------|
 | `create_chart` | Create chart with full Pydantic config |
-| `get_chart_schema` | Get JSON schema for a chart type |
+| `get_chart_schema` | List the settings of a chart type, or get full details for the ones you name |
 | `get_chart` | Retrieve chart info and complete configuration |
 | `update_chart` | Update chart data or configuration |
 | `delete_chart` | Delete a chart |
 | `publish_chart` | Publish chart (only on explicit user request) |
-| `export_chart_png` | Export as PNG (only on explicit user request) |
+| `export_chart` | Export as PNG, SVG or PDF (only on explicit user request) |
+| `duplicate_chart` | Duplicate a chart, optionally with a new title or folder |
+| `list_folders` | List personal and team folders and their paths |
+| `create_folder` | Create a folder |
+| `move_chart` | Move a chart into a folder |
 
-**Important**: `publish_chart` and `export_chart_png` should ONLY be used when explicitly requested by the user.
+**Important**: `publish_chart` and `export_chart` should ONLY be used when explicitly requested by the user.
 
 ### Optional: Using your own Datawrapper token
 
@@ -119,6 +147,25 @@ Note: over SSE/HTTP the transport should use TLS to protect tokens in transit.
 - `multiple_column`: MultipleColumnChart
 - `scatter`: ScatterPlot
 - `stacked_bar`: StackedBarChart
+- `bullet_bar`: BulletBarChart
+- `donut`: DonutChart
+- `dot_plot`: DotPlot
+- `dual_axis`: DualAxisChart
+- `election_donut`: ElectionDonutChart
+- `grouped_bar`: GroupedBarChart
+- `grouped_column`: GroupedColumnChart
+- `multiple_donut`: MultipleDonutChart
+- `multiple_line`: MultipleLineChart
+- `multiple_pie`: MultiplePieChart
+- `pie`: PieChart
+- `range_plot`: RangePlot
+- `split_bar`: SplitBarChart
+- `stacked_column`: StackedColumnChart
+- `waterfall`: WaterfallChart
+- `table`: TableChart
+- `choropleth_map`: ChoroplethMap
+- `symbol_map`: SymbolMap
+- `locator_map`: LocatorMap
 
 ## Data Format Guidelines
 
@@ -153,6 +200,13 @@ Do NOT pass:
    - Return `Sequence[TextContent | ImageContent]`
    - Pass through handler results
    - Wrap exceptions in TextContent
+
+### Docstrings
+
+Write Google-style docstrings with `Args`, `Returns` and `Raises` sections.
+Ruff enforces this (the `D` and `DOC` rules). Tests are exempt. So are the
+tool functions in `server.py`, because their docstrings are the descriptions
+models read; the schema snapshot test guards them.
 
 ### Pydantic-Only Implementation
 
@@ -192,10 +246,9 @@ dw.get_chart()
 # Required for ty - annotate chart classes as type[Any]
 from typing import Any
 
-# Use resolve_chart_type(), not CHART_CLASSES[chart_type] directly - it
-# raises a helpful ValueError with "did you mean" suggestions instead of a
-# bare KeyError.
-chart_class: type[Any] = resolve_chart_type(chart_type)
+# Use CHART_TYPES.get(), which raises a helpful ValueError with
+# "did you mean" suggestions instead of a bare KeyError.
+chart_class: type[Any] = CHART_TYPES.get(chart_type).chart_class
 ```
 
 Run `make type-check` (or `uv run ty check`) to check static types.
@@ -234,7 +287,7 @@ mock_get_chart.side_effect = FailedRequestError(mock_response)
 
 ## Chart Styling Workflow
 
-1. Use `get_chart_schema` to explore available styling options
+1. Use `get_chart_schema` to list the available settings, then again with `settings=[...]` for details of the ones you plan to use
 2. Reference documentation: https://datawrapper.readthedocs.io/en/latest/
 3. Use high-level Pydantic fields only (never `metadata` or `visualize`)
 4. Apply config via `create_chart` or `update_chart`
@@ -242,7 +295,7 @@ mock_get_chart.side_effect = FailedRequestError(mock_response)
 Common styling patterns:
 ```python
 color_category = {"column_name": "#hex_color"}
-lines = [{"column": "name", "width": "style1", "interpolation": "curved"}]
+lines = [{"column": "name", "width": "style1", "interpolation": "monotone-x"}]
 custom_range_y = [min, max]
 y_grid_format = "0"
 tooltip_number_format = "00.00"
@@ -252,7 +305,7 @@ tooltip_number_format = "00.00"
 
 | Issue | Solution |
 |-------|----------|
-| Missing API token | Set `DATAWRAPPER_ACCESS_TOKEN` environment variable |
+| Missing API token | Use `make run-with-secrets`, or set the `DATAWRAPPER_ACCESS_TOKEN` environment variable |
 | Invalid chart config | Use `get_chart_schema` to see valid options |
 | Data format errors | Pass list of dicts, dict of arrays, or JSON string |
 | Type errors | Check Pydantic validation messages |
@@ -260,8 +313,8 @@ tooltip_number_format = "00.00"
 
 ## Dependencies
 
-- `datawrapper>=2.0.7`: Python wrapper with Pydantic models
-- `mcp[cli]>=1.20.0`: Model Context Protocol SDK
+- `datawrapper>=3.0.0rc4`: Python wrapper with Pydantic models (from TestPyPI until 3.0.0 is released)
+- `mcp>=2.4.1`: Model Context Protocol SDK
 - `pandas>=2.0.0`: Data manipulation
 
 ## Releasing

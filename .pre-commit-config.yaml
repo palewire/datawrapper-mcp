@@ -16,7 +16,7 @@ repos:
       - id: check-toml
       - id: check-yaml
       - id: check-added-large-files
-        args: [--maxkb=100000]
+        args: [--maxkb=99000]
         stages: [pre-commit]
       - id: check-json
       - id: forbid-submodules
@@ -32,7 +32,7 @@ repos:
       - id: check-symlinks
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.7
+    rev: v0.17.5
     hooks:
       - id: ruff
         args: [--fix]
