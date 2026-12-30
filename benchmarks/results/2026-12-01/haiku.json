@@ -1,0 +1,88 @@
+{
+ "task_id": "2026-12-01",
+ "model": "haiku",
+ "chart": {
+  "chart_type": "stacked_bar",
+  "data": [
+   {
+    "Category": "Marian apparitions (n=1,479)",
+    "Approved": 700,
+    "Negative": 146,
+    "No decision or unclear": 633,
+    "Not recorded": 0
+   },
+   {
+    "Category": "Eucharistic miracles (n=147)",
+    "Approved": 147,
+    "Negative": 0,
+    "No decision or unclear": 0,
+    "Not recorded": 0
+   },
+   {
+    "Category": "Incorrupt bodies (n=91)",
+    "Approved": 91,
+    "Negative": 0,
+    "No decision or unclear": 0,
+    "Not recorded": 0
+   },
+   {
+    "Category": "Lourdes healings (n=56)",
+    "Approved": 56,
+    "Negative": 0,
+    "No decision or unclear": 0,
+    "Not recorded": 0
+   },
+   {
+    "Category": "Miraculous images (n=167)",
+    "Approved": 0,
+    "Negative": 0,
+    "No decision or unclear": 0,
+    "Not recorded": 167
+   },
+   {
+    "Category": "Stigmata (n=50)",
+    "Approved": 0,
+    "Negative": 0,
+    "No decision or unclear": 0,
+    "Not recorded": 50
+   }
+  ],
+  "chart_config": {
+   "title": "Marian apparitions are the only category with rejections: 47% approved, 10% negative, 42% no decision",
+   "intro": "Share of documented miracle entries by Church ruling, by category. Counts shown on each bar segment. Four categories contain only one outcome or no ruling field, so they are not comparable.",
+   "stack_percentages": true,
+   "show_value_labels": true,
+   "value_label_format": "0,0",
+   "show_color_key": true,
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    100
+   ],
+   "color_category": {
+    "Approved": "#2a7a4b",
+    "Negative": "#b5452f",
+    "No decision or unclear": "#9a9a9a",
+    "Not recorded": "#dcdcdc"
+   },
+   "notes": "Source: Documented Catholic Miracles dataset (TidyTuesday 2026-12-01), n = 1,990 entries. Rulings were grouped from free-text approval_status: 'Approved' includes Approved, Approved (traditional/episcopal) and Approved (medically inexplicable); 'Negative' includes negative or 'not established as supernatural' decisions; 'No decision or unclear' includes no decision, not investigated, under investigation and unparseable text. Caveat: Eucharistic, incorrupt-body and Lourdes entries appear only as approved events, so their 100% approval reflects what the dataset contains, not the Church's approval rate. Miraculous images and stigmata have no ruling field. Of Marian approvals, 679 are labelled 'traditional/episcopal' and are mostly pre-1900 apparitions, so approval share is not comparable across eras. Counts only; no causal claims."
+  }
+ },
+ "code": [
+  "import os\nbase=\"{data}\"\nprint(os.path.exists(base))\nif os.path.exists(base):\n    print(os.listdir(base))\n    print(open(os.path.join(base,\"readme.md\")).read())\n",
+  "import pandas as pd\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\nprint(df.shape)\nprint(df.dtypes)\nprint(df.head(5).to_string())\nfor c in df.columns:\n    if df[c].dtype==object and df[c].nunique()<60:\n        print(c, df[c].value_counts(dropna=False).to_dict())\n",
+  "import pandas as pd\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\nprint(pd.crosstab(df.category, df.approval_status.fillna(\"NA\"), margins=True).to_string())\nprint(pd.crosstab(df.category, df.source_reference).to_string())\nprint(df.year.describe())\nprint(df.groupby('category').year.describe().to_string())\nprint(df.country.value_counts().head(25).to_string())\nprint(df.century.value_counts().sort_index().to_string())\n",
+  "import pandas as pd\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\nprint(df.category.value_counts().to_string())\nprint(df.approval_status.isna().groupby(df.category).sum().to_string())\ns=df.approval_status.fillna(\"NA\").str.slice(0,40)\nprint(s.value_counts().head(40).to_string())\nprint(df.country.nunique(), df.country.isna().sum())\nprint(df.groupby('category').country.apply(lambda x: x.value_counts().head(6).to_dict()).to_string())\n",
+  "import pandas as pd, re\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\ndef norm(s):\n    if pd.isna(s): return \"No decision / not recorded\"\n    t=s.lower()\n    if t.startswith(\"approved (traditional\"): return \"Approved (traditional/episcopal)\"\n    if \"medically inexplicable\" in t: return \"Approved (medically inexplicable)\"\n    if t.startswith(\"approved\") or \"established as supernatural\" in t or t.startswith(\"cause for beatification\") or t.startswith(\"officially recognized\") or t.startswith(\"positive investigation\") or \"imprimatur\" in t[:60] or t.startswith(\"bishop consecrated\") or t.startswith(\"the vicariate of rome approved\") or t.startswith(\"the bishop of badajoz\") or \"faith expression\" in t[:60]:\n        return \"Approved\"\n    if \"not supernatural\" in t or \"not established\" in t or t.startswith(\"negative\") or \"not established as supernatural\" in t:\n        return \"Negative\"\n    return \"No decision / not investigated\"\ndf[\"status\"]=df.approval_status.map(norm)\nprint(pd.crosstab(df.category, df.status, margins=True).to_string())\n# check ambiguous ones\namb=df[df.status==\"No decision / not investigated\"].approval_status.str.slice(0,70).value_counts()\nprint(amb.to_string())\n",
+  "import pandas as pd, re\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\ndef norm(s):\n    if pd.isna(s): return \"Not recorded\"\n    t=s.strip().lower()\n    if \"medically inexplicable\" in t: return \"Approved\"\n    if t.startswith(\"approved\") or t.startswith(\"established as supernatural\") or t.startswith(\"cause for beatification\") or t.startswith(\"officially recognized\") or t.startswith(\"positive investigation\") or t.startswith(\"approval\") or t.startswith(\"bishop consecrated\") or t.startswith(\"the vicariate of rome approved\") or t.startswith(\"the bishop of badajoz\") or t.startswith(\"messages were approved\") or t.startswith(\"veneration\") or t.startswith(\"nossa senhora\") :\n        return \"Approved\"\n    if t.startswith(\"negative\") or t.startswith(\"not established\") or t.startswith(\"established as not\") or t.startswith(\"non constat\") or t.startswith(\"no official decision - authorities are negative\") or t.startswith(\"commission of inquiry\") or t.startswith(\"prohibited\") or t.startswith(\"francisco\") or t.startswith(\"the vicariate of rome\"):\n        return \"Negative\"\n    if t.startswith(\"no \") or t.startswith(\"no deciion\") or t.startswith(\"no decisionl\") or t.startswith(\"under\") or t.startswith(\"uninvestigated\") or t.startswith(\"not investigated\") or t.startswith(\"investigated\") or t.startswith(\"commission\"):\n        return \"No decision\"\n    return \"Other / unclear\"\ndf[\"status\"]=df.approval_status.map(norm)\nprint(pd.crosstab(df.category, df.status, margins=True).to_string())\nprint(df[df.status==\"Other / unclear\"].approval_status.str.slice(0,90).to_string())\nm=df[df.category==\"Marian Apparition\"]\nm=m.assign(period=pd.cut(m.year,[0,1899,2100],labels=[\"pre-1900\",\"1900+\"]))\nprint(pd.crosstab(m.period,m.status,margins=True).to_string())\nprint(m.groupby('status').year.describe().to_string())\n",
+  "import pandas as pd\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\ndef norm(s):\n    if pd.isna(s): return \"Not recorded\"\n    t=s.strip().lower()\n    if \"medically inexplicable\" in t: return \"Approved\"\n    if t.startswith((\"approved\",\"established as supernatural\",\"cause for beatification\",\"officially recognized\",\"positive investigation\",\"approval\",\"bishop consecrated\",\"the vicariate of rome approved\",\"the bishop of badajoz\",\"messages were approved\",\"veneration\",\"nossa senhora\")): return \"Approved\"\n    if t.startswith((\"negative\",\"not established\",\"established as not\",\"non constat\",\"no official decision - authorities are negative\",\"commission of inquiry\",\"prohibited\",\"francisco\")): return \"Negative\"\n    if t.startswith((\"no \",\"no deciion\",\"no decisionl\",\"under\",\"uninvestigated\",\"not investigated\",\"investigated\",\"commission\")): return \"No decision\"\n    return \"Other / unclear\"\ndf[\"status\"]=df.approval_status.map(norm)\nm=df[df.category==\"Marian Apparition\"].copy()\nprint(pd.crosstab(m.century,m.status,margins=True).to_string())\nprint(m.country.value_counts().head(12).to_string())\nprint(pd.crosstab(m.country.isin([\"Italy\",\"France\",\"Spain\",\"Germany\",\"Belgium\",\"United States\"]), m.status).to_string())\n# Marian approved vs negative characteristics\nfor s in [\"Approved\",\"Negative\",\"No decision\"]:\n    x=m[m.status==s]\n    print(s, len(x), x.person_involved.notna().mean().round(2), x.title.notna().mean().round(2), x.details.str.len().median())\nprint(m.groupby(\"status\").country.apply(lambda x:x.value_counts().head(5).to_dict()).to_string())\n",
+  "import pandas as pd\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\nm=df[(df.category==\"Marian Apparition\")]\nprint(m[m.century==1].year.value_counts().head(20).to_string())\nprint(m[m.century==1][['event_id','year','city','country','approval_status']].sample(10,random_state=1).to_string())\nprint(m.year.value_counts().sort_index().head(30).to_string())\n",
+  "import pandas as pd\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\nm=df[(df.category==\"Marian Apparition\")&(df.century==1)]\nfor _,r in m.sample(8,random_state=3).iterrows():\n    print(r.event_id, r.year, r.city, \"|\", str(r.details)[:250].replace(\"\\n\",\" \"), \"\\n\")\nprint(pd.crosstab(df[df.category==\"Marian Apparition\"].year.lt(100), df[df.category==\"Marian Apparition\"].approval_status.fillna(\"NA\").str.contains(\"traditional\")))\n",
+  "import pandas as pd, os\np=\"{data}/catholic_miracles.csv\"\ndf=pd.read_csv(p)\ndef norm(s):\n    if pd.isna(s): return \"Not recorded\"\n    t=s.strip().lower()\n    if \"medically inexplicable\" in t: return \"Approved\"\n    if t.startswith((\"approved\",\"established as supernatural\",\"cause for beatification\",\"officially recognized\",\"positive investigation\",\"approval\",\"bishop consecrated\",\"the vicariate of rome approved\",\"the bishop of badajoz\",\"messages were approved\",\"veneration\",\"nossa senhora\")): return \"Approved\"\n    if t.startswith((\"negative\",\"not established\",\"established as not\",\"non constat\",\"no official decision - authorities are negative\",\"commission of inquiry\",\"prohibited\",\"francisco\")): return \"Negative\"\n    return \"No decision or unclear\"\ndf[\"status\"]=df.approval_status.map(norm)\nct=pd.crosstab(df.category, df.status)\norder=[\"Marian Apparition\",\"Eucharistic Miracle\",\"Incorrupt Body\",\"Lourdes Healing\",\"Miraculous Image\",\"Stigmata\"]\nlabels={\"Marian Apparition\":\"Marian apparitions\",\"Eucharistic Miracle\":\"Eucharistic miracles\",\"Incorrupt Body\":\"Incorrupt bodies\",\"Lourdes Healing\":\"Lourdes healings\",\"Miraculous Image\":\"Miraculous images\",\"Stigmata\":\"Stigmata\"}\ncols=[\"Approved\",\"Negative\",\"No decision or unclear\",\"Not recorded\"]\nout=pd.DataFrame({\"Category\":[f\"{labels[c]} (n={int((df.category==c).sum()):,})\" for c in order]})\nfor k in cols:\n    out[k]=[int(ct.loc[c,k]) if (c in ct.index and k in ct.columns) else 0 for c in order]\nprint(out.to_string())\nd=\"{out}\"\nos.makedirs(d,exist_ok=True)\nout.to_csv(os.path.join(d,\"ruling_status_by_category.csv\"),index=False)\nprint(os.listdir(d))\n"
+ ],
+ "reply": "I made one Datawrapper chart, but the service looks like a test backend, so treat it as unverified.\n\n**The chart:** a 100% stacked bar of Church ruling status by category, with counts on each segment. Chart ID `fake1`, edit link https://app.datawrapper.de/edit/fake1/visualize#refine. The preview image I got back showed only three plain bars with no labels, legend or title, and `get_chart` reports the ID as `fake1`. The search tool returned \"The fake Datawrapper API has no get…\". I have not published it.\n\n**What it shows:**\n- **Marian apparitions (n=1,479):** 700 approved (47%), 146 negative (10%), 633 no decision or unclear (43%).\n- **Eucharistic miracles (147), incorrupt bodies (91), Lourdes healings (56):** every entry is approved. The dataset appears to include only approved events for these, so 100% is not the Church's approval rate.\n- **Miraculous images (167) and stigmata (50):** no ruling field, so they show as \"not recorded\".\n\n**Choices I made:**\n- I read \"approval rate\" as the share of each category's entries with each ruling. Only Marian apparitions contain real rejections, so the chart leads with that and flags the others.\n- I grouped the free-text `approval_status` into Approved, Negative, and No decision or unclear. \"Approved (traditional/episcopal)\" counts as Approved, and 679 of the 700 Marian approvals are in that group. They are mostly pre-1900, so approval shares are not comparable across eras.\n\n**Problems with the data:**\n- The `year` and `century` fields are unreliable. The parser often took a day of the month or an age instead of the year (for example, \"December 29, 1336\" became year 29). I did not use them, so I could not answer the era questions in the brief.\n- The readme's figures do not match the CSV. It says 808 Marian claims since 1900 with fewer than 25 positive rulings. I could not check the 1900 split reliably because of the year problem.\n\n**Files:** the chart data is saved at `runs/2026-12-01/haiku/ruling_status_by_category.csv`.",
+ "seconds": 64.6,
+ "cost_usd": 0.01637467,
+ "input_tokens": 482557,
+ "output_tokens": 11940
+}

@@ -1,0 +1,67 @@
+{
+ "task_id": "2026-09-01",
+ "model": "sonnet",
+ "chart": {
+  "chart_type": "stacked_bar",
+  "data": [
+   {
+    "Type": "Palaces (median year 1716)",
+    "Before 1200": 5.3,
+    "1200–1499": 11.8,
+    "1500–1699": 29.2,
+    "1700 or later": 53.6
+   },
+   {
+    "Type": "Fortresses (1667)",
+    "Before 1200": 9,
+    "1200–1499": 11,
+    "1500–1699": 35.1,
+    "1700 or later": 44.9
+   },
+   {
+    "Type": "Castles (1350)",
+    "Before 1200": 22.9,
+    "1200–1499": 42.7,
+    "1500–1699": 23.4,
+    "1700 or later": 11
+   },
+   {
+    "Type": "Ruins (1294)",
+    "Before 1200": 27.7,
+    "1200–1499": 52.4,
+    "1500–1699": 14.2,
+    "1700 or later": 5.7
+   }
+  ],
+  "chart_config": {
+   "title": "Palaces tend to be newer than fortresses, and much newer than castles",
+   "intro": "Landmarks by founding year, as a percentage of each type with a known year. The median founding year is in brackets.",
+   "notes": "Founding year is known for 3,610 of 5,793 landmarks, ranging from 56% of castles to 77% of palaces, and some years are estimates. Ruins are dated by when they were founded, not when they fell into ruin. The pattern does not hold everywhere: in France and Poland, dated palaces are typically older than dated fortresses.",
+   "source_name": "Castlemap, based on Wikidata",
+   "source_url": "https://thecastlemap.com/data/",
+   "byline": "TidyTuesday, 1 September 2026",
+   "stack_percentages": true,
+   "show_color_key": true,
+   "show_value_labels": true,
+   "value_label_format": "0",
+   "thick_bars": true,
+   "color_category": {
+    "Before 1200": "#08306b",
+    "1200–1499": "#2171b5",
+    "1500–1699": "#9ecae1",
+    "1700 or later": "#f2b447"
+   },
+   "aria_description": "Stacked bars of founding period by landmark type. Founded in 1700 or later: palaces 54%, fortresses 45%, castles 11%, ruins 6%."
+  }
+ },
+ "code": [
+  "\nimport pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.shape); print(df.dtypes); print(df.head(10).T); print(df.isna().mean())\n",
+  "\nimport pandas as pd, numpy as np\nd='{data}/'\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.category.value_counts())\nc=pd.crosstab(df.country,df.category); c['all']=c.sum(1); print(c.sort_values('all',ascending=False).head(20))\ng=df.groupby('category').year\nprint(g.describe()); print(df.assign(h=df.year.notna()).groupby('category').h.mean(), df.year_approx.mean())\ndf['c']=(np.floor((df.year-1)/100)+1)\nt=df[df.year.notna()]\nb=pd.cut(t.year,[-1e5,500,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2100])\nx=pd.crosstab(b,t.category); print(x); print((x/x.sum()*100).round(1))\ndf['ratio']=df.pageviews/df.sitelinks\nprint(df[df.sitelinks>=25].sort_values('ratio').head(25)[['name','country','category','sitelinks','pageviews','fame_rank']].to_string())\nprint(df.sitelinks.describe(), df.pageviews.describe())\n",
+  "\nimport pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'world_castles.csv')\nt=df.dropna(subset=['year']).copy()\nt['p']=pd.cut(t.year,[-1e6,1199,1499,1699,3000],labels=['Before 1200','1200–1499','1500–1699','1700 or later'])\nn=t.category.value_counts()\nx=pd.crosstab(t.category,t.p,normalize='index')*100\nx=x.loc[['ruin','castle','fortress','palace']]\nprint(x.round(1),n,t.groupby('category').year.median(),df.category.value_counts())\nprint('documented only',t[t.year_approx==0].groupby('category').year.median())\nm=t.groupby(['country','category']).year.agg(['median','size']).unstack()\ns=m[(m['size']['palace']>=10)&(m['size']['fortress']>=10)]\nprint(s[[('median','fortress'),('median','palace'),('size','fortress'),('size','palace')]])\n"
+ ],
+ "reply": "I made a Datawrapper chart asking whether palaces are newer than fortresses: [open the draft](https://app.datawrapper.de/edit/fake1/visualize#refine). It isn't published.\n\n**Check how it looks before using it.** The exported image showed only three plain bars with no text or segments, although the chart has four rows. I read back the saved data and settings and they are as intended, but I haven't seen it render correctly.\n\n**Palaces tend to be newer than fortresses, and much newer than castles** (percentages of landmarks with a known founding year):\n\n| Type | Median founding year | Before 1200 | 1200–1499 | 1500–1699 | 1700 or later |\n|---|---|---|---|---|---|\n| Palaces | 1716 | 5% | 12% | 29% | 54% |\n| Fortresses | 1667 | 9% | 11% | 35% | 45% |\n| Castles | 1350 | 23% | 43% | 23% | 11% |\n| Ruins | 1294 | 28% | 52% | 14% | 6% |\n\nKeep these limits in mind:\n- **Missing years:** only 3,610 of 5,793 landmarks (62%) have a founding year, and coverage differs by type, from 56% of castles to 77% of palaces.\n- **Differences between countries:** I compared the seven countries with at least 10 dated palaces and 10 dated fortresses. In France and Poland the typical palace is *older* than the typical fortress, and in Italy the two are only about 15 years apart.\n- **What \"ruin\" means:** the year is when the site was founded, not when it fell into ruin.\n\n**The other two questions**\n- **Most landmarks:** France (351), Italy (350) and Germany (349) are nearly tied. Counting only the `castle` category, Japan leads with 169, then Spain with 166 and Germany with 164.\n- **Many languages, few readers:** among landmarks with articles in at least 25 languages, these stand out:\n\n| Landmark | Languages | Pageviews in a year |\n|---|---|---|\n| Château de Montsoreau (France) | 100 | 11,059 |\n| Melilla la Vieja (Spain) | 53 | 2,090 |\n| Konopiště Castle (Czech Republic) | 35 | 825 |\n\nKonopiště's 825 views look very low for a castle covered in 35 languages, so check that figure against Wikipedia before quoting it.\n\nThese counts describe what's in this dataset, which only includes places with a Wikipedia article and a Commons photo. They aren't a census of each country's castles.",
+ "seconds": 39.3,
+ "cost_usd": 0.40891367500000003,
+ "input_tokens": 138241,
+ "output_tokens": 4745
+}

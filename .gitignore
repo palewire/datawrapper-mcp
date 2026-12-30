@@ -74,6 +74,10 @@ instance/
 
 # Sphinx documentation
 docs/_build/
+# Downloaded data and the files models write while working
+benchmarks/data/
+benchmarks/runs/
+
 # Written from benchmarks/results when the docs are built
 docs/benchmarks/
 .venv-rc4/

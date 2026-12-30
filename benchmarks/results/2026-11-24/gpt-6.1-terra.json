@@ -1,0 +1,47 @@
+{
+ "task_id": "2026-11-24",
+ "model": "gpt-6.1-terra",
+ "chart": {
+  "chart_type": "stacked_bar",
+  "data": [
+   {
+    "Production": "Films (10,694)",
+    "1 recorded place": 7809,
+    "2 recorded places": 1542,
+    "3 or more recorded places": 1343
+   },
+   {
+    "Production": "TV series (1,440)",
+    "1 recorded place": 985,
+    "2 recorded places": 245,
+    "3 or more recorded places": 210
+   }
+  ],
+  "chart_config": {
+   "title": "Most films and TV series have one recorded filming place",
+   "intro": "Share of productions by number of places recorded in Wikidata",
+   "notes": "Includes only productions with at least one Wikidata filming-location (P915) statement. Records are incomplete and may differ in coverage by production type; a place can be a whole town or a specific site. These records do not identify scenes.",
+   "source_name": "Movie Scene Map / Wikidata, via TidyTuesday",
+   "source_url": "https://moviescenemap.com/data/",
+   "stack_percentages": true,
+   "show_color_key": true,
+   "show_value_labels": true,
+   "color_category": {
+    "1 recorded place": "#246a73",
+    "2 recorded places": "#e2a340",
+    "3 or more recorded places": "#c55a4a"
+   },
+   "aria_description": "About 73% of 10,694 films and 68% of 1,440 TV series have one recorded place. About 14% of films and 17% of series have two; about 13% of films and 15% of series have three or more."
+  }
+ },
+ "code": [
+  "import os\np='{data}'\nprint(open(p+'/readme.md').read()[:30000])\n",
+  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'productions.csv'); print(d.groupby('kind').n_locations.describe(percentiles=[.5,.75,.9,.95]).to_string()); print(pd.crosstab(d.kind, pd.cut(d.n_locations,[0,1,2,4,9,1000])).to_string()); print(d.groupby('kind').year.agg(['min','median','max','count']).to_string())\n",
+  "import pandas as pd\np='{data}/'\nl=pd.read_csv(p+'locations.csv'); print(l[l.category.eq('city')].nlargest(20,'n_productions')[['name','country','n_productions']].to_string(index=False))\n"
+ ],
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine), comparing recorded filming places for films and TV series. It remains unpublished.",
+ "seconds": 24.9,
+ "cost_usd": null,
+ "input_tokens": 99196,
+ "output_tokens": 931
+}

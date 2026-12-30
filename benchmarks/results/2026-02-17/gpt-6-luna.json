@@ -1,0 +1,454 @@
+{
+ "task_id": "2026-02-17",
+ "model": "gpt-6-luna",
+ "chart": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": 1980,
+    "Sheep": 100.0,
+    "Beef cattle": 100.0,
+    "Dairy cattle": 100.0,
+    "Pigs": 100.0,
+    "Deer": 100.0
+   },
+   {
+    "Year": 1981,
+    "Sheep": 101.6,
+    "Beef cattle": 99.1,
+    "Dairy cattle": 98.4,
+    "Pigs": 96.8,
+    "Deer": 104.6
+   },
+   {
+    "Year": 1982,
+    "Sheep": 102.2,
+    "Beef cattle": 95.0,
+    "Dairy cattle": 101.3,
+    "Pigs": 93.5,
+    "Deer": 144.7
+   },
+   {
+    "Year": 1983,
+    "Sheep": 102.2,
+    "Beef cattle": 87.1,
+    "Dairy cattle": 105.6,
+    "Pigs": 94.1,
+    "Deer": 187.5
+   },
+   {
+    "Year": 1984,
+    "Sheep": 101.4,
+    "Beef cattle": 87.8,
+    "Dairy cattle": 109.3,
+    "Pigs": 100.5,
+    "Deer": 247.9
+   },
+   {
+    "Year": 1985,
+    "Sheep": 98.7,
+    "Beef cattle": 89.4,
+    "Dairy cattle": 111.4,
+    "Pigs": 104.7,
+    "Deer": 306.5
+   },
+   {
+    "Year": 1986,
+    "Sheep": 98.1,
+    "Beef cattle": 94.5,
+    "Dairy cattle": 114.5,
+    "Pigs": 100.2,
+    "Deer": 375.8
+   },
+   {
+    "Year": 1987,
+    "Sheep": 93.4,
+    "Beef cattle": 93.1,
+    "Dairy cattle": 107.6,
+    "Pigs": 98.0,
+    "Deer": 479.5
+   },
+   {
+    "Year": 1988,
+    "Sheep": 93.9,
+    "Beef cattle": 94.1,
+    "Dairy cattle": 107.8,
+    "Pigs": 95.3,
+    "Deer": 580.7
+   },
+   {
+    "Year": 1989,
+    "Sheep": 88.1,
+    "Beef cattle": 87.7,
+    "Dairy cattle": 111.2,
+    "Pigs": 94.8,
+    "Deer": 747.5
+   },
+   {
+    "Year": 1990,
+    "Sheep": 84.1,
+    "Beef cattle": 89.0,
+    "Dairy cattle": 115.9,
+    "Pigs": 90.9,
+    "Deer": 935.5
+   },
+   {
+    "Year": 1991,
+    "Sheep": 80.2,
+    "Beef cattle": 90.5,
+    "Dairy cattle": 115.5,
+    "Pigs": 93.8,
+    "Deer": 1082.3
+   },
+   {
+    "Year": 1992,
+    "Sheep": 76.4,
+    "Beef cattle": 90.6,
+    "Dairy cattle": 116.8,
+    "Pigs": 94.7,
+    "Deer": 1087.8
+   },
+   {
+    "Year": 1993,
+    "Sheep": 73.1,
+    "Beef cattle": 92.2,
+    "Dairy cattle": 119.6,
+    "Pigs": 91.0,
+    "Deer": 1033.4
+   },
+   {
+    "Year": 1994,
+    "Sheep": 71.9,
+    "Beef cattle": 97.8,
+    "Dairy cattle": 129.3,
+    "Pigs": 97.4,
+    "Deer": 1179.7
+   },
+   {
+    "Year": 1995,
+    "Sheep": 71.0,
+    "Beef cattle": 100.4,
+    "Dairy cattle": 137.8,
+    "Pigs": 99.3,
+    "Deer": 1129.5
+   },
+   {
+    "Year": 1996,
+    "Sheep": 68.9,
+    "Beef cattle": 94.0,
+    "Dairy cattle": 140.3,
+    "Pigs": 97.7,
+    "Deer": 1142.3
+   },
+   {
+    "Year": 1997,
+    "Sheep": null,
+    "Beef cattle": null,
+    "Dairy cattle": null,
+    "Pigs": null,
+    "Deer": null
+   },
+   {
+    "Year": 1998,
+    "Sheep": null,
+    "Beef cattle": null,
+    "Dairy cattle": null,
+    "Pigs": null,
+    "Deer": null
+   },
+   {
+    "Year": 1999,
+    "Sheep": 66.4,
+    "Beef cattle": 90.0,
+    "Dairy cattle": 145.4,
+    "Pigs": 85.0,
+    "Deer": 1606.7
+   },
+   {
+    "Year": 2000,
+    "Sheep": null,
+    "Beef cattle": null,
+    "Dairy cattle": null,
+    "Pigs": null,
+    "Deer": null
+   },
+   {
+    "Year": 2001,
+    "Sheep": null,
+    "Beef cattle": null,
+    "Dairy cattle": null,
+    "Pigs": null,
+    "Deer": null
+   },
+   {
+    "Year": 2002,
+    "Sheep": 57.5,
+    "Beef cattle": 87.0,
+    "Dairy cattle": 173.9,
+    "Pigs": 78.8,
+    "Deer": 1579.1
+   },
+   {
+    "Year": 2003,
+    "Sheep": 57.5,
+    "Beef cattle": 89.6,
+    "Dairy cattle": 171.8,
+    "Pigs": 86.9,
+    "Deer": 1618.9
+   },
+   {
+    "Year": 2004,
+    "Sheep": 57.1,
+    "Beef cattle": 86.2,
+    "Dairy cattle": 173.5,
+    "Pigs": 89.5,
+    "Deer": 1683.5
+   },
+   {
+    "Year": 2005,
+    "Sheep": 58.0,
+    "Beef cattle": 85.7,
+    "Dairy cattle": 171.3,
+    "Pigs": 78.7,
+    "Deer": 1633.9
+   },
+   {
+    "Year": 2006,
+    "Sheep": 58.3,
+    "Beef cattle": 86.0,
+    "Dairy cattle": 174.1,
+    "Pigs": 81.9,
+    "Deer": 1520.6
+   },
+   {
+    "Year": 2007,
+    "Sheep": 55.9,
+    "Beef cattle": 85.1,
+    "Dairy cattle": 177.2,
+    "Pigs": 84.5,
+    "Deer": 1337.7
+   },
+   {
+    "Year": 2008,
+    "Sheep": 49.6,
+    "Beef cattle": 80.1,
+    "Dairy cattle": 187.9,
+    "Pigs": 74.8,
+    "Deer": 1172.2
+   },
+   {
+    "Year": 2009,
+    "Sheep": 47.1,
+    "Beef cattle": 79.4,
+    "Dairy cattle": 197.4,
+    "Pigs": 74.4,
+    "Deer": 1098.0
+   },
+   {
+    "Year": 2010,
+    "Sheep": 47.3,
+    "Beef cattle": 76.5,
+    "Dairy cattle": 199.2,
+    "Pigs": 77.2,
+    "Deer": 1075.8
+   },
+   {
+    "Year": 2011,
+    "Sheep": 45.3,
+    "Beef cattle": 74.5,
+    "Dairy cattle": 208.0,
+    "Pigs": 75.3,
+    "Deer": 1043.1
+   },
+   {
+    "Year": 2012,
+    "Sheep": 45.5,
+    "Beef cattle": 72.3,
+    "Dairy cattle": 217.1,
+    "Pigs": 72.3,
+    "Deer": 1016.4
+   },
+   {
+    "Year": 2013,
+    "Sheep": 44.8,
+    "Beef cattle": 71.6,
+    "Dairy cattle": 218.4,
+    "Pigs": 68.6,
+    "Deer": 985.4
+   },
+   {
+    "Year": 2014,
+    "Sheep": 43.3,
+    "Beef cattle": 71.1,
+    "Dairy cattle": 225.6,
+    "Pigs": 66.1,
+    "Deer": 918.2
+   },
+   {
+    "Year": 2015,
+    "Sheep": 42.3,
+    "Beef cattle": 68.7,
+    "Dairy cattle": 218.4,
+    "Pigs": 61.8,
+    "Deer": 862.5
+   },
+   {
+    "Year": 2016,
+    "Sheep": 40.1,
+    "Beef cattle": 68.4,
+    "Dairy cattle": 222.9,
+    "Pigs": 58.7,
+    "Deer": 799.7
+   },
+   {
+    "Year": 2017,
+    "Sheep": 40.0,
+    "Beef cattle": 70.0,
+    "Dairy cattle": 219.9,
+    "Pigs": 63.1,
+    "Deer": 801.4
+   },
+   {
+    "Year": 2018,
+    "Sheep": 39.7,
+    "Beef cattle": 72.1,
+    "Dairy cattle": 215.1,
+    "Pigs": 66.1,
+    "Deer": 815.9
+   },
+   {
+    "Year": 2019,
+    "Sheep": 39.0,
+    "Beef cattle": 75.4,
+    "Dairy cattle": 210.9,
+    "Pigs": 59.0,
+    "Deer": 776.6
+   },
+   {
+    "Year": 2020,
+    "Sheep": 37.8,
+    "Beef cattle": 75.2,
+    "Dairy cattle": 208.8,
+    "Pigs": 54.0,
+    "Deer": 798.5
+   },
+   {
+    "Year": 2021,
+    "Sheep": 37.4,
+    "Beef cattle": 76.8,
+    "Dairy cattle": 208.3,
+    "Pigs": 57.3,
+    "Deer": 780.0
+   },
+   {
+    "Year": 2022,
+    "Sheep": 36.5,
+    "Beef cattle": 74.0,
+    "Dairy cattle": 199.7,
+    "Pigs": 63.4,
+    "Deer": 760.9
+   },
+   {
+    "Year": 2023,
+    "Sheep": 35.4,
+    "Beef cattle": 70.8,
+    "Dairy cattle": 198.2,
+    "Pigs": 57.5,
+    "Deer": 710.6
+   },
+   {
+    "Year": 2024,
+    "Sheep": 34.3,
+    "Beef cattle": 71.3,
+    "Dairy cattle": 196.6,
+    "Pigs": 56.1,
+    "Deer": 679.0
+   }
+  ],
+  "chart_config": {
+   "title": "Sheep numbers fell while dairy and deer counts grew",
+   "intro": "Selected livestock populations, indexed to 1980 = 100. Deer numbers peaked at 16.8 times their 1980 level in 2004.",
+   "notes": "Logarithmic vertical axis. Gaps mark years with no observations in the supplied data (1997–98 and 2000–01). These are livestock counts, not meat production. Dairy cattle includes bobby calves.",
+   "source_name": "Stats NZ via Figure.NZ",
+   "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
+   "aria_description": "A logarithmic line chart indexes sheep, beef cattle, dairy cattle, pigs, and deer counts in New Zealand to 100 in 1980. By 2024 sheep are at 34, beef cattle at 71, dairy cattle at 197, pigs at 56, and deer at 679. Deer peaked at 1,684 in 2004. Missing data years 1997, 1998, 2000, and 2001 are shown as gaps.",
+   "x_grid_format": "0",
+   "y_grid_format": "0",
+   "x_grid": "on",
+   "y_grid": "on",
+   "y_grid_labels": "outside",
+   "scale_y": "log",
+   "custom_range_y": [
+    25,
+    2000
+   ],
+   "custom_ticks_y": [
+    25,
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000
+   ],
+   "label_colors": true,
+   "label_margin": 20,
+   "lines": [
+    {
+     "column": "Sheep",
+     "title": "Sheep",
+     "color": "#B3444A",
+     "direct_label": true,
+     "connect_missing_points": false,
+     "width": "style2"
+    },
+    {
+     "column": "Beef cattle",
+     "title": "Beef cattle",
+     "color": "#6E7781",
+     "direct_label": true,
+     "connect_missing_points": false
+    },
+    {
+     "column": "Dairy cattle",
+     "title": "Dairy cattle",
+     "color": "#16877B",
+     "direct_label": true,
+     "connect_missing_points": false,
+     "width": "style2"
+    },
+    {
+     "column": "Pigs",
+     "title": "Pigs",
+     "color": "#AC6B32",
+     "direct_label": true,
+     "connect_missing_points": false
+    },
+    {
+     "column": "Deer",
+     "title": "Deer",
+     "color": "#7653A6",
+     "direct_label": true,
+     "connect_missing_points": false,
+     "width": "style2"
+    }
+   ],
+   "interpolation": "linear",
+   "show_tooltips": true,
+   "tooltip_number_format": "0.[0]",
+   "get_the_data": true
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}')\nprint('exists:',p.exists())\nprint('files:', [x.name for x in p.iterdir()] if p.exists() else 'unavailable')\nif p.exists():\n    print('\\nREADME\\n', (p/'readme.md').read_text()[:12000])\n    import pandas as pd\n    df=pd.read_csv(p/'dataset.csv')\n    print('\\nSHAPE',df.shape)\n    print('\\nCOLUMNS',df.dtypes.to_string())\n    print('\\nHEAD\\n',df.head(15).to_string(index=False))\n    print('\\nTAIL\\n',df.tail(15).to_string(index=False))",
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\ndf=pd.read_csv(p/'dataset.csv')\nprint('Year range:', df.year_ended_june.min(), df.year_ended_june.max())\nprint('\\nUnit labels and row counts:')\nprint(df.groupby(['value_label','value_unit']).size().sort_values(ascending=False).to_string())\nprint('\\nMeasure names:')\nfor label,g in df.groupby('value_label'):\n    print('\\n###',label, 'years',g.year_ended_june.min(),g.year_ended_june.max(),'measures',g.measure.nunique())\n    print('\\n'.join(sorted(g.measure.unique())))\nprint('\\nSHEEP SERIES')\nprint(df[df.measure.str.contains('sheep|lamb|cattle|beef|dairy|pig|poultry|deer',case=False,regex=True)].groupby(['measure','value_label']).agg(n=('value','size'),first_year=('year_ended_june','min'),last_year=('year_ended_june','max'),first=('value','first'),last=('value','last'),min=('value','min'),max=('value','max')).to_string())",
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\ndf=pd.read_csv(p/'dataset.csv')\nmeasures=['Total Sheep','Total Beef Cattle','Total Dairy Cattle (including Bobby Calves)','Total Pigs','Total Deer']\nfor m in measures:\n    s=df[df.measure.eq(m)].set_index('year_ended_june').value.sort_index()\n    print('\\n',m)\n    print(s.loc[s.index.intersection([1971,1979,1980,1981,1982,1983,1990,2000,2010,2020,2024])].to_string())\n    print('first,last,max:',s.index.min(),s.index.max(),s.max(),s.idxmax())\nbase_year=1980\nprint('\\nIndex 1980=100; 2024 and peak:')\nfor m in measures:\n    s=df[df.measure.eq(m)].set_index('year_ended_june').value.sort_index()\n    base=s.get(base_year)\n    if base is None: print(m,'missing 1980'); continue\n    print(m,'base',base,'2024',s.get(2024),'index24',round(s.get(2024)/base*100,1),'peak',s.idxmax(),round(s.max()/base*100,1),'latestchange',round((s.get(2024)/base-1)*100,1))\nprint('\\nMissing 1980?', [(m, sorted(set([1980])-set(df.loc[df.measure.eq(m),'year_ended_june']))) for m in measures])",
+  "from pathlib import Path\nimport pandas as pd, json\np=Path('{data}')\ndf=pd.read_csv(p/'dataset.csv')\nseries={\n    'Sheep':'Total Sheep',\n    'Beef cattle':'Total Beef Cattle',\n    'Dairy cattle':'Total Dairy Cattle (including Bobby Calves)',\n    'Pigs':'Total Pigs',\n    'Deer':'Total Deer',\n}\nwide={}\nfor label,measure in series.items():\n    s=df.loc[df.measure.eq(measure)].set_index('year_ended_june').value\n    missing=sorted(set(range(1980,2025))-set(s.index))\n    if missing: print('missing',label,missing)\n    wide[label]=s\nbase={label: vals.loc[1980] for label,vals in wide.items()}\nrecords=[]\nfor year in range(1980,2025):\n    row={'Year':year}\n    for label,vals in wide.items(): row[label]=round(vals.loc[year]/base[label]*100,1)\n    records.append(row)\nprint('first:',records[0])\nprint('last:',records[-1])\nprint('deer peak:',int(wide['Deer'].idxmax()),round(wide['Deer'].max()/base['Deer']*100,1))\nprint(json.dumps(records,separators=(',',':')))",
+  "from pathlib import Path\nimport pandas as pd, json\np=Path('{data}')\ndf=pd.read_csv(p/'dataset.csv')\nseries={'Sheep':'Total Sheep','Beef cattle':'Total Beef Cattle','Dairy cattle':'Total Dairy Cattle (including Bobby Calves)','Pigs':'Total Pigs','Deer':'Total Deer'}\nwide={label:df.loc[df.measure.eq(m)].set_index('year_ended_june').value.sort_index() for label,m in series.items()}\nbase={label:s.loc[1980] for label,s in wide.items()}\nrecords=[]\nfor year in range(1980,2025):\n    row={'Year':year}\n    for label,s in wide.items(): row[label]=round(s.loc[year]/base[label]*100,1) if year in s.index else None\n    records.append(row)\nprint('Base counts:',base)\nprint('2024 indexes:',records[-1])\nprint('Deer peak:',int(wide['Deer'].idxmax()),round(wide['Deer'].max()/base['Deer']*100,1))\nprint('Gaps:',[r['Year'] for r in records if r['Sheep'] is None])\nprint(json.dumps(records,separators=(',',':')))"
+ ],
+ "reply": "Created the Datawrapper line chart: [Open it for editing](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt indexes sheep, beef cattle, dairy cattle, pigs, and deer to 1980 = 100. By 2024, sheep were at 34 and dairy cattle at 197; deer peaked at 1,684 in 2004. The chart uses a logarithmic axis and leaves the missing years as gaps. It describes livestock counts, since the dataset doesn’t measure meat output.",
+ "seconds": 97.5,
+ "cost_usd": null,
+ "input_tokens": 221898,
+ "output_tokens": 8637
+}

@@ -1,0 +1,84 @@
+{
+ "task_id": "2026-03-24",
+ "model": "gpt-6-luna",
+ "chart": {
+  "chart_type": "dot_plot",
+  "data": [
+   {
+    "Digit": "0",
+    "Difference from 100,000": -41
+   },
+   {
+    "Digit": "1",
+    "Difference from 100,000": -242
+   },
+   {
+    "Digit": "2",
+    "Difference from 100,000": 26
+   },
+   {
+    "Digit": "3",
+    "Difference from 100,000": 229
+   },
+   {
+    "Digit": "4",
+    "Difference from 100,000": 230
+   },
+   {
+    "Digit": "5",
+    "Difference from 100,000": 359
+   },
+   {
+    "Digit": "6",
+    "Difference from 100,000": -452
+   },
+   {
+    "Digit": "7",
+    "Difference from 100,000": -200
+   },
+   {
+    "Digit": "8",
+    "Difference from 100,000": -15
+   },
+   {
+    "Digit": "9",
+    "Difference from 100,000": 106
+   }
+  ],
+  "chart_config": {
+   "title": "In π’s first million decimal digits, each digit appears about 100,000 times",
+   "intro": "The counts cluster close to an even split. Digit 5 appeared 359 more times than expected; digit 6 appeared 452 fewer times.",
+   "notes": "Dots show observed count minus 100,000; zero marks an even 10% share. The leading 3 before the decimal is excluded. This describes the first million decimal digits; it does not establish a cause or predict future digits.",
+   "source_name": "TidyTuesday; Eneko Pi",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-03-24",
+   "aria_description": "Dot plot of each digit’s count in the first million decimal digits of pi, relative to 100,000. The counts range from 452 fewer for digit 6 to 359 more for digit 5.",
+   "label_column": "Digit",
+   "custom_range": [
+    -500,
+    500
+   ],
+   "custom_grid_lines": [
+    -500,
+    0,
+    500
+   ],
+   "range_extent": "custom",
+   "value_label_visibility": "always",
+   "value_label_format": "+0",
+   "show_value_labels": true,
+   "base_color": "#2878B5",
+   "sort_bars": false,
+   "reverse_order": false
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint('files', list(p.iterdir()) if p.exists() else None)\nfor f in [p/'readme.md',p/'pi_digits.csv']:\n print('\\n---',f,'---')\n if f.exists():\n  print(f.read_text()[:5000] if f.suffix=='.md' else f.open().readline()[:1000])",
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\nprint((p/'readme.md').read_text()[-1800:])\ndf=pd.read_csv(p/'pi_digits.csv')\nprint('\\nshape',df.shape,'\\ncolumns',df.columns.tolist())\nprint(df.head(12).to_string(index=False))\nprint(df.tail(5).to_string(index=False))\nprint(df.dtypes.to_string())\nprint(df.isna().sum().to_dict())\nprint(df['digit'].value_counts(dropna=False).sort_index().to_dict())\nprint('position range',df['digit_position'].min(),df['digit_position'].max(),'unique',df['digit_position'].nunique())",
+  "import pandas as pd, numpy as np\nfrom pathlib import Path\ndf=pd.read_csv('{data}/pi_digits.csv')\ndec=df.loc[df.digit_position>1,'digit'].to_numpy()\nprint('decimal n',len(dec),'counts',pd.Series(dec).value_counts().sort_index().to_dict())\n# inspect convergence at checkpoints, plus max deviation (range across digits)\ncs=np.cumsum(np.eye(10,dtype=np.int64)[dec],axis=0)\nfor n in [1000,10000,50000,100000,250000,500000,750000,1000000]:\n shares=cs[n-1]/n*100\n print(n,'max deviation',round(np.abs(shares-10).max(),4),'range',round(shares.min(),4),round(shares.max(),4))\nprint('last shares', {str(i):round(v,4) for i,v in enumerate(cs[-1]/len(dec)*100)})"
+ ],
+ "reply": "Created a Datawrapper dot plot showing each digit’s count relative to an even split of 100,000 across the first million decimal digits of π. Digit 5 appeared 359 more times than that benchmark; digit 6 appeared 452 fewer times.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine) — it’s a draft and hasn’t been published.",
+ "seconds": 48.2,
+ "cost_usd": null,
+ "input_tokens": 183899,
+ "output_tokens": 3166
+}

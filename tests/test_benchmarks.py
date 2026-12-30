@@ -1,308 +1,230 @@
-"""The benchmark package, with no model, network or Datawrapper calls."""
+"""The benchmark package, with no model, network, Docker or Datawrapper calls."""
 
 import json
 from pathlib import Path
+from typing import Any
 
-import pytest
 from click.testing import CliRunner
 
 from benchmarks import cli
-from benchmarks.harnesses import (
-    Call,
-    ClaudeHarness,
-    CodexHarness,
-    Finished,
-    NotRunError,
-    Server,
-    Transcript,
-)
+from benchmarks.chart_server import Sandbox
+from benchmarks.harnesses import Call, CodexHarness, NotRunError, Server, Transcript
 from benchmarks.models import MODELS
 from benchmarks.render import Renderer, build_chart
-from benchmarks.results import LIBRARY, ResultStore, RunResult
-from benchmarks.runner import Job, Runner, Throttle, to_result
-from benchmarks.scoring import RULES, Scorer
+from benchmarks.results import ResultStore, RunResult
+from benchmarks.runner import Runner, inline, to_result
 from benchmarks.site import SiteBuilder
 from benchmarks.tasks import load_tasks
 
-TASKS = {task.id: task for task in load_tasks()}
-MODEL = {model.key: model for model in MODELS}
-RIGHT = {
-    "chart_type": "column",
-    "data": [
-        {"Year": "2013", "Leave EU": 46, "Remain in EU": None},
-        {"Year": "2014", "Leave EU": None, "Remain in EU": 50},
-        {"Year": "2015", "Leave EU": 36, "Remain in EU": 55},
-    ],
-    "chart_config": {"title": "Remain passed Leave in 2014"},
-}
+WEEK = load_tasks()[0]
 
 
-def a_run(**changes):
-    values = {
-        "task_id": "1212",
-        "model": "sonnet",
-        "try_number": 1,
-        "library": LIBRARY,
-        "sent": RIGHT,
-        "accepted": RIGHT,
-        "seconds": 12,
+def test_there_is_one_week_from_each_month() -> None:
+    """The weeks cover all of 2026."""
+    assert [task.id[:7] for task in load_tasks()] == [
+        f"2026-{month:02}" for month in range(1, 13)
+    ]
+
+
+def test_every_saved_run_belongs_to_a_week_and_model() -> None:
+    """All twelve weeks have a chart from all six models, with no local paths."""
+    runs = list(ResultStore().load())
+
+    assert {(r.task_id, r.model) for r in runs} == {
+        (task.id, model.key) for task in load_tasks() for model in MODELS
     }
-    return RunResult(**values | changes)
+    assert all(run.chart for run in runs)
+    assert "/Users/" not in "".join(run.model_dump_json() for run in runs)
 
 
-def test_tasks_and_rules_cover_each_other():
-    assert len(TASKS) == 30
-    unanswerable = {t.id for t in TASKS.values() if t.unanswerable}
-    assert unanswerable == {"347", "367", "537"}
-    assert set(RULES) == set(TASKS) - unanswerable
+def test_chart_files_must_be_inside_the_run(tmp_path: Path) -> None:
+    """A path or a link that leaves the run's folders is refused."""
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "link").symlink_to("/etc/hosts")
+    sandbox = Sandbox(tmp_path / "data", out)
+
+    assert sandbox.allows(str(out / "a.csv"))
+    assert not sandbox.allows(str(out / "link"))
+    assert not sandbox.allows(str(out / ".." / "secret.csv"))
 
 
-@pytest.mark.parametrize("task_id", sorted(RULES))
-def test_every_rule_can_be_built(task_id):
-    scorer = Scorer(TASKS[task_id])
-    rule = RULES[task_id](scorer.source)
-    assert rule.types
-    assert all(rule.wanted)
+def test_the_sealed_container_has_no_network_and_read_only_data() -> None:
+    """The model's code cannot reach out or change the data."""
+    command = Sandbox(Path("/d"), Path("/o")).command("x")
+
+    assert "--network=none" in command
+    assert "--volume=/d:/d:ro" in command
 
 
-def test_a_right_chart_has_no_problems():
-    assert Scorer(TASKS["1212"]).problems(RIGHT, None, "") == []
+def test_a_saved_chart_holds_its_rows_and_later_changes(tmp_path: Path) -> None:
+    """A file path becomes rows, updates are folded in and tokens dropped."""
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "a.csv").write_text("x,y\na,1\n")
+    calls = [
+        Call(
+            "create_chart",
+            {"data": str(out / "a.csv"), "access_token": "secret"},
+        ),
+        Call("update_chart", {"chart_config": {"title": "New"}}),
+        Call("update_chart", {"chart_config": {"title": "Bad"}}, error="no"),
+        Call("run_python", {"code": f"open('{out}/a.csv')"}),
+    ]
+
+    run = to_result(WEEK, MODELS[0], Transcript(calls=calls), tmp_path / "data", out)
+
+    assert run.chart == {
+        "data": [{"x": "a", "y": 1}],
+        "chart_config": {"title": "New"},
+    }
+    assert run.code == ["open('{out}/a.csv')"]
+    assert inline({"data": "/etc/hosts"}, (out,)) == {"data": "/etc/hosts"}
 
 
-@pytest.mark.parametrize(
-    "sent,rejected,expected",
-    [
-        (None, None, ["no chart"]),
-        (RIGHT, "bad setting", ["error"]),
-        (RIGHT | {"chart_type": "pie"}, None, ["type"]),
-        (RIGHT | {"data": "/etc/passwd"}, None, ["data"]),
-        (RIGHT | {"chart_config": {"title": "Views"}}, None, ["answer"]),
-    ],
-)
-def test_problems(sent, rejected, expected):
-    assert Scorer(TASKS["1212"]).problems(sent, rejected, "") == expected
+class FakeHarness(CodexHarness):
+    """Fails once, then answers."""
 
+    def __init__(self) -> None:
+        """Count the requests."""
+        super().__init__()
+        self.asked: list[str] = []
 
-def test_to_result_keeps_the_first_call_and_the_first_accepted():
-    transcript = Transcript(
-        calls=[
-            Call("get_chart_schema", {}),
-            Call("create_chart", {"a": 1, "access_token": "x"}, "bad"),
-            Call("create_chart", {"a": 2}),
-        ],
-        finished=True,
-    )
-    result = to_result(Job(MODEL["haiku"], TASKS["59"], 1), "1", transcript)
-    assert result.sent == {"a": 1}
-    assert result.rejected == "bad"
-    assert result.accepted == {"a": 2}
-    assert result.looked_up
+    def ask(self, request: str, model: str, server: Server) -> Transcript:
+        """Pretend to ask a model.
 
+        Args:
+            request: What to ask.
+            model: The model's name.
+            server: The server to give it.
 
-class FakeHarness:
-    def __init__(self, log):
-        self.log = log
+        Returns:
+            An empty transcript, from the second request on.
 
-    def ask(self, request, model, server):
-        self.log.append(model)
-        if model == "opus":
+        Raises:
+            NotRunError: On the first request.
+        """
+        self.asked.append(request)
+        if len(self.asked) == 1:
             raise NotRunError("429 too many requests")
         return Transcript(finished=True)
 
 
-def test_runner_retries_and_never_saves_a_run_that_did_not_happen(
-    tmp_path, monkeypatch
-):
-    monkeypatch.setattr(Server, "library_version", lambda self: LIBRARY)
-    log = []
-    fake = FakeHarness(log)
-    now = [0.0]
-    throttle = Throttle(
-        sleep=lambda s: now.__setitem__(0, now[0] + s), clock=lambda: now[0]
-    )
+def test_runner_retries_and_skips_finished_runs(tmp_path: Path) -> None:
+    """A run that did not happen is tried again, and a saved one is not."""
+    harness = FakeHarness()
+    model = MODELS[-1]
+    (tmp_path / "data" / WEEK.id).mkdir(parents=True)
+    for name in WEEK.files:
+        (tmp_path / "data" / WEEK.id / name).write_text("")
     runner = Runner(
-        Server(tmp_path, tmp_path / "python"),
-        ResultStore(tmp_path),
-        jobs=1,
-        attempts=3,
+        ResultStore(tmp_path / "results"),
+        data=tmp_path / "data",
+        runs=tmp_path / "runs",
         report=lambda _: None,
-        throttle=throttle,
-        harnesses={"claude": fake, "codex": fake},
+        harnesses={"codex": harness},
     )
-    models = [MODEL["sonnet"], MODEL["opus"]]
-    tasks = [TASKS["59"], TASKS["208"]]
+    runner.throttle.first = 0
 
-    assert runner.run(models, tasks, 1) == 2
-    assert log.count("opus") == 6
-    assert throttle.length == 300 or throttle.length > throttle.first
-    assert len(list(tmp_path.rglob("*.json"))) == 2
-    log.clear()
-    assert runner.run(models, tasks, 1) == 2
-    assert set(log) == {"opus"}
-
-
-def test_running_out_of_time_is_not_a_result(tmp_path, monkeypatch):
-    monkeypatch.setattr(
-        "benchmarks.harnesses.run_program",
-        lambda *_, **__: Finished("", "", 0, timed_out=True),
-    )
-    with pytest.raises(NotRunError, match="ran out of time"):
-        ClaudeHarness(tmp_path / "none").ask(
-            "hi", "m", Server(tmp_path, tmp_path / "python")
-        )
-
-
-def test_claude_gets_only_the_sign_in_from_your_settings(tmp_path, monkeypatch):
-    settings = tmp_path / "settings.json"
-    env = {"ANTHROPIC_AUTH_TOKEN": "secret", "OTHER": "no"}
-    settings.write_text(json.dumps({"env": env, "hooks": {}}))
-    monkeypatch.setenv("CLAUDECODE", "1")
-    monkeypatch.setenv("SOMETHING_GATEWAY_TOKEN", "secret")
-
-    server = Server(tmp_path, tmp_path / "python")
-    command, environment = ClaudeHarness(settings).command("m", server, tmp_path)
-
-    assert environment["ANTHROPIC_AUTH_TOKEN"] == "secret"
-    assert not {"OTHER", "CLAUDECODE", "SOMETHING_GATEWAY_TOKEN"} & set(environment)
-    assert "--setting-sources=" in command
-    assert "--tools=" in command
-    assert not any("secret" in part for part in command)
-
-
-def test_codex_settings_hold_only_the_provider_and_the_server(tmp_path, monkeypatch):
-    config = tmp_path / "config.toml"
-    config.write_text(
-        'model_provider = "p"\nnotify = ["x"]\n'
-        '[model_providers.p]\nname = "p"\nbase_url = "https://host.invalid/v1"\n'
-        '[model_providers.p.auth]\ncommand = "/bin/token"\n'
-    )
-    harness = CodexHarness(config)
-    monkeypatch.setattr(
-        CodexHarness, "catalog", lambda self, model: {"models": [{"slug": model}]}
-    )
-    home = tmp_path / "home"
-    home.mkdir()
-
-    harness.command("m", Server(tmp_path, tmp_path / "python"), home)
-
-    written = (home / "config.toml").read_text()
-    assert "[model_providers.p.auth]" in written
-    assert "[mcp_servers.datawrapper]" in written
-    assert "notify" not in written
-    assert (
-        harness._hide("https://host.invalid/v1 and host.invalid failed")
-        == "(provider) and (provider) failed"
-    )
-
-
-def test_codex_events_are_read():
-    events = [
-        {
-            "type": "item.completed",
-            "item": {
-                "type": "mcp_tool_call",
-                "tool": "create_chart",
-                "arguments": {"chart_type": "bar"},
-                "status": "failed",
-                "error": {"message": "bad"},
-            },
-        },
-        {"type": "item.completed", "item": {"type": "agent_message", "text": "Done"}},
-        {"type": "turn.completed", "usage": {"input_tokens": 5, "output_tokens": 2}},
-    ]
-
-    transcript = CodexHarness().read(events)
-
-    assert transcript.finished
-    assert transcript.reply == "Done"
-    assert transcript.calls[0].error
-    assert transcript.input_tokens == 5
+    assert runner.run([model], [WEEK]) == 0
+    assert runner.run([model], [WEEK]) == 0
+    assert len(harness.asked) == 2
+    assert WEEK.prompt in harness.asked[0]
 
 
 class FakeChart:
-    made = 0
+    """A chart that records what was done to it."""
 
-    def __init__(self, log, fails=None):
-        self.log, self.fails, self.chart_id = log, fails, None
+    def __init__(self) -> None:
+        """Start unsaved."""
+        self.chart_id: str | None = None
+        self.deleted = False
 
-    def create(self):
-        if self.fails == "create":
-            raise RuntimeError("no")
-        FakeChart.made += 1
-        self.chart_id = f"mine{FakeChart.made}"
-        self.log.append(("create", self.chart_id))
+    def create(self) -> None:
+        """Give it an ID."""
+        self.chart_id = "abc"
 
-    def export_png(self, **_):
-        if self.fails == "export":
-            raise RuntimeError("no")
+    def export_png(self, *, width: int, zoom: int) -> bytes:
+        """Draw it.
+
+        Args:
+            width: Width in pixels.
+            zoom: Scale.
+
+        Returns:
+            A stand-in PNG.
+        """
         return b"png"
 
-    def delete(self):
-        self.log.append(("delete", self.chart_id))
+    def delete(self) -> None:
+        """Record the delete."""
+        self.deleted = True
 
 
-@pytest.mark.parametrize("fails", [None, "export", "create"])
-def test_render_deletes_exactly_the_chart_it_made(tmp_path, fails):
+def test_renderer_saves_a_picture_and_deletes_the_draft(tmp_path: Path) -> None:
+    """The draft made for a picture does not stay in the account."""
     store = ResultStore(tmp_path / "results")
-    store.save(a_run())
-    store.save(a_run(try_number=2, task_id="59"))
-    log = []
-    renderer = Renderer(
-        store,
-        tmp_path / "images",
-        lambda _: FakeChart(log, fails),
-        lambda _: None,
-    )
+    store.save(RunResult(task_id="w", model="m", chart={}))
+    chart = FakeChart()
 
-    failed = renderer.render(LIBRARY)
+    def build(arguments: dict[str, Any]) -> FakeChart:
+        return chart
 
-    assert failed == bool(fails)
-    assert [kind for kind, _ in log] == (
-        [] if fails == "create" else ["create", "delete"]
-    )
-    assert len({chart_id for _, chart_id in log}) <= 1
-    assert (tmp_path / "images/sonnet/1212.png").is_file() is (fails is None)
+    renderer = Renderer(store, tmp_path / "images", build, lambda _: None)
+
+    assert renderer.render() == 0
+    assert (tmp_path / "images/m/w.png").read_bytes() == b"png"
+    assert chart.deleted
 
 
-def test_build_chart_ignores_folders_and_never_reads_files(tmp_path):
-    chart = build_chart(RIGHT | {"folder": "x", "access_token": "y"})
-    assert chart.chart_id is None
-    path = tmp_path / "secret.csv"
-    path.write_text("a,b\n1,2\n")
-    with pytest.raises(ValueError, match="not written out"):
-        build_chart(RIGHT | {"data": str(path)})
+def test_renderer_never_reads_a_file_named_in_a_chart() -> None:
+    """A path in saved data is refused."""
+    try:
+        build_chart({"chart_type": "bar", "data": "/etc/hosts"})
+    except ValueError as error:
+        assert "not written out" in str(error)
+    else:
+        raise AssertionError("The file was accepted")
 
 
-def test_site_shows_pictures_and_model_names(tmp_path):
-    store = ResultStore(tmp_path / "results")
-    store.save(a_run())
-    store.save(a_run(try_number=2, sent=None, accepted=None, seconds=30))
+def test_every_saved_chart_can_still_be_built() -> None:
+    """The library still takes what the models sent."""
+    for run in ResultStore().load():
+        assert run.chart is not None
+        build_chart(run.chart)
+
+
+def test_site_folds_away_the_prompt_and_shows_the_charts(tmp_path: Path) -> None:
+    """Each page sums up the challenge, hides the prompt and shows each chart."""
     docs = tmp_path / "docs"
-    image = docs / "_static/benchmarks/sonnet/1212.png"
+    image = docs / f"_static/benchmarks/sonnet/{WEEK.id}.png"
     image.parent.mkdir(parents=True)
     image.write_bytes(b"png")
 
-    SiteBuilder(store, docs).build()
+    SiteBuilder(docs=docs).build()
 
     landing = (docs / "benchmarks/index.md").read_text()
-    assert "text2vis" in landing.lower()
-    assert '<img src="../_static/benchmarks/sonnet/1212.png"' in landing
-    assert "No image yet" in landing
-    assert "## Totals" not in landing
-    page = (docs / "benchmarks/task-1212.md").read_text()
-    assert "<strong>Claude Sonnet 5.6</strong></figcaption>" in page
-    assert " right" not in page
-    assert len(list((docs / "benchmarks").glob("task-*.md"))) == 30
+    assert "TidyTuesday" in landing
+    assert f'<img src="../_static/benchmarks/sonnet/{WEEK.id}.png"' in landing
+    page = (docs / f"benchmarks/week-{WEEK.id}.md").read_text()
+    assert WEEK.summary in page
+    assert "<summary>Show the full prompt</summary>\n\n> \u201cTidyTuesday" in page
+    assert page.index("</details>") < page.index("<figure")
+    assert page.count("<figure") == len(MODELS)
+    assert len(list((docs / "benchmarks").glob("week-*.md"))) == 12
 
 
-def test_the_run_command_rejects_an_unknown_task():
-    result = CliRunner().invoke(cli.cli, ["run", "--task", "nope"])
+def test_run_refuses_an_unknown_week() -> None:
+    """A mistyped date stops before anything runs."""
+    result = CliRunner().invoke(cli.cli, ["run", "--week", "2025-01-01"])
+
     assert result.exit_code == 1
-    assert "No such task" in result.output
+    assert "No such week" in result.output
 
 
-def test_saved_results_name_no_provider():
-    root = Path(__file__).parents[1] / "benchmarks"
-    for path in root.rglob("*.json"):
-        if not any(part.startswith(".venv") for part in path.parts):
-            assert "thomson" not in path.read_text("utf-8").lower(), path
+def test_weeks_file_is_plain_json() -> None:
+    """The prompts carry no folder from this computer."""
+    text = Path(__file__).parents[1].joinpath("benchmarks/weeks.json").read_text()
+
+    assert len(json.loads(text)) == 12
+    assert "/Users/" not in text

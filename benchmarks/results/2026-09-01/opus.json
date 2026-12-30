@@ -1,0 +1,2650 @@
+{
+ "task_id": "2026-09-01",
+ "model": "opus",
+ "chart": {
+  "chart_type": "scatter",
+  "data": [
+   {
+    "Landmark": "Great Wall of China",
+    "Country": "China",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 192,
+    "English Wikipedia views in a year": 1441865,
+    "Views per language": 7510,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of Versailles",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 108,
+    "English Wikipedia views in a year": 756430,
+    "Views per language": 7004,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Forbidden City",
+    "Country": "China",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 104,
+    "English Wikipedia views in a year": 666289,
+    "Views per language": 6407,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Neuschwanstein Castle",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 91,
+    "English Wikipedia views in a year": 876367,
+    "Views per language": 9630,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Buckingham Palace",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 93,
+    "English Wikipedia views in a year": 732313,
+    "Views per language": 7874,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Acropolis of Athens",
+    "Country": "Greece",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 96,
+    "English Wikipedia views in a year": 542385,
+    "Views per language": 5650,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Alhambra",
+    "Country": "Spain",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 95,
+    "English Wikipedia views in a year": 576475,
+    "Views per language": 6068,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Tower of London",
+    "Country": "England",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 88,
+    "English Wikipedia views in a year": 665273,
+    "Views per language": 7560,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Windsor Castle",
+    "Country": "England",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 85,
+    "English Wikipedia views in a year": 675390,
+    "Views per language": 7946,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kremlin",
+    "Country": "Russia",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 95,
+    "English Wikipedia views in a year": 375196,
+    "Views per language": 3949,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Red Fort",
+    "Country": "India",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 75,
+    "English Wikipedia views in a year": 388558,
+    "Views per language": 5181,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Topkapı Palace",
+    "Country": "Turkey",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 78,
+    "English Wikipedia views in a year": 258501,
+    "Views per language": 3314,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Himeji Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 73,
+    "English Wikipedia views in a year": 275178,
+    "Views per language": 3770,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Balmoral Castle",
+    "Country": "Scotland",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 62,
+    "English Wikipedia views in a year": 403211,
+    "Views per language": 6503,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Winter Palace",
+    "Country": "Russia",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 75,
+    "English Wikipedia views in a year": 267162,
+    "Views per language": 3562,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Potala Palace",
+    "Country": "China",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 82,
+    "English Wikipedia views in a year": 219275,
+    "Views per language": 2674,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bastille",
+    "Country": "France",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 86,
+    "English Wikipedia views in a year": 206632,
+    "Views per language": 2403,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Schönbrunn Palace",
+    "Country": "Austria",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 64,
+    "English Wikipedia views in a year": 241319,
+    "Views per language": 3771,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Castel Sant'Angelo",
+    "Country": "Italy",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 58,
+    "English Wikipedia views in a year": 268941,
+    "Views per language": 4637,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Masada",
+    "Country": "Israel",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 70,
+    "English Wikipedia views in a year": 219200,
+    "Views per language": 3131,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Prague Castle",
+    "Country": "Czech Republic",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 64,
+    "English Wikipedia views in a year": 225977,
+    "Views per language": 3531,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Edinburgh Castle",
+    "Country": "Scotland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 57,
+    "English Wikipedia views in a year": 266047,
+    "Views per language": 4667,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kensington Palace",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 54,
+    "English Wikipedia views in a year": 320557,
+    "Views per language": 5936,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Monastery of San Lorenzo de El Escorial",
+    "Country": "Spain",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 81,
+    "English Wikipedia views in a year": 174712,
+    "Views per language": 2157,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Agra Fort",
+    "Country": "India",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 77,
+    "English Wikipedia views in a year": 169474,
+    "Views per language": 2201,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Fatehpur Sikri",
+    "Country": "India",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 82,
+    "English Wikipedia views in a year": 168372,
+    "Views per language": 2053,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hawa Mahal",
+    "Country": "India",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 59,
+    "English Wikipedia views in a year": 216762,
+    "Views per language": 3674,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Élysée Palace",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 66,
+    "English Wikipedia views in a year": 179253,
+    "Views per language": 2716,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Apostolic Palace",
+    "Country": "Vatican City",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 59,
+    "English Wikipedia views in a year": 205019,
+    "Views per language": 3475,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Tuileries Palace",
+    "Country": "France",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 59,
+    "English Wikipedia views in a year": 184388,
+    "Views per language": 3125,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Malbork Castle",
+    "Country": "Poland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 57,
+    "English Wikipedia views in a year": 207941,
+    "Views per language": 3648,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hampton Court Palace",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 53,
+    "English Wikipedia views in a year": 229919,
+    "Views per language": 4338,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "St James's Palace",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 51,
+    "English Wikipedia views in a year": 255173,
+    "Views per language": 5003,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bran Castle",
+    "Country": "Romania",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 50,
+    "English Wikipedia views in a year": 255562,
+    "Views per language": 5111,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Osaka Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 51,
+    "English Wikipedia views in a year": 231093,
+    "Views per language": 4531,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Golestan Palace",
+    "Country": "Iran",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 59,
+    "English Wikipedia views in a year": 166709,
+    "Views per language": 2826,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Ani",
+    "Country": "Turkey",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 59,
+    "English Wikipedia views in a year": 163070,
+    "Views per language": 2764,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Krak des Chevaliers",
+    "Country": "Syria",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 76,
+    "English Wikipedia views in a year": 133601,
+    "Views per language": 1758,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Summer Palace",
+    "Country": "China",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 61,
+    "English Wikipedia views in a year": 138783,
+    "Views per language": 2275,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hofburg Palace",
+    "Country": "Austria",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 55,
+    "English Wikipedia views in a year": 167311,
+    "Views per language": 3042,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Diocletian's Palace",
+    "Country": "Croatia",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 52,
+    "English Wikipedia views in a year": 175894,
+    "Views per language": 3383,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Belém Tower",
+    "Country": "Portugal",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 57,
+    "English Wikipedia views in a year": 154139,
+    "Views per language": 2704,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château de Chambord",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 55,
+    "English Wikipedia views in a year": 147427,
+    "Views per language": 2680,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Dolmabahçe Palace",
+    "Country": "Turkey",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 53,
+    "English Wikipedia views in a year": 159780,
+    "Views per language": 3015,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hohenzollern Castle",
+    "Country": "Germany",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 238309,
+    "Views per language": 5181,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Tokyo Imperial Palace",
+    "Country": "Japan",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 45,
+    "English Wikipedia views in a year": 260433,
+    "Views per language": 5787,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of the Parliament",
+    "Country": "Romania",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 45,
+    "English Wikipedia views in a year": 249554,
+    "Views per language": 5546,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Belvedere (Vienna)",
+    "Country": "Austria",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 60,
+    "English Wikipedia views in a year": 114787,
+    "Views per language": 1913,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Doge's Palace",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 59,
+    "English Wikipedia views in a year": 117193,
+    "Views per language": 1986,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of Whitehall",
+    "Country": "England",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 45,
+    "English Wikipedia views in a year": 213618,
+    "Views per language": 4747,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of Caserta",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 54,
+    "English Wikipedia views in a year": 119594,
+    "Views per language": 2215,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of Fontainebleau",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 56,
+    "English Wikipedia views in a year": 114167,
+    "Views per language": 2039,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Sandringham House",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 532058,
+    "Views per language": 13301,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Sanssouci Palace",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 53,
+    "English Wikipedia views in a year": 120371,
+    "Views per language": 2271,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Gyeongbokgung",
+    "Country": "South Korea",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 44,
+    "English Wikipedia views in a year": 198389,
+    "Views per language": 4509,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palazzo Vecchio",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 48,
+    "English Wikipedia views in a year": 142211,
+    "Views per language": 2963,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Palace of Madrid",
+    "Country": "Spain",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 45,
+    "English Wikipedia views in a year": 168362,
+    "Views per language": 3741,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Reales Alcázares",
+    "Country": "Spain",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 158728,
+    "Views per language": 3451,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Quirinal Palace",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 53,
+    "English Wikipedia views in a year": 109746,
+    "Views per language": 2071,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Eltz Castle",
+    "Country": "Germany",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 229477,
+    "Views per language": 5737,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Grand Palace",
+    "Country": "Thailand",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 48,
+    "English Wikipedia views in a year": 117483,
+    "Views per language": 2448,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Holyrood Palace",
+    "Country": "Scotland",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 43,
+    "English Wikipedia views in a year": 163213,
+    "Views per language": 3796,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Amber Fort",
+    "Country": "India",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 43,
+    "English Wikipedia views in a year": 161567,
+    "Views per language": 3757,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Stirling Castle",
+    "Country": "Scotland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 43,
+    "English Wikipedia views in a year": 158881,
+    "Views per language": 3695,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Alamut Castle",
+    "Country": "Iran",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 45,
+    "English Wikipedia views in a year": 127650,
+    "Views per language": 2837,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Golconda",
+    "Country": "India",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 42,
+    "English Wikipedia views in a year": 154805,
+    "Views per language": 3686,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Buda Castle",
+    "Country": "Hungary",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 111189,
+    "Views per language": 2366,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Nymphenburg Palace",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 52,
+    "English Wikipedia views in a year": 92496,
+    "Views per language": 1779,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château de Chenonceau",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 118024,
+    "Views per language": 2566,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Berlin Palace",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 45,
+    "English Wikipedia views in a year": 118103,
+    "Views per language": 2625,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kronborg Castle",
+    "Country": "Denmark",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 55,
+    "English Wikipedia views in a year": 82588,
+    "Views per language": 1502,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château d'If",
+    "Country": "France",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 179922,
+    "Views per language": 4613,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bodiam Castle",
+    "Country": "England",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 41,
+    "English Wikipedia views in a year": 135820,
+    "Views per language": 3313,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Fort Sumter",
+    "Country": "United States",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 221738,
+    "Views per language": 6159,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Sforza Castle",
+    "Country": "Italy",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 44,
+    "English Wikipedia views in a year": 99875,
+    "Views per language": 2270,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palais-Royal",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 51,
+    "English Wikipedia views in a year": 77957,
+    "Views per language": 1529,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Louvre Palace",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 156177,
+    "Views per language": 4110,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Catherine Palace",
+    "Country": "Russia",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 55,
+    "English Wikipedia views in a year": 67917,
+    "Views per language": 1235,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Luxembourg Palace",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 53,
+    "English Wikipedia views in a year": 70733,
+    "Views per language": 1335,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Changdeokgung",
+    "Country": "South Korea",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 50,
+    "English Wikipedia views in a year": 72509,
+    "Views per language": 1450,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Edo Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 112405,
+    "Views per language": 2882,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palais des Papes",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 45,
+    "English Wikipedia views in a year": 81471,
+    "Views per language": 1810,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Corvin Castle",
+    "Country": "Romania",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 167736,
+    "Views per language": 4792,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Pavilion",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 132963,
+    "Views per language": 3693,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Caernarfon Castle",
+    "Country": "Wales",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 107982,
+    "Views per language": 2769,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Pena Palace",
+    "Country": "Portugal",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 103233,
+    "Views per language": 2647,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Habsburg Castle",
+    "Country": "Switzerland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 126034,
+    "Views per language": 3501,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Lahore Fort",
+    "Country": "Pakistan",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 72570,
+    "Views per language": 1578,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Warwick Castle",
+    "Country": "England",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 147195,
+    "Views per language": 4206,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Domus Aurea",
+    "Country": "Italy",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 37,
+    "English Wikipedia views in a year": 108130,
+    "Views per language": 2922,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Suomenlinna",
+    "Country": "Finland",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 53,
+    "English Wikipedia views in a year": 62313,
+    "Views per language": 1176,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Old Summer Palace",
+    "Country": "China",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 122905,
+    "Views per language": 3512,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Dublin Castle",
+    "Country": "Ireland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 94625,
+    "Views per language": 2490,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Heidelberg Castle",
+    "Country": "Germany",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 82259,
+    "Views per language": 2056,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château d'Amboise",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 90587,
+    "Views per language": 2384,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Drottningholm Palace",
+    "Country": "Sweden",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 59,
+    "English Wikipedia views in a year": 55108,
+    "Views per language": 934,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Putin's Palace",
+    "Country": "Russia",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 227434,
+    "Views per language": 7337,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Christiansborg Palace",
+    "Country": "Denmark",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 76758,
+    "Views per language": 1919,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Arundel Castle",
+    "Country": "England",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 168535,
+    "Views per language": 5267,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Peleș Castle",
+    "Country": "Romania",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 110429,
+    "Views per language": 3155,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Alcázar of Segovia",
+    "Country": "Spain",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 37,
+    "English Wikipedia views in a year": 85993,
+    "Views per language": 2324,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Linderhof Palace",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 41,
+    "English Wikipedia views in a year": 71959,
+    "Views per language": 1755,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Conwy Castle",
+    "Country": "Wales",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 79272,
+    "Views per language": 2033,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Shuri Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 77827,
+    "Views per language": 1996,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Dover Castle",
+    "Country": "England",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 85319,
+    "Views per language": 2370,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Stockholm Palace",
+    "Country": "Sweden",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 44,
+    "English Wikipedia views in a year": 64110,
+    "Views per language": 1457,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Peter and Paul Fortress",
+    "Country": "Russia",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 52,
+    "English Wikipedia views in a year": 52312,
+    "Views per language": 1006,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Fort Ross",
+    "Country": "United States",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 34,
+    "English Wikipedia views in a year": 97400,
+    "Views per language": 2865,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Wartburg",
+    "Country": "Germany",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 58,
+    "English Wikipedia views in a year": 48561,
+    "Views per language": 837,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Lateran Palace",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 71902,
+    "Views per language": 1844,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château de Vincennes",
+    "Country": "France",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 41,
+    "English Wikipedia views in a year": 65200,
+    "Views per language": 1590,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Castel del Monte",
+    "Country": "Italy",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 58,
+    "English Wikipedia views in a year": 48389,
+    "Views per language": 834,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hohensalzburg Fortress",
+    "Country": "Austria",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 67152,
+    "Views per language": 1679,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Wawel Castle",
+    "Country": "Poland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 100808,
+    "Views per language": 3055,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Terezín",
+    "Country": "Czech Republic",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 56355,
+    "Views per language": 1199,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Vaux-le-Vicomte",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 41,
+    "English Wikipedia views in a year": 65074,
+    "Views per language": 1587,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Grand Kremlin Palace",
+    "Country": "Russia",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 100778,
+    "Views per language": 3054,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Tower of David",
+    "Country": "Israel",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 34,
+    "English Wikipedia views in a year": 89334,
+    "Views per language": 2627,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kumbhalgarh",
+    "Country": "India",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 118516,
+    "Views per language": 3704,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Mariinskyi Palace",
+    "Country": "Ukraine",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 56786,
+    "Views per language": 1234,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Matsumoto Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 37,
+    "English Wikipedia views in a year": 67512,
+    "Views per language": 1825,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kyoto Imperial Palace",
+    "Country": "Japan",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 85350,
+    "Views per language": 2586,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Chillon Castle",
+    "Country": "Switzerland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 48,
+    "English Wikipedia views in a year": 49552,
+    "Views per language": 1032,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Casbah of Algiers",
+    "Country": "Algeria",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 43,
+    "English Wikipedia views in a year": 56301,
+    "Views per language": 1309,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Amalienborg",
+    "Country": "Denmark",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 44,
+    "English Wikipedia views in a year": 53065,
+    "Views per language": 1206,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Elmina Castle",
+    "Country": "Ghana",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 74694,
+    "Views per language": 2134,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Spiš Castle",
+    "Country": "Slovakia",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 48701,
+    "Views per language": 1036,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Tintagel Castle",
+    "Country": "England",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 100779,
+    "Views per language": 3251,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Prince's Palace",
+    "Country": "Monaco",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 89609,
+    "Views per language": 2800,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Castle in Warsaw",
+    "Country": "Poland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 43,
+    "English Wikipedia views in a year": 52071,
+    "Views per language": 1211,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Lambeth Palace",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 71286,
+    "Views per language": 2037,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château de Saint-Germain-en-Laye",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 67436,
+    "Views per language": 1927,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Vaduz Castle",
+    "Country": "Liechtenstein",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 57808,
+    "Views per language": 1482,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Neuf-Brisach",
+    "Country": "France",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 56,
+    "English Wikipedia views in a year": 39542,
+    "Views per language": 706,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Mehrangarh Fort",
+    "Country": "India",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 96580,
+    "Views per language": 3219,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Beaumaris Castle",
+    "Country": "Wales",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 37,
+    "English Wikipedia views in a year": 60439,
+    "Views per language": 1633,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Badaling",
+    "Country": "China",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 65968,
+    "Views per language": 1885,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Fort Boyard",
+    "Country": "France",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 72067,
+    "Views per language": 2184,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hohenschwangau Castle",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 57198,
+    "Views per language": 1505,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Pembroke Castle",
+    "Country": "Wales",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 69699,
+    "Views per language": 2112,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Shanhai Pass",
+    "Country": "China",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 42,
+    "English Wikipedia views in a year": 48533,
+    "Views per language": 1156,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hwaseong Fortress",
+    "Country": "South Korea",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 51441,
+    "Views per language": 1286,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Akershus Fortress",
+    "Country": "Norway",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 60047,
+    "Views per language": 1668,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "National Palace (Mexico)",
+    "Country": "Mexico",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 81130,
+    "Views per language": 2617,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Fujian Tulou",
+    "Country": "China",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 58322,
+    "Views per language": 1620,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bratislava Castle",
+    "Country": "Slovakia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 42211,
+    "Views per language": 898,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palais Bourbon",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 41,
+    "English Wikipedia views in a year": 48430,
+    "Views per language": 1181,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Leeds Castle",
+    "Country": "England",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 73132,
+    "Views per language": 2285,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Herrenchiemsee",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 61893,
+    "Views per language": 1768,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Charlottenburg Palace",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 49,
+    "English Wikipedia views in a year": 39955,
+    "Views per language": 815,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Karlštejn Castle",
+    "Country": "Czech Republic",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 50,
+    "English Wikipedia views in a year": 38437,
+    "Views per language": 769,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Castle of Saint George",
+    "Country": "Portugal",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 75893,
+    "Views per language": 2448,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Schwerin Castle",
+    "Country": "Germany",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 42,
+    "English Wikipedia views in a year": 46179,
+    "Views per language": 1100,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Vyšehrad",
+    "Country": "Czech Republic",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 49922,
+    "Views per language": 1280,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Palace of Amsterdam",
+    "Country": "Netherlands",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 55017,
+    "Views per language": 1528,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Munich Residence",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 76117,
+    "Views per language": 2537,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Würzburg Residence",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 39471,
+    "Views per language": 858,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Rosenborg Castle",
+    "Country": "Denmark",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 48792,
+    "Views per language": 1284,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Predjama Castle",
+    "Country": "Slovenia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 55433,
+    "Views per language": 1584,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Nagoya Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 44358,
+    "Views per language": 1109,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Trakai Island Castle",
+    "Country": "Lithuania",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 50500,
+    "Views per language": 1403,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Miramare Castle",
+    "Country": "Italy",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 47497,
+    "Views per language": 1250,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château de Chantilly",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 68116,
+    "Views per language": 2271,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Cité de Carcassonne",
+    "Country": "France",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 45219,
+    "Views per language": 1190,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Citadelle Laferrière",
+    "Country": "Haiti",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 60053,
+    "Views per language": 1877,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Imperial Citadel of Thăng Long",
+    "Country": "Vietnam",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 41,
+    "English Wikipedia views in a year": 38138,
+    "Views per language": 930,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kumamoto Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 42774,
+    "Views per language": 1126,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Lichtenstein Castle",
+    "Country": "Germany",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 44,
+    "English Wikipedia views in a year": 35161,
+    "Views per language": 799,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Taq-i Kisra",
+    "Country": "Iraq",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 55503,
+    "Views per language": 1734,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of the Shirvanshahs",
+    "Country": "Azerbaijan",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 49,
+    "English Wikipedia views in a year": 32526,
+    "Views per language": 664,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Generalife",
+    "Country": "Spain",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 32886,
+    "Views per language": 700,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Livadia Palace",
+    "Country": "Ukraine",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 37,
+    "English Wikipedia views in a year": 41129,
+    "Views per language": 1112,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Nuremberg Castle",
+    "Country": "Germany",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 52084,
+    "Views per language": 1628,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Brest Fortress",
+    "Country": "Belarus",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 45,
+    "English Wikipedia views in a year": 33510,
+    "Views per language": 745,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Castel Nuovo",
+    "Country": "Italy",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 34,
+    "English Wikipedia views in a year": 44857,
+    "Views per language": 1319,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Zwinger",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 42,
+    "English Wikipedia views in a year": 33664,
+    "Views per language": 802,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Queen's House",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 45250,
+    "Views per language": 1371,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hiroshima Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 50637,
+    "Views per language": 1633,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Harlech Castle",
+    "Country": "Wales",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 52221,
+    "Views per language": 1741,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Fort Jesus Museum",
+    "Country": "Kenya",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 29654,
+    "Views per language": 631,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hôtel Matignon",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 41563,
+    "Views per language": 1259,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Książ Castle and park complex",
+    "Country": "Poland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 34,
+    "English Wikipedia views in a year": 37264,
+    "Views per language": 1096,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palazzo Medici Riccardi",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 48328,
+    "Views per language": 1611,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Rohtas Fort",
+    "Country": "Pakistan",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 29001,
+    "Views per language": 630,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Citadel of Erbil",
+    "Country": "Iraq",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 39523,
+    "Views per language": 1198,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palazzo Venezia",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 41669,
+    "Views per language": 1302,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palau Güell",
+    "Country": "Spain",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 37326,
+    "Views per language": 1131,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Belgrade Fortress",
+    "Country": "Serbia",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 41122,
+    "Views per language": 1285,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Palace of Brussels",
+    "Country": "Belgium",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 45264,
+    "Views per language": 1509,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Çırağan Palace",
+    "Country": "Turkey",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 36797,
+    "Views per language": 1115,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Palace, Oslo",
+    "Country": "Norway",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 40292,
+    "Views per language": 1259,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Fasil Ghebbi",
+    "Country": "Ethiopia",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 49,
+    "English Wikipedia views in a year": 26314,
+    "Views per language": 537,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Citadel of Aleppo",
+    "Country": "Syria",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 43906,
+    "Views per language": 1464,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Durham Castle",
+    "Country": "England",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 27094,
+    "Views per language": 589,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Chengde Mountain Resort",
+    "Country": "China",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 30878,
+    "Views per language": 792,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Acrocorinth",
+    "Country": "Greece",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 37,
+    "English Wikipedia views in a year": 31938,
+    "Views per language": 863,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Frederiksborg Palace",
+    "Country": "Denmark",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 33903,
+    "Views per language": 969,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Sarmizegetusa Regia",
+    "Country": "Romania",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 37700,
+    "Views per language": 1178,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Qazan Kremlin",
+    "Country": "Russia",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 25924,
+    "Views per language": 552,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Mukden Palace",
+    "Country": "China",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 30415,
+    "Views per language": 780,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Norbulingka",
+    "Country": "China",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 33351,
+    "Views per language": 953,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Yıldız Palace",
+    "Country": "Turkey",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 34300,
+    "Views per language": 1039,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palazzo Farnese",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 30001,
+    "Views per language": 790,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palazzo Chigi",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 34121,
+    "Views per language": 1034,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Rumeli Hisarı",
+    "Country": "Turkey",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 34,
+    "English Wikipedia views in a year": 32548,
+    "Views per language": 957,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palazzo Barberini",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 34,
+    "English Wikipedia views in a year": 32177,
+    "Views per language": 946,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Jasna Góra Monastery",
+    "Country": "Poland",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 31348,
+    "Views per language": 896,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Cecilienhof",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 35822,
+    "Views per language": 1156,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Deoksugung",
+    "Country": "South Korea",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 34272,
+    "Views per language": 1071,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of Shaki Khans",
+    "Country": "Azerbaijan",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 29578,
+    "Views per language": 822,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Lalbagh Fort",
+    "Country": "Bangladesh",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 36240,
+    "Views per language": 1208,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Ambras Castle",
+    "Country": "Austria",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 30195,
+    "Views per language": 863,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Chehel Sotun",
+    "Country": "Iran",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 31154,
+    "Views per language": 944,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Beylerbeyi Palace",
+    "Country": "Turkey",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 31946,
+    "Views per language": 998,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Takht-e Soleyman",
+    "Country": "Iran",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 49,
+    "English Wikipedia views in a year": 22385,
+    "Views per language": 457,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Aljafería",
+    "Country": "Spain",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 30460,
+    "Views per language": 952,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Palace of Turin",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 29985,
+    "Views per language": 937,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Palace of Naples",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 31612,
+    "Views per language": 1054,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Fort Eben-Emael",
+    "Country": "Belgium",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 29281,
+    "Views per language": 915,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Palace of Aranjuez",
+    "Country": "Spain",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 23081,
+    "Views per language": 577,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château de Blois",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 41,
+    "English Wikipedia views in a year": 22272,
+    "Views per language": 543,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Ca' d'Oro",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 24748,
+    "Views per language": 707,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bam Citadel",
+    "Country": "Iran",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 19312,
+    "Views per language": 411,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Rundāle Palace",
+    "Country": "Latvia",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 24240,
+    "Views per language": 735,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Uraniborg",
+    "Country": "Sweden",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 27073,
+    "Views per language": 902,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Mirabell Palace",
+    "Country": "Austria",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 25516,
+    "Views per language": 823,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kernavė",
+    "Country": "Lithuania",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 49,
+    "English Wikipedia views in a year": 18354,
+    "Views per language": 375,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Chinon Castle",
+    "Country": "France",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 25799,
+    "Views per language": 860,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Dresden Castle",
+    "Country": "Germany",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 24575,
+    "Views per language": 793,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Clos Lucé",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 25010,
+    "Views per language": 834,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Gaochang",
+    "Country": "China",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 24925,
+    "Views per language": 831,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Nesvizh Castle",
+    "Country": "Belarus",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 47,
+    "English Wikipedia views in a year": 17529,
+    "Views per language": 373,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of Mafra",
+    "Country": "Portugal",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 23698,
+    "Views per language": 764,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Ljubljana Castle",
+    "Country": "Slovenia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 22514,
+    "Views per language": 726,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Clarence House",
+    "Country": "England",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 20000,
+    "Views per language": 571,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Tauride Palace",
+    "Country": "Russia",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 22396,
+    "Views per language": 747,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Qasr Amra",
+    "Country": "Jordan",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 46,
+    "English Wikipedia views in a year": 16391,
+    "Views per language": 356,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Gripsholm Castle",
+    "Country": "Sweden",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 38,
+    "English Wikipedia views in a year": 18126,
+    "Views per language": 477,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Devín Castle",
+    "Country": "Slovakia",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 34,
+    "English Wikipedia views in a year": 19225,
+    "Views per language": 565,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Namhansanseong",
+    "Country": "South Korea",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 18232,
+    "Views per language": 506,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bellevue Palace",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 17986,
+    "Views per language": 500,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Toompea Castle",
+    "Country": "Estonia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 43,
+    "English Wikipedia views in a year": 15663,
+    "Views per language": 364,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Saint Michael's Castle",
+    "Country": "Russia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 18499,
+    "Views per language": 578,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hochosterwitz Castle",
+    "Country": "Austria",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 18371,
+    "Views per language": 574,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Erebuni Fortress",
+    "Country": "Armenia",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 41,
+    "English Wikipedia views in a year": 15255,
+    "Views per language": 372,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bahla Fort",
+    "Country": "Oman",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 42,
+    "English Wikipedia views in a year": 15071,
+    "Views per language": 359,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bergpark Wilhelmshöhe",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 16500,
+    "Views per language": 471,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Mir Castle Complex",
+    "Country": "Belarus",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 49,
+    "English Wikipedia views in a year": 13134,
+    "Views per language": 268,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kamianets-Podilskyi Castle",
+    "Country": "Ukraine",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 15038,
+    "Views per language": 418,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Sándor Palace",
+    "Country": "Hungary",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 17258,
+    "Views per language": 575,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kadriorg Palace",
+    "Country": "Estonia",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 16320,
+    "Views per language": 510,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Bojnice Castle",
+    "Country": "Slovakia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 42,
+    "English Wikipedia views in a year": 13054,
+    "Views per language": 311,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Khotyn Fortress",
+    "Country": "Ukraine",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 12862,
+    "Views per language": 322,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Liechtenstein Castle",
+    "Country": "Austria",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 14445,
+    "Views per language": 451,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Matsue Castle",
+    "Country": "Japan",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 34,
+    "English Wikipedia views in a year": 13574,
+    "Views per language": 399,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palazzo Strozzi",
+    "Country": "Italy",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 14300,
+    "Views per language": 447,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Royal Palaces of Abomey",
+    "Country": "Benin",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 12527,
+    "Views per language": 321,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Olavinlinna Castle",
+    "Country": "Finland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 30,
+    "English Wikipedia views in a year": 14711,
+    "Views per language": 490,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Turku Castle",
+    "Country": "Finland",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 14240,
+    "Views per language": 459,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château d'Azay-le-Rideau",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 13231,
+    "Views per language": 413,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château de Villandry",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 13261,
+    "Views per language": 428,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Riga Castle",
+    "Country": "Latvia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 40,
+    "English Wikipedia views in a year": 10848,
+    "Views per language": 271,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kuressaare Castle",
+    "Country": "Estonia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 11045,
+    "Views per language": 283,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Princely Abbey of Corvey",
+    "Country": "Germany",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 11021,
+    "Views per language": 283,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Hermann Castle",
+    "Country": "Estonia",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 10921,
+    "Views per language": 280,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Chufut-Kale",
+    "Country": "Ukraine",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 11922,
+    "Views per language": 373,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Egeskov Castle",
+    "Country": "Denmark",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 11212,
+    "Views per language": 340,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Margat",
+    "Country": "Syria",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 11616,
+    "Views per language": 375,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kalmar Castle",
+    "Country": "Sweden",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 10639,
+    "Views per language": 322,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Citadel of Salah Ed-Din",
+    "Country": "Syria",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 43,
+    "English Wikipedia views in a year": 9312,
+    "Views per language": 217,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Eggenberg Castle, Graz",
+    "Country": "Austria",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 39,
+    "English Wikipedia views in a year": 8128,
+    "Views per language": 208,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Palace of Tau",
+    "Country": "France",
+    "Type": "palace",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 8495,
+    "Views per language": 265,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Kantara Castle",
+    "Country": "Northern Cyprus",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 7060,
+    "Views per language": 228,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Gediminas' Tower",
+    "Country": "Lithuania",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 6432,
+    "Views per language": 207,
+    "Group": "Other landmarks"
+   },
+   {
+    "Landmark": "Château de Montsoreau",
+    "Country": "France",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 100,
+    "English Wikipedia views in a year": 11059,
+    "Views per language": 111,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Qal'at Bani Hammad",
+    "Country": "Algeria",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 51,
+    "English Wikipedia views in a year": 8288,
+    "Views per language": 163,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Citadel of the Hồ Dynasty",
+    "Country": "Vietnam",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 51,
+    "English Wikipedia views in a year": 7671,
+    "Views per language": 150,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Lubart's Castle",
+    "Country": "Ukraine",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 32,
+    "English Wikipedia views in a year": 6342,
+    "Views per language": 198,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Kroměříž Castle",
+    "Country": "Czech Republic",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 4740,
+    "Views per language": 135,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Haapsalu Castle",
+    "Country": "Estonia",
+    "Type": "ruin",
+    "Languages with a Wikipedia article": 31,
+    "English Wikipedia views in a year": 4595,
+    "Views per language": 148,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Saint Elisabeth Fortress",
+    "Country": "Ukraine",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 33,
+    "English Wikipedia views in a year": 4207,
+    "Views per language": 127,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Castillo de San Pedro de la Roca",
+    "Country": "Cuba",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 36,
+    "English Wikipedia views in a year": 4045,
+    "Views per language": 112,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Melilla la Vieja",
+    "Country": "Spain",
+    "Type": "fortress",
+    "Languages with a Wikipedia article": 53,
+    "English Wikipedia views in a year": 2090,
+    "Views per language": 39,
+    "Group": "Fewest views per language"
+   },
+   {
+    "Landmark": "Konopiště Castle",
+    "Country": "Czech Republic",
+    "Type": "castle",
+    "Languages with a Wikipedia article": 35,
+    "English Wikipedia views in a year": 825,
+    "Views per language": 24,
+    "Group": "Fewest views per language"
+   }
+  ],
+  "chart_config": {
+   "title": "This French château has Wikipedia articles in 100 languages, but few readers",
+   "intro": "Only three of 5,793 castles, forts and palaces are covered in more languages than Château de Montsoreau. Each dot is a landmark with articles in 30 or more; <b style=\"color:#c0392b\">red dots</b> are the 10 with the fewest views per language.",
+   "notes": "Both axes use logarithmic scales. Views cover 365 days and appear to count only the English edition: landmarks without an English article are recorded with zero or missing views.",
+   "source_name": "Castlemap / Wikidata, via TidyTuesday",
+   "source_url": "https://thecastlemap.com/data/",
+   "aria_description": "Scatter plot of 284 landmarks comparing the number of languages with a Wikipedia article and English Wikipedia views in a year. Views generally rise with languages. Château de Montsoreau stands out with 100 languages but about 11,000 views, while the Palace of Versailles has 108 languages and about 756,000 views.",
+   "x_column": "Languages with a Wikipedia article",
+   "y_column": "English Wikipedia views in a year",
+   "x_log": true,
+   "y_log": true,
+   "x_range": [
+    28,
+    220
+   ],
+   "y_range": [
+    500,
+    2000000
+   ],
+   "x_ticks": [
+    30,
+    50,
+    100,
+    200
+   ],
+   "y_ticks": [
+    1000,
+    10000,
+    100000,
+    1000000
+   ],
+   "x_format": "0",
+   "y_format": "0,0",
+   "color_column": "Group",
+   "color_category": {
+    "Fewest views per language": "#c0392b",
+    "Other landmarks": "#a9b4bd"
+   },
+   "show_color_key": false,
+   "fixed_size": 5,
+   "opacity": 0.8,
+   "outlines": true,
+   "color_outline": "#ffffff",
+   "label_column": "Landmark",
+   "auto_labels": false,
+   "highlight_labeled": false,
+   "add_labels": [
+    "Great Wall of China",
+    "Palace of Versailles",
+    "Sandringham House",
+    "Melilla la Vieja",
+    "Konopiště Castle",
+    "Qal'at Bani Hammad",
+    "Castillo de San Pedro de la Roca"
+   ],
+   "text_annotations": [
+    {
+     "x": 100,
+     "y": 11059,
+     "text": "<b>Château de Montsoreau</b><br>100 languages,<br>11,059 views",
+     "align": "tc",
+     "dy": 8,
+     "color": "#c0392b",
+     "size": 13,
+     "width": 30
+    }
+   ],
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 440,
+   "tooltip_enabled": true,
+   "tooltip_title": "{{ landmark }}",
+   "tooltip_body": "{{ country }} ({{ type }})<br>{{ languages_with_a_wikipedia_article }} languages<br>{{ FORMAT(english_wikipedia_views_in_a_year, '0,0') }} English Wikipedia views in a year"
+  }
+ },
+ "code": [
+  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.describe(include='all').T.to_string())\nprint(df.head(5).T.to_string())\nfor c in df.columns:\n    if df[c].nunique()<40: print(df[c].value_counts(dropna=False))\nprint(df.isna().sum())",
+  "import pandas as pd, numpy as np\nd='{data}/'\ndf=pd.read_csv(d+'world_castles.csv')\nc=['name','category','country','year','sitelinks','pageviews','fame_rank']\nprint(df.sort_values('sitelinks',ascending=False)[c].head(45).to_string())\nprint(df.sort_values('pageviews',ascending=False)[c].head(25).to_string())\nx=df[df.sitelinks>=30].copy();x['r']=x.pageviews/x.sitelinks\nprint(len(x));print(x.sort_values('r')[c+['r']].head(25).to_string())\nprint(df[df.pageviews.isna()][c])\n",
+  "import pandas as pd, numpy as np\nd='{data}/'\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.wikipedia.str.extract(r'//(\\w+)\\.')[0].value_counts().head(12))\nprint(pd.crosstab(df.country,df.category,margins=True).sort_values('All',ascending=False).head(25))\nprint(df.groupby('category').year.describe(percentiles=[.1,.25,.5,.75,.9]).to_string())\ny=df[df.year>=900].copy();y['c']=(y.year//100*100)\nprint(pd.crosstab(y.c,y.category))\nprint(df.groupby('category')[['sitelinks','pageviews']].median(), df.category.value_counts())\nprint(df[df.country.str.contains('Mont|Turk')].country.value_counts())",
+  "import pandas as pd, numpy as np\nd='{data}/'\ndf=pd.read_csv(d+'world_castles.csv')\ndf['l']=df.wikipedia.str.extract(r'//([\\w-]+)\\.')[0]\nx=df[df.sitelinks>=30].copy();x['r']=x.pageviews/x.sitelinks\nb=np.polyfit(np.log(x.sitelinks),np.log(x.pageviews),1);x['res']=np.log(x.pageviews)-np.polyval(b,np.log(x.sitelinks));print(b)\nfor _,r in x.sort_values('res').head(16).iterrows(): print(r['name'],r.sitelinks,r.pageviews,round(r.res,2),r.wikipedia)\nprint(x.sort_values('res').tail(12)[['name','sitelinks','pageviews','res']])\nprint(x.l.value_counts(), x.pageviews.describe())\nprint(df[(df.sitelinks>=80)][['name','pageviews']].pageviews.describe())\no=df[df.index!=3]; print('similar views', o[o.pageviews.between(9000,13000)].sitelinks.describe())\nprint('90-110',df[df.sitelinks.between(75,125)][['name','sitelinks','pageviews']])\nprint('views rank', (df.pageviews>11059).sum()+1)\ns=df[df.sitelinks.between(8,14)];print(s.groupby(s.l=='en').pageviews.describe())\nprint(df[df.name.str.contains('Montsoreau')].T)\nfor t in (15,20,25,40,50): print(t,(df.sitelinks>=t).sum(), df[df.sitelinks>=t].pageviews.min())",
+  "import pandas as pd\nd='{data}/'\no='{out}/'\ndf=pd.read_csv(d+'world_castles.csv')\nen=df.wikipedia.str.startswith('https://en.')\nprint('non-en',(~en).sum(),'max views',df[~en].pageviews.max(),'| en zero-view',(df[en].pageviews==0).sum())\nx=df[df.sitelinks>=30].copy();x['r']=x.pageviews/x.sitelinks\nlow=x.nsmallest(10,'r').index\nx['Group']=['Fewest views per language' if i in low else 'Other landmarks' for i in x.index]\nout=x.assign(o=x.Group.eq('Fewest views per language')).sort_values(['o','fame_rank'])[['name','country','category','sitelinks','pageviews','r','Group']]\nout['r']=out.r.round().astype(int);out['pageviews']=out.pageviews.astype(int);out['sitelinks']=out.sitelinks.astype(int)\nout.columns=['Landmark','Country','Type','Languages with a Wikipedia article','English Wikipedia views in a year','Views per language','Group']\nout.to_csv(o+'languages_vs_views.csv',index=False)\nprint(len(out));print(out.tail(11).to_string())"
+ ],
+ "reply": "I made a Datawrapper scatter plot for the third question, landmarks with articles in many languages but few readers. I haven't seen it drawn, though. The preview and the PNG export both returned the same generic three-bar image. The saved settings are correct, but check the label placement in the editor before you publish.\n\n**Chart:** \"This French château has Wikipedia articles in 100 languages, but few readers\" (unpublished): https://app.datawrapper.de/edit/fake1/visualize#refine\n\n**What it shows**\n- Each dot is one of the 284 landmarks with articles in 30 or more languages, plotted by number of languages against yearly Wikipedia views. Both axes are logarithmic.\n- Views generally rise with the number of languages, and Château de Montsoreau is the standout exception. It ranks fourth of 5,793 for languages, but had only 11,059 views.\n- The Palace of Versailles has 108 languages and about 756,000 views.\n- The 10 landmarks with the fewest views per language are in red, including Melilla la Vieja and Konopiště Castle.\n\n**Pageviews seem to be English-only.** The data dictionary just says \"Wikipedia pageviews\". But of the 922 landmarks whose linked article isn't in English, 921 have exactly zero views and one is blank. \"Few readers\" therefore means few English-language readers, so I labelled the axis that way and added a note to the chart. Very low counts, such as Konopiště's 825, could also come from a renamed article; I couldn't check that.\n\n**The other two questions**\n- **Most castles:** Japan has the most landmarks classed as castles (169), then Spain (166) and Germany (164). Counting all types, France leads with 351, just ahead of Italy (350) and Germany (349). The UK's countries are listed separately.\n- **Palaces and fortresses:** palaces are slightly newer, with a median founding year of 1716 against 1667. About 38% of all landmarks have no founding year, so treat that gap cautiously.\n\nThe charted data is in `{out}/languages_vs_views.csv`.",
+ "seconds": 77.5,
+ "cost_usd": 0.6775547500000001,
+ "input_tokens": 321012,
+ "output_tokens": 7935
+}

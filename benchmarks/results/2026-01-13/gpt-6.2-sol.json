@@ -1,0 +1,52 @@
+{
+ "task_id": "2026-01-13",
+ "model": "gpt-6.2-sol",
+ "chart": {
+  "chart_type": "bar",
+  "data": {
+   "Language": [
+    "Arabic",
+    "Fulani",
+    "Mooré",
+    "Soninke",
+    "Gourmanché",
+    "Lozi",
+    "Bariba",
+    "Khwe",
+    "Mampruli",
+    "Portuguese",
+    "Swahili"
+   ],
+   "Countries listed": [
+    12,
+    10,
+    8,
+    8,
+    6,
+    6,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "chart_config": {
+   "title": "Arabic and Fulani appear in the most country listings",
+   "intro": "Number of distinct African countries listed per language in the TidyTuesday dataset. Of 502 language names, 155 appear in more than one country and 11 appear in at least five.",
+   "notes": "The dataset draws on Wikipedia’s official status listings. Counts use distinct language–country pairs and reflect the coverage of the dataset.",
+   "source_name": "TidyTuesday · The Languages of Africa",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
+   "aria_description": "Horizontal bar chart of the 11 language names listed in at least five countries. Arabic leads with 12, followed by Fulani with 10 and Mooré and Soninke with eight each."
+  }
+ },
+ "code": [
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print((p/'readme.md').read_text()); d=pd.read_csv(p/'africa.csv'); print(d.shape); print(d.head().to_string())",
+  "import pandas as pd\nx=pd.read_csv('{data}/africa.csv'); print(x.nunique()); print(x.groupby('language').agg(n=('country','nunique'),s=('native_speakers','nunique')).sort_values('n',ascending=False).head(20)); print(x.groupby('country').language.nunique().nlargest(8)); y=x[['language','country']].drop_duplicates(); a=y.groupby('language').country.nunique(); print(a.value_counts().sort_index()); print(y[y.language.isin(a[a>=7].index)].groupby('language').country.agg(', '.join).to_string()); print(x.duplicated().sum())"
+ ],
+ "reply": "Created a [Datawrapper bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine) ranking the 11 language names listed in at least five African countries in the TidyTuesday dataset.\n\nArabic appears in the most country listings (12), followed by Fulani (10), then Mooré and Soninke (8 each). Across the full dataset, 155 of 502 language names appear in more than one country.\n\nI counted each language–country pair once. The counts reflect coverage in Wikipedia’s official-status listings, which the dataset uses as its source.",
+ "seconds": 18.0,
+ "cost_usd": null,
+ "input_tokens": 61911,
+ "output_tokens": 708
+}

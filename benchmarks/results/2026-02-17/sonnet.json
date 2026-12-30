@@ -1,0 +1,536 @@
+{
+ "task_id": "2026-02-17",
+ "model": "sonnet",
+ "chart": {
+  "chart_type": "multiple_line",
+  "data": [
+   {
+    "Year": "1971",
+    "Sheep": 83.8,
+    "Deer": null,
+    "Pigs": 100,
+    "Beef cattle": 76.2,
+    "Dairy cattle": 47.7,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1972",
+    "Sheep": 86.6,
+    "Deer": null,
+    "Pigs": 86.4,
+    "Beef cattle": 84.9,
+    "Dairy cattle": 49.1,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1973",
+    "Sheep": 80.6,
+    "Deer": null,
+    "Pigs": 86.2,
+    "Beef cattle": 91.6,
+    "Dairy cattle": 47.2,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1974",
+    "Sheep": 79.5,
+    "Deer": null,
+    "Pigs": 83.7,
+    "Beef cattle": 99.1,
+    "Dairy cattle": 45.9,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1975",
+    "Sheep": 78.7,
+    "Deer": null,
+    "Pigs": 76.4,
+    "Beef cattle": 100,
+    "Dairy cattle": 44.8,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1976",
+    "Sheep": 80.2,
+    "Deer": null,
+    "Pigs": 78.4,
+    "Beef cattle": 96.7,
+    "Dairy cattle": 43.7,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1977",
+    "Sheep": 84.1,
+    "Deer": null,
+    "Pigs": 87.9,
+    "Beef cattle": 92.8,
+    "Dairy cattle": 43.3,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1978",
+    "Sheep": 87.2,
+    "Deer": null,
+    "Pigs": 85.7,
+    "Beef cattle": 87.5,
+    "Dairy cattle": 43.5,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1979",
+    "Sheep": 90.7,
+    "Deer": 2.4,
+    "Pigs": 80.3,
+    "Beef cattle": 81.4,
+    "Dairy cattle": 43.3,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1980",
+    "Sheep": 97.8,
+    "Deer": 5.9,
+    "Pigs": 78.6,
+    "Beef cattle": 82,
+    "Dairy cattle": 44.3,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1981",
+    "Sheep": 99.4,
+    "Deer": 6.2,
+    "Pigs": 76.1,
+    "Beef cattle": 81.2,
+    "Dairy cattle": 43.6,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1982",
+    "Sheep": 100,
+    "Deer": 8.6,
+    "Pigs": 73.5,
+    "Beef cattle": 77.9,
+    "Dairy cattle": 44.9,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1983",
+    "Sheep": 99.9,
+    "Deer": 11.1,
+    "Pigs": 74,
+    "Beef cattle": 71.4,
+    "Dairy cattle": 46.8,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1984",
+    "Sheep": 99.2,
+    "Deer": 14.7,
+    "Pigs": 79.1,
+    "Beef cattle": 72,
+    "Dairy cattle": 48.5,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1985",
+    "Sheep": 96.5,
+    "Deer": 18.2,
+    "Pigs": 82.3,
+    "Beef cattle": 73.3,
+    "Dairy cattle": 49.4,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1986",
+    "Sheep": 96,
+    "Deer": 22.3,
+    "Pigs": 78.8,
+    "Beef cattle": 77.5,
+    "Dairy cattle": 50.7,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1987",
+    "Sheep": 91.4,
+    "Deer": 28.5,
+    "Pigs": 77.1,
+    "Beef cattle": 76.3,
+    "Dairy cattle": 47.7,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1988",
+    "Sheep": 91.9,
+    "Deer": 34.5,
+    "Pigs": 74.9,
+    "Beef cattle": 77.2,
+    "Dairy cattle": 47.8,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1989",
+    "Sheep": 86.2,
+    "Deer": 44.4,
+    "Pigs": 74.5,
+    "Beef cattle": 71.9,
+    "Dairy cattle": 49.3,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1990",
+    "Sheep": 82.3,
+    "Deer": 55.6,
+    "Pigs": 71.5,
+    "Beef cattle": 73,
+    "Dairy cattle": 51.4,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1991",
+    "Sheep": 78.5,
+    "Deer": 64.3,
+    "Pigs": 73.8,
+    "Beef cattle": 74.2,
+    "Dairy cattle": 51.2,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1992",
+    "Sheep": 74.8,
+    "Deer": 64.6,
+    "Pigs": 74.5,
+    "Beef cattle": 74.3,
+    "Dairy cattle": 51.8,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1993",
+    "Sheep": 71.5,
+    "Deer": 61.4,
+    "Pigs": 71.6,
+    "Beef cattle": 75.6,
+    "Dairy cattle": 53,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1994",
+    "Sheep": 70.4,
+    "Deer": 70.1,
+    "Pigs": 76.6,
+    "Beef cattle": 80.2,
+    "Dairy cattle": 57.3,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1995",
+    "Sheep": 69.4,
+    "Deer": 67.1,
+    "Pigs": 78.1,
+    "Beef cattle": 82.3,
+    "Dairy cattle": 61.1,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1996",
+    "Sheep": 67.4,
+    "Deer": 67.9,
+    "Pigs": 76.8,
+    "Beef cattle": 77.1,
+    "Dairy cattle": 62.2,
+    "Meat chickens": null
+   },
+   {
+    "Year": "1999",
+    "Sheep": 65,
+    "Deer": 95.4,
+    "Pigs": 66.8,
+    "Beef cattle": 73.8,
+    "Dairy cattle": 64.4,
+    "Meat chickens": null
+   },
+   {
+    "Year": "2002",
+    "Sheep": 56.3,
+    "Deer": 93.8,
+    "Pigs": 62,
+    "Beef cattle": 71.4,
+    "Dairy cattle": 77.1,
+    "Meat chickens": 86.9
+   },
+   {
+    "Year": "2003",
+    "Sheep": 56.3,
+    "Deer": 96.2,
+    "Pigs": 68.3,
+    "Beef cattle": 73.5,
+    "Dairy cattle": 76.2,
+    "Meat chickens": 77.6
+   },
+   {
+    "Year": "2004",
+    "Sheep": 55.9,
+    "Deer": 100,
+    "Pigs": 70.4,
+    "Beef cattle": 70.7,
+    "Dairy cattle": 76.9,
+    "Meat chickens": 68.7
+   },
+   {
+    "Year": "2005",
+    "Sheep": 56.7,
+    "Deer": 97.1,
+    "Pigs": 61.9,
+    "Beef cattle": 70.3,
+    "Dairy cattle": 75.9,
+    "Meat chickens": 71.5
+   },
+   {
+    "Year": "2006",
+    "Sheep": 57,
+    "Deer": 90.3,
+    "Pigs": 64.4,
+    "Beef cattle": 70.5,
+    "Dairy cattle": 77.2,
+    "Meat chickens": 63.5
+   },
+   {
+    "Year": "2007",
+    "Sheep": 54.7,
+    "Deer": 79.5,
+    "Pigs": 66.4,
+    "Beef cattle": 69.8,
+    "Dairy cattle": 78.5,
+    "Meat chickens": 74.9
+   },
+   {
+    "Year": "2008",
+    "Sheep": 48.5,
+    "Deer": 69.6,
+    "Pigs": 58.8,
+    "Beef cattle": 65.7,
+    "Dairy cattle": 83.3,
+    "Meat chickens": 74.2
+   },
+   {
+    "Year": "2009",
+    "Sheep": 46.1,
+    "Deer": 65.2,
+    "Pigs": 58.5,
+    "Beef cattle": 65.2,
+    "Dairy cattle": 87.5,
+    "Meat chickens": 66.7
+   },
+   {
+    "Year": "2010",
+    "Sheep": 46.3,
+    "Deer": 63.9,
+    "Pigs": 60.7,
+    "Beef cattle": 62.7,
+    "Dairy cattle": 88.3,
+    "Meat chickens": 68.5
+   },
+   {
+    "Year": "2011",
+    "Sheep": 44.3,
+    "Deer": 62,
+    "Pigs": 59.2,
+    "Beef cattle": 61.1,
+    "Dairy cattle": 92.2,
+    "Meat chickens": 70
+   },
+   {
+    "Year": "2012",
+    "Sheep": 44.5,
+    "Deer": 60.4,
+    "Pigs": 56.8,
+    "Beef cattle": 59.3,
+    "Dairy cattle": 96.2,
+    "Meat chickens": 73.4
+   },
+   {
+    "Year": "2013",
+    "Sheep": 43.8,
+    "Deer": 58.5,
+    "Pigs": 53.9,
+    "Beef cattle": 58.8,
+    "Dairy cattle": 96.8,
+    "Meat chickens": 73
+   },
+   {
+    "Year": "2014",
+    "Sheep": 42.4,
+    "Deer": 54.5,
+    "Pigs": 52,
+    "Beef cattle": 58.3,
+    "Dairy cattle": 100,
+    "Meat chickens": 76.8
+   },
+   {
+    "Year": "2015",
+    "Sheep": 41.4,
+    "Deer": 51.2,
+    "Pigs": 48.6,
+    "Beef cattle": 56.4,
+    "Dairy cattle": 96.8,
+    "Meat chickens": 80.3
+   },
+   {
+    "Year": "2016",
+    "Sheep": 39.2,
+    "Deer": 47.5,
+    "Pigs": 46.1,
+    "Beef cattle": 56.1,
+    "Dairy cattle": 98.8,
+    "Meat chickens": 87.3
+   },
+   {
+    "Year": "2017",
+    "Sheep": 39.2,
+    "Deer": 47.6,
+    "Pigs": 49.6,
+    "Beef cattle": 57.5,
+    "Dairy cattle": 97.5,
+    "Meat chickens": 92.6
+   },
+   {
+    "Year": "2018",
+    "Sheep": 38.8,
+    "Deer": 48.5,
+    "Pigs": 52,
+    "Beef cattle": 59.1,
+    "Dairy cattle": 95.3,
+    "Meat chickens": 94.4
+   },
+   {
+    "Year": "2019",
+    "Sheep": 38.2,
+    "Deer": 46.1,
+    "Pigs": 46.4,
+    "Beef cattle": 61.8,
+    "Dairy cattle": 93.5,
+    "Meat chickens": 94.7
+   },
+   {
+    "Year": "2020",
+    "Sheep": 37,
+    "Deer": 47.4,
+    "Pigs": 42.5,
+    "Beef cattle": 61.7,
+    "Dairy cattle": 92.6,
+    "Meat chickens": 94.4
+   },
+   {
+    "Year": "2021",
+    "Sheep": 36.6,
+    "Deer": 46.3,
+    "Pigs": 45.1,
+    "Beef cattle": 63,
+    "Dairy cattle": 92.3,
+    "Meat chickens": 99.1
+   },
+   {
+    "Year": "2022",
+    "Sheep": 35.7,
+    "Deer": 45.2,
+    "Pigs": 49.9,
+    "Beef cattle": 60.7,
+    "Dairy cattle": 88.5,
+    "Meat chickens": 97.6
+   },
+   {
+    "Year": "2023",
+    "Sheep": 34.6,
+    "Deer": 42.2,
+    "Pigs": 45.3,
+    "Beef cattle": 58.1,
+    "Dairy cattle": 87.9,
+    "Meat chickens": 100
+   },
+   {
+    "Year": "2024",
+    "Sheep": 33.5,
+    "Deer": 40.3,
+    "Pigs": 44.1,
+    "Beef cattle": 58.5,
+    "Dairy cattle": 87.1,
+    "Meat chickens": 97.5
+   }
+  ],
+  "chart_config": {
+   "title": "Sheep aren't the only New Zealand livestock far below their peak",
+   "intro": "Number of animals each year as a percentage of that type's highest count since 1971. Headings show where each stood in 2024.",
+   "notes": "Years ending June. These are counts of live animals, not meat production; dairy cattle are shown for comparison. Deer figures start in 1979 and meat chickens (broilers) in 2002. There are no figures for 1997, 1998, 2000 and 2001, so lines join the years on either side.",
+   "source_name": "Stats NZ via Figure.NZ",
+   "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
+   "aria_description": "Six small line charts of New Zealand livestock numbers as a share of each one's peak. In 2024 sheep were at 34% of their 1982 peak, deer 40% of 2004, pigs 44% of 1971, beef cattle 58% of 1975, dairy cattle 87% of 2014 and meat chickens 98% of 2023.",
+   "panels": [
+    {
+     "column": "Sheep",
+     "title": "Sheep: 34% of peak"
+    },
+    {
+     "column": "Deer",
+     "title": "Deer: 40%"
+    },
+    {
+     "column": "Pigs",
+     "title": "Pigs: 44%"
+    },
+    {
+     "column": "Beef cattle",
+     "title": "Beef cattle: 58%"
+    },
+    {
+     "column": "Dairy cattle",
+     "title": "Dairy cattle: 87%"
+    },
+    {
+     "column": "Meat chickens",
+     "title": "Meat chickens: 98%"
+    }
+   ],
+   "grid_column": 3,
+   "grid_column_mobile": 2,
+   "independent_y_scales": false,
+   "custom_range_y": [
+    0,
+    100
+   ],
+   "custom_ticks_y": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "y_grid_format": "0",
+   "x_grid_format": "YYYY",
+   "tooltip_number_format": "0",
+   "base_color": "#1d81a2",
+   "color_category": {
+    "Sheep": "#c71e1d"
+   },
+   "area_fill": {
+    "enabled": true,
+    "use_line_color": true,
+    "opacity": 0.12
+   },
+   "symbols": {
+    "enabled": true,
+    "on": "last",
+    "size": 3.5
+   }
+  }
+ },
+ "code": [
+  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\ndf=pd.read_csv(d+'dataset.csv')\nprint(df.shape); print(df.head(20)); print(df.dtypes)\nfor c in df.columns: print(c, df[c].nunique())\ng=df.groupby(['measure','value_unit'])['year_ended_june'].agg(['min','max','count'])\npd.set_option('display.width',200); print(g.to_string())",
+  "import pandas as pd, re\nd='{data}/'\ndf=pd.read_csv(d+'dataset.csv')\nm=df.groupby(['measure','value_label'])['year_ended_june'].agg(['min','max','count'])\nfor (a,b),r in m.iterrows():\n    if re.search('(?i)total|sheep|cattle|deer|pig|goat|chick|poultry|grape|kiwi|avocado|wine|milk|wool|lamb',a):\n        print(a,'|',b,'|',r['min'],r['max'],r['count'])",
+  "import pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'dataset.csv')\nkeys=['Total Sheep','Total Beef Cattle','Total Dairy Cattle (including Bobby Calves)','Total Deer','Total Pigs','Total goats','Total poultry','Chickens for meat production/broilers','Wine grapes','Kiwifruit','Avocados','Apples']\np=df[df.measure.isin(keys)].pivot_table(index='year_ended_june',columns='measure',values='value')\np=p[keys]\npd.set_option('display.width',250)\np.columns=['sheep','beef','dairy','deer','pigs','goats','poultry','broilers','wine','kiwi','avo','apple']\nprint(p.loc[1970:].to_string())\nprint(p.sheep.idxmax(), p.sheep.max())",
+  "import pandas as pd\nd='{data}/'\nout='{out}/'\ndf=pd.read_csv(d+'dataset.csv')\ncols={'Total Sheep':'Sheep','Total Beef Cattle':'Beef cattle','Total Pigs':'Pigs','Total Deer':'Deer','Total Dairy Cattle (including Bobby Calves)':'Dairy cattle','Chickens for meat production/broilers':'Meat chickens'}\np=df[df.measure.isin(cols)].pivot_table(index='year_ended_june',columns='measure',values='value')[list(cols)].rename(columns=cols).loc[1971:]\nprint(pd.DataFrame({'peak':p.max(),'peakyr':p.idxmax(),'first':p.apply(lambda s:s.first_valid_index()),'last':p.apply(lambda s:s.dropna().iloc[-1]),'pct':p.apply(lambda s:s.dropna().iloc[-1]/s.max()*100)}))\nidx=(p/p.max()*100).round(1)\nidx=idx.reindex(range(1971,2025))\nidx.index.name='Year'\nidx.to_csv(out+'livestock_pct_of_peak.csv')\n# growth scan, hectares\nh=df[df.value_label=='Hectares'].pivot_table(index='year_ended_june',columns='measure',values='value')\nr=[]\nfor c in h:\n    s=h[c].dropna()\n    if 2024 in s.index and 2002 in s.index and s[2002]>500: r.append((c,s[2002],s[2024],s[2024]/s[2002]-1,s.index[0],s.iloc[0]))\nfor x in sorted(r,key=lambda x:-x[3])[:10]: print(x)",
+  "import pandas as pd, json\nout='{out}/'\nidx=pd.read_csv(out+'livestock_pct_of_peak.csv').dropna(how='all',subset=['Sheep','Beef cattle','Pigs','Deer','Dairy cattle','Meat chickens'])\nnames={'Sheep':'Sheep: 34% of 1982 peak','Deer':'Deer: 40% of 2004 peak','Pigs':'Pigs: 44% of 1971 peak','Beef cattle':'Beef cattle: 58% of 1975 peak','Dairy cattle':'Dairy cattle: 87% of 2014 peak','Meat chickens':'Meat chickens: 98% of 2023 peak'}\nidx=idx[['Year']+list(names)].rename(columns=names)\nidx['Year']=idx.Year.astype(int).astype(str)\nprint(json.dumps([{k:(None if pd.isna(v) else v) for k,v in r.items()} for r in idx.to_dict('records')],separators=(',',':')))"
+ ],
+ "reply": "I created the chart in Datawrapper as an unpublished draft: **\"Sheep aren't the only New Zealand livestock far below their peak\"**. [Open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Check the layout before using it.** The preview and PNG export showed only three plain blue bars, not the chart. The saved settings read back as six small line charts, but I haven't seen them drawn.\n\nIt shows each animal type as a percentage of its own highest count since 1971, so sheep in the tens of millions and pigs in the hundreds of thousands share one scale.\n\n**Is sheep's decline unique?** No, though sheep have fallen furthest from their peak:\n\n| Animal | Peak year | 2024 level, as % of peak |\n|---|---|---|\n| Sheep | 1982 | 34% |\n| Deer | 2004 | 40% |\n| Pigs | 1971 | 44% |\n| Beef cattle | 1975 | 58% |\n| Dairy cattle | 2014 | 87% |\n| Meat chickens | 2023 | 98% |\n\nThe patterns differ. Deer rose steeply and then fell. Dairy cattle grew about 83% from 1971 to 2024, despite slipping since 2014. Meat chickens are near their high, though those figures only start in 2002.\n\n**What has grown most?** The data mostly has planted area for crops, not output. Among the fruit crops I compared, from 1982 to 2024:\n\n- **Wine grapes:** about 5,300 to 37,600 hectares, roughly 7 times as much and by far the largest gain in area.\n- **Cherries:** about 7 times as much too, but from a tiny base (180 to 1,340 hectares).\n- **Avocados:** about 6 times as much (740 to 4,340 hectares).\n\n**Caveats**\n- **Not meat output:** these are counts of live animals, so they can't show whether meat production fell. Heavier animals or faster turnover could make output move differently from numbers.\n- **Gaps:** there are no figures for 1997, 1998, 2000 or 2001, and the lines run straight across those years.\n- **No causes:** the data shows what changed, not why. Land use shifting from sheep to dairy is one idea to investigate, but this chart doesn't test it.\n\nThe chart data is saved as `livestock_pct_of_peak.csv` in `{out}/`.",
+ "seconds": 74.4,
+ "cost_usd": 0.7439395000000001,
+ "input_tokens": 248911,
+ "output_tokens": 11005
+}

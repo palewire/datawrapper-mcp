@@ -1,0 +1,1524 @@
+{
+ "task_id": "2026-05-12",
+ "model": "opus",
+ "chart": {
+  "chart_type": "symbol_map",
+  "data": [
+   {
+    "City": "Aarhus",
+    "Lat": 56.16,
+    "Lon": 10.21,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Adana",
+    "Lat": 37.0,
+    "Lon": 35.31,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Addis Ababa",
+    "Lat": 9.03,
+    "Lon": 38.74,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Alexandria",
+    "Lat": 31.2,
+    "Lon": 29.89,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Almaty",
+    "Lat": 43.24,
+    "Lon": 76.92,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Antwerp",
+    "Lat": 51.22,
+    "Lon": 4.4,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Aqaba",
+    "Lat": 29.53,
+    "Lon": 35.01,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Astana",
+    "Lat": 51.13,
+    "Lon": 71.43,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Baku",
+    "Lat": 40.37,
+    "Lon": 49.84,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Bangkok",
+    "Lat": 13.75,
+    "Lon": 100.52,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Bethlehem",
+    "Lat": 31.7,
+    "Lon": 35.21,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Bishkek",
+    "Lat": 42.87,
+    "Lon": 74.57,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Bizerte",
+    "Lat": 37.27,
+    "Lon": 9.87,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Bordeaux",
+    "Lat": 44.84,
+    "Lon": -0.58,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Budapest",
+    "Lat": 47.5,
+    "Lon": 19.04,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Cape Town",
+    "Lat": -33.93,
+    "Lon": 18.42,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Chengdu",
+    "Lat": 30.66,
+    "Lon": 104.06,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Colombo",
+    "Lat": 6.92,
+    "Lon": 79.83,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Constanța",
+    "Lat": 44.17,
+    "Lon": 28.64,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Daegu",
+    "Lat": 35.87,
+    "Lon": 128.6,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Daugavpils",
+    "Lat": 55.87,
+    "Lon": 26.52,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Debrecen",
+    "Lat": 47.53,
+    "Lon": 21.64,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Dresden",
+    "Lat": 51.05,
+    "Lon": 13.74,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Dushanbe",
+    "Lat": 38.57,
+    "Lon": 68.79,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Edinburgh",
+    "Lat": 55.95,
+    "Lon": -3.19,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Gdańsk",
+    "Lat": 54.35,
+    "Lon": 18.65,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Genoa",
+    "Lat": 44.41,
+    "Lon": 8.93,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Gothenburg",
+    "Lat": 57.71,
+    "Lon": 11.97,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Graz",
+    "Lat": 47.07,
+    "Lon": 15.44,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Guadalajara",
+    "Lat": 20.68,
+    "Lon": -103.35,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Haifa",
+    "Lat": 32.82,
+    "Lon": 35.0,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Haiphong",
+    "Lat": 20.8,
+    "Lon": 106.67,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Hamburg",
+    "Lat": 53.55,
+    "Lon": 10.0,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Ho Chi Minh City",
+    "Lat": 10.78,
+    "Lon": 106.7,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Isfahan",
+    "Lat": 32.65,
+    "Lon": 51.67,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Jeddah",
+    "Lat": 21.54,
+    "Lon": 39.17,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Khartoum",
+    "Lat": 15.6,
+    "Lon": 32.53,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Kotka",
+    "Lat": 60.47,
+    "Lon": 26.95,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Košice",
+    "Lat": 48.72,
+    "Lon": 21.25,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Krasnoyarsk",
+    "Lat": 56.01,
+    "Lon": 92.87,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Le Havre",
+    "Lat": 49.49,
+    "Lon": 0.11,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Limassol",
+    "Lat": 34.67,
+    "Lon": 33.04,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Los Angeles",
+    "Lat": 34.05,
+    "Lon": -118.24,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Lyon",
+    "Lat": 45.76,
+    "Lon": 4.84,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Manama",
+    "Lat": 26.22,
+    "Lon": 50.58,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Manchester",
+    "Lat": 53.47,
+    "Lon": -2.23,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Maribor",
+    "Lat": 46.55,
+    "Lon": 15.63,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Mikkeli",
+    "Lat": 61.69,
+    "Lon": 27.27,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Minsk",
+    "Lat": 53.9,
+    "Lon": 27.56,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Montevideo",
+    "Lat": -34.87,
+    "Lon": -56.17,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Mumbai",
+    "Lat": 19.08,
+    "Lon": 72.88,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Nampo",
+    "Lat": 38.73,
+    "Lon": 125.4,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Netanya",
+    "Lat": 32.33,
+    "Lon": 34.86,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Osaka",
+    "Lat": 34.69,
+    "Lon": 135.5,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Osh",
+    "Lat": 40.53,
+    "Lon": 72.78,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Oslo",
+    "Lat": 59.91,
+    "Lon": 10.74,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Paris",
+    "Lat": 48.86,
+    "Lon": 2.35,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Piraeus",
+    "Lat": 37.94,
+    "Lon": 23.65,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Plovdiv",
+    "Lat": 42.14,
+    "Lon": 24.74,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Porto Alegre",
+    "Lat": -30.03,
+    "Lon": -51.23,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Qingdao",
+    "Lat": 36.12,
+    "Lon": 120.4,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Quebec City",
+    "Lat": 46.82,
+    "Lon": -71.22,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Riga",
+    "Lat": 56.95,
+    "Lon": 24.11,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Rishon LeZion",
+    "Lat": 31.95,
+    "Lon": 34.8,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Rotterdam",
+    "Lat": 51.92,
+    "Lon": 4.48,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Santiago de Cuba",
+    "Lat": 20.02,
+    "Lon": -75.83,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Sevastopol",
+    "Lat": 44.6,
+    "Lon": 33.52,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Shanghai",
+    "Lat": 31.23,
+    "Lon": 121.47,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Sofia",
+    "Lat": 42.7,
+    "Lon": 23.32,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "St. Petersburg",
+    "Lat": 27.77,
+    "Lon": -82.64,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Tampere",
+    "Lat": 61.5,
+    "Lon": 23.76,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Tashkent",
+    "Lat": 41.31,
+    "Lon": 69.28,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Tbilisi",
+    "Lat": 41.72,
+    "Lon": 44.79,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Tehran",
+    "Lat": 35.69,
+    "Lon": 51.39,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Thessaloniki",
+    "Lat": 40.64,
+    "Lon": 22.94,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Turin",
+    "Lat": 45.08,
+    "Lon": 7.68,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Turku",
+    "Lat": 60.45,
+    "Lon": 22.27,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Ulaanbaatar",
+    "Lat": 47.92,
+    "Lon": 106.91,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Varna",
+    "Lat": 43.21,
+    "Lon": 27.91,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Venice",
+    "Lat": 45.44,
+    "Lon": 12.33,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Wenzhou",
+    "Lat": 28.0,
+    "Lon": 120.66,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Xi'an",
+    "Lat": 34.26,
+    "Lon": 108.94,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Zagreb",
+    "Lat": 45.81,
+    "Lon": 15.98,
+    "Twin": "Saint Petersburg only",
+    "Size": 1,
+    "Note": "Twinned with Saint Petersburg"
+   },
+   {
+    "City": "Adelaide",
+    "Lat": -34.93,
+    "Lon": 138.6,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Ahmedabad",
+    "Lat": 23.02,
+    "Lon": 72.58,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Almada",
+    "Lat": 38.68,
+    "Lon": -9.16,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Amsterdam",
+    "Lat": 52.37,
+    "Lon": 4.88,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Asunción",
+    "Lat": -25.3,
+    "Lon": -57.63,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Athens",
+    "Lat": 37.98,
+    "Lon": 23.73,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Atlanta",
+    "Lat": 33.76,
+    "Lon": -84.39,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Barranquilla",
+    "Lat": 10.98,
+    "Lon": -74.8,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Batangas City",
+    "Lat": 13.75,
+    "Lon": 121.05,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Beirut",
+    "Lat": 33.89,
+    "Lon": 35.51,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Bissau",
+    "Lat": 11.86,
+    "Lon": -15.6,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Braga",
+    "Lat": 41.53,
+    "Lon": -8.42,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Bucharest",
+    "Lat": 44.41,
+    "Lon": 26.1,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Cabo Frio",
+    "Lat": -22.88,
+    "Lon": -42.02,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Cali",
+    "Lat": 3.44,
+    "Lon": -76.52,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Caracas",
+    "Lat": 10.5,
+    "Lon": -66.93,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Cebu City",
+    "Lat": 10.29,
+    "Lon": 123.9,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Coimbra",
+    "Lat": 40.21,
+    "Lon": -8.43,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Cologne",
+    "Lat": 50.94,
+    "Lon": 6.96,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Cusco",
+    "Lat": -13.52,
+    "Lon": -71.98,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Dubai",
+    "Lat": 25.27,
+    "Lon": 55.31,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Durban",
+    "Lat": -29.86,
+    "Lon": 31.02,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Espinho",
+    "Lat": 41.01,
+    "Lon": -8.64,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Fátima",
+    "Lat": 39.63,
+    "Lon": -8.67,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Guimarães",
+    "Lat": 41.44,
+    "Lon": -8.29,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Hamilton",
+    "Lat": 43.26,
+    "Lon": -79.87,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Hebron",
+    "Lat": 31.54,
+    "Lon": 35.1,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Ile Ife",
+    "Lat": 7.47,
+    "Lon": 4.57,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Iquique",
+    "Lat": -20.21,
+    "Lon": -70.15,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Jerusalem",
+    "Lat": 31.78,
+    "Lon": 35.23,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Jounieh",
+    "Lat": 33.97,
+    "Lon": 35.62,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Kaohsiung",
+    "Lat": 22.62,
+    "Lon": 120.3,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Kobe",
+    "Lat": 34.69,
+    "Lon": 135.2,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "La Paz",
+    "Lat": -16.5,
+    "Lon": -68.13,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Lagos",
+    "Lat": 6.45,
+    "Lon": 3.4,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Lahore",
+    "Lat": 31.55,
+    "Lon": 74.34,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Lamego",
+    "Lat": 41.1,
+    "Lon": -7.81,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Lisbon",
+    "Lat": 38.71,
+    "Lon": -9.14,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Liverpool",
+    "Lat": 53.41,
+    "Lon": -2.99,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Luanda",
+    "Lat": -8.84,
+    "Lon": 13.23,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "M'banza-Kongo",
+    "Lat": -6.27,
+    "Lon": 14.25,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Macau",
+    "Lat": 22.19,
+    "Lon": 113.54,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Madrid",
+    "Lat": 40.42,
+    "Lon": -3.7,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Managua",
+    "Lat": 12.15,
+    "Lon": -86.27,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Manaus",
+    "Lat": -3.12,
+    "Lon": -60.02,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Maputo",
+    "Lat": -25.92,
+    "Lon": 32.58,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Medellín",
+    "Lat": 6.24,
+    "Lon": -75.57,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Mexico City",
+    "Lat": 19.42,
+    "Lon": -99.15,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Miami",
+    "Lat": 25.78,
+    "Lon": -80.22,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Miami Beach",
+    "Lat": 25.81,
+    "Lon": -80.13,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Nairobi",
+    "Lat": -1.29,
+    "Lon": 36.82,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Nantes",
+    "Lat": 47.22,
+    "Lon": -1.55,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Naples",
+    "Lat": 40.84,
+    "Lon": 14.25,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Natal",
+    "Lat": -5.8,
+    "Lon": -35.21,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Newark",
+    "Lat": 40.74,
+    "Lon": -74.17,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Niterói",
+    "Lat": -22.88,
+    "Lon": -43.1,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Oklahoma City",
+    "Lat": 35.48,
+    "Lon": -97.54,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Olhão",
+    "Lat": 37.03,
+    "Lon": -7.84,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Oyo",
+    "Lat": 7.83,
+    "Lon": 3.93,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Petah Tikva",
+    "Lat": 32.08,
+    "Lon": 34.88,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Porto",
+    "Lat": 41.15,
+    "Lon": -8.61,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Praia",
+    "Lat": 14.92,
+    "Lon": -23.51,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Puerto Varas",
+    "Lat": -41.32,
+    "Lon": -72.98,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Póvoa de Varzim",
+    "Lat": 41.39,
+    "Lon": -8.76,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Ra'anana",
+    "Lat": 32.18,
+    "Lon": 34.87,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Ramat Gan",
+    "Lat": 32.07,
+    "Lon": 34.82,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Richardson",
+    "Lat": 32.97,
+    "Lon": -96.72,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Rufisque",
+    "Lat": 14.71,
+    "Lon": -17.27,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Samarkand",
+    "Lat": 39.65,
+    "Lon": 66.98,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "San José",
+    "Lat": 9.93,
+    "Lon": -84.08,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Santa Maria da Feira",
+    "Lat": 40.93,
+    "Lon": -8.53,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Santo Domingo",
+    "Lat": 18.48,
+    "Lon": -69.89,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Santo Tirso",
+    "Lat": 41.34,
+    "Lon": -8.48,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Seoul",
+    "Lat": 37.56,
+    "Lon": 126.99,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Sétif",
+    "Lat": 36.19,
+    "Lon": 5.41,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Tel Aviv",
+    "Lat": 32.08,
+    "Lon": 34.78,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Teresópolis",
+    "Lat": -22.41,
+    "Lon": -42.97,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Tunis",
+    "Lat": 36.8,
+    "Lon": 10.18,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Vila Nova de Gaia",
+    "Lat": 41.13,
+    "Lon": -8.62,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Viña del Mar",
+    "Lat": -33.02,
+    "Lon": -71.55,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Warsaw",
+    "Lat": 52.23,
+    "Lon": 21.01,
+    "Twin": "Rio de Janeiro only",
+    "Size": 1,
+    "Note": "Twinned with Rio de Janeiro"
+   },
+   {
+    "City": "Barcelona",
+    "Lat": 41.38,
+    "Lon": 2.18,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Beijing",
+    "Lat": 39.9,
+    "Lon": 116.41,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Buenos Aires",
+    "Lat": -34.6,
+    "Lon": -58.38,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Busan",
+    "Lat": 35.18,
+    "Lon": 129.07,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Casablanca",
+    "Lat": 33.6,
+    "Lon": -7.62,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Havana",
+    "Lat": 23.14,
+    "Lon": -82.36,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Incheon",
+    "Lat": 37.46,
+    "Lon": 126.65,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Istanbul",
+    "Lat": 41.01,
+    "Lon": 28.96,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Johannesburg",
+    "Lat": -26.2,
+    "Lon": 28.04,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Mar del Plata",
+    "Lat": -38.0,
+    "Lon": -57.55,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Nice",
+    "Lat": 43.7,
+    "Lon": 7.27,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Yerevan",
+    "Lat": 40.18,
+    "Lon": 44.51,
+    "Twin": "Both",
+    "Size": 1,
+    "Note": "Twinned with both Saint Petersburg and Rio de Janeiro"
+   },
+   {
+    "City": "Saint Petersburg",
+    "Lat": 59.95,
+    "Lon": 30.32,
+    "Twin": "Hub SP",
+    "Size": 6,
+    "Note": "96 twin cities, including Rio de Janeiro"
+   },
+   {
+    "City": "Rio de Janeiro",
+    "Lat": -22.91,
+    "Lon": -43.21,
+    "Twin": "Hub Rio",
+    "Size": 6,
+    "Note": "94 twin cities, including Saint Petersburg"
+   }
+  ],
+  "chart_config": {
+   "title": "The two most twinned cities have mostly different twins",
+   "intro": "Saint Petersburg has 96 twin cities and Rio de Janeiro has 94, well ahead of third-placed Istanbul with 65. The two are twinned with each other but share only 12 other twins.",
+   "notes": "Counts cover links between cities only, not towns or villages. The data does not show when a link was agreed or whether it is still active.",
+   "source_name": "Wikidata via bothness/twin-cities and TidyTuesday",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-05-12",
+   "aria_description": "World map of 176 cities twinned with Saint Petersburg, Rio de Janeiro or both. Saint Petersburg's twins are mostly in Europe and Asia. Rio's are spread across Portugal, the Americas, Africa and Asia. Twelve cities, including Istanbul, Beijing, Barcelona and Buenos Aires, are twinned with both.",
+   "basemap": "world-2019",
+   "latitude_column": "Lat",
+   "longitude_column": "Lon",
+   "size_column": "Size",
+   "color_column": "Twin",
+   "max_size": 10,
+   "symbol_opacity": 0.85,
+   "symbol_stroke": {
+    "color": "#ffffff",
+    "opacity": 0.9
+   },
+   "size_legend": {
+    "enabled": false
+   },
+   "color_scale": {
+    "category_colors": {
+     "Saint Petersburg only": "#1f77b4",
+     "Rio de Janeiro only": "#e67e22",
+     "Both": "#222222",
+     "Hub SP": "#1f77b4",
+     "Hub Rio": "#e67e22"
+    },
+    "category_order": [
+     "Saint Petersburg only",
+     "Rio de Janeiro only",
+     "Both",
+     "Hub SP",
+     "Hub Rio"
+    ],
+    "category_labels": {
+     "Saint Petersburg only": "Twinned with Saint Petersburg",
+     "Rio de Janeiro only": "Twinned with Rio de Janeiro",
+     "Both": "Twinned with both"
+    },
+    "exclude_from_key": [
+     "Hub SP",
+     "Hub Rio"
+    ]
+   },
+   "color_legend": {
+    "enabled": true,
+    "position": "above",
+    "show_title": false
+   },
+   "tooltip_enabled": true,
+   "tooltip_title": "{{ city }}",
+   "tooltip_body": "{{ note }}",
+   "zoomable": true,
+   "text_annotations": [
+    {
+     "text": "Saint Petersburg",
+     "x": 30.32,
+     "y": 59.95,
+     "align": "bc",
+     "dy": -10,
+     "bold": true,
+     "color": "#155a8a",
+     "size": 14
+    },
+    {
+     "text": "Rio de Janeiro",
+     "x": -43.21,
+     "y": -22.91,
+     "align": "tl",
+     "dx": 10,
+     "dy": 6,
+     "bold": true,
+     "color": "#a8540a",
+     "size": 14
+    }
+   ]
+  }
+ },
+ "code": [
+  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\nfor f in ['cities','links']:\n    x=pd.read_csv(d+f+'.csv');print(x.shape);print(x.head(8).to_string());print(x.isna().sum());print(x.describe(include='all').to_string())",
+  "import pandas as pd, collections\nd='{data}/'\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv')\nprint(c.id.duplicated().sum(), c.duplicated(['name','country']).sum(), c.duplicated(['lng','lat']).sum())\nprint(c[c.duplicated(['lng','lat'],keep=False)].sort_values('lng').to_string())\nprint('self',(l.source==l.target).sum())\np=l.apply(lambda r:tuple(sorted(r)),axis=1);print('dup',p.duplicated().sum())\nl=pd.DataFrame(p.drop_duplicates().tolist(),columns=['a','b']);l=l[l.a!=l.b]\nm=c.set_index('id');print('missing',(~l.a.isin(m.index)).sum(),(~l.b.isin(m.index)).sum())\nfor s in 'ab':\n    for k in ['name','country','continent']: l[s+k]=l[s].map(m[k])\ndeg=pd.concat([l.a,l.b]).value_counts();c['deg']=c.id.map(deg).fillna(0)\nprint(c.sort_values('deg',ascending=False).head(30).to_string());print(c.deg.describe())\nprint('domestic',(l.acountry==l.bcountry).sum())\ncp=l.apply(lambda r:tuple(sorted([r.acountry,r.bcountry])),axis=1).value_counts();print(cp.head(40))\nprint(l.apply(lambda r:tuple(sorted([r.acontinent,r.bcontinent])),axis=1).value_counts())\nimport collections\ndef comps(E,N):\n    g=collections.defaultdict(set)\n    for a,b in E:g[a].add(b);g[b].add(a)\n    seen=set();o=[]\n    for n in N:\n        if n in seen: continue\n        s=[n];seen.add(n);k=[]\n        while s:\n            x=s.pop();k.append(x)\n            for y in g[x]:\n                if y not in seen:seen.add(y);s.append(y)\n        o.append(k)\n    return sorted(o,key=len,reverse=True)\ncc=comps(zip(l.acountry,l.bcountry),c.country.unique());print([len(x) for x in cc],cc[1:])\nk=comps(zip(l.a,l.b),c.id);print(len(k),[len(x) for x in k][:20]);big=set(m.loc[k[0]].country);print(set(c.country)-big)\n# top partner by country\nE=pd.concat([l[['acountry','bcountry']].set_axis(['x','y'],axis=1),l[['bcountry','acountry']].set_axis(['x','y'],axis=1)])\nE=E[E.x!=E.y]\nt=E.groupby(['x','y']).size().reset_index(name='n');tot=t.groupby('x').n.sum()\nt['tot']=t.x.map(tot);t['sh']=t.n/t.tot\ntop=t.sort_values('n',ascending=False).drop_duplicates('x');print(top.head(70).to_string());print(top[top.tot>=20].y.value_counts())\nnc=E.groupby('x').y.nunique().sort_values(ascending=False);print(nc.head(20))\nprint(c.country.value_counts().head(200).to_string())",
+  "import pandas as pd\nd='{data}/'\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv');m=c.set_index('id')\nE=pd.concat([l,l.rename(columns={'source':'target','target':'source'})[['source','target']]])\nE['cont']=E.target.map(m.continent);E['ctry']=E.target.map(m.country);E['nm']=E.target.map(m.name)\ndeg=E.source.value_counts()\nt=E.groupby(['source','cont']).size().unstack(fill_value=0).loc[deg.index[:25]]\nt['deg']=deg;t['nctry']=E.groupby('source').ctry.nunique()\nt['dom']=E[E.ctry==E.source.map(m.country)].groupby('source').size()\nt.insert(0,'name',m.name.reindex(t.index));print(t.to_string())\nA=set(E[E.source=='Q656'].target);B=set(E[E.source=='Q8678'].target)\nprint(len(A),len(B),[(m.name[x],m.country[x]) for x in A&B], 'Q656' in B)\nfor S in (A,B):print(sorted((m.country[x],m.name[x]) for x in S));print(m.loc[list(S)].country.value_counts().head(12))\nprint((deg<=2).mean(),(deg==1).mean(),(deg>=50).sum())\nprint(c[c.name.isin(['Kyiv','Kiev','Paris','London','New York City','New York','Rome','Berlin','Tokyo','Los Angeles'])].assign(d=lambda x:x.id.map(deg)).to_string())\ncap=c.assign(d=c.id.map(deg)).sort_values('d',ascending=False).drop_duplicates('continent');print(cap)",
+  "import pandas as pd,json\nd='{data}/'\nc=pd.read_csv(d+'cities.csv',keep_default_na=False);l=pd.read_csv(d+'links.csv');m=c.set_index('id')\ndef tw(i): return set(l[l.source==i].target)|set(l[l.target==i].source)\nA,B=tw('Q656'),tw('Q8678')\nrows=[]\nfor i in (A|B)-{'Q656','Q8678'}:\n    g='Both' if i in A&B else 'Saint Petersburg only' if i in A else 'Rio de Janeiro only'\n    rows.append(dict(City=m.name[i],Lat=round(m.lat[i],2),Lon=round(m.lng[i],2),Twin=g,Size=1))\no={'Saint Petersburg only':0,'Rio de Janeiro only':1,'Both':2}\nrows.sort(key=lambda r:(o[r['Twin']],r['City']))\nx=pd.DataFrame(rows);x['City']=[m.name[i] if 0 else n for i,n in zip(x.index,x.City)]\nx.to_csv('{out}/twins.csv',index=False)\nprint(x.Twin.value_counts(),len(x))\nprint(json.dumps({k:x[k].tolist() for k in ['City','Lat','Lon','Twin']},ensure_ascii=False,separators=(',',':')))",
+  "import pandas as pd\no='{out}/'\nx=pd.read_csv(o+'twins.csv')\nx['Note']=x.Twin.map({'Both':'Twinned with both Saint Petersburg and Rio de Janeiro','Saint Petersburg only':'Twinned with Saint Petersburg','Rio de Janeiro only':'Twinned with Rio de Janeiro'})\nh=pd.DataFrame([dict(City='Saint Petersburg',Lat=59.95,Lon=30.32,Twin='Hub SP',Size=6,Note='96 twin cities, including Rio de Janeiro'),dict(City='Rio de Janeiro',Lat=-22.91,Lon=-43.21,Twin='Hub Rio',Size=6,Note='94 twin cities, including Saint Petersburg')])\nx=pd.concat([x,h]);x.to_csv(o+'twins_map.csv',index=False);print(x.Twin.value_counts(),x.isna().sum().sum())"
+ ],
+ "reply": "I made a Datawrapper world map, but I haven't seen it drawn. Both the preview and the PNG export came back as the same generic three-bar image. The settings saved correctly as a symbol map, so **open it before you share it**. Check that the world base map (`world-2019`) loads, the Europe dots are readable and the two city labels sit well. It isn't published.\n\n**\"The two most twinned cities have mostly different twins\"**: [open in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nThe map shows every city twinned with Saint Petersburg (blue), Rio de Janeiro (orange) or both (black):\n- **Far ahead of the rest:** Saint Petersburg has 96 twins and Rio has 94. Istanbul is third with 65, and the median city has 2.\n- **Little overlap:** they are twinned with each other but share only 12 other twins, including Istanbul, Beijing, Barcelona and Buenos Aires.\n- **Different reach:** 78 of Saint Petersburg's 96 twins are in Europe or Asia. Rio's are more spread out, and Portugal has the most of any country, with 14.\n\n**The other questions in the brief**\n- **Is every country connected?** Yes, all 191 countries link up in a single chain if you can move freely between cities within a country. Going only from city to city, there are 364 separate groups, though the largest has 4,553 of the 5,470 cities and includes every country.\n- **Which countries are most connected?** Germany and Poland, with 344 links, then Japan and the US with 213.\n\nI didn't chart the country pairs because they depend heavily on what counts as a \"city\". Germany has 1,086 in the data and France only 71, which probably understates links like France–Germany.\n\nThe data also doesn't say when links were agreed or whether they are still active, and the chart notes say so. The data behind the map is saved as `twins_map.csv` in your `opus` run folder.",
+ "seconds": 80.5,
+ "cost_usd": 0.7312002499999999,
+ "input_tokens": 336168,
+ "output_tokens": 8377
+}

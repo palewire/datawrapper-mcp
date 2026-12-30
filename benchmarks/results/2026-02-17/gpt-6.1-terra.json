@@ -1,0 +1,237 @@
+{
+ "task_id": "2026-02-17",
+ "model": "gpt-6.1-terra",
+ "chart": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Sheep aren't the only livestock in decline",
+   "intro": "New Zealand livestock numbers, indexed to 2002 = 100. By 2024, deer, sheep, pigs and beef cattle had declined; dairy cattle and poultry had grown.",
+   "notes": "Years ended June. Livestock counts are not measures of meat production. Dairy cattle include bobby calves; poultry includes birds raised for eggs and meat. Index compares each category with its own 2002 count.",
+   "source_name": "Stats NZ via Figure.NZ / TidyTuesday",
+   "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
+   "aria_description": "Line chart of livestock numbers indexed to 100 in 2002. By 2024, deer fell to 43, sheep to 59.6, pigs to 71.2, and beef cattle to 81.9. Dairy cattle rose to 113.1 and poultry to 112.2.",
+   "x_column": "Year",
+   "show_tooltips": true
+  },
+  "data": [
+   {
+    "Year": 2002,
+    "Beef cattle": 100,
+    "Dairy cattle": 100,
+    "Deer": 100,
+    "Pigs": 100,
+    "Poultry": 100,
+    "Sheep": 100
+   },
+   {
+    "Year": 2003,
+    "Beef cattle": 103,
+    "Dairy cattle": 98.8,
+    "Deer": 102.5,
+    "Pigs": 110.3,
+    "Poultry": 93.3,
+    "Sheep": 100
+   },
+   {
+    "Year": 2004,
+    "Beef cattle": 99,
+    "Dairy cattle": 99.8,
+    "Deer": 106.6,
+    "Pigs": 113.6,
+    "Poultry": 86.9,
+    "Sheep": 99.2
+   },
+   {
+    "Year": 2005,
+    "Beef cattle": 98.5,
+    "Dairy cattle": 98.6,
+    "Deer": 103.5,
+    "Pigs": 99.8,
+    "Poultry": 88.6,
+    "Sheep": 100.8
+   },
+   {
+    "Year": 2006,
+    "Beef cattle": 98.8,
+    "Dairy cattle": 100.2,
+    "Deer": 96.3,
+    "Pigs": 103.9,
+    "Poultry": 79.9,
+    "Sheep": 101.3
+   },
+   {
+    "Year": 2007,
+    "Beef cattle": 97.8,
+    "Dairy cattle": 101.9,
+    "Deer": 84.7,
+    "Pigs": 107.2,
+    "Poultry": 90.5,
+    "Sheep": 97.2
+   },
+   {
+    "Year": 2008,
+    "Beef cattle": 92.1,
+    "Dairy cattle": 108.1,
+    "Deer": 74.2,
+    "Pigs": 94.9,
+    "Poultry": 91,
+    "Sheep": 86.1
+   },
+   {
+    "Year": 2009,
+    "Beef cattle": 91.3,
+    "Dairy cattle": 113.5,
+    "Deer": 69.5,
+    "Pigs": 94.4,
+    "Poultry": 83.4,
+    "Sheep": 81.8
+   },
+   {
+    "Year": 2010,
+    "Beef cattle": 87.9,
+    "Dairy cattle": 114.6,
+    "Deer": 68.1,
+    "Pigs": 98,
+    "Poultry": 85.5,
+    "Sheep": 82.3
+   },
+   {
+    "Year": 2011,
+    "Beef cattle": 85.6,
+    "Dairy cattle": 119.6,
+    "Deer": 66.1,
+    "Pigs": 95.5,
+    "Poultry": 86,
+    "Sheep": 78.7
+   },
+   {
+    "Year": 2012,
+    "Beef cattle": 83.1,
+    "Dairy cattle": 124.9,
+    "Deer": 64.4,
+    "Pigs": 91.7,
+    "Poultry": 88.1,
+    "Sheep": 79
+   },
+   {
+    "Year": 2013,
+    "Beef cattle": 82.3,
+    "Dairy cattle": 125.6,
+    "Deer": 62.4,
+    "Pigs": 87,
+    "Poultry": 88.2,
+    "Sheep": 77.8
+   },
+   {
+    "Year": 2014,
+    "Beef cattle": 81.7,
+    "Dairy cattle": 129.8,
+    "Deer": 58.1,
+    "Pigs": 83.9,
+    "Poultry": 92.6,
+    "Sheep": 75.3
+   },
+   {
+    "Year": 2015,
+    "Beef cattle": 79,
+    "Dairy cattle": 125.6,
+    "Deer": 54.6,
+    "Pigs": 78.4,
+    "Poultry": 96.5,
+    "Sheep": 73.6
+   },
+   {
+    "Year": 2016,
+    "Beef cattle": 78.7,
+    "Dairy cattle": 128.2,
+    "Deer": 50.6,
+    "Pigs": 74.4,
+    "Poultry": 103.5,
+    "Sheep": 69.7
+   },
+   {
+    "Year": 2017,
+    "Beef cattle": 80.5,
+    "Dairy cattle": 126.5,
+    "Deer": 50.8,
+    "Pigs": 80.1,
+    "Poultry": 109.4,
+    "Sheep": 69.6
+   },
+   {
+    "Year": 2018,
+    "Beef cattle": 82.9,
+    "Dairy cattle": 123.7,
+    "Deer": 51.7,
+    "Pigs": 83.9,
+    "Poultry": 110.3,
+    "Sheep": 69
+   },
+   {
+    "Year": 2019,
+    "Beef cattle": 86.6,
+    "Dairy cattle": 121.3,
+    "Deer": 49.2,
+    "Pigs": 74.8,
+    "Poultry": 112.8,
+    "Sheep": 67.8
+   },
+   {
+    "Year": 2020,
+    "Beef cattle": 86.4,
+    "Dairy cattle": 120.1,
+    "Deer": 50.6,
+    "Pigs": 68.6,
+    "Poultry": 113.4,
+    "Sheep": 65.8
+   },
+   {
+    "Year": 2021,
+    "Beef cattle": 88.3,
+    "Dairy cattle": 119.8,
+    "Deer": 49.4,
+    "Pigs": 72.7,
+    "Poultry": 117.2,
+    "Sheep": 65
+   },
+   {
+    "Year": 2022,
+    "Beef cattle": 85.1,
+    "Dairy cattle": 114.9,
+    "Deer": 48.2,
+    "Pigs": 80.5,
+    "Poultry": 113,
+    "Sheep": 63.5
+   },
+   {
+    "Year": 2023,
+    "Beef cattle": 81.4,
+    "Dairy cattle": 114,
+    "Deer": 45,
+    "Pigs": 73,
+    "Poultry": 115.4,
+    "Sheep": 61.6
+   },
+   {
+    "Year": 2024,
+    "Beef cattle": 81.9,
+    "Dairy cattle": 113.1,
+    "Deer": 43,
+    "Pigs": 71.2,
+    "Poultry": 112.2,
+    "Sheep": 59.6
+   }
+  ]
+ },
+ "code": [
+  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read()[:22000])\ndf=pd.read_csv(p+'dataset.csv')\nprint('\\nSHAPE',df.shape,'\\n',df.head().to_string(), '\\nDTYPES',df.dtypes.to_string())",
+  "import pandas as pd\np='{data}/dataset.csv'\nd=pd.read_csv(p)\nprint(d.groupby(['measure','value_label']).agg(n=('value','size'),first=('year_ended_june','min'),last=('year_ended_june','max')).to_string())",
+  "import pandas as pd\nd=pd.read_csv('{data}/dataset.csv')\na=d[d.measure.str.contains('Total |Chickens for meat|Mean average',case=False)];print(a.groupby(['measure','value_label']).agg(first=('year_ended_june','min'),last=('year_ended_june','max'),n=('value','size')).to_string());print('\\n',a[a.year_ended_june.isin([2002,2024])].sort_values(['measure','year_ended_june']).to_string(index=False))",
+  "import pandas as pd\nD=pd.read_csv('{data}/dataset.csv')\nnames={'Total Sheep':'Sheep','Total Beef Cattle':'Beef cattle','Total Dairy Cattle (including Bobby Calves)':'Dairy cattle','Total Pigs':'Pigs','Total Deer':'Deer','Total poultry':'Poultry'}\nd=D[D.measure.isin(names)&D.year_ended_june.between(2002,2024)].copy();d['measure']=d.measure.map(names);p=d.pivot(index='year_ended_june',columns='measure',values='value'); print('missing:',p.isna().sum().to_dict());p=(p/p.loc[2002]*100).round(1);p.index.name='Year'; print(p.reset_index().to_json(orient='records'))"
+ ],
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt compares livestock counts from 2002 to 2024; counts do not directly measure meat production.",
+ "seconds": 29.4,
+ "cost_usd": null,
+ "input_tokens": 98662,
+ "output_tokens": 2135
+}

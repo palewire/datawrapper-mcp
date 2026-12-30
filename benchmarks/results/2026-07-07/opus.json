@@ -1,0 +1,144 @@
+{
+ "task_id": "2026-07-07",
+ "model": "opus",
+ "chart": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Age gap": "Under 2",
+    "Actual wins": 51.96,
+    "Implied by odds": 50.82
+   },
+   {
+    "Age gap": "2 to 4",
+    "Actual wins": 56.17,
+    "Implied by odds": 53.52
+   },
+   {
+    "Age gap": "4 to 6",
+    "Actual wins": 56.8,
+    "Implied by odds": 55.13
+   },
+   {
+    "Age gap": "6 to 8",
+    "Actual wins": 61.03,
+    "Implied by odds": 58.47
+   },
+   {
+    "Age gap": "8 to 10",
+    "Actual wins": 65.09,
+    "Implied by odds": 60.18
+   },
+   {
+    "Age gap": "10 or more",
+    "Actual wins": 70.41,
+    "Implied by odds": 64.41
+   }
+  ],
+  "chart_config": {
+   "title": "Younger UFC fighters win even more often than the betting odds suggest",
+   "intro": "Share of fights won by the younger fighter, compared with the win chance implied by betting odds, by age gap in years",
+   "notes": "Covers 6,476 fights from March 2010 to March 2026 that had a winner, betting odds and both birth dates. Implied chances are averages with the bookmaker's margin removed. The groups range from 1,915 fights (under 2 years) to 365 (10 or more), so the wider gaps are less certain. The vertical axis starts at 45%.",
+   "source_name": "UFCStats and Kaggle via the fightr R package (TidyTuesday)",
+   "source_url": "https://github.com/benyamindsmith/fightr",
+   "aria_description": "Line chart with two rising lines. When fighters are less than 2 years apart, the younger one wins 52% of fights, against 51% implied by betting odds. When the gap is 10 years or more, the younger one wins 70%, against 64% implied by the odds.",
+   "transformations": {
+    "column_format": {
+     "formats": [
+      {
+       "column": "Age gap",
+       "type": "text"
+      }
+     ]
+    }
+   },
+   "custom_range_y": [
+    45,
+    75
+   ],
+   "custom_ticks_y": [
+    50,
+    60,
+    70
+   ],
+   "y_grid_format": "0%",
+   "value_labels_format": "0%",
+   "tooltip_number_format": "0.0%",
+   "value_label_colors": true,
+   "label_colors": true,
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 340,
+   "lines": [
+    {
+     "column": "Actual wins",
+     "color": "#c0392b",
+     "width": "style2",
+     "direct_label": true,
+     "symbols": {
+      "on": "every",
+      "size": 5
+     },
+     "value_labels": {
+      "first": true,
+      "last": true
+     }
+    },
+    {
+     "column": "Implied by odds",
+     "color": "#5f6b76",
+     "width": "style1",
+     "direct_label": true,
+     "symbols": {
+      "on": "every",
+      "size": 4
+     },
+     "value_labels": {
+      "last": true
+     }
+    }
+   ],
+   "area_fills": [
+    {
+     "from_column": "Implied by odds",
+     "to_column": "Actual wins",
+     "color": "#c0392b",
+     "opacity": 0.13
+    }
+   ],
+   "range_annotations": [
+    {
+     "type": "y",
+     "display": "line",
+     "y0": 50,
+     "color": "#777777",
+     "stroke_type": "dashed",
+     "stroke_width": 1,
+     "opacity": 100
+    }
+   ],
+   "text_annotations": [
+    {
+     "x": "10 or more",
+     "y": 50,
+     "text": "50% = even chance",
+     "align": "tr",
+     "dy": 5,
+     "color": "#666666",
+     "size": 12
+    }
+   ]
+  }
+ },
+ "code": [
+  "\nimport pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read()[:16000])\nimport glob\nfor f in sorted(glob.glob(d+'*.csv')):\n    x=pd.read_csv(f,low_memory=False);print(f,x.shape);print(x.head(2).T.to_string()[:5000])\n",
+  "\nimport pandas as pd\nd='{data}/'\nf=pd.read_csv(d+'ufc_fights.csv',low_memory=False)\nprint(f.shape);print(f.head(3).T.to_string())\nf['date']=pd.to_datetime(f.date);print(f.date.min(),f.date.max(),f.fight_url.duplicated().sum())\nprint(f.method.value_counts(dropna=False));print(f.f1_result.value_counts(dropna=False));print(f.weight_class.value_counts().head(40))\nf['y']=f.date.dt.year\nf['m']=f.method.fillna('NA').str.split(' - ').str[0]\nprint(pd.crosstab(f.y,f.m).to_string())\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nprint(u.shape, list(u.columns)); print(u.head(2).T.to_string()[:7000])\n",
+  "\nimport pandas as pd,numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu.columns=[c.lower() for c in u.columns]\nprint(u.date.min(),u.date.max(),u.winner.value_counts(dropna=False))\nprint(u[['r_age','b_age','age_dif','reach_dif','r_odds','b_odds','r_ev','b_ev']].describe() if 'r_odds' in u else '')\nv=u[u.winner.isin(['Red','Blue'])].copy()\nv['ad']=v.r_age-v.b_age; v['w']=(v.winner=='Red')\no=v[v.ad!=0]; o=o.assign(gap=o.ad.abs(), yw=np.where(o.ad<0,o.w,~o.w).astype(int))\nprint(o.groupby('gap').yw.agg(['mean','size']))\n",
+  "\nimport pandas as pd,numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu['date']=pd.to_datetime(u.date)\nprint('dups',u.duplicated(['r_fighter','b_fighter','date']).sum())\ns=pd.read_csv(d+'ufcstats_data.csv').drop_duplicates('name',keep=False)\ndob=pd.to_datetime(s.set_index('name').dob)\nfor c in 'rb': u[c+'dob']=u[c+'_fighter'].map(dob); u[c+'a']=(u.date-u[c+'dob']).dt.days/365.25\nprint((u.r_age-u.ra).describe(),((u.r_age-np.floor(u.ra)).abs()>1).mean())\nv=u[u.winner.isin(['Red','Blue'])].copy(); v['w']=v.winner=='Red'\ndef imp(o): return np.where(o<0,-o/(-o+100),100/(o+100))\nv['pr']=imp(v.r_odds);v['pb']=imp(v.b_odds);v['p']=v.pr/(v.pr+v.pb)\ndef f(diff,bins,name):\n    x=v[(diff!=0)&diff.notna()]; dd=diff[x.index]\n    y=pd.DataFrame({'g':pd.cut(dd.abs(),bins,right=False),'w':np.where(dd>0,x.w,~x.w).astype(int),'p':np.where(dd>0,x.p,1-x.p),'has':x.p.notna()})\n    print(name, y.w.mean(),len(y)); print(y.groupby('g',observed=True).agg(w=('w','mean'),n=('w','size'),p=('p','mean')))\nf(v.b_age-v.r_age,[1,3,5,7,9,11,13,30],'younger (whole)')\nf(v.rb if 0 else (v.ra-v.ba)*-1,[0,1,2,3,4,5,6,7,8,9,10,12,14,30],'younger exact')\nf((v.r_reach_cms-v.b_reach_cms).round(1),[0,3,6,9,12,15,18,21,50],'reach')\nf((v.r_height_cms-v.b_height_cms).round(1),[0,3,6,9,12,15,18,21,50],'height')\n# favs\nf(v.p-.5,[0,.05,.1,.15,.2,.25,.3,.35,.4,.5],'fav')\nprint(v.groupby('title_bout').apply(lambda x: ((x.p>.5)==x.w)[x.p.notna()&(x.p!=.5)].agg(['mean','size'])))\n# abs age\nL=pd.concat([v[['r_age','w','p','date']].set_axis(['a','w','p','d'],axis=1), pd.DataFrame({'a':v.b_age,'w':~v.w,'p':1-v.p,'d':v.date})])\nL['w']=L.w.astype(int);print(L.groupby('a').agg(w=('w','mean'),n=('w','size'),p=('p','mean')).to_string())\nx=v[v.r_age!=v.b_age].copy();x['yw']=np.where(x.r_age<x.b_age,x.w,~x.w).astype(int);print(x.groupby(x.date.dt.year).yw.agg(['mean','size']))\nprint(v.b_reach_cms.describe(), v.b_height_cms.describe())\n# finish by class\ng=pd.read_csv(d+'ufc_fights.csv');g['date']=pd.to_datetime(g.date)\ng=g[g.date.dt.year>=2010]\nm=g.method.map(lambda s:'Dec' if s.startswith('Dec') else 'KO' if 'KO' in s else 'Sub' if s=='Submission' else None)\nc=g.weight_class.str.extract(r\"((?:Women's )?(?:Light Heavy|Straw|Fly|Bantam|Feather|Light|Welter|Middle|Heavy)weight)\")[0]\nprint(pd.crosstab(c,m,normalize='index').round(3), c.value_counts())\n",
+  "\nimport pandas as pd,numpy as np\nd='{data}/'\nu=pd.read_csv(d+'ultimate_ufc_dataset.csv',low_memory=False)\nu['date']=pd.to_datetime(u.date)\ns=pd.read_csv(d+'ufcstats_data.csv').drop_duplicates('name',keep=False)\ndob=pd.to_datetime(s.set_index('name').dob)\nrows=u.winner.isin(['Red','Blue']); \ndef imp(o): return np.where(o<0,-o/(-o+100),100/(o+100))\nv=pd.DataFrame({'date':u.date,'w':(u.winner=='Red'),'pr':imp(u.r_odds),'pb':imp(u.b_odds),'ro':u.r_odds,'bo':u.b_odds,'ga':u.b_age-u.r_age,\n 'g':(u.r_fighter.map(dob)-u.b_fighter.map(dob)).dt.days/365.25,'women':u.gender=='FEMALE','red':u.r_fighter,'blue':u.b_fighter})[rows]\nv['over']=v.pr+v.pb\nprint(v.over.describe(percentiles=[.001,.01,.99,.999])); print((v.ro.abs()<100).sum(),(v.bo.abs()<100).sum())\nprint('mismatch',((v.g-v.ga).abs()>2).sum()); print(v[(v.g-v.ga).abs()>2][['red','blue','g','ga']])\nprint(len(v),v.g.isna().sum(),v.over.isna().sum())\nv=v[~((v.g-v.ga).abs()>2)]\nx=v[v.g.notna()&v.over.between(.98,1.2)&(v.g!=0)].copy();x['p']=x.pr/x.over\nx['yw']=np.where(x.g>0,x.w,~x.w).astype(int);x['yp']=np.where(x.g>0,x.p,1-x.p);x['a']=x.g.abs();x['yred']=(x.g>0)\nprint(len(x),x.date.min(),x.date.max())\ndef t(x,b=[0,2,4,6,8,10,99]):\n    r=x.groupby(pd.cut(x.a,b,right=False),observed=True).agg(w=('yw','mean'),p=('yp','mean'),n=('yw','size'));r['d']=r.w-r.p;r['se']=np.sqrt(r.w*(1-r.w)/r.n);return r.round(4)\nprint(t(x));print(t(x,[0,99]))\nfor y0,y1 in [(2010,2015),(2016,2020),(2021,2026)]: print(y0,t(x[x.date.dt.year.between(y0,y1)]))\nprint('younger red',t(x[x.yred]));print('younger blue',t(x[~x.yred]))\nq=x.yp>.5;print('younger fav',t(x[q],[0,4,8,99]));print('younger dog',t(x[~q],[0,4,8,99]))\nprint('unit bet roi younger', )\no=np.where(x.g>0,x.ro,x.bo);pay=np.where(o>0,o/100,100/-o);print(np.where(x.yw==1,pay,-1).mean()); print(np.where(x.yw==0,np.where(np.where(x.g>0,x.bo,x.ro)>0,np.where(x.g>0,x.bo,x.ro)/100,100/-np.where(x.g>0,x.bo,x.ro)),-1).mean())\n"
+ ],
+ "reply": "I built a line chart in Datawrapper, but I haven't seen it drawn. Both the preview and the PNG export came back as a generic three-bar placeholder. The saved data and settings are correct, so open it and check for overlapping labels before you use it. It isn't published.\n\n**[Edit the chart](https://app.datawrapper.de/edit/fake1/visualize#refine)**: \"Younger UFC fighters win even more often than the betting odds suggest\"\n\nOne line shows how often the younger fighter won. The other shows the win chance implied by the betting odds.\n\n| Age gap (years) | Younger fighter won | Implied by odds | Fights |\n|---|---|---|---|\n| Under 2 | 52% | 51% | 1,915 |\n| 2 to 4 | 56% | 54% | 1,652 |\n| 4 to 6 | 57% | 55% | 1,264 |\n| 6 to 8 | 61% | 58% | 816 |\n| 8 to 10 | 65% | 60% | 464 |\n| 10 or more | 70% | 64% | 365 |\n\nI picked age because it had a clearer link to winning than size did. Longer reach only mattered much at gaps of about 18 cm or more, and height showed no steady pattern.\n\n**How I prepared the data**\n- It covers 6,476 fights from March 2010 to March 2026 that had a winner, betting odds and both birth dates.\n- I calculated ages from birth dates and removed the bookmaker's margin from the odds.\n- I left out 20 fights where the two files disagreed on the age gap by more than two years, plus a few with implausible odds. The chart's notes don't mention these exclusions.\n\n**How far to trust it**\n- **Overall:** younger fighters beat the odds by about 2.4 points, which is well beyond chance.\n- **By group:** the difference is less certain within any single group, and it varies between periods. The lead at 10 or more years comes mostly from fights since 2021.\n- **Cause:** this doesn't show that youth causes wins. Younger fighters with big age gaps are often already favorites, and favorites with strong odds also won more often than their odds implied.\n- **Axis:** the vertical axis starts at 45%, which makes the gap look bigger. The chart's notes say so.",
+ "seconds": 77.8,
+ "cost_usd": 0.7263234999999999,
+ "input_tokens": 323139,
+ "output_tokens": 8020
+}
