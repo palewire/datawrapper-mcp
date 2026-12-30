@@ -286,7 +286,11 @@ class SiteBuilder:
             f'<p class="bm-prompt">{html.escape(task.question)}</p>',
         ]
         if task.unanswerable:
-            parts.append(f"**Not scored.** {task.unanswerable}")
+            parts.append(
+                f"```{{warning}}\n**Don't rely on these charts.** "
+                f"{task.unanswerable} Models may have filled the gap with guesses, "
+                "and may name sources they never opened.\n```"
+            )
         # A blank line would end the HTML block, so write line breaks as entities.
         table = "&#10;".join(html.escape(line) for line in task.table.splitlines())
         parts += [
@@ -374,6 +378,6 @@ class SiteBuilder:
         return (
             "The same server code, run with two releases of the `datawrapper` "
             "Python library. The older release can't check charts for likely "
-            "mistakes, so those runs got no warnings. Tries right:\n\n"
-            + "\n".join(rows)
+            "mistakes, so those runs got no warnings. Version 3.0.0 has since come "
+            "out and was not tested here. Tries right:\n\n" + "\n".join(rows)
         )
