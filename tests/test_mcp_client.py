@@ -49,6 +49,13 @@ class TestListChartTypes:
         text = result.content[0].text
         assert "get_chart_schema" in text
 
+    async def test_says_how_to_lay_out_the_data(self, client):
+        result = await client.call_tool("list_chart_types", {})
+
+        text = result.content[0].text
+        assert "Data: One row per step." in text
+        assert text.count("\n  Data: ") == len(CHART_TYPES)
+
 
 class TestGetChartSchema:
     """get_chart_schema is a pure local lookup."""
@@ -741,7 +748,7 @@ class TestChartTypesResource:
         for chart_type in CHART_TYPES:
             assert f"• {chart_type.name}: " in text
         assert "get_chart_schema" in text
-        assert len(text) < 5_000
+        assert len(text) < 7_000
 
 
 class TestChartSchemaResource:

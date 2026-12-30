@@ -614,7 +614,7 @@
         "open_world_hint": false,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nLook up the settings a chart type accepts in chart_config. This is your primary tool\nfor discovering styling and configuration options.\n\nWORKFLOW:\n1. Call it with only chart_type for a short list: every setting's name, the kind of\n   value it takes and what it does.\n2. Call it again with the names of the settings you plan to use for their full details:\n   default values, allowed values and the fields of nested objects such as lines or\n   text_annotations.\n\nSee https://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns\nshowing how to use these settings in practice.",
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nLook up the settings a chart type accepts in chart_config. This is your primary tool\nfor discovering styling and configuration options.\n\nWORKFLOW:\n1. Call it with only chart_type to see how to lay out the data, with a small working\n   sample, and a short list of every setting: its name, the kind of value it takes and\n   what it does. Do this before creating a type you haven't made yet.\n2. Call it again with the names of the settings you plan to use for their full details:\n   default values, allowed values and the fields of nested objects such as lines or\n   text_annotations.\n\nSee https://datawrapper.readthedocs.io/en/latest/ for detailed examples and patterns\nshowing how to use these settings in practice.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -673,7 +673,7 @@
         "open_world_hint": false,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList all available Datawrapper chart types with brief descriptions.\n\nUse this tool to discover which chart types you can create. After choosing a type,\nuse get_chart_schema(chart_type) to explore detailed configuration options.",
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nList all available Datawrapper chart types, what each one is for and how to lay\nout its data.\n\nUse this tool to discover which chart types you can create. After choosing a type,\nuse get_chart_schema(chart_type) to see a sample table and explore detailed\nconfiguration options.",
       "input_schema": {
         "additionalProperties": false,
         "properties": {},

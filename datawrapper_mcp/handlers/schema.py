@@ -30,7 +30,8 @@ class ChartSettings:
         Args:
             chart_type: The simplified chart type name, such as "bar".
         """
-        chart_class: type[Any] = CHART_TYPES.get(chart_type).chart_class
+        self.type = CHART_TYPES.get(chart_type)
+        chart_class: type[Any] = self.type.chart_class
         schema = chart_class.model_json_schema(by_alias=False)
         self.chart_type = chart_type
         self.class_name = chart_class.__name__
@@ -227,8 +228,9 @@ async def get_chart_schema(arguments: GetChartSchemaArgs) -> list[TextContent]:
             optionally the names of settings to describe in full.
 
     Returns:
-        A one-item list holding JSON text. Without setting names, it has a
-        short list of every setting. With them, it has their JSON schema.
+        A one-item list holding JSON text. Without setting names, it says how
+        to lay out the data, with a small sample, and has a short list of every
+        setting. With them, it has their JSON schema.
     """
     chart = ChartSettings(arguments["chart_type"])
     names = arguments.get("settings")
@@ -241,9 +243,12 @@ async def get_chart_schema(arguments: GetChartSchemaArgs) -> list[TextContent]:
         result["schema"] = chart.details(names)
         result["usage"] = "Use these settings in the chart_config of create_chart."
     else:
+        result["data"] = chart.type.data_note
+        result["sample"] = chart.type.sample.as_dict()
         result["settings"] = chart.summary()
         result["usage"] = (
-            "Use these settings in the chart_config of create_chart. For defaults, "
+            "The sample shows the data and any settings that a create_chart call for "
+            "this type needs. Use these settings in the chart_config of create_chart. For defaults, "
             "allowed values and the fields of nested objects, call get_chart_schema "
             'again with their names, such as settings=["title", "text_annotations"].'
         )

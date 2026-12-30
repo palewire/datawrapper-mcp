@@ -83,6 +83,7 @@ datawrapper_mcp/
 ├── __init__.py          # Package initialization
 ├── server.py            # Main MCP server implementation
 ├── config.py            # ChartType and the CHART_TYPES registry
+├── samples.py           # SAMPLES: a tiny working table for each chart type
 ├── chart_data.py        # ChartData: reads rows and puts them on a chart
 ├── errors.py            # ConfigError: plain-language config problems
 ├── folders.py           # Folders: find a folder by its path
@@ -104,7 +105,7 @@ datawrapper_mcp/
 | Tool | Description |
 |------|-------------|
 | `create_chart` | Create chart with full Pydantic config |
-| `get_chart_schema` | List the settings of a chart type, or get full details for the ones you name |
+| `get_chart_schema` | Show the data layout, a sample and the settings of a chart type, or get full details for the ones you name |
 | `get_chart` | Retrieve chart info and complete configuration |
 | `update_chart` | Update chart data or configuration |
 | `delete_chart` | Delete a chart |
