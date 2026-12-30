@@ -1,9 +1,8 @@
 """Integration tests for Docker deployment.
 
 Docker is preinstalled on GitHub-hosted runners, so these run in CI too. They
-don't need a real Datawrapper API token: the routes under test (health check,
-discovery) never call the Datawrapper API, so a placeholder token is enough to
-let the container start.
+don't need a Datawrapper API token: the server starts without one, and the routes
+under test (health check, discovery) never call the Datawrapper API.
 """
 
 import subprocess
@@ -62,8 +61,6 @@ def docker_container(docker_image):
             "-d",
             "-p",
             f"{host_port}:{CONTAINER_PORT}",
-            "-e",
-            "DATAWRAPPER_ACCESS_TOKEN=placeholder-token-not-used",
             "-e",
             "MCP_SERVER_HOST=0.0.0.0",
             "-e",

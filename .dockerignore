@@ -1,0 +1,7 @@
+# Send only what the Dockerfile copies. Everything else, such as worktrees,
+# virtual environments and private .env files, stays on your computer.
+*
+!datawrapper_mcp
+!deployment
+**/__pycache__
+**/.env*

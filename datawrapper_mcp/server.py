@@ -229,16 +229,15 @@ async def check_datawrapper_connection(access_token: str | None = None) -> str:
     Check which Datawrapper account is currently authenticated, without creating,
     modifying, or deleting anything. Use this to troubleshoot access issues -
     especially when connected through a personal Claude connector using a
-    per-user Authorization header, where a misconfigured header silently falls
-    back to a different account instead of raising an error. If the reported
-    email isn't the one you expected, the header isn't reaching the server
-    correctly.
+    per-user Authorization header. A hosted server refuses calls that arrive
+    without a token. If the reported email isn't the one you expected, check
+    which token you are sending.
 
     Args:
-        access_token: Optional Datawrapper API token. When provided, checks that
-                      token specifically. When omitted, checks whichever
-                      credential this call would otherwise use (the BYOK header,
-                      or the server's DATAWRAPPER_ACCESS_TOKEN env var).
+        access_token: Optional Datawrapper API token to check. When omitted, checks
+                      the token in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         The authenticated account's email, name, and ID as JSON, or a
@@ -338,7 +337,8 @@ async def create_chart(
             1. List of records (RECOMMENDED): [{"year": 2020, "sales": 100}, {"year": 2021, "sales": 150}]
             2. Dict of arrays: {"year": [2020, 2021], "sales": [100, 150]}
             3. JSON string of format 1 or 2: '[{"year": 2020, "sales": 100}]'
-            ALTERNATIVE (only for extremely large datasets where inline data is impractical):
+            ALTERNATIVE (only for extremely large datasets where inline data is impractical,
+            and only when the server runs on your own computer):
             4. File path to CSV or JSON: "/path/to/data.csv" or "/path/to/data.json"
             For chart_type locator_map, each row is one pin: give "longitude" and "latitude"
             columns (degrees) and an optional "title" column.
@@ -355,9 +355,10 @@ async def create_chart(
         folder: Optional folder to create the chart in, as a path such as
                 "Newsroom / Elections". Use list_folders to see the choices.
                 When omitted, the chart goes in the account's top level.
-        access_token: Optional Datawrapper API token. When provided, charts are
-                      created in the caller's account (recommended). When omitted,
-                      falls back to the server's DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         Chart ID, editor URL, and an inline
@@ -432,9 +433,10 @@ async def publish_chart(chart_id: str, access_token: str | None = None) -> ToolR
 
     Args:
         chart_id: ID of the chart to publish
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         Public URL plus an inline preview when available
@@ -525,9 +527,10 @@ async def get_chart(
         chart_id: ID of the chart to retrieve
         include_data: Whether to include the chart's rows. Set this to false when you
                       only need the settings, because some charts have thousands of rows.
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         Chart information including its data, complete configuration and URLs
@@ -602,9 +605,10 @@ async def update_chart(
         chart_id: ID of the chart to update
         data: New chart data (optional). Same formats as create_chart.
         chart_config: Updated chart configuration using high-level Pydantic fields (optional)
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         Confirmation message, editor URL, any warnings about settings that were ignored, and
@@ -674,9 +678,10 @@ async def delete_chart(chart_id: str, access_token: str | None = None) -> str:
 
     Args:
         chart_id: ID of the chart to delete
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         Confirmation message
@@ -737,9 +742,10 @@ async def export_chart(
         border_width: Margin around visualization in pixels
         border_color: Color of the border, e.g., '#FFFFFF' (optional)
         mode: Color mode. "cmyk" is for print and works with PDF only.
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
         timeout: Seconds to wait for the export before giving up (optional).
                  Defaults to 30s. Large or complex charts (e.g. high zoom values)
                  may need a longer timeout to finish rendering server-side.
@@ -793,9 +799,10 @@ async def download_chart(
     Args:
         chart_id: ID of the chart to download
         format: File type, "png", "svg" or "pdf"
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         The file's name, type and base64 contents
@@ -826,9 +833,10 @@ async def publish_for_preview(
 
     Args:
         chart_id: ID of the chart to publish
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         The chart's ID and its public URL
@@ -872,9 +880,10 @@ async def duplicate_chart(
         folder: Path of the folder to put the copy in, such as
                 "Newsroom / Elections" (optional; it stays next to the
                 original otherwise). Use list_folders to see the choices.
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         The copy's chart_id, the ID it was copied from, its title and editor URL
@@ -913,9 +922,10 @@ async def list_folders(access_token: str | None = None) -> str:
     argument of create_chart, move_chart or create_folder.
 
     Args:
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         JSON list of folders, each with its path, ID, name, parent ID and team ID
@@ -956,9 +966,10 @@ async def create_folder(
                 "Newsroom". When omitted, it is created at the top level.
         team_id: Optional team that owns the folder. A folder made inside a
                  team's folder belongs to that team already.
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         The new folder's path, ID, name, parent ID and team ID as JSON
@@ -998,9 +1009,10 @@ async def move_chart(
         chart_id: ID of the chart to move
         folder: Path of the destination folder, such as "Newsroom / Elections".
                 Use list_folders to see the choices.
-        access_token: Optional Datawrapper API token. When provided, uses the
-                      caller's account. When omitted, falls back to the server's
-                      DATAWRAPPER_ACCESS_TOKEN env var.
+        access_token: Optional Datawrapper API token. When omitted, uses the token
+                      in the request's Authorization header, or
+                      DATAWRAPPER_ACCESS_TOKEN when the server runs on your own
+                      computer.
 
     Returns:
         The chart ID and its new folder as JSON

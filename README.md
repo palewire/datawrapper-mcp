@@ -118,8 +118,8 @@ For other clients (Claude Desktop, Claude.ai, Cursor, VS Code Copilot, ChatGPT, 
 
 ### Using Your Own Token (Hosted Deployments)
 
-When connecting to a hosted instance of the server over HTTP, you can authenticate
-with your own Datawrapper API token by sending it in the `Authorization` header:
+When connecting to a hosted instance of the server over HTTP, you need your own
+Datawrapper API token. Send it in the `Authorization` header:
 
 ```
 Authorization: Bearer <your-datawrapper-api-token>
@@ -130,8 +130,10 @@ The token is read from the header automatically — no need to include it in eve
 tool call.
 
 You can also pass `access_token` directly as a tool argument, which takes precedence
-over the header. When neither is provided, the server falls back to its
-`DATAWRAPPER_ACCESS_TOKEN` environment variable.
+over the header. When neither is provided, the call is refused: a server reached
+over HTTP never uses its operator's `DATAWRAPPER_ACCESS_TOKEN`. It also can't
+open files, so send chart data as rows rather than a file path. Both still work
+when the server runs on your own computer.
 
 ### Custom Instructions
 

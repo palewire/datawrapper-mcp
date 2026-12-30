@@ -7,6 +7,7 @@ from typing import cast
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from fastmcp.exceptions import ToolError
 from fastmcp.server.middleware import MiddlewareContext
 from fastmcp.tools import ToolResult
 from mcp.types import TextContent
@@ -77,8 +78,6 @@ class TestErrorHandlingMiddleware:
         call_next.assert_awaited_once()
 
     async def test_catches_exception_and_raises_tool_error(self):
-        from fastmcp.exceptions import ToolError
-
         mw = ErrorHandlingMiddleware()
         call_next = AsyncMock(side_effect=RuntimeError("boom"))
 
@@ -88,8 +87,6 @@ class TestErrorHandlingMiddleware:
         assert "boom" in str(exc_info.value)
 
     async def test_logs_exception(self, caplog):
-        from fastmcp.exceptions import ToolError
-
         mw = ErrorHandlingMiddleware()
         call_next = AsyncMock(side_effect=ValueError("bad value"))
 
@@ -249,6 +246,12 @@ class TestTimingMiddleware:
 class TestBearerTokenMiddleware:
     """BearerTokenMiddleware should inject bearer tokens into tool arguments."""
 
+    @pytest.fixture(autouse=True)
+    def over_http(self):
+        """Treat each call as one that came over HTTP."""
+        with patch("datawrapper_mcp.middleware.is_hosted", return_value=True):
+            yield
+
     async def test_injects_token_from_header(self):
         """Bearer token from header is injected as access_token."""
         mw = BearerTokenMiddleware()
@@ -279,8 +282,8 @@ class TestBearerTokenMiddleware:
 
         assert ctx.message.arguments["access_token"] == "explicit_token"
 
-    async def test_noop_when_no_header(self):
-        """No injection when no Authorization header (e.g. stdio transport)."""
+    async def test_refused_when_no_header(self):
+        """A call with no Authorization header is refused."""
         mw = BearerTokenMiddleware()
         call_next = AsyncMock(return_value=_ok_result())
         ctx = _make_context_with_args(arguments={"chart_id": "abc"})
@@ -289,12 +292,13 @@ class TestBearerTokenMiddleware:
             "datawrapper_mcp.middleware.get_http_headers",
             return_value={},
         ):
-            await mw.on_call_tool(ctx, call_next)
+            with pytest.raises(ToolError, match="your own Datawrapper token"):
+                await mw.on_call_tool(ctx, call_next)
 
-        assert "access_token" not in ctx.message.arguments
+        call_next.assert_not_awaited()
 
-    async def test_noop_for_non_bearer_header(self):
-        """No injection for non-Bearer auth schemes."""
+    async def test_refused_for_non_bearer_header(self):
+        """A call with another auth scheme is refused."""
         mw = BearerTokenMiddleware()
         call_next = AsyncMock(return_value=_ok_result())
         ctx = _make_context_with_args(arguments={"chart_id": "abc"})
@@ -303,12 +307,13 @@ class TestBearerTokenMiddleware:
             "datawrapper_mcp.middleware.get_http_headers",
             return_value={"authorization": "Basic dXNlcjpwYXNz"},
         ):
-            await mw.on_call_tool(ctx, call_next)
+            with pytest.raises(ToolError, match="your own Datawrapper token"):
+                await mw.on_call_tool(ctx, call_next)
 
-        assert "access_token" not in ctx.message.arguments
+        call_next.assert_not_awaited()
 
-    async def test_noop_when_arguments_is_none(self):
-        """No crash when message.arguments is None."""
+    async def test_fills_missing_arguments(self):
+        """Missing arguments are filled rather than skipping the check."""
         mw = BearerTokenMiddleware()
         call_next = AsyncMock(return_value=_ok_result())
         ctx = _make_context_with_args(arguments=None)
@@ -319,7 +324,7 @@ class TestBearerTokenMiddleware:
         ):
             await mw.on_call_tool(ctx, call_next)
 
-        assert ctx.message.arguments is None
+        assert ctx.message.arguments == {"access_token": "dw_token"}
 
     async def test_no_injection_for_tools_outside_inject_for(self):
         """Token is NOT injected into tools not listed in inject_for.
@@ -381,3 +386,17 @@ class TestMiddlewareOrder:
         assert names.index("BearerTokenMiddleware") < names.index(
             "RateLimitingMiddleware"
         )
+
+
+class TestOverStdio:
+    """Over stdio the arguments are left exactly as they came."""
+
+    async def test_arguments_are_untouched(self):
+        mw = BearerTokenMiddleware()
+        call_next = AsyncMock(return_value=_ok_result())
+        ctx = _make_context_with_args(arguments=None)
+
+        await mw.on_call_tool(ctx, call_next)
+
+        assert ctx.message.arguments is None
+        call_next.assert_awaited_once()

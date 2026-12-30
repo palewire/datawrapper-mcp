@@ -16,7 +16,16 @@ from fastmcp.server.middleware import CallNext, Middleware, MiddlewareContext
 from fastmcp.tools import ToolResult
 from mcp.types import TextContent
 
+from datawrapper_mcp.utils import is_hosted
+
 logger = logging.getLogger("datawrapper_mcp")
+
+
+SIGN_IN_MESSAGE = (
+    "This hosted server needs your own Datawrapper token. Send it as the header "
+    "`Authorization: Bearer <token>`. You can make a token at "
+    "https://app.datawrapper.de/account/api-tokens"
+)
 
 
 def bearer_token() -> str | None:
@@ -33,24 +42,26 @@ def bearer_token() -> str | None:
 
 
 class BearerTokenMiddleware(Middleware):
-    """Inject Authorization bearer token as access_token into tool arguments.
+    """Make sure every HTTP call that reaches Datawrapper uses the caller's token.
 
-    Reads the HTTP Authorization header and, if present, injects the bearer
-    token as ``access_token`` into the tool arguments dict — but only for
-    tools listed in *inject_for*. An explicit ``access_token`` tool argument
-    always takes precedence (via setdefault).
-    On stdio transports, get_http_headers() returns {} so this is a no-op.
+    Over HTTP, the token in the Authorization header is put in the
+    ``access_token`` tool argument, but only for tools listed in *inject_for*.
+    An explicit ``access_token`` that is not blank takes precedence. A call with
+    neither is refused, so it can never fall back to the server's own
+    DATAWRAPPER_ACCESS_TOKEN. Over stdio, calls pass through unchanged.
     """
 
     def __init__(self, *, inject_for: frozenset[str] | None = None) -> None:
-        """Set which tools receive the bearer token.
+        """Set which tools need the caller's token.
 
         Args:
-            inject_for: Tool names whose arguments should receive the bearer
-                token. When None (the default), the token is injected into
-                every tool call. That keeps the old behavior but may cause
-                validation errors for tools that do not declare an
+            inject_for: Names of the tools that use Datawrapper. When None (the
+                default), every tool call needs a token over HTTP. That may
+                cause validation errors for tools that do not declare an
                 ``access_token`` parameter.
+
+        Examples:
+            >>> middleware = BearerTokenMiddleware(inject_for=frozenset({"get_chart"}))
         """
         self._inject_for = inject_for
 
@@ -59,7 +70,7 @@ class BearerTokenMiddleware(Middleware):
         context: MiddlewareContext,
         call_next: CallNext,
     ) -> ToolResult:
-        """Add the bearer token to the tool arguments when one was sent.
+        """Add the caller's token to the tool arguments, or refuse the call.
 
         Args:
             context: The incoming tool call.
@@ -67,15 +78,29 @@ class BearerTokenMiddleware(Middleware):
 
         Returns:
             The tool's result.
+
+        Raises:
+            ToolError: If an HTTP call to a tool that uses Datawrapper carries
+                no token.
+
+        Examples:
+            >>> result = await middleware.on_call_tool(
+            ...     context, call_next
+            ... )  # doctest: +SKIP
         """
-        token = bearer_token()
-        if (
-            token
-            and context.message
-            and context.message.arguments is not None
-            and (self._inject_for is None or context.message.name in self._inject_for)
+        message = context.message
+        if is_hosted() and (
+            self._inject_for is None or message.name in self._inject_for
         ):
-            context.message.arguments.setdefault("access_token", token)
+            arguments = message.arguments or {}
+            given = arguments.get("access_token")
+            # A blank token would make the library use the server's own.
+            if not (isinstance(given, str) and given.strip()):
+                token = bearer_token()
+                if token is None:
+                    raise ToolError(SIGN_IN_MESSAGE)
+                arguments["access_token"] = token
+            message.arguments = arguments
         return cast("ToolResult", await call_next(context))
 
 
@@ -124,9 +149,9 @@ class RateLimitingMiddleware(Middleware):
     shared HTTP deployment. This middleware must run after
     BearerTokenMiddleware so an injected token is already present in
     ``context.message.arguments`` by the time it executes. Calls with no
-    token (stdio, or an HTTP caller with no BYOK header) share one bucket,
-    since they all fall back to the server's own DATAWRAPPER_ACCESS_TOKEN and
-    so legitimately draw from the same account.
+    token argument share one bucket. Those are stdio calls, which use the one
+    DATAWRAPPER_ACCESS_TOKEN of the person running the server, and HTTP calls
+    to tools that never reach Datawrapper.
     """
 
     def __init__(self, max_calls: int = 60, period: float = 60.0) -> None:

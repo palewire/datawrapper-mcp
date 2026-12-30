@@ -677,9 +677,12 @@ class TestExportChartAsFile:
         """A hosted caller's header token is used for their export."""
         mock_existing_chart_flow.export_svg.return_value = b"<svg/>"
 
-        with patch(
-            "datawrapper_mcp.middleware.get_http_headers",
-            return_value={"authorization": "Bearer header_token"},
+        with (
+            patch("datawrapper_mcp.middleware.is_hosted", return_value=True),
+            patch(
+                "datawrapper_mcp.middleware.get_http_headers",
+                return_value={"authorization": "Bearer header_token"},
+            ),
         ):
             await client.call_tool(
                 "export_chart", {"chart_id": "abc123", "format": "svg"}
@@ -800,9 +803,12 @@ class TestDownloadButtons:
     ):
         mock_existing_chart_flow.export_svg.return_value = b"<svg/>"
 
-        with patch(
-            "datawrapper_mcp.middleware.get_http_headers",
-            return_value={"authorization": "Bearer header_token"},
+        with (
+            patch("datawrapper_mcp.middleware.is_hosted", return_value=True),
+            patch(
+                "datawrapper_mcp.middleware.get_http_headers",
+                return_value={"authorization": "Bearer header_token"},
+            ),
         ):
             await client.call_tool(
                 "download_chart", {"chart_id": "abc123", "format": "svg"}
@@ -839,7 +845,10 @@ class TestDownloadButtons:
         if argument:
             arguments = arguments | {"access_token": argument}
 
-        with patch("datawrapper_mcp.middleware.get_http_headers", return_value=headers):
+        with (
+            patch("datawrapper_mcp.middleware.is_hosted", return_value=bool(header)),
+            patch("datawrapper_mcp.middleware.get_http_headers", return_value=headers),
+        ):
             result = await client.call_tool(tool, arguments)
 
         preview = json.dumps(result.structured_content)
@@ -877,9 +886,12 @@ class TestPublishButton:
     async def test_tool_uses_the_header_token(
         self, client, mock_api_token, mock_existing_chart_flow
     ):
-        with patch(
-            "datawrapper_mcp.middleware.get_http_headers",
-            return_value={"authorization": "Bearer header_token"},
+        with (
+            patch("datawrapper_mcp.middleware.is_hosted", return_value=True),
+            patch(
+                "datawrapper_mcp.middleware.get_http_headers",
+                return_value={"authorization": "Bearer header_token"},
+            ),
         ):
             await client.call_tool("publish_for_preview", {"chart_id": "abc123"})
 
