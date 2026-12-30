@@ -138,19 +138,22 @@ async def list_chart_types() -> Sequence[TextContent | ImageContent]:
 
     ---
 
-    List all available Datawrapper chart types with brief descriptions.
+    List all available Datawrapper chart types, what each one is for and how to lay
+    out its data.
 
     Use this tool to discover which chart types you can create. After choosing a type,
-    use get_chart_schema(chart_type) to explore detailed configuration options.
+    use get_chart_schema(chart_type) to see a sample table and explore detailed
+    configuration options.
 
     Returns:
-        List of available chart types with descriptions
+        List of available chart types with descriptions and data layouts
     """
     result = "Available Datawrapper chart types:\n\n"
     for chart_type in CHART_TYPES:
         result += f"• {chart_type.name}: {chart_type.description}\n"
+        result += f"  Data: {chart_type.data_note}\n"
 
-    result += "\nTo see detailed configuration options for a specific type, use:\n"
+    result += "\nTo see a sample table and the settings of a specific type, use:\n"
     result += "get_chart_schema(chart_type='your_chosen_type')"
 
     return [TextContent(type="text", text=result)]
@@ -177,8 +180,9 @@ async def get_chart_schema(
     for discovering styling and configuration options.
 
     WORKFLOW:
-    1. Call it with only chart_type for a short list: every setting's name, the kind of
-       value it takes and what it does.
+    1. Call it with only chart_type to see how to lay out the data, with a small working
+       sample, and a short list of every setting: its name, the kind of value it takes and
+       what it does. Do this before creating a type you haven't made yet.
     2. Call it again with the names of the settings you plan to use for their full details:
        default values, allowed values and the fields of nested objects such as lines or
        text_annotations.
@@ -192,7 +196,7 @@ async def get_chart_schema(
             ["lines", "text_annotations"]. Leave it out to get the short list.
 
     Returns:
-        JSON with the short list of settings, or the JSON schema of the ones named
+        JSON with the data layout, a sample and the short list of settings, or the JSON schema of the ones named
     """
     if isinstance(settings, str):
         # Claude may send the list as a JSON string. If it isn't JSON, it's one name.

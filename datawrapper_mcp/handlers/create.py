@@ -67,7 +67,11 @@ async def create_chart(
     }
 
     images: list[ImageContent] = []
-    preview = await try_export_preview(chart, access_token=token, fit_height=True)
+    # When Datawrapper picks the height of a locator map, it forgets the zoom and
+    # draws the whole world. So that type keeps the height it starts with.
+    preview = await try_export_preview(
+        chart, access_token=token, fit_height=chart_type != "locator_map"
+    )
     if preview:
         images.append(preview)
 

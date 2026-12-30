@@ -53,8 +53,8 @@ Here's a more complete example showing how to create, publish, update, and displ
 
 | Tool               | Description                                                 |
 | ------------------ | ----------------------------------------------------------- |
-| `list_chart_types` | List available chart types with descriptions                |
-| `get_chart_schema` | List a chart type's settings and explain them               |
+| `list_chart_types` | List the chart types and the data each one needs            |
+| `get_chart_schema` | Show a chart type's sample data and explain its settings    |
 | `create_chart`     | Create a new chart with data and configuration              |
 | `update_chart`     | Update an existing chart's data or styling                  |
 | `publish_chart`    | Publish a chart to make it publicly accessible              |
@@ -72,7 +72,7 @@ In apps that can show previews and save files from them, the preview of a new, u
 
 bar, line, area, arrow, column, multiple column, scatter, stacked bar, stacked column, grouped bar, grouped column, bullet bar, split bar, pie, donut, multiple pie, multiple donut, election donut, multiple line, dual axis, waterfall, dot plot, range plot, table, choropleth map, symbol map, locator map
 
-Use `list_chart_types` to see descriptions, then `get_chart_schema` to explore configuration options for any type.
+Use `list_chart_types` to see what each type is for and the data it needs, then `get_chart_schema` for a sample table and the settings of any type.
 
 ## Getting Started
 

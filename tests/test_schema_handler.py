@@ -6,8 +6,10 @@ from typing import Any, get_args
 import pytest
 from pydantic import BaseModel
 
+from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.handlers.schema import ChartSettings, get_chart_schema
+from datawrapper_mcp.samples import SAMPLES
 
 NAMES = [chart_type.name for chart_type in CHART_TYPES]
 
@@ -215,3 +217,36 @@ def test_library_accepts_the_python_names_we_show(chart_type):
         assert not has_other_names or model.model_config.get("populate_by_name"), (
             f"{model.__name__} only accepts Datawrapper's own names"
         )
+
+
+def test_every_chart_type_has_a_sample():
+    """A chart type added to the server needs a sample, and no sample is left over."""
+    assert set(SAMPLES) == set(NAMES)
+
+
+@pytest.mark.parametrize("chart_type", CHART_TYPES, ids=lambda item: item.name)
+async def test_short_list_shows_the_data_layout_and_a_sample(chart_type):
+    """The first answer says how to lay out the data and gives a working table."""
+    result = await get_chart_schema({"chart_type": chart_type.name})
+    answer = json.loads(result[0].text)
+
+    assert answer["data"], "The library's description has no Data: paragraph"
+    assert answer["data"] == chart_type.data_note
+    assert answer["sample"]["data"] == chart_type.sample.data
+    assert answer["sample"].get("chart_config", {}) == chart_type.sample.chart_config
+
+
+@pytest.mark.parametrize("chart_type", CHART_TYPES, ids=lambda item: item.name)
+def test_sample_makes_a_valid_chart(chart_type):
+    """Each sample is accepted, and its settings name columns that it has."""
+    sample = chart_type.sample
+    chart = chart_type.chart_class.model_validate(
+        {"title": "Sample"} | sample.chart_config
+    )
+    ChartData(sample.data).apply_to(chart)
+    chart.serialize_model()
+
+    for setting, value in sample.chart_config.items():
+        if setting.endswith(("_column", "_columns")):
+            names = value if isinstance(value, list) else [value]
+            assert set(names) <= set(sample.data)

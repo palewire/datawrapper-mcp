@@ -36,6 +36,15 @@ from datawrapper import (
     WaterfallChart,
 )
 
+from datawrapper_mcp.samples import SAMPLES, ChartSample
+
+LOCATOR_MAP_DATA = (
+    "One row per pin, with columns named longitude and latitude, in degrees, and an "
+    "optional title column for the labels. For lines, areas or styled pins, set "
+    "markers in chart_config instead, and the rows are not used."
+)
+"""The library takes no table for a locator map, but this server makes pins of one."""
+
 
 @dataclass(frozen=True)
 class ChartType:
@@ -51,6 +60,10 @@ class ChartType:
         'd3-bars'
         >>> bar.description
         'A bar chart: one number compared across categories, as horizontal bars.'
+        >>> bar.data_note.split(".")[0]
+        'One row per bar'
+        >>> bar.sample.data["Score"]
+        [7.7, 7.4, 7.6]
     """
 
     name: str
@@ -70,6 +83,24 @@ class ChartType:
         """
         summary = (inspect.getdoc(self.chart_class) or "").split("\n\n")[0]
         return " ".join(summary.split())
+
+    @property
+    def data_note(self) -> str:
+        """How to lay out the data, such as what one row and each column mean.
+
+        It is the paragraph that starts with "Data:" in the chart class's own
+        docstring, except for a locator map, which this server fills differently.
+        """
+        if self.name == "locator_map":
+            return LOCATOR_MAP_DATA
+        paragraphs = (inspect.getdoc(self.chart_class) or "").split("\n\n")
+        note = next((text for text in paragraphs if text.startswith("Data:")), "")
+        return " ".join(note.removeprefix("Data:").replace("``", "").split())
+
+    @property
+    def sample(self) -> ChartSample:
+        """A tiny table that makes a working chart of this type."""
+        return SAMPLES[self.name]
 
 
 class ChartTypes:
