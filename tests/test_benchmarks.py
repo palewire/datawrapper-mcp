@@ -187,6 +187,15 @@ def test_renderer_never_reads_a_file_named_in_a_chart() -> None:
         raise AssertionError("The file was accepted")
 
 
+def test_pictures_get_the_same_label_fixes_as_the_server() -> None:
+    """A column of digits stays text, so it is not drawn as A, B, C."""
+    arguments = {"chart_type": "bar", "data": [{"Digit": "0", "n": 1}]}
+
+    chart: Any = build_chart(arguments | {"chart_config": {}})
+
+    assert chart.transformations.column_format.formats[0].type == "text"
+
+
 def test_every_saved_chart_can_still_be_built() -> None:
     """The library still takes what the models sent."""
     for run in ResultStore().load():
