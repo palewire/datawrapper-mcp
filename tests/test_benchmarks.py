@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 from typing import Any
 
+import pytest
 from click.testing import CliRunner
 
 from benchmarks import cli
-from benchmarks.chart_server import Sandbox
+from benchmarks.chart_server import DraftsOnly, Sandbox
 from benchmarks.harnesses import Call, CodexHarness, NotRunError, Server, Transcript
 from benchmarks.models import MODELS
 from benchmarks.render import Renderer, build_chart
@@ -57,6 +58,32 @@ def test_the_sealed_container_has_no_network_and_read_only_data() -> None:
     assert "--volume=/d:/d:ro" in command
 
 
+def test_a_real_account_is_limited_to_the_runs_own_drafts() -> None:
+    """A model cannot publish, delete or touch a chart it did not make."""
+    guard = DraftsOnly(Path("unused"))
+    guard.made.add("mine1")
+
+    for tool in ("publish_chart", "delete_chart", "export_chart", "search_charts"):
+        assert guard.refusal(tool, {})
+    assert guard.refusal("update_chart", {"chart_id": "other"})
+    assert guard.refusal("create_chart", {"folder": "Team"})
+    assert not guard.refusal("update_chart", {"chart_id": "mine1"})
+
+
+def test_the_token_goes_only_to_a_server_that_draws(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without real previews the token is not passed on."""
+    monkeypatch.setenv("DATAWRAPPER_ACCESS_TOKEN", "made-up")
+    real = Server(Path("d"), Path("o"), drafts=Path("f"))
+
+    assert Server(Path("d"), Path("o")).secrets == {}
+    assert real.secrets == {"DATAWRAPPER_ACCESS_TOKEN": "made-up"}
+    settings = CodexHarness(Path("nowhere")).settings("m", real)
+    assert settings["features"]["view_image"] is False
+    assert "made-up" not in str(settings)
+
+
 def test_a_saved_chart_holds_its_rows_and_later_changes(tmp_path: Path) -> None:
     """A file path becomes rows, updates are folded in and tokens dropped."""
     out = tmp_path / "out"
@@ -66,9 +93,11 @@ def test_a_saved_chart_holds_its_rows_and_later_changes(tmp_path: Path) -> None:
         Call(
             "create_chart",
             {"data": str(out / "a.csv"), "access_token": "secret"},
+            made="one",
         ),
-        Call("update_chart", {"chart_config": {"title": "New"}}),
-        Call("update_chart", {"chart_config": {"title": "Bad"}}, error="no"),
+        Call("update_chart", {"chart_id": "one", "chart_config": {"title": "New"}}),
+        Call("update_chart", {"chart_id": "one", "chart_config": {}}, error="no"),
+        Call("update_chart", {"chart_id": "else", "chart_config": {"title": "No"}}),
         Call("run_python", {"code": f"open('{out}/a.csv')"}),
     ]
 
@@ -132,6 +161,58 @@ def test_runner_retries_and_skips_finished_runs(tmp_path: Path) -> None:
     assert WEEK.prompt in harness.asked[0]
 
 
+class DraftingHarness(CodexHarness):
+    """Makes two charts, listing them as drafts the way the server does."""
+
+    def ask(self, request: str, model: str, server: Server) -> Transcript:
+        """Pretend a model made two charts.
+
+        Args:
+            request: What to ask.
+            model: The model's name.
+            server: The server to give it.
+
+        Returns:
+            A transcript with the two calls.
+        """
+        assert server.drafts
+        server.drafts.write_text("first\nlast\n", encoding="utf-8")
+        calls = [
+            Call("create_chart", {"chart_type": "bar"}, made="first"),
+            Call("create_chart", {"chart_type": "line"}, made="last"),
+        ]
+        return Transcript(calls=calls, finished=True)
+
+
+def test_the_final_draft_is_drawn_before_it_is_deleted(tmp_path: Path) -> None:
+    """The picture comes from the model's own last chart, not a rebuilt one."""
+    model = MODELS[-1]
+    (tmp_path / "data" / WEEK.id).mkdir(parents=True)
+    for name in WEEK.files:
+        (tmp_path / "data" / WEEK.id / name).write_text("")
+    done: list[str] = []
+
+    def picture(chart_id: str) -> bytes:
+        done.append(f"draw {chart_id}")
+        return b"png"
+
+    runner = Runner(
+        ResultStore(tmp_path / "results"),
+        data=tmp_path / "data",
+        runs=tmp_path / "runs",
+        report=lambda _: None,
+        harnesses={"codex": DraftingHarness()},
+        review=True,
+        delete=lambda chart_id: done.append(f"delete {chart_id}"),
+        picture=picture,
+    )
+
+    assert runner.run([model], [WEEK]) == 0
+    assert done == ["draw last", "delete first", "delete last"]
+    image = tmp_path / "runs" / "images" / model.key / f"{WEEK.id}.png"
+    assert image.read_bytes() == b"png"
+
+
 class FakeChart:
     """A chart that records what was done to it."""
 
@@ -185,6 +266,15 @@ def test_renderer_never_reads_a_file_named_in_a_chart() -> None:
         assert "not written out" in str(error)
     else:
         raise AssertionError("The file was accepted")
+
+
+def test_pictures_get_the_same_label_fixes_as_the_server() -> None:
+    """A column of digits stays text, so it is not drawn as A, B, C."""
+    arguments = {"chart_type": "bar", "data": [{"Digit": "0", "n": 1}]}
+
+    chart: Any = build_chart(arguments | {"chart_config": {}})
+
+    assert chart.transformations.column_format.formats[0].type == "text"
 
 
 def test_every_saved_chart_can_still_be_built() -> None:

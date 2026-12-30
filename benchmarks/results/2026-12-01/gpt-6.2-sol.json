@@ -2,81 +2,47 @@
  "task_id": "2026-12-01",
  "model": "gpt-6.2-sol",
  "chart": {
-  "chart_type": "stacked_bar",
-  "chart_config": {
-   "title": "Italy and France account for nearly two in five records of Catholic miracles",
-   "intro": "The geographic mix varies across categories. Italy accounts for 388 of 1,479 Marian apparition records, and France appears in 43 of 56 Lourdes healing records.",
-   "notes": "Bars show shares of all records within each category, including those with no country recorded. Country refers to the location recorded in the dataset. The source catalogs differ in coverage and which cases they include.",
-   "source_name": "TidyTuesday · Documented Catholic Miracles",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-01",
-   "stack_percentages": true,
-   "stack_show_absolute": true,
-   "show_color_key": true,
-   "sort_bars": false,
-   "thick_bars": true,
-   "show_value_labels": true,
-   "value_label_visibility": "hover",
-   "color_category": {
-    "Italy": "#805095",
-    "France": "#247d80",
-    "Other countries": "#8796aa",
-    "Country missing": "#ded8ce"
-   },
-   "aria_description": "Six 100% stacked bars compare records from Italy, France, other countries, and records without a country. France accounts for most Lourdes healing records. Most incorrupt body records lack a country."
-  },
+  "chart_type": "bar",
   "data": {
-   "Category": [
-    "Marian apparitions (1,479)",
-    "Miraculous images (167)",
-    "Eucharistic miracles (147)",
-    "Incorrupt bodies (91)",
-    "Lourdes healings (56)",
-    "Stigmata (50)"
+   "Recorded status": [
+    "No clear ruling recorded",
+    "Explicit negative ruling",
+    "Other or qualified status"
    ],
-   "Italy": [
-    388,
-    25,
-    40,
-    2,
-    7,
-    14
-   ],
-   "France": [
-    208,
-    6,
-    15,
-    3,
-    43,
-    5
-   ],
-   "Other countries": [
-    807,
-    125,
-    84,
-    0,
-    6,
-    21
-   ],
-   "Country missing": [
-    76,
-    11,
-    8,
-    86,
-    0,
-    10
+   "Claims": [
+    635,
+    124,
+    41
    ]
+  },
+  "chart_config": {
+   "title": "Most Marian apparition claims had no clear ruling recorded",
+   "intro": "Nearly 4 in 5 of the 800 claims in MiracleHunter’s modern index had no clear ruling recorded. Explicit negative rulings accounted for 15.5%.",
+   "notes": "The chart uses index membership because 245 entries have suspect year values below 100. The largest group includes pending, uninvestigated and inconclusive cases. Other statuses include permissions for devotion or publication, recognition statements and ambiguous entries.",
+   "source_name": "TidyTuesday · MiracleHunter",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-01",
+   "show_value_labels": true,
+   "block_labels": true,
+   "base_color": "#426A79",
+   "color_category": {
+    "No clear ruling recorded": "#426A79",
+    "Explicit negative ruling": "#A75440",
+    "Other or qualified status": "#777777"
+   }
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}'); print(list(p.glob('*'))); print((p/'readme.md').read_text())",
-  "import pandas as p\nx=p.read_csv('{data}/catholic_miracles.csv'); print(x.groupby(['category','approval_status'],dropna=False).size().to_string()); m=x[(x.category=='Marian Apparition')&(x.year>=1900)]; print(m.groupby([m.year//20*20,'approval_status'],dropna=False).size().to_string())",
-  "import pandas as p\nx=p.read_csv('{data}/catholic_miracles.csv'); print(x.category.value_counts()); print(x.groupby('category').country.apply(lambda s:s.value_counts().head(5).to_dict()).to_string()); print(x.groupby('category').century.apply(lambda s:s.value_counts().head(3).to_dict()).to_string())",
-  "import pandas as p\nx=p.read_csv('{data}/catholic_miracles.csv'); print(x.groupby('category').country.agg(['size','count'])); print(x.country.value_counts().head(10)); print(x[x.century==1].year.value_counts().head(12))",
-  "import pandas as p\nx=p.read_csv('{data}/catholic_miracles.csv'); print(p.crosstab(x.category,x.country.fillna('Country missing').where(x.country.isin(['Italy','France'])|x.country.isna(),'Other countries')))"
+  "from pathlib import Path\nimport pandas as p\nb=Path('{data}'); print((b/'readme.md').read_text()); d=p.read_csv(b/'catholic_miracles.csv'); print(d.shape);print(d.head().to_string())",
+  "import pandas as p\nfrom pathlib import Path\nb=Path('{data}');d=p.read_csv(b/'catholic_miracles.csv');print(d.shape);print(d.groupby(['category','approval_status'],dropna=False).size().to_string());print(d.groupby(['country','category']).size().unstack().loc[d.country.value_counts().head(8).index]);print(d.groupby(['century','category']).size().unstack().tail(10)); m=d.query('category==\"Marian Apparition\" and year>=1900');print(m.groupby('approval_status',dropna=False).year.agg(['count','median']).to_string());print(d.query('category==\"Miraculous Image\"')[['year','title','details']].sample(12,random_state=4).to_string(index=False,max_colwidth=95));print('\\n'.join(x for x in (b/'readme.md').read_text().splitlines() if 'approval_status =' in x))",
+  "import pandas as p;d=p.read_csv('{data}/catholic_miracles.csv');print(d.category.value_counts()); print(d.country.value_counts().head());print(d.century.value_counts().head());\nfor k,g in d.groupby('category'):print(k,g.country.value_counts().head(4).to_dict(),g.century.value_counts().head(3).to_dict(),g.approval_status.value_counts(dropna=False).head(4).to_dict())\nm=d.query('category==\"Marian Apparition\" and year>=1900');s=m.approval_status.fillna('');print(len(m));print(s[~s.str.match('No decision|Established as not supernatural|Not established|Under investigation|Negative decision|$',case=False)].value_counts().to_string(max_rows=100));print(d.query('category==\"Miraculous Image\"')[['year','title','details']].sample(10,random_state=4).to_string(index=False,max_colwidth=65))",
+  "import pandas as p;d=p.read_csv('{data}/catholic_miracles.csv');print(d.year.value_counts().head(20));print(d.query('century==1')[['year','details']].sample(8,random_state=1).to_string(index=False,max_colwidth=120));m=d.query('category==\"Marian Apparition\"');m=m[m.approval_status.ne('Approved (traditional/episcopal)')];s=m.approval_status.fillna('').str.replace(r'\\s+',' ',regex=True);print(len(m),sum(m.year<100));print(s.value_counts().head(22).to_string());print(s[s.str.contains('supernatural|approved|recogniz',case=False)&~s.str.contains('not supernatural|not established',case=False)].to_list());print(d.groupby('category').country.count())",
+  "import pandas as p;d=p.read_csv('{data}/catholic_miracles.csv');m=d[(d.category=='Marian Apparition')&d.approval_status.ne('Approved (traditional/episcopal)')];s=m.approval_status.fillna('').str.replace(r'\\s+',' ',regex=True); a=s.str.match('negative|established as not supernatural',case=False)&~s.str.match('negative - uninvestigated',case=False); b=s.str.match('no decision|no deciion|no investigation|not investigated|under investigation|not established|negative - uninvestigated|$',case=False);print(a.sum(),b.sum());print(s[~(a|b)].to_string(index=False));print(m[a].country.value_counts().head());print(d.groupby('century').size().sort_values(ascending=False).head())",
+  "import pandas as p;d=p.read_csv('{data}/catholic_miracles.csv');i=d[d.category.eq('Miraculous Image')].copy(); print(p.DataFrame({k:i.details.str.contains(r'\\b'+v+r'\\b',case=False,na=False) for k,v in {'painted images':'painting|paintings|portrait|portraits|fresco|frescoes','sculptures':'statue|statues|sculpture|sculptures'}.items()}).groupby(i.century).agg(['sum','size']).loc[[15,16,17,18,19,20]]);print(d.event_id.nunique());print(d[d.century.eq(20)].category.value_counts());m=d[d.category.eq('Marian Apparition') & d.approval_status.ne('Approved (traditional/episcopal)')];print(m[m.approval_status.str.contains('officially recognized|Approval by Syrian Catholic|Established as supernatural',case=False,na=False)][['city','country','year','approval_status']].to_string(index=False))",
+  "import pandas as p;d=p.read_csv('{data}/catholic_miracles.csv');i=d[d.category.eq('Miraculous Image')]; print(p.DataFrame({k:i.details.str.contains(r'\\b(?:'+v+r')\\b',case=False,na=False) for k,v in {'painted':'paintings?|portraits?|fresco','statue':'statues?|sculptures?'}.items()}).groupby(i.century).agg(['sum','size']).tail(10));print(d.event_id.nunique());m=d[d.category.eq('Marian Apparition') & d.approval_status.ne('Approved (traditional/episcopal)')];print(m[m.approval_status.str.contains('officially recognized|Approval by Syrian Catholic|Established as supernatural',case=False,na=False)][['city','country','year']]);s=m.approval_status.fillna('').str.replace(r'\\s+',' ',regex=True);a=s.str.match('negative|established as not supernatural',case=False)&~s.str.match('negative - uninvestigated',case=False);b=s.str.match('no decision|no deciion|no investigation|not investigated|under investigation|not established|negative - uninvestigated|$',case=False);assert (len(m),sum(a),sum(b),sum(~(a|b)))==(800,124,635,41)"
  ],
- "reply": "I created a [Datawrapper stacked bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine) comparing the geographic mix across all six miracle categories. Italy and France account for 756 of the 1,990 records, about 38%.\n\nFrance appears in 43 of 56 Lourdes healing records, while 86 of 91 incorrupt body records lack a country. The chart includes missing countries in each category’s denominator so readers can see where the geographic comparison is limited.",
- "seconds": 31.1,
+ "reply": "**Nearly four in five Marian apparition claims had no clear ruling recorded.** Of 800 entries in MiracleHunter’s modern index, 635 (79.4%) had no clear ruling, 124 (15.5%) had an explicit negative ruling, and 41 (5.1%) had other or qualified statuses. I grouped the source’s free-text rulings and used index membership because 245 entries had suspect year values below 100. I checked the three counts against the CSV and reviewed the updated Datawrapper preview. [Open the Datawrapper graphic](https://app.datawrapper.de/edit/TiiQt/visualize#refine)\n\n- **Approval rates.** The CSV cannot establish an overall Church approval rate or comparable rates across categories. All 147 Eucharistic entries and 91 incorrupt-body entries are coded approved, and all 56 Lourdes entries are recognized cures. All 167 image records and 50 stigmata records lack ruling data. The organizers’ broader Lourdes figures, 72 recognized cures among more than 7,000 reports, imply a rate of about 1%.\n- **Marian rulings.** Some favorable entries authorize devotion, pilgrimage, or publication. Those permissions are distinct from recognition of an apparition as supernatural. Italy accounted for the most explicit negative rulings, with 29, but the varied recognition language and unreliable dates limit comparisons between approved and rejected claims.\n- **Countries and centuries.** Italy led with 476 records, followed by France with 280 and the United States with 128. The recorded 20th century led with 616 entries, including 533 Marian apparitions. The apparent first-century spike of 509 includes misparsed dates. The rankings reflect what the source catalogs collected, and the CSV cannot establish why claims occurred more often in any place or period.\n- **Geographic clusters.** Italy led in records with a known country for both Eucharistic miracles (40 of 139) and stigmata (14 of 40). Spain followed Italy for Eucharistic miracles (22). Only five incorrupt-body records had a country, too few to assess clustering.\n- **Miraculous images.** Among records dated to the 17th century, 22 of 37 descriptions mentioned statues or sculptures and 10 mentioned paintings, portraits, or frescoes. In the 19th century, the counts were four and six out of 11. These are overlapping keyword counts from descriptions, with small samples and uneven date quality.",
+ "seconds": 72.8,
  "cost_usd": null,
- "input_tokens": 129944,
- "output_tokens": 1081
+ "input_tokens": 246951,
+ "output_tokens": 2836
 }

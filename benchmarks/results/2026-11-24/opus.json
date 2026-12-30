@@ -15,187 +15,181 @@
     "2020"
    ],
    "Paris": [
-    10.46,
-    9.95,
-    7.79,
-    5.14,
-    3.71,
-    5.52,
-    6.05,
-    4.85
+    8.3,
+    7.7,
+    6.2,
+    4.2,
+    3,
+    4.5,
+    3.7,
+    2.9
    ],
    "Rome": [
-    6.57,
-    4.33,
-    3.46,
-    1.48,
-    1.26,
-    0.74,
-    0.99,
-    1.63
+    5.8,
+    2.1,
+    2.7,
+    0.9,
+    1,
+    0.5,
+    1,
+    1.4
    ],
    "Madrid": [
-    3.65,
-    5.46,
-    3.34,
-    1.98,
-    1.89,
-    2.9,
-    1.12,
-    1.75
-   ],
-   "Almeria": [
-    0.73,
-    4.98,
-    2.6,
-    0.79,
-    0.35,
-    0.47,
-    0.16,
-    0.18
+    3.4,
+    5.5,
+    3.3,
+    2,
+    1.8,
+    2.7,
+    1,
+    1.4
    ],
    "New York City": [
-    5.84,
-    6.9,
-    9.64,
-    13.24,
-    11.42,
-    9.67,
-    10.02,
-    3.74
+    5.4,
+    6.3,
+    9.4,
+    13,
+    11,
+    9.5,
+    9.6,
+    3
    ],
    "Chicago": [
-    0.49,
+    0.5,
     0.8,
-    1.48,
-    4.45,
-    3.29,
-    1.88,
-    0.89,
-    0.41
-   ],
-   "Hong Kong": [
-    1.22,
-    1.28,
-    2.47,
-    3.85,
-    3.78,
-    1.68,
-    1.94,
-    0.41
+    1.5,
+    4.4,
+    3.2,
+    1.8,
+    0.9,
+    0.3
    ],
    "Los Angeles": [
-    5.84,
-    3.37,
-    7.66,
-    12.55,
-    14.37,
-    11.31,
-    12.13,
-    5.2
-   ],
-   "San Francisco": [
-    2.19,
-    2.09,
-    3.46,
-    2.87,
-    3.85,
-    1.92,
-    0.92,
-    0.47
-   ],
-   "Ooty": [
-    0,
-    0.64,
-    0.12,
-    0.79,
-    3.36,
-    0.78,
-    0.43,
-    0.12
+    4.4,
+    2.4,
+    6.3,
+    11.4,
+    12.4,
+    10.4,
+    11.6,
+    4.6
    ],
    "Vancouver": [
     0,
-    0.16,
-    0.62,
-    1.98,
-    4.34,
-    7.55,
-    5.39,
+    0.2,
+    0.6,
+    1.9,
+    4.3,
+    7.6,
+    5.4,
     2.8
    ],
    "Toronto": [
     0,
     0.8,
-    0.99,
-    3.26,
-    4.77,
-    5.83,
-    2.83,
-    1.81
+    1,
+    3.1,
+    4.7,
+    5.7,
+    2.8,
+    1.7
    ],
    "London": [
-    1.7,
-    3.05,
-    2.22,
-    2.96,
-    2.8,
-    3.91,
-    5.98,
-    4.26
-   ],
-   "New Orleans": [
-    1.95,
-    0.8,
-    1.36,
-    1.19,
-    1.96,
-    1.92,
-    3.29,
-    1.75
+    1,
+    2.2,
+    1.4,
+    2.1,
+    1.9,
+    3.2,
+    4.8,
+    3.6
    ],
    "Atlanta": [
     0,
     0,
-    0.37,
+    0.4,
     0.2,
-    0.28,
-    0.47,
-    2.63,
-    3.56
+    0.3,
+    0.4,
+    2.6,
+    3.5
    ]
   },
   "chart_config": {
-   "title": "Filming’s hot spots moved from Paris to New York to Los Angeles",
-   "intro": "Share of each decade’s films and TV series with a filming location in or near each city. Cities are ordered by the decade they peaked, which is labeled.",
-   "notes": "Shows the 15 cities that reached 3% in any decade, with suburbs counted under the main city. A production counts for a city if it has a filming location within 15 km of the center, and can count for several cities. Pinewood Studios, linked to 19% of 1950s productions, is outside London’s 15 km. Wikidata’s coverage is uneven. The 2020s run through 2026.",
-   "source_name": "Movie Scene Map / Wikidata, via TidyTuesday",
+   "title": "No city dominates filming the way New York and Los Angeles once did",
+   "intro": "Percentage of each decade's films and TV series recorded as shot in each city. Shown are all cities that made a decade's top three since the 1950s, with their all-time number of productions in parentheses. <b style=\"color:#c4501b\">Darker columns</b> mark each city's peak and the 2020s.",
+   "notes": "Decade of first release; the 2020s are incomplete and include a few announced titles. A production can count toward several cities. Counts use Wikidata's city-level entries only, so sites listed separately are not added to a city: Pinewood Studios, outside London, has 451 productions of its own. Wikidata coverage is uneven, so treat shares as a record of what has been logged, not a census.",
+   "source_name": "Wikidata via Movie Scene Map / TidyTuesday",
    "source_url": "https://moviescenemap.com/data/",
-   "aria_description": "Fifteen small column charts showing each city's share of film and TV productions by decade since the 1950s. Paris peaked in the 1950s at 10%, New York City in the 1980s at 13%, Los Angeles in the 1990s at 14%, Vancouver in the 2000s at 8% and Atlanta in the 2020s at 4%.",
+   "aria_description": "Ten small column charts, one per city, showing the share of each decade's productions filmed there from the 1950s to the 2020s. Paris peaks at 8.3% in the 1950s, New York City at 13% in the 1980s and Los Angeles at 12.4% in the 1990s. In the 2020s Los Angeles is at 4.6%, London 3.6%, Atlanta 3.5% and New York City 3%.",
+   "base_color": "#c4501b",
    "grid_column": 5,
-   "grid_column_mobile": 3,
-   "grid_row_height": 120,
-   "base_color": "#9db4c0",
-   "bar_padding": 20,
-   "custom_range_y": [
-    0,
-    16
+   "grid_column_mobile": 2,
+   "grid_row_height": 165,
+   "y_grid_format": "0%",
+   "tooltip_number_format": "0.0%",
+   "tooltip_x_format": "YYYY[s]",
+   "x_grid_format": "YYYY[s]",
+   "custom_ticks_x": [
+    "1950",
+    "1980",
+    "2020"
    ],
    "custom_ticks_y": [
     0,
     5,
-    10,
-    15
+    10
    ],
-   "y_grid_format": "0%",
-   "x_grid_format": "YYYY[s]",
-   "custom_ticks_x": [
-    "1950",
-    "2020"
+   "custom_range_y": [
+    0,
+    14.5
    ],
-   "tooltip_number_format": "0.0%",
-   "value_labels_format": "0%",
+   "show_color_key": false,
+   "bar_padding": 20,
+   "value_labels_format": "0.0",
    "show_value_labels": "off",
+   "panels": [
+    {
+     "column": "Paris",
+     "title": "Paris (508)"
+    },
+    {
+     "column": "Rome",
+     "title": "Rome (156)"
+    },
+    {
+     "column": "Madrid",
+     "title": "Madrid (244)"
+    },
+    {
+     "column": "New York City",
+     "title": "New York (1,064)"
+    },
+    {
+     "column": "Chicago",
+     "title": "Chicago (199)"
+    },
+    {
+     "column": "Los Angeles",
+     "title": "Los Angeles (1,113)"
+    },
+    {
+     "column": "Vancouver",
+     "title": "Vancouver (491)"
+    },
+    {
+     "column": "Toronto",
+     "title": "Toronto (370)"
+    },
+    {
+     "column": "London",
+     "title": "London (372)"
+    },
+    {
+     "column": "Atlanta",
+     "title": "Atlanta (159)"
+    }
+   ],
    "highlights": [
     {
      "element": {
@@ -203,8 +197,16 @@
       "column": "Paris"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
+     }
+    },
+    {
+     "element": {
+      "key": "2020",
+      "column": "Paris"
+     },
+     "settings": {
+      "showValue": true
      }
     },
     {
@@ -213,8 +215,16 @@
       "column": "Rome"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
+     }
+    },
+    {
+     "element": {
+      "key": "2020",
+      "column": "Rome"
+     },
+     "settings": {
+      "showValue": true
      }
     },
     {
@@ -223,18 +233,16 @@
       "column": "Madrid"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     },
     {
      "element": {
-      "key": "1960",
-      "column": "Almeria"
+      "key": "2020",
+      "column": "Madrid"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     },
     {
@@ -243,8 +251,16 @@
       "column": "New York City"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
+     }
+    },
+    {
+     "element": {
+      "key": "2020",
+      "column": "New York City"
+     },
+     "settings": {
+      "showValue": true
      }
     },
     {
@@ -253,18 +269,16 @@
       "column": "Chicago"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     },
     {
      "element": {
-      "key": "1980",
-      "column": "Hong Kong"
+      "key": "2020",
+      "column": "Chicago"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     },
     {
@@ -273,28 +287,16 @@
       "column": "Los Angeles"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     },
     {
      "element": {
-      "key": "1990",
-      "column": "San Francisco"
+      "key": "2020",
+      "column": "Los Angeles"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
-     }
-    },
-    {
-     "element": {
-      "key": "1990",
-      "column": "Ooty"
-     },
-     "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     },
     {
@@ -303,8 +305,16 @@
       "column": "Vancouver"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
+     }
+    },
+    {
+     "element": {
+      "key": "2020",
+      "column": "Vancouver"
+     },
+     "settings": {
+      "showValue": true
      }
     },
     {
@@ -313,8 +323,16 @@
       "column": "Toronto"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
+     }
+    },
+    {
+     "element": {
+      "key": "2020",
+      "column": "Toronto"
+     },
+     "settings": {
+      "showValue": true
      }
     },
     {
@@ -323,18 +341,16 @@
       "column": "London"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     },
     {
      "element": {
-      "key": "2010",
-      "column": "New Orleans"
+      "key": "2020",
+      "column": "London"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     },
     {
@@ -343,39 +359,26 @@
       "column": "Atlanta"
      },
      "settings": {
-      "showValue": true,
-      "color": "#c2410c"
+      "showValue": true
      }
     }
    ],
-   "tooltip_x_format": "YYYY[s]",
-   "panels": [
-    {
-     "column": "Almeria",
-     "title": "Almería, Spain"
-    },
-    {
-     "column": "Ooty",
-     "title": "Ooty, India"
-    },
-    {
-     "column": "New York City",
-     "title": "New York"
-    }
-   ]
+   "x_grid_label_all": true
   }
  },
  "code": [
-  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\nfor f in ['locations','production_locations','productions']:\n    x=pd.read_csv(d+f+'.csv');print(f,x.shape);print(x.head(4).to_string());print(x.isna().sum());print(x.describe(include='all').to_string())",
-  "import pandas as pd\npd.set_option('display.width',250)\nd='{data}/'\nl=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);pl=pd.read_csv(d+'production_locations.csv');p=pd.read_csv(d+'productions.csv')\nprint(l.nlargest(45,'n_productions')[['name','category','resolution','country','n_productions']].to_string())\nm=pl.merge(p).merge(l,on='location_id')\nm['dec']=m.year//10*10\np['dec']=p.year//10*10\nprint(p.groupby('dec').size(), p.year.isna().sum(), (p.year>2026).sum())\nfor dec,g in m[m.resolution=='town'].groupby('dec'):\n    print(dec, g.name.value_counts().head(8).to_dict())\nprint(p.groupby('kind').n_locations.describe(), p.groupby('kind').n_locations.apply(lambda s:(s>1).mean()))\nprint(p.groupby(['dec','kind']).n_locations.agg(['size','mean']).unstack())\ng=m.groupby('country').agg(n=('production_id','nunique'),links=('name','size'),ex=('resolution',lambda s:(s=='exact').mean()))\nprint(g.sort_values('n',ascending=False).head(35))\ng=m[m.dec>=1910].groupby(['dec','country']).production_id.nunique().unstack(0).fillna(0).astype(int)\nprint(g.loc[g.sum(axis=1).nlargest(20).index])\nprint(l[l.resolution=='exact'].nlargest(45,'n_productions')[['name','category','country','n_productions']].to_string())",
-  "import pandas as pd, numpy as np\npd.set_option('display.width',250); pd.set_option('display.max_columns',30); pd.set_option('display.max_rows',200)\nd='{data}/'\nl=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);pl=pd.read_csv(d+'production_locations.csv');p=pd.read_csv(d+'productions.csv')\nfor c in['latitude','longitude','n_productions']: l[c]=l[c].astype(float)\np=p[(p.year>=1950)&(p.year<=2026)];p['dec']=(p.year//10*10).astype(int)\nm=pl.merge(p).merge(l,on='location_id')\nN=p.groupby('dec').size();print(N)\nt=m[m.resolution=='town'].groupby(['name','dec']).production_id.nunique().unstack().fillna(0)\ntop=t.loc[t.sum(axis=1).nlargest(32).index]\nprint(top.astype(int)); print((top/N*100).round(1))\ndef near(name,country,r):\n    c=l[(l.name==name)&(l.country==country)].iloc[0]\n    la,lo=np.radians(m.latitude),np.radians(m.longitude);a,b=np.radians([c.latitude,c.longitude])\n    dist=6371*2*np.arcsin(np.sqrt(np.sin((la-a)/2)**2+np.cos(la)*np.cos(a)*np.sin((lo-b)/2)**2))\n    return m[dist<=r].groupby('dec').production_id.nunique()\nfor r in(15,40):\n    x=pd.DataFrame({n:near(n,c,r)/N*100 for n,c in[('Los Angeles','United States'),('New York City','United States'),('Paris','France'),('London','United Kingdom'),('Vancouver','Canada'),('Toronto','Canada'),('Rome','Italy'),('Madrid','Spain'),('Almería','Spain'),('Hong Kong','Hong Kong'),('Atlanta','United States'),('New Orleans','United States'),('San Francisco','United States'),('Chicago','United States'),('Berlin','Germany')]}).T.round(1);print(r);print(x)\nprint(l[l.name.str.contains('Manhattan|Brooklyn|Hollywood|arrondissement|Montmartre|Queens',regex=True)][['name','resolution','category','n_productions']].sort_values('n_productions').tail(20))\npw=m[m.name=='Pinewood Studios'];print(pw.dec.value_counts())",
-  "import pandas as pd, numpy as np\npd.set_option('display.width',250); pd.set_option('display.max_columns',30); pd.set_option('display.max_rows',200)\nd='{data}/'\nl=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);pl=pd.read_csv(d+'production_locations.csv');p=pd.read_csv(d+'productions.csv')\nfor c in['latitude','longitude','n_productions']: l[c]=l[c].astype(float)\np=p[(p.year>=1950)&(p.year<=2026)];p['dec']=(p.year//10*10).astype(int)\nm=pl.merge(p).merge(l,on='location_id');N=p.groupby('dec').size()\nla,lo=np.radians(m.latitude),np.radians(m.longitude)\nc=l[(l.resolution=='town')&(l.n_productions>=20)].sort_values('n_productions',ascending=False)\nR={};S={};pos=[]\nfor _,r in c.iterrows():\n    a,b=np.radians([r.latitude,r.longitude])\n    f=lambda A,B:6371*2*np.arcsin(np.sqrt(np.sin((A-a)/2)**2+np.cos(A)*np.cos(a)*np.sin((B-b)/2)**2))\n    if any(f(x,y)<30 for x,y in pos): print('skip',r['name'],r.n_productions);continue\n    pos.append((a,b)); s=m[f(la,lo)<=15]\n    R[r['name']]=s.groupby('dec').production_id.nunique();S[r['name']]=s.production_id.nunique()\nn=pd.DataFrame(R).T.fillna(0);x=n/N*100\nx['peak']=x.max(axis=1);x['tot']=pd.Series(S);print(x.sort_values('peak',ascending=False).head(28).round(2));print(n.loc[x.sort_values('peak',ascending=False).index[:16]].astype(int))\nprint(x.sort_values('tot',ascending=False).tot.head(20))\npw=l[l.name=='Pinewood Studios'].iloc[0];print(pw)\nlon=m[(m.name=='London')].production_id;print((m[m.name=='Pinewood Studios'].production_id.isin(lon)).mean())\no=m[m.name=='Pinewood Studios'];print((o.groupby('dec').size()/N*100).round(1))",
-  "import pandas as pd, numpy as np, json\nd='{data}/'\nl=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);pl=pd.read_csv(d+'production_locations.csv');p=pd.read_csv(d+'productions.csv')\nfor c in['latitude','longitude','n_productions']: l[c]=l[c].astype(float)\np=p[(p.year>=1950)&(p.year<=2026)];p['dec']=(p.year//10*10).astype(int)\nm=pl.merge(p).merge(l,on='location_id');N=p.groupby('dec').size();print(len(p))\nla,lo=np.radians(m.latitude),np.radians(m.longitude);R={}\nfor _,r in l[(l.resolution=='town')&(l.n_productions>=2)].iterrows():\n    a,b=np.radians([r.latitude,r.longitude])\n    s=m[(6371*2*np.arcsin(np.sqrt(np.sin((la-a)/2)**2+np.cos(la)*np.cos(a)*np.sin((lo-b)/2)**2)))<=15]\n    R[r['name']]=s.groupby('dec').production_id.nunique()\nx=pd.DataFrame(R).T.fillna(0)/N*100\npk=x.max(axis=1);print(pk[pk>=2.9].sort_values().round(2).to_dict())\no=['Paris','Rome','Madrid','Almería','New York City','Chicago','Hong Kong','Los Angeles','San Francisco','Ooty','Vancouver','Toronto','London','New Orleans','Atlanta']\ny=x.loc[o].T;y.index=y.index.astype(str);print(y.round(2).rename_axis('Decade').reset_index().to_json(orient='records',force_ascii=False));print(y.idxmax())\ny.round(2).to_csv('{out}/cities_by_decade.csv')",
-  "import pandas as pd\nf='{out}/cities_by_decade.csv'\ny=pd.read_csv(f,index_col=0);y['Rome']=[6.57,4.33,3.46,1.48,1.26,0.74,0.99,1.63];y.to_csv(f);print(y.T,y.idxmax())"
+  "import pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\nfor f in ['locations','production_locations','productions']:\n    x=pd.read_csv(d+f+'.csv');print(f,x.shape);print(x.head(5).to_string());print(x.isna().sum());print(x.describe(include='all').T.to_string())",
+  "import pandas as pd\nd='{data}/'\nL=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);PL=pd.read_csv(d+'production_locations.csv');P=pd.read_csv(d+'productions.csv')\nprint(P.isna().sum(),P.kind.value_counts(),PL.duplicated().sum(),P.production_id.duplicated().sum())\nM=PL.merge(L,on='location_id').merge(P,on='production_id')\nprint(len(M))\nprint(L.sort_values('n_productions',ascending=False).head(45)[['location_id','name','category','country','n_productions']].to_string())\nP['dec']=P.year//10*10;M['dec']=M.year//10*10\nprint(P.groupby(['dec','kind']).size().unstack())\nT=M[M.resolution=='town']\nfor k,g in T.groupby('dec'):\n    tot=P[P.dec==k].shape[0]\n    print(int(k),tot,g.groupby('name').production_id.nunique().sort_values(ascending=False).head(8).to_dict())\nprint(P.groupby('kind').n_locations.describe(percentiles=[.5,.75,.9,.95]))\nprint(P.assign(m=P.n_locations>1,m5=P.n_locations>=5).groupby('kind')[['m','m5']].mean())\nprint(P.assign(m=P.n_locations>1).groupby(['dec','kind']).agg(m=('m','mean'),mean=('n_locations','mean'),n=('m','size')).unstack().round(2).to_string())\nP['ex']=P.production_id.isin(M[M.resolution=='exact'].production_id)\nc=M.groupby(['country','production_id']).resolution.agg(lambda s:'both' if s.nunique()>1 else s.iloc[0]).reset_index()\nc=c.groupby(['country','resolution']).size().unstack(fill_value=0);c['n']=c.sum(axis=1);c['exact_any']=(c.exact+c.both)/c.n*100\ns=M.groupby('country').resolution.agg(lambda s:(s=='exact').mean()*100);c['stmt']=s\nprint(c[c.n>=50].sort_values('exact_any').round(1).to_string());print(c[['town','exact','both','n']].sum())",
+  "import pandas as pd\nd='{data}/'\nL=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);PL=pd.read_csv(d+'production_locations.csv');P=pd.read_csv(d+'productions.csv')\nM=PL.merge(L,on='location_id').merge(P,on='production_id');M['dec']=M.year//10*10\nprint(M[(M.category=='studio')].groupby(['name','country']).size().sort_values(ascending=False).head(25))\nprint(M[(M.country=='United States')&(M.dec==1910)].name.value_counts().head(25))\nprint(M[(M.latitude.between(33.6,34.5))&(M.longitude.between(-119,-117.6))].name.value_counts().head(40))\nprint(L[L.category=='city'].sample(40,random_state=1)[['name','country']].to_string())\nprint(P.sort_values('n_locations',ascending=False).head(20).to_string())\nprint(P.year.min(),P.year.max(),(P.year>2026).sum())",
+  "import pandas as pd,numpy as np\nd='{data}/'\nL=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);PL=pd.read_csv(d+'production_locations.csv');P=pd.read_csv(d+'productions.csv')\nP['dec']=P.year//10*10\nM=PL.merge(L,on='location_id').merge(P,on='production_id')\ntot=P.groupby('dec').size()\ndef hav(a,b,c,e):\n    a,b,c,e=map(np.radians,(a,b,c,e));return 6371*2*np.arcsin(np.sqrt(np.sin((c-a)/2)**2+np.cos(a)*np.cos(c)*np.sin((e-b)/2)**2))\nC=L[L.category=='city'].nlargest(40,'n_productions')\ndef tab(sel):\n    o={}\n    for r in C.itertuples():\n        m=M[sel(r)].drop_duplicates('production_id');s=m.groupby('dec').size();s['tot']=len(m);o[r.name]=s\n    return pd.DataFrame(o).T.fillna(0).astype(int)\nA=tab(lambda r:M.location_id==r.location_id)\nprint(A.to_string())\nprint((A.drop(columns='tot')/tot*100).round(1).head(20).to_string())\nfor km in (15,30):\n    B=tab(lambda r:hav(r.latitude,r.longitude,M.latitude,M.longitude)<=km);print(km);print(B.head(22).sort_values('tot',ascending=False).to_string())\n    print((B.drop(columns='tot')/tot*100).round(1).head(12).to_string())\n# LA by year, kinds; country share by decade\nla=M[M.location_id=='Q65'];y=pd.DataFrame({'la':la.groupby('year').size(),'ny':M[M.location_id=='Q60'].groupby('year').size(),'n':P.groupby('year').size()}).loc[2000:];y['p']=y.la/y.n*100;y['pn']=y.ny/y.n*100;print(y.round(1).T.to_string())\nu=M.drop_duplicates(['production_id','country']);print((u.groupby(['country','dec']).size().unstack(fill_value=0).div(tot)*100).round(1).nlargest(10,2010).to_string())\nf=P[P.sitelinks>=5];print('fame>=5');fm=M[M.sitelinks>=5]\nprint(pd.DataFrame({c:fm[fm.name==c].groupby('dec').production_id.nunique()/f.groupby('dec').size()*100 for c in ['Los Angeles','New York City','Paris','London','Atlanta','Vancouver']}).round(1).T.to_string())\nprint(P.groupby(['dec','kind']).size().unstack(), (M[M.name=='Los Angeles'].groupby(['dec','kind']).size().unstack()/P.groupby(['dec','kind']).size().unstack()*100).round(1))",
+  "import pandas as pd,numpy as np\nd='{data}/'\nL=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);PL=pd.read_csv(d+'production_locations.csv');P=pd.read_csv(d+'productions.csv')\nP['dec']=P.year//10*10\nM=PL.merge(L,on='location_id').merge(P,on='production_id')\ntot=P.groupby('dec').size()\ndef hav(a,b,c,e):\n    a,b,c,e=map(np.radians,(a,b,c,e));return 6371*2*np.arcsin(np.sqrt(np.sin((c-a)/2)**2+np.cos(a)*np.cos(c)*np.sin((e-b)/2)**2))\nC=L[L.category=='city'].nlargest(28,'n_productions')\ndef tab(sel):\n    o={};t={}\n    for r in C.itertuples():\n        m=M[sel(r)].drop_duplicates('production_id');o[r.name]=m.groupby('dec').size();t[r.name]=len(m)\n    return pd.DataFrame(o).T.fillna(0).astype(int),pd.Series(t)\nA,t=tab(lambda r:M.location_id==r.location_id)\ndef show(A,t,n):\n    A=A.loc[t.sort_values(ascending=False).index];print(A.assign(tot=t).head(n).to_string());print((A/tot*100).round(1).head(n).to_string())\nshow(A,t,20)\nfor km in (15,30):\n    print(km);show(*tab(lambda r:hav(r.latitude,r.longitude,M.latitude,M.longitude)<=km),16)\nla=M[M.location_id=='Q65'];y=pd.DataFrame({'la':la.groupby('year').size(),'ny':M[M.location_id=='Q60'].groupby('year').size(),'n':P.groupby('year').size()}).loc[2005:];y['p']=y.la/y.n*100;y['pn']=y.ny/y.n*100;print(y.round(1).T.to_string())\nu=M.drop_duplicates(['production_id','country']);print((u.groupby(['country','dec']).size().unstack(fill_value=0).div(tot)*100).round(1).nlargest(10,2010).to_string())\nf=P[P.sitelinks>=10];fm=M[M.sitelinks>=10]\nprint(pd.DataFrame({c:fm[fm.name==c].groupby('dec').production_id.nunique()/f.groupby('dec').size()*100 for c in ['Los Angeles','New York City','Paris','London','Atlanta','Vancouver']}).round(1).T.to_string())\nus=M[M.country=='United States'];ut=us.groupby('dec').production_id.nunique()\nprint('of US',(us[us.name=='Los Angeles'].groupby('dec').production_id.nunique()/ut*100).round(1).to_dict(),(us[us.name=='New York City'].groupby('dec').production_id.nunique()/ut*100).round(1).to_dict(),(us[us.name=='Atlanta'].groupby('dec').production_id.nunique()/ut*100).round(1).to_dict())",
+  "import pandas as pd,numpy as np\nd='{data}/'\nL=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);PL=pd.read_csv(d+'production_locations.csv');P=pd.read_csv(d+'productions.csv')\nP['dec']=P.year//10*10\nM=PL.merge(L,on='location_id').merge(P,on='production_id');tot=P.groupby('dec').size()\ncs=['Los Angeles','New York City','Paris','London','Atlanta','Vancouver']\ny=pd.DataFrame({c:M[M.name==c].groupby('year').production_id.nunique() for c in cs}).fillna(0);y['n']=P.groupby('year').size();print(y.loc[2005:].astype(int).T.to_string())\nu=M.drop_duplicates(['production_id','country']);print((u.groupby(['country','dec']).size().unstack(fill_value=0).div(tot)*100).round(1).nlargest(10,2010).loc[:,1950:].to_string())\nf=P[P.sitelinks>=10];fm=M[M.sitelinks>=10]\nprint('fame',pd.DataFrame({c:fm[fm.name==c].groupby('dec').production_id.nunique()/f.groupby('dec').size()*100 for c in cs}).round(1).loc[1950:].T.to_string())\nus=M[M.country=='United States'];ut=us.groupby('dec').production_id.nunique();print(ut.to_dict())\nfor c in ['Los Angeles','New York City','Atlanta']: print(c,(us[us.name==c].groupby('dec').production_id.nunique()/ut*100).round(1).to_dict())\nfor k in ['film','tv']:\n    q=P[P.kind==k].groupby('dec').size();print(k,pd.DataFrame({c:M[(M.name==c)&(M.kind==k)].groupby('dec').production_id.nunique()/q*100 for c in cs}).round(1).loc[1970:].T.to_string())\nprint(M[(M.name=='Fort Lee')].groupby('dec').size().to_dict(), L[L.name.isin(cs+['Fort Lee'])][['location_id','name','country','n_productions']])\n# TV vs film robust\ng=P[P.kind=='tv'].n_locations;print(g.sort_values().iloc[:-1].mean(), P.groupby('kind').n_locations.apply(lambda s:(s==1).mean()))\nP['fb']=pd.cut(P.sitelinks,[-1,2,5,10,20,50,999]);print(P.groupby(['fb','kind'],observed=True).n_locations.agg(['mean','size']).unstack().round(2))\nprint(L[L.name=='Pinewood Studios'][['latitude','longitude']]);pw=M[M.name=='Pinewood Studios'].groupby('dec').size();print(pw.to_dict())",
+  "import pandas as pd\nd='{data}/'\no='{out}/'\nL=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);PL=pd.read_csv(d+'production_locations.csv');P=pd.read_csv(d+'productions.csv')\nP['dec']=P.year//10*10\nM=PL.merge(L,on='location_id').merge(P,on='production_id');M=M[M.resolution=='town']\ntot=P.groupby('dec').size()\nA=M.groupby(['dec','location_id','name']).size().reset_index(name='n')\nA=A[A.dec>=1950];A['r']=A.groupby('dec').n.rank(ascending=False,method='min')\ntop=A[A.r<=3].sort_values(['dec','r']);print(top.to_string())\nids=top.drop_duplicates('location_id');print(len(ids))\nW=A[A.location_id.isin(ids.location_id)].pivot(index='dec',columns='name',values='n').fillna(0)\nS=W.div(tot.loc[1950:],axis=0)*100\npk=S.idxmax();order=pk.reset_index().assign(v=S.max().values).sort_values([0,'v'],ascending=[True,False])['name'].tolist()\nS=S[order].round(1);S.index=[str(int(i)) for i in S.index];S.index.name='Decade'\nS.to_csv(o+'city_share_by_decade.csv');print(S.to_csv());print(W[order].astype(int).to_string());print(tot.loc[1950:].to_dict(),pk)\nprint(P.groupby('dec').size().loc[2010:],(P.year>=2020).sum(),P.year[P.year>=2020].value_counts().sort_index())\nprint(S.reset_index().to_dict('list'))",
+  "import pandas as pd\nd='{data}/'\nL=pd.read_csv(d+'locations.csv',keep_default_na=False,na_values=['']);PL=pd.read_csv(d+'production_locations.csv')\nM=PL.merge(L,on='location_id');g=M[(M.country=='United Kingdom')&(M.name!='Pinewood Studios')]\ns=g.groupby('production_id').resolution.apply(lambda s:(s=='exact').any());print(len(s),s.mean())\nj=M[(M.country=='Japan')&(M.resolution=='exact')];print(j.name.value_counts().head(5));k=M[(M.country=='Denmark')&(M.resolution=='exact')];print(k.name.value_counts().head(5))"
  ],
- "reply": "I built a Datawrapper chart of how filming hot spots have shifted by decade. I haven't seen it properly rendered, though: every preview and export came back as the same generic three-bar placeholder image. It isn't published.\n\n**\"Filming's hot spots moved from Paris to New York to Los Angeles\"**\n[Open it in the Datawrapper editor](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nIt has 15 small column charts, one per city, on a shared scale. Each shows the share of a decade's films and TV series shot in or near that city, from the 1950s to the 2020s. Cities are ordered by the decade they peaked.\n\n- **1950s–60s:** Paris leads with about 10%. Rome peaks in the 1950s at 7%, then Madrid and Almería peak in the 1960s at about 5% each.\n- **1970s–80s:** New York takes over and peaks at 13% in the 1980s.\n- **1990s onward:** Los Angeles leads, peaking at 14% in the 1990s.\n- **Later risers:** Vancouver and Toronto peak in the 2000s, London and New Orleans in the 2010s, and Atlanta in the 2020s.\n- **One surprise:** Ooty, a hill town in India, reaches 3% in the 1990s.\n\n**How I counted**\n- **City radius:** a production counts for a city if it has a filming location within 15 km of the center. This picks up landmarks and districts, such as the Paris arrondissements, that are recorded separately.\n- **Which cities:** I included every city that reached 3% in any decade, with suburbs counted under the main city.\n- **Pinewood Studios:** it falls just outside London's 15 km but is linked to 19% of 1950s productions. With a 40 km radius, London would lead the 1950s instead of Paris, so the headline depends on this choice. The chart notes mention that Pinewood is excluded.\n- **Wikidata coverage:** it is uneven, so these are shares of recorded productions, not of all filming. The 2020s run only through 2026.\n\n**Check in the editor:** each city's peak column should be orange with a value label. The label setting is documented, but the color setting isn't, so the orange may not appear. The chart should still read fine without it.\n\nThe chart data is saved as `cities_by_decade.csv` in your `runs/2026-11-24/opus` folder.",
- "seconds": 116.9,
- "cost_usd": 1.0482535000000002,
- "input_tokens": 458307,
- "output_tokens": 13461
+ "reply": "I made a set of ten small column charts, one per city, built on the first question because it had the strongest story. It's an unpublished draft: [edit it in Datawrapper](https://app.datawrapper.de/edit/8UD69/visualize#refine).\n\n**Headline: \"No city dominates filming the way New York and Los Angeles once did\"**\n\n**Which cities, and has it changed?**\n- **All-time:** Los Angeles leads with 1,113 productions, then New York with 1,064, Paris with 508 and Vancouver with 491.\n- **By decade:** Paris led the 1950s and 1960s, New York the 1970s and 1980s, and Los Angeles every decade since.\n- **Now:** Los Angeles fell from 11.6% of productions in the 2010s to 4.6% in the 2020s, and New York from 9.6% to 3.0%. London (3.6%) and Atlanta (3.5%) have passed New York.\n- **What the chart shows:** every city that made a decade's top three since the 1950s. Earlier decades have too few titles to compare.\n\n**Do TV series film in more places?** Only slightly.\n- The typical film and the typical series each have one recorded place.\n- 32% of series have more than one, against 27% of films.\n- The TV average of 1.97 (films: 1.63) is inflated by *Derrick*, with 173 places. Without it, the average is 1.85.\n\n**Where are specific spots recorded?** Among countries with at least 50 productions, these have the highest and lowest shares with at least one specific spot:\n\n| Country | Share |\n|---|---|\n| United Kingdom | 61% |\n| Japan | 59% |\n| Denmark | 59% |\n| United States | 12% |\n| India | 3% |\n| Hong Kong | 1% |\n\nThe UK figure leans on Pinewood Studios, which has 451 productions; without it, the share is 37%.\n\n**Before you publish**\n- **The recent drop may be partly a data effect.** It also shows up among well-known titles and among US productions alone, but Wikidata coverage is uneven and the 2020s are incomplete. The chart's note covers both.\n- **City boundaries matter.** I counted only city-level entries. Counting everything within 30 km would put London first from the 1950s to the 1970s, largely because of Pinewood. The headline would still hold.\n- **Check the desktop layout.** I matched the charted figures to the data, but could only preview the chart at phone width. Image export was turned off, so look at the five-across version in the editor.",
+ "seconds": 147.5,
+ "cost_usd": 1.1321715000000003,
+ "input_tokens": 624920,
+ "output_tokens": 14465
 }

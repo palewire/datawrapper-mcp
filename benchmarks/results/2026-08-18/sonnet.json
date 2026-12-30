@@ -2,317 +2,207 @@
  "task_id": "2026-08-18",
  "model": "sonnet",
  "chart": {
-  "chart_type": "dot_plot",
+  "chart_type": "table",
   "data": [
    {
-    "First language": "German",
-    "Writing": 6.64,
-    "Speaking": 7.52,
-    "Listening": 7.84,
-    "Reading": 8.15
+    "Language": "German",
+    "All": 7.61,
+    "L": 8.13,
+    "R": 7.84,
+    "W": 6.62,
+    "S": 7.53
    },
    {
-    "First language": "Greek",
-    "Writing": 6.51,
-    "Speaking": 7.02,
-    "Listening": 7.4,
-    "Reading": 7.77
+    "Language": "Greek*",
+    "All": 7.17,
+    "L": 7.68,
+    "R": 7.35,
+    "W": 6.46,
+    "S": 6.96
    },
    {
-    "First language": "English",
-    "Writing": 6.49,
-    "Speaking": 7.25,
-    "Listening": 6.84,
-    "Reading": 7.4
+    "Language": "Italian",
+    "All": 6.96,
+    "L": 7.3,
+    "R": 7.5,
+    "W": 6.23,
+    "S": 6.63
    },
    {
-    "First language": "Italian",
-    "Writing": 6.25,
-    "Speaking": 6.64,
-    "Listening": 7.51,
-    "Reading": 7.37
+    "Language": "English",
+    "All": 6.93,
+    "L": 7.24,
+    "R": 6.7,
+    "W": 6.4,
+    "S": 7.12
    },
    {
-    "First language": "Portuguese",
-    "Writing": 6.19,
-    "Speaking": 6.89,
-    "Listening": 7.14,
-    "Reading": 7.19
+    "Language": "Portuguese",
+    "All": 6.91,
+    "L": 7.19,
+    "R": 7.16,
+    "W": 6.19,
+    "S": 6.94
    },
    {
-    "First language": "Filipino",
-    "Writing": 6.29,
-    "Speaking": 6.82,
-    "Listening": 6.68,
-    "Reading": 7.19
+    "Language": "Filipino",
+    "All": 6.81,
+    "L": 7.2,
+    "R": 6.7,
+    "W": 6.26,
+    "S": 6.82
    },
    {
-    "First language": "Hindi",
-    "Writing": 6.36,
-    "Speaking": 6.66,
-    "Listening": 6.62,
-    "Reading": 7.14
+    "Language": "French",
+    "All": 6.74,
+    "L": 6.96,
+    "R": 6.96,
+    "W": 6.14,
+    "S": 6.68
    },
    {
-    "First language": "French",
-    "Writing": 6.15,
-    "Speaking": 6.65,
-    "Listening": 6.95,
-    "Reading": 7.01
+    "Language": "Marathi",
+    "All": 6.71,
+    "L": 7.1,
+    "R": 6.53,
+    "W": 6.29,
+    "S": 6.63
    },
    {
-    "First language": "Marathi",
-    "Writing": 6.36,
-    "Speaking": 6.66,
-    "Listening": 6.57,
-    "Reading": 7.12
+    "Language": "Spanish",
+    "All": 6.71,
+    "L": 6.91,
+    "R": 6.96,
+    "W": 6.1,
+    "S": 6.66
    },
    {
-    "First language": "Spanish",
-    "Writing": 6.09,
-    "Speaking": 6.61,
-    "Listening": 6.93,
-    "Reading": 6.91
+    "Language": "Tagalog",
+    "All": 6.7,
+    "L": 7.04,
+    "R": 6.51,
+    "W": 6.17,
+    "S": 6.73
    },
    {
-    "First language": "Tagalog",
-    "Writing": 6.21,
-    "Speaking": 6.76,
-    "Listening": 6.51,
-    "Reading": 7.07
-   },
-   {
-    "First language": "Kannada",
-    "Writing": 6.33,
-    "Speaking": 6.72,
-    "Listening": 6.47,
-    "Reading": 7.02
-   },
-   {
-    "First language": "Indonesian",
-    "Writing": 6.15,
-    "Speaking": 6.34,
-    "Listening": 6.89,
-    "Reading": 7.05
-   },
-   {
-    "First language": "Malayalam",
-    "Writing": 6.28,
-    "Speaking": 6.47,
-    "Listening": 6.56,
-    "Reading": 7.01
-   },
-   {
-    "First language": "Swahili",
-    "Writing": 6.27,
-    "Speaking": 6.92,
-    "Listening": 6.27,
-    "Reading": 6.77
-   },
-   {
-    "First language": "Tamil",
-    "Writing": 6.21,
-    "Speaking": 6.53,
-    "Listening": 6.49,
-    "Reading": 6.95
-   },
-   {
-    "First language": "Ukrainian",
-    "Writing": 5.95,
-    "Speaking": 6.58,
-    "Listening": 6.66,
-    "Reading": 6.92
-   },
-   {
-    "First language": "Russian",
-    "Writing": 6.02,
-    "Speaking": 6.46,
-    "Listening": 6.7,
-    "Reading": 6.91
-   },
-   {
-    "First language": "Azeri",
-    "Writing": 6.07,
-    "Speaking": 6.57,
-    "Listening": 6.58,
-    "Reading": 6.87
-   },
-   {
-    "First language": "Farsi",
-    "Writing": 6.09,
-    "Speaking": 6.68,
-    "Listening": 6.5,
-    "Reading": 6.76
-   },
-   {
-    "First language": "Burmese",
-    "Writing": 6.1,
-    "Speaking": 6.21,
-    "Listening": 6.71,
-    "Reading": 6.92
-   },
-   {
-    "First language": "Sinhalese",
-    "Writing": 6.05,
-    "Speaking": 6.38,
-    "Listening": 6.38,
-    "Reading": 6.82
-   },
-   {
-    "First language": "Turkish",
-    "Writing": 5.93,
-    "Speaking": 6.22,
-    "Listening": 6.56,
-    "Reading": 6.8
-   },
-   {
-    "First language": "Urdu",
-    "Writing": 6.05,
-    "Speaking": 6.38,
-    "Listening": 6.28,
-    "Reading": 6.7
-   },
-   {
-    "First language": "Telugu",
-    "Writing": 6.11,
-    "Speaking": 6.39,
-    "Listening": 6.18,
-    "Reading": 6.7
-   },
-   {
-    "First language": "Mongolian",
-    "Writing": 5.77,
-    "Speaking": 6.22,
-    "Listening": 6.36,
-    "Reading": 6.76
-   },
-   {
-    "First language": "Korean",
-    "Writing": 5.95,
-    "Speaking": 5.87,
-    "Listening": 6.52,
-    "Reading": 6.53
-   },
-   {
-    "First language": "Gujarati",
-    "Writing": 6.02,
-    "Speaking": 6.12,
-    "Listening": 6.08,
-    "Reading": 6.62
-   },
-   {
-    "First language": "Nepali",
-    "Writing": 5.99,
-    "Speaking": 6.02,
-    "Listening": 6.01,
-    "Reading": 6.57
-   },
-   {
-    "First language": "Thai",
-    "Writing": 5.8,
-    "Speaking": 5.94,
-    "Listening": 6.26,
-    "Reading": 6.56
-   },
-   {
-    "First language": "Kazakh",
-    "Writing": 5.79,
-    "Speaking": 6.08,
-    "Listening": 6.24,
-    "Reading": 6.44
-   },
-   {
-    "First language": "Vietnamese",
-    "Writing": 6.07,
-    "Speaking": 5.61,
-    "Listening": 6.49,
-    "Reading": 6.38
-   },
-   {
-    "First language": "Punjabi",
-    "Writing": 6.01,
-    "Speaking": 5.98,
-    "Listening": 5.93,
-    "Reading": 6.49
-   },
-   {
-    "First language": "Uzbek",
-    "Writing": 5.79,
-    "Speaking": 5.82,
-    "Listening": 5.95,
-    "Reading": 6.33
-   },
-   {
-    "First language": "Bengali",
-    "Writing": 5.85,
-    "Speaking": 5.91,
-    "Listening": 5.85,
-    "Reading": 6.26
-   },
-   {
-    "First language": "Khmer",
-    "Writing": 5.82,
-    "Speaking": 6.05,
-    "Listening": 5.79,
-    "Reading": 6.2
-   },
-   {
-    "First language": "Arabic",
-    "Writing": 5.54,
-    "Speaking": 6.22,
-    "Listening": 5.7,
-    "Reading": 6.1
-   },
-   {
-    "First language": "Chinese",
-    "Writing": 5.78,
-    "Speaking": 5.54,
-    "Listening": 6.24,
-    "Reading": 5.97
-   },
-   {
-    "First language": "Japanese",
-    "Writing": 5.65,
-    "Speaking": 5.45,
-    "Listening": 5.99,
-    "Reading": 5.92
+    "Language": "All 40 avg.",
+    "All": 6.48,
+    "L": 6.76,
+    "R": 6.45,
+    "W": 6.05,
+    "S": 6.4
    }
   ],
   "chart_config": {
-   "title": "Writing is the weakest IELTS skill for most language groups",
-   "intro": "Mean band score (scale of 1 to 9) on the <b>Academic</b> test in 2024–25, by test takers' first language. Writing was the lowest of the four skills in 32 of 39 groups. Languages are ordered by overall score, highest first.",
-   "label_column": "First language",
-   "color_category": {
-    "Writing": "#d1495b",
-    "Speaking": "#1d6996",
-    "Listening": "#c9c9c9",
-    "Reading": "#8c8c8c"
-   },
-   "show_color_key": true,
-   "highlight_range": false,
-   "custom_range": [
-    5.4,
-    8.2
-   ],
-   "range_extent": "custom",
-   "value_label_format": "0.0",
-   "axis_label_format": "0.0",
-   "notes": "Exceptions: speaking was lowest for Chinese, Japanese, Korean and Vietnamese speakers, listening for Bengali, Khmer and Punjabi speakers. The \"Other\" language group is left out. Test takers are self-selected, so these averages don't describe all speakers of a language or explain why groups differ. The axis does not start at the bottom of the scale.",
+   "title": "German speakers, not English speakers, get the top marks on IELTS",
+   "intro": "Mean IELTS Academic band scores (1 to 9) by first language, 2022–23 to 2024–25. <b>All</b> = overall score; <b>L</b>istening, <b>R</b>eading, <b>W</b>riting, <b>S</b>peaking. English speakers rank fourth overall: second in speaking, but tenth in reading. Writing is the weakest part for most groups.",
+   "notes": "The 10 highest of 40 first-language groups by overall score, excluding \"Other\"; the last row is the average of all 40. Figures are simple averages of the annual means. *Greek: two years only. The 2024–25 listening and reading figures appear swapped in the dataset and have been switched back. German speakers also ranked first in General Training every year. Test takers are not a representative sample of each language's speakers.",
    "source_name": "IELTS test statistics, via TidyTuesday",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-08-18",
-   "aria_description": "Dot plot of mean Academic IELTS scores in writing, speaking, listening and reading for 39 first-language groups in 2024-25. Writing is the lowest of the four for 32 groups. German speakers have the highest overall score and Japanese speakers the lowest.",
-   "show_value_labels": false
+   "source_url": "https://ielts.org/researchers/our-research/test-statistics",
+   "aria_description": "Table of the ten first-language groups with the highest mean IELTS Academic overall scores. German speakers lead with 7.61, followed by Greek 7.17, Italian 6.96 and English 6.93. The average of all 40 groups is 6.48, with writing the lowest part at 6.05.",
+   "columns": [
+    {
+     "column": "Language",
+     "style": {
+      "font_size": 0.75
+     }
+    },
+    {
+     "column": "All",
+     "format": "0.0",
+     "heatmap": true,
+     "alignment": "center",
+     "style": {
+      "bold": true,
+      "font_size": 0.75
+     }
+    },
+    {
+     "column": "L",
+     "format": "0.0",
+     "heatmap": true,
+     "alignment": "center",
+     "style": {
+      "font_size": 0.75
+     }
+    },
+    {
+     "column": "R",
+     "format": "0.0",
+     "heatmap": true,
+     "alignment": "center",
+     "style": {
+      "font_size": 0.75
+     }
+    },
+    {
+     "column": "W",
+     "format": "0.0",
+     "heatmap": true,
+     "alignment": "center",
+     "style": {
+      "font_size": 0.75
+     }
+    },
+    {
+     "column": "S",
+     "format": "0.0",
+     "heatmap": true,
+     "alignment": "center",
+     "style": {
+      "font_size": 0.75
+     }
+    }
+   ],
+   "heatmap": {
+    "colors": [
+     "#f7fbff",
+     "#c6dbef",
+     "#6baed6",
+     "#2171b5",
+     "#08306b"
+    ],
+    "range_min": 6,
+    "range_max": 8.2
+   },
+   "rows": [
+    {
+     "row": 3,
+     "style": {
+      "bold": true,
+      "background": "#ffe8a3"
+     }
+    },
+    {
+     "row": 10,
+     "border_top": "2px",
+     "style": {
+      "italic": true
+     }
+    }
+   ],
+   "compact_mode": true,
+   "header": {
+    "style": {
+     "bold": true,
+     "font_size": 0.85
+    },
+    "border_bottom": "2px"
+   }
   }
  },
  "code": [
-  "import pandas as pd, os\nd=\"{data}\"\nprint(open(d+\"/readme.md\").read())\nfor f in sorted(os.listdir(d)):\n    if f.endswith('.csv'):\n        df=pd.read_csv(os.path.join(d,f));print(\"\\n==\",f,df.shape);print(df.head(12).to_string())\n        for c in df.columns:\n            if df[c].nunique()<60: print(c,df[c].unique())",
-  "import pandas as pd\nd=\"{data}\"\np=pd.read_csv(d+\"/performance_by_first_language.csv\");n=pd.read_csv(d+\"/performance_by_nationality.csv\")\nprint(p.year.unique(), p.part.unique(), p.score.describe())\nfor df,k in [(p,'language'),(n,'nationality')]:\n    print(df.groupby(['type','year'])[k].nunique())\n    print(sorted(df[k].unique()))\nfor t in ['Academic','General_Training']:\n    w=p[(p.type==t)].pivot_table(index=['language','year'],columns='part',values='score').reset_index()\n    w=w[w.year==w.year.max()].set_index('language')[['listening','reading','writing','speaking','overall']].sort_values('overall',ascending=False)\n    print(t);print(w.to_string())\nr=pd.read_csv(d+\"/demo_by_reasons.csv\");print(r.reason.unique())\nb={'<4':3.5}\nr['b']=r.band.map(lambda x:b.get(x,None) or float(x))\ng=r.groupby(['type','reason','year']).apply(lambda x:pd.Series({'mean':(x.b*x.percent).sum()/x.percent.sum(),'7+':x[x.b>=7].percent.sum(),'sum':x.percent.sum()}))\nprint(g.to_string())",
-  "import pandas as pd\nd=\"{data}\"\np=pd.read_csv(d+\"/performance_by_first_language.csv\")\nfor (t,y),g in p.groupby(['type','year']):\n    w=g.pivot(index='language',columns='part',values='score')\n    parts=['listening','reading','writing','speaking']\n    o=w.overall.drop('Other',errors='ignore').sort_values(ascending=False)\n    print(t,y,\"top\",o.head(4).round(2).to_dict(),\"Eng rank\",list(o.index).index('English')+1,len(o))\n    low=w.drop('Other',errors='ignore')[parts].idxmin(axis=1)\n    print(low.value_counts().to_dict(), {k:list(low[low==k].index) for k in ['speaking','listening','reading']})",
-  "import pandas as pd\nd=\"{data}\"\np=pd.read_csv(d+\"/performance_by_first_language.csv\")\nw=p[(p.type=='Academic')&(p.year=='2024-2025')&(p.language!='Other')].pivot(index='language',columns='part',values='score').sort_values('overall',ascending=False)\nw=w[['writing','speaking','listening','reading']].round(2).reset_index()\nw.columns=['First language','Writing','Speaking','Listening','Reading']\nw.to_csv(\"{out}/academic_skills_2024_25.csv\",index=False)\nprint(w.to_json(orient='records'))"
+  "\nimport pandas as pd\nd=\"{data}/\"\nprint(open(d+\"readme.md\").read())\nfor f in [\"demo_by_first_language\",\"demo_by_nationality\",\"demo_by_reasons\",\"performance_by_first_language\",\"performance_by_nationality\"]:\n    x=pd.read_csv(d+f+\".csv\")\n    print(\"\\n=====\",f,x.shape)\n    print(x.head(15).to_string())\n    for c in x.columns:\n        if x[c].dtype==object: print(c, x[c].nunique(), x[c].unique()[:60])\n",
+  "\nimport pandas as pd\nd=\"{data}/\"\nr=pd.read_csv(d+\"demo_by_reasons.csv\")\nprint(r.reason.unique(), r.year.unique(), r.band.unique(), r.type.unique())\nfor f in [\"performance_by_first_language\",\"performance_by_nationality\"]:\n    x=pd.read_csv(d+f+\".csv\")\n    k=x.columns[1]\n    print(\"\\n==\",f,x.shape,x.year.unique(),x.type.unique(),x.part.unique())\n    print(x[k].unique(), x[k].nunique())\n    o=x[x.part==\"overall\"].pivot_table(index=k,columns=[\"type\",\"year\"],values=\"score\")\n    print(o.to_string())\n",
+  "\nimport pandas as pd, numpy as np\nd=\"{data}/\"\np=pd.read_csv(d+\"performance_by_first_language.csv\")\nfor (t,y),g in p.groupby([\"type\",\"year\"]):\n    w=g.pivot_table(index=\"language\",columns=\"part\",values=\"score\")\n    n=len(w)\n    rk=w.rank(ascending=False,method=\"min\")\n    print(\"\\n\",t,y,\"n=\",n,\"English:\",w.loc[\"English\"].to_dict(),\"rank\",rk.loc[\"English\"].to_dict())\n    print(w.sort_values(\"overall\",ascending=False).head(12).to_string())\n    # weakest part\n    m=w[[\"listening\",\"reading\",\"writing\",\"speaking\"]]\n    mins=m.eq(m.min(axis=1),axis=0)\n    print(\"weakest counts\",mins.sum().to_dict(), \"mean\",m.mean().round(2).to_dict())\nr=pd.read_csv(d+\"demo_by_reasons.csv\")\nmid={b:(3.5 if b==\"<4\" else float(b)) for b in r.band.unique()}\nr[\"mid\"]=r.band.map(mid)\na=r.groupby([\"type\",\"year\",\"reason\"]).apply(lambda g: pd.Series({\"mean\":(g.mid*g.percent).sum()/g.percent.sum(),\"tot\":g.percent.sum(),\"7+\":g[g.mid>=7].percent.sum()/g.percent.sum()}),include_groups=False)\nprint(a.to_string())\n",
+  "\nimport pandas as pd, numpy as np\nd=\"{data}/\"\nfor f,k in [(\"performance_by_first_language\",\"language\"),(\"performance_by_nationality\",\"nationality\")]:\n    p=pd.read_csv(d+f+\".csv\")\n    w=p.pivot_table(index=[\"type\",k],columns=[\"year\",\"part\"],values=\"score\")\n    for t in [\"Academic\",\"General_Training\"]:\n        s=w.loc[t]\n        for a,b in [(\"2022-2023\",\"2023-2024\"),(\"2023-2024\",\"2024-2025\")]:\n            x=s[[(a,\"listening\"),(a,\"reading\"),(b,\"listening\"),(b,\"reading\")]].dropna()\n            L0,R0,L1,R1=[x.iloc[:,i] for i in range(4)]\n            print(f,t,b,\"n\",len(x),\"MAE asis\",round((abs(L1-L0).mean()+abs(R1-R0).mean())/2,3),\"swapped\",round((abs(R1-L0).mean()+abs(L1-R0).mean())/2,3),\n                  \"| L-R gap corr asis\",round(np.corrcoef(L0-R0,L1-R1)[0,1],2))\n        # writing, speaking stability\n        for part in [\"writing\",\"speaking\",\"overall\"]:\n            x=s[[(\"2023-2024\",part),(\"2024-2025\",part)]].dropna()\n            print(\"  \",part,round(abs(x.iloc[:,0]-x.iloc[:,1]).mean(),3))\n",
+  "\nimport pandas as pd, numpy as np\nd=\"{data}/\"\np=pd.read_csv(d+\"performance_by_first_language.csv\")\np.language=p.language.replace({\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"})\nm=p.year==\"2024-2025\"\np.loc[m,\"part\"]=p.loc[m,\"part\"].replace({\"listening\":\"reading\",\"reading\":\"listening\"})\nfor t,g in p.groupby(\"type\"):\n    print(\"\\n=====\",t)\n    for y,h in g.groupby(\"year\"):\n        w=h.pivot_table(index=\"language\",columns=\"part\",values=\"score\").drop(\"Other\",errors=\"ignore\")\n        rk=w.rank(ascending=False,method=\"min\")\n        pt=w[[\"listening\",\"reading\",\"writing\",\"speaking\"]]\n        print(y,len(w),\"English rank\",rk.loc[\"English\"].to_dict(),\"\\n  writing lowest (ties incl):\",int(pt.eq(pt.min(axis=1),axis=0).writing.sum()),\"reading lowest\",int(pt.eq(pt.min(axis=1),axis=0).reading.sum()),pt.mean().round(2).to_dict())\n        print(\"  top5\",w.overall.sort_values(ascending=False).head(6).round(2).to_dict())\n    a=g.groupby([\"language\",\"part\"]).score.agg([\"mean\",\"count\"])\n    w=a[\"mean\"].unstack(); n=a[\"count\"].unstack().overall\n    w=w[n>=2].drop(\"Other\",errors=\"ignore\")\n    w=w.sort_values(\"overall\",ascending=False)\n    print(len(w)); print(w.head(14).round(2).assign(n=n[w.head(14).index]).to_string())\n    print(\"English rank 3yr\",w.rank(ascending=False,method=\"min\").loc[\"English\"].to_dict())\n    pt=w[[\"listening\",\"reading\",\"writing\",\"speaking\"]]\n    print(\"writing lowest\",int((pt.idxmin(axis=1)==\"writing\").sum()),\"of\",len(pt), pt.idxmin(axis=1).value_counts().to_dict())\n",
+  "\nimport pandas as pd, numpy as np\nd=\"{data}/\"\nout=\"{out}/\"\np=pd.read_csv(d+\"performance_by_first_language.csv\")\np.language=p.language.replace({\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"})\nm=p.year==\"2024-2025\"\np.loc[m,\"part\"]=p.loc[m,\"part\"].replace({\"listening\":\"reading\",\"reading\":\"listening\"})\na=p[(p.type==\"Academic\")&(p.language!=\"Other\")]\ng=a.groupby([\"language\",\"part\"]).score.agg([\"mean\",\"count\"])\nw=g[\"mean\"].unstack(); n=g[\"count\"].unstack().overall\nw=w[n>=2]\ncols=[\"overall\",\"listening\",\"reading\",\"writing\",\"speaking\"]\ntop=w[cols].sort_values(\"overall\",ascending=False).head(10)\ntop.insert(0,\"rank\",[str(i) for i in range(1,11)])\ntop=top.reset_index()\ntop.loc[top.language==\"Greek\",\"language\"]=\"Greek*\"\navg={\"language\":f\"Average of all {len(w)} groups\",\"rank\":\"\",**w[cols].mean().to_dict()}\nt=pd.concat([top,pd.DataFrame([avg])])[[\"rank\",\"language\"]+cols].round(2)\nt.columns=[\"Rank\",\"First language\",\"Overall\",\"Listening\",\"Reading\",\"Writing\",\"Speaking\"]\nt.to_csv(out+\"ielts_table.csv\",index=False)\nprint(t.to_json(orient=\"records\"))\n",
+  "\nimport pandas as pd\nd=\"{data}/\"\np=pd.read_csv(d+\"performance_by_first_language.csv\")\np.language=p.language.replace({\"Gujurati\":\"Gujarati\",\"Ibo/lgbo\":\"Ibo/Igbo\",\"Singhalese\":\"Sinhalese\"})\np=p[(p.part==\"overall\")&(p.language!=\"Other\")]\nfor t,g in p.groupby(\"type\"):\n    w=g.pivot_table(index=\"language\",columns=\"year\",values=\"score\").dropna()\n    df=w[\"2024-2025\"]-w[\"2022-2023\"]\n    print(t,len(w),w.mean().round(3).to_dict(),\"median abs change\",round(df.abs().median(),3),\"within .2:\",int((df.abs()<=0.2001).sum()))\n    print(df.sort_values().round(2).iloc[[0,1,2,-3,-2,-1]].to_dict())\nr=pd.read_csv(d+\"demo_by_reasons.csv\")\nr[\"mid\"]=r.band.map(lambda b:3.5 if b==\"<4\" else float(b))\nm=r.assign(x=r.mid*r.percent).groupby([\"type\",\"year\",\"reason\"])[[\"x\",\"percent\"]].sum()\nm=(m.x/m.percent).unstack(\"year\").round(2)\nprint(m.to_string())\n"
  ],
- "reply": "I made a Datawrapper dot plot titled **\"Writing is the weakest IELTS skill for most language groups\"**. It's an unpublished draft: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt shows mean Academic scores for writing, speaking, listening and reading in 2024–25, for 39 first-language groups ordered by overall score. Writing is in red and speaking in blue, with the other two skills in grey.\n\n**Please check the layout in Datawrapper before using it.** The preview and PNG export showed only three plain bars, not the chart, so I haven't seen how it looks. The saved settings match what I intended.\n\n**What the data shows**\n- **Writing:** it was the lowest of the four Academic skills for 32 of 39 groups in 2024–25, 30 in 2022–23 and 28 in 2023–24.\n- **Exceptions:** in 2024–25, speaking was lowest for Chinese, Japanese, Korean and Vietnamese speakers. Listening was lowest for Bengali, Khmer and Punjabi speakers.\n- **English speakers:** they don't come top. On the Academic test they ranked third in 2024–25, behind German and Greek speakers, after ranking fifth and fourth in the two years before. German speakers led in all three years.\n- **General Training:** the pattern is different. Reading was most often the weakest skill in the first two years, and listening in 2024–25 (24 of 39 groups). The chart's headline applies only to the Academic test.\n\n**Cautions**\n- These are averages for people who chose to take the test, not for everyone who speaks a language. English speakers who sit IELTS may be quite unlike English speakers in general.\n- The files have no test-taker counts, so I can't tell how large each group is.\n- The axis runs from 5.4 to 8.2 rather than 1 to 9, which makes gaps look bigger. The chart's notes say it doesn't start at the bottom of the scale.\n- Some language names are spelled differently in places (for example Gujarati and Gujurati). Fix these before comparing years; the chart uses one year only.\n\nThe charted table is saved as `academic_skills_2024_25.csv` in `{out}`.",
- "seconds": 41.5,
- "cost_usd": 0.4492717500000001,
- "input_tokens": 228384,
- "output_tokens": 4983
+ "reply": "I made a table of first-language groups showing that **German speakers, not English speakers, get the top marks**: [open it in Datawrapper](https://app.datawrapper.de/edit/TJqry/visualize#refine). It isn't published.\n\nIt shows the top 10 of 40 groups on the Academic test, averaged over the three years, plus the average of all 40. The overall score and the four parts are colour-shaded.\n\n**The organizers' questions**\n\n- **Do English speakers get top marks?** No. In the Academic test they ranked 5th, 4th and 3rd in the three years, and in General Training 5th, 6th and 5th. German speakers came first every time. On the Academic three-year average, English speakers are 2nd in speaking but 10th in reading.\n- **Which part is hardest?** It depends on the test. In Academic, writing is the weakest part for 31 of 40 language groups. In General Training, reading is the weakest for 26 of 39.\n- **Does the reason for taking it matter?** Scores differ clearly by reason. In 2024–25 Academic, people registering as doctors averaged about 7.1, against 6.1 for short higher-education courses. In General Training the same two groups were about 6.9 and 5.75. I estimated these from the share of people in each band, counting \"below 4\" as 3.5. This doesn't show that the reason causes the score.\n- **Have scores changed?** Only a little. The typical Academic language group moved by less than 0.1 of a band between 2022–23 and 2024–25. A few General Training groups moved more, such as Nepali (up 0.54) and Urdu (down 0.46).\n\n**A data problem to mention if you share this**\n\nIn the 2024–25 performance files, **listening and reading appear to be swapped**. The gap between the two matches the previous year almost perfectly, but with the sign reversed, in both test types and in both the language and nationality files. I swapped them back and said so in the chart's footnote.\n\nWithout that fix, you would wrongly report a big jump in Academic reading and a fall in listening. I haven't checked the original IELTS spreadsheets, so I don't know where the swap happened.\n\n**Reading the chart**\n\n- **Averages:** they are simple means of the yearly figures, because the data has no test-taker counts. Greek speakers have only two years.\n- **Who is compared:** these are people who chose to take IELTS, so it doesn't rank how well whole populations speak English.\n- **Headings:** I shortened the part names to L, R, W and S, explained above the table, so it fits a phone screen. Image export was turned off, so I only checked the phone-width preview, not a desktop one.",
+ "seconds": 168.2,
+ "cost_usd": 1.3659462500000001,
+ "input_tokens": 920031,
+ "output_tokens": 18830
 }

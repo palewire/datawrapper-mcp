@@ -2,46 +2,105 @@
  "task_id": "2026-11-24",
  "model": "gpt-6.1-terra",
  "chart": {
-  "chart_type": "stacked_bar",
+  "chart_type": "bar",
   "data": [
    {
-    "Production": "Films (10,694)",
-    "1 recorded place": 7809,
-    "2 recorded places": 1542,
-    "3 or more recorded places": 1343
+    "Country": "United Kingdom",
+    "Specific spot (%)": 57.4,
+    "Links": 1933,
+    "Specific spot links": 1109
    },
    {
-    "Production": "TV series (1,440)",
-    "1 recorded place": 985,
-    "2 recorded places": 245,
-    "3 or more recorded places": 210
+    "Country": "Czech Republic",
+    "Specific spot (%)": 50.9,
+    "Links": 495,
+    "Specific spot links": 252
+   },
+   {
+    "Country": "France",
+    "Specific spot (%)": 35.4,
+    "Links": 2359,
+    "Specific spot links": 836
+   },
+   {
+    "Country": "Germany",
+    "Specific spot (%)": 30.5,
+    "Links": 751,
+    "Specific spot links": 229
+   },
+   {
+    "Country": "Sweden",
+    "Specific spot (%)": 26.3,
+    "Links": 392,
+    "Specific spot links": 103
+   },
+   {
+    "Country": "Finland",
+    "Specific spot (%)": 22.6,
+    "Links": 412,
+    "Specific spot links": 93
+   },
+   {
+    "Country": "Australia",
+    "Specific spot (%)": 22.6,
+    "Links": 297,
+    "Specific spot links": 67
+   },
+   {
+    "Country": "Russia",
+    "Specific spot (%)": 20.4,
+    "Links": 416,
+    "Specific spot links": 85
+   },
+   {
+    "Country": "Italy",
+    "Specific spot (%)": 20.3,
+    "Links": 747,
+    "Specific spot links": 152
+   },
+   {
+    "Country": "United States",
+    "Specific spot (%)": 14.5,
+    "Links": 5822,
+    "Specific spot links": 845
+   },
+   {
+    "Country": "Spain",
+    "Specific spot (%)": 13.7,
+    "Links": 1168,
+    "Specific spot links": 160
+   },
+   {
+    "Country": "Canada",
+    "Specific spot (%)": 6.9,
+    "Links": 1498,
+    "Specific spot links": 104
    }
   ],
   "chart_config": {
-   "title": "Most films and TV series have one recorded filming place",
-   "intro": "Share of productions by number of places recorded in Wikidata",
-   "notes": "Includes only productions with at least one Wikidata filming-location (P915) statement. Records are incomplete and may differ in coverage by production type; a place can be a whole town or a specific site. These records do not identify scenes.",
-   "source_name": "Movie Scene Map / Wikidata, via TidyTuesday",
+   "title": "Filming locations are recorded in much finer detail in some countries",
+   "intro": "Share of Wikidata filming-location links that name a specific spot, among the 12 countries with the most recorded links",
+   "notes": "Each link connects one film or TV series to one place. Specific spots include buildings, streets, parks and studios; other links name a city, town or district. Countries have 297–5,822 links each. Wikidata coverage is incomplete and varies by country, so these shares describe records, not filming practices. A location is not a scene.",
+   "source_name": "Movie Scene Map / Wikidata, via TidyTuesday (24 Nov 2026)",
    "source_url": "https://moviescenemap.com/data/",
-   "stack_percentages": true,
-   "show_color_key": true,
+   "value_label_format": "0.0%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "base_color": "#176b78",
    "show_value_labels": true,
-   "color_category": {
-    "1 recorded place": "#246a73",
-    "2 recorded places": "#e2a340",
-    "3 or more recorded places": "#c55a4a"
-   },
-   "aria_description": "About 73% of 10,694 films and 68% of 1,440 TV series have one recorded place. About 14% of films and 17% of series have two; about 13% of films and 15% of series have three or more."
+   "aria_description": "The UK has the highest share of specific spots among the 12 countries with most links, at 57.4%, followed by the Czech Republic at 50.9%. Canada has the lowest, at 6.9%. These figures describe the precision of Wikidata records."
   }
  },
  "code": [
-  "import os\np='{data}'\nprint(open(p+'/readme.md').read()[:30000])\n",
-  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'productions.csv'); print(d.groupby('kind').n_locations.describe(percentiles=[.5,.75,.9,.95]).to_string()); print(pd.crosstab(d.kind, pd.cut(d.n_locations,[0,1,2,4,9,1000])).to_string()); print(d.groupby('kind').year.agg(['min','median','max','count']).to_string())\n",
-  "import pandas as pd\np='{data}/'\nl=pd.read_csv(p+'locations.csv'); print(l[l.category.eq('city')].nlargest(20,'n_productions')[['name','country','n_productions']].to_string(index=False))\n"
+  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read())",
+  "import pandas as pd\np='{data}/'\na=pd.read_csv(p+'productions.csv'); b=pd.read_csv(p+'production_locations.csv'); c=pd.read_csv(p+'locations.csv'); d=b.merge(a,on='production_id').merge(c,on='location_id');\nprint('kinds',a.groupby('kind').n_locations.agg(['size','mean','median',lambda x:(x>=2).mean(),lambda x:(x>=5).mean()])); print('top cities',d[d.category.eq('city')].groupby(['name','country']).production_id.nunique().sort_values(ascending=False).head(15));\nprint('country',d.groupby('country').resolution.agg(n='size',exact=lambda x:(x=='exact').mean()).query('n>=100').sort_values('exact',ascending=False).to_string());\nx=d[d.category.eq('city') & d.year.between(1950,2019)].copy(); x['decade']=(x.year//10*10).astype(int); print('top cities decade',x.groupby(['decade','name','country']).production_id.nunique().groupby(level=0,group_keys=False).nlargest(4).to_string()); print('total', len(d), d.production_id.nunique(), d.location_id.nunique())",
+  "import pandas as pd\np='{data}/'\nb=pd.read_csv(p+'production_locations.csv'); c=pd.read_csv(p+'locations.csv'); d=b.merge(c,on='location_id',validate='many_to_one'); g=d.groupby('country').resolution.agg(n='size',exact=lambda x:x.eq('exact').sum()); g=g.nlargest(12,'n'); g['percent']=(100*g.exact/g.n).round(1); print(g.sort_values('percent',ascending=False).to_string()); print('missing country',d.country.isna().sum()); print('duplicate',b.duplicated().sum())"
  ],
- "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine), comparing recorded filming places for films and TV series. It remains unpublished.",
- "seconds": 24.9,
+ "reply": "[View the Datawrapper chart](https://app.datawrapper.de/edit/duFzO/visualize#refine)\n\nI checked the figures and preview. The chart compares the precision of recorded locations, with a note about incomplete Wikidata coverage.",
+ "seconds": 28.0,
  "cost_usd": null,
- "input_tokens": 99196,
- "output_tokens": 931
+ "input_tokens": 78167,
+ "output_tokens": 1437
 }

@@ -5,279 +5,285 @@
   "chart_type": "line",
   "data": [
    {
-    "Year": "1990",
+    "Year": 1990,
     "Sheep": 100,
-    "Dairy cattle": 100,
     "Beef cattle": 100,
+    "Pigs": 100,
     "Deer": 100,
-    "Pigs": 100
+    "Dairy cattle": 100
    },
    {
-    "Year": "1991",
+    "Year": 1991,
     "Sheep": 95.3,
-    "Dairy cattle": 99.7,
     "Beef cattle": 101.7,
+    "Pigs": 103.2,
     "Deer": 115.7,
-    "Pigs": 103.2
+    "Dairy cattle": 99.7
    },
    {
-    "Year": "1992",
+    "Year": 1992,
     "Sheep": 90.9,
-    "Dairy cattle": 100.8,
     "Beef cattle": 101.8,
+    "Pigs": 104.2,
     "Deer": 116.3,
-    "Pigs": 104.2
+    "Dairy cattle": 100.8
    },
    {
-    "Year": "1993",
+    "Year": 1993,
     "Sheep": 86.9,
-    "Dairy cattle": 103.2,
     "Beef cattle": 103.6,
+    "Pigs": 100.1,
     "Deer": 110.5,
-    "Pigs": 100.1
+    "Dairy cattle": 103.2
    },
    {
-    "Year": "1994",
+    "Year": 1994,
     "Sheep": 85.5,
-    "Dairy cattle": 111.6,
     "Beef cattle": 109.9,
+    "Pigs": 107.1,
     "Deer": 126.1,
-    "Pigs": 107.1
+    "Dairy cattle": 111.6
    },
    {
-    "Year": "1995",
+    "Year": 1995,
     "Sheep": 84.4,
-    "Dairy cattle": 118.9,
     "Beef cattle": 112.8,
+    "Pigs": 109.2,
     "Deer": 120.7,
-    "Pigs": 109.2
+    "Dairy cattle": 118.9
    },
    {
-    "Year": "1996",
+    "Year": 1996,
     "Sheep": 81.9,
-    "Dairy cattle": 121,
     "Beef cattle": 105.6,
+    "Pigs": 107.4,
     "Deer": 122.1,
-    "Pigs": 107.4
+    "Dairy cattle": 121
    },
    {
-    "Year": "1999",
+    "Year": 1999,
     "Sheep": 79,
-    "Dairy cattle": 125.4,
     "Beef cattle": 101.1,
+    "Pigs": 93.5,
     "Deer": 171.8,
-    "Pigs": 93.5
+    "Dairy cattle": 125.4
    },
    {
-    "Year": "2002",
+    "Year": 2002,
     "Sheep": 68.4,
-    "Dairy cattle": 150,
     "Beef cattle": 97.8,
+    "Pigs": 86.7,
     "Deer": 168.8,
-    "Pigs": 86.7
+    "Dairy cattle": 150
    },
    {
-    "Year": "2003",
+    "Year": 2003,
     "Sheep": 68.4,
-    "Dairy cattle": 148.3,
     "Beef cattle": 100.7,
+    "Pigs": 95.6,
     "Deer": 173,
-    "Pigs": 95.6
+    "Dairy cattle": 148.3
    },
    {
-    "Year": "2004",
+    "Year": 2004,
     "Sheep": 67.9,
-    "Dairy cattle": 149.7,
     "Beef cattle": 96.8,
+    "Pigs": 98.5,
     "Deer": 180,
-    "Pigs": 98.5
+    "Dairy cattle": 149.7
    },
    {
-    "Year": "2005",
+    "Year": 2005,
     "Sheep": 68.9,
-    "Dairy cattle": 147.8,
     "Beef cattle": 96.3,
+    "Pigs": 86.5,
     "Deer": 174.6,
-    "Pigs": 86.5
+    "Dairy cattle": 147.8
    },
    {
-    "Year": "2006",
+    "Year": 2006,
     "Sheep": 69.3,
-    "Dairy cattle": 150.2,
     "Beef cattle": 96.6,
+    "Pigs": 90.1,
     "Deer": 162.5,
-    "Pigs": 90.1
+    "Dairy cattle": 150.2
    },
    {
-    "Year": "2007",
+    "Year": 2007,
     "Sheep": 66.5,
-    "Dairy cattle": 152.9,
     "Beef cattle": 95.7,
+    "Pigs": 92.9,
     "Deer": 143,
-    "Pigs": 92.9
+    "Dairy cattle": 152.9
    },
    {
-    "Year": "2008",
+    "Year": 2008,
     "Sheep": 58.9,
-    "Dairy cattle": 162.1,
     "Beef cattle": 90.1,
+    "Pigs": 82.2,
     "Deer": 125.3,
-    "Pigs": 82.2
+    "Dairy cattle": 162.1
    },
    {
-    "Year": "2009",
+    "Year": 2009,
     "Sheep": 56,
-    "Dairy cattle": 170.3,
     "Beef cattle": 89.3,
+    "Pigs": 81.8,
     "Deer": 117.4,
-    "Pigs": 81.8
+    "Dairy cattle": 170.3
    },
    {
-    "Year": "2010",
+    "Year": 2010,
     "Sheep": 56.3,
-    "Dairy cattle": 171.9,
     "Beef cattle": 86,
+    "Pigs": 84.9,
     "Deer": 115,
-    "Pigs": 84.9
+    "Dairy cattle": 171.9
    },
    {
-    "Year": "2011",
+    "Year": 2011,
     "Sheep": 53.8,
-    "Dairy cattle": 179.4,
     "Beef cattle": 83.7,
+    "Pigs": 82.8,
     "Deer": 111.5,
-    "Pigs": 82.8
+    "Dairy cattle": 179.4
    },
    {
-    "Year": "2012",
+    "Year": 2012,
     "Sheep": 54,
-    "Dairy cattle": 187.3,
     "Beef cattle": 81.3,
+    "Pigs": 79.5,
     "Deer": 108.6,
-    "Pigs": 79.5
+    "Dairy cattle": 187.3
    },
    {
-    "Year": "2013",
+    "Year": 2013,
     "Sheep": 53.2,
-    "Dairy cattle": 188.4,
     "Beef cattle": 80.5,
+    "Pigs": 75.4,
     "Deer": 105.3,
-    "Pigs": 75.4
+    "Dairy cattle": 188.4
    },
    {
-    "Year": "2014",
+    "Year": 2014,
     "Sheep": 51.5,
-    "Dairy cattle": 194.7,
     "Beef cattle": 79.9,
+    "Pigs": 72.7,
     "Deer": 98.1,
-    "Pigs": 72.7
+    "Dairy cattle": 194.7
    },
    {
-    "Year": "2015",
+    "Year": 2015,
     "Sheep": 50.3,
-    "Dairy cattle": 188.5,
     "Beef cattle": 77.2,
+    "Pigs": 68,
     "Deer": 92.2,
-    "Pigs": 68
+    "Dairy cattle": 188.5
    },
    {
-    "Year": "2016",
+    "Year": 2016,
     "Sheep": 47.7,
-    "Dairy cattle": 192.4,
     "Beef cattle": 76.9,
+    "Pigs": 64.5,
     "Deer": 85.5,
-    "Pigs": 64.5
+    "Dairy cattle": 192.4
    },
    {
-    "Year": "2017",
+    "Year": 2017,
     "Sheep": 47.6,
-    "Dairy cattle": 189.8,
     "Beef cattle": 78.7,
+    "Pigs": 69.4,
     "Deer": 85.7,
-    "Pigs": 69.4
+    "Dairy cattle": 189.8
    },
    {
-    "Year": "2018",
+    "Year": 2018,
     "Sheep": 47.2,
-    "Dairy cattle": 185.6,
     "Beef cattle": 81,
+    "Pigs": 72.7,
     "Deer": 87.2,
-    "Pigs": 72.7
+    "Dairy cattle": 185.6
    },
    {
-    "Year": "2019",
+    "Year": 2019,
     "Sheep": 46.4,
-    "Dairy cattle": 182,
     "Beef cattle": 84.7,
+    "Pigs": 64.8,
     "Deer": 83,
-    "Pigs": 64.8
+    "Dairy cattle": 182
    },
    {
-    "Year": "2020",
+    "Year": 2020,
     "Sheep": 45,
-    "Dairy cattle": 180.2,
     "Beef cattle": 84.5,
+    "Pigs": 59.4,
     "Deer": 85.3,
-    "Pigs": 59.4
+    "Dairy cattle": 180.2
    },
    {
-    "Year": "2021",
+    "Year": 2021,
     "Sheep": 44.5,
-    "Dairy cattle": 179.8,
     "Beef cattle": 86.3,
+    "Pigs": 63,
     "Deer": 83.4,
-    "Pigs": 63
+    "Dairy cattle": 179.8
    },
    {
-    "Year": "2022",
+    "Year": 2022,
     "Sheep": 43.4,
-    "Dairy cattle": 172.3,
     "Beef cattle": 83.2,
+    "Pigs": 69.7,
     "Deer": 81.3,
-    "Pigs": 69.7
+    "Dairy cattle": 172.3
    },
    {
-    "Year": "2023",
+    "Year": 2023,
     "Sheep": 42.1,
-    "Dairy cattle": 171,
     "Beef cattle": 79.6,
+    "Pigs": 63.3,
     "Deer": 76,
-    "Pigs": 63.3
+    "Dairy cattle": 171
    },
    {
-    "Year": "2024",
+    "Year": 2024,
     "Sheep": 40.8,
-    "Dairy cattle": 169.6,
     "Beef cattle": 80.1,
+    "Pigs": 61.7,
     "Deer": 72.6,
-    "Pigs": 61.7
+    "Dairy cattle": 169.6
    }
   ],
   "chart_config": {
-   "title": "Sheep numbers have fallen far faster than other livestock since 1990",
-   "intro": "Number of animals on NZ farms, indexed to 1990 = 100. Sheep are down 59% in actual numbers (57.9m to 23.6m); beef cattle, pigs and deer are also lower, while dairy cattle are up 70%.",
-   "source_name": "Stats NZ (via Figure.NZ), agricultural production statistics, year ended June",
+   "title": "Sheep numbers have fallen 59% since 1990, further than beef cattle or pigs",
+   "intro": "Animal numbers indexed to 1990 = 100. Dairy cattle are shown for contrast; they are not meat.",
+   "notes": "Counts of live animals, not meat output (the dataset has no kilogram figures). Figures are for the year ended 30 June. Deer index peaked at 180 in 2004. Years 1997–98 and 2000–01 have no data for any series and are left out.",
+   "source_name": "Stats NZ via figure.nz (TidyTuesday, 17 Feb 2026)",
    "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
-   "notes": "Index: each series divided by its 1990 value. The source has no rows for 1997, 1998, 2000 and 2001, so the lines skip those years. These are animal counts, not meat output. Population is not in this dataset, so sheep per person is not shown. The chart describes the trends only; it does not explain them.",
-   "x_column": "Year",
-   "scale_y": "linear",
-   "y_grid_label_align": "left"
+   "color_category": {
+    "Sheep": "#c0392b",
+    "Beef cattle": "#5d6d7e",
+    "Pigs": "#e69f00",
+    "Deer": "#8e44ad",
+    "Dairy cattle": "#2e86c1"
+   },
+   "y_grid": "on",
+   "x_grid": "on",
+   "show_tooltips": true
   }
  },
  "code": [
-  "import os\nbase = \"{data}\"\nprint(os.path.exists(base))\nif os.path.exists(base):\n    print(os.listdir(base))\n    print(open(os.path.join(base, \"readme.md\")).read())\n    import pandas as pd\n    df = pd.read_csv(os.path.join(base, \"dataset.csv\"))\n    print(df.shape)\n    print(df.head(20).to_string())\n    print(df.columns.tolist())\n    for c in df.columns:\n        if df[c].dtype == object:\n            print(c, df[c].nunique(), df[c].unique()[:60])\n",
-  "import pandas as pd\ndf = pd.read_csv(\"{data}/dataset.csv\")\nprint(df.measure.nunique())\nprint(df.groupby(['measure','value_label']).agg(n=('value','size'), ymin=('year_ended_june','min'), ymax=('year_ended_june','max')).to_string())\nprint(df.year_ended_june.min(), df.year_ended_june.max())\nprint(df.value_unit.unique())\n",
-  "import pandas as pd\ndf = pd.read_csv(\"{data}/dataset.csv\")\nnames = sorted(df.measure.unique())\nprint([n for n in names if any(k in n.lower() for k in ['total','sheep','cattle','pig','deer','poultry','chicken','meat','lamb','beef','venison','pork','number of','ewe','farm'])])\nprint(names[120:])\n",
-  "import pandas as pd\ndf = pd.read_csv(\"{data}/dataset.csv\")\nkeys = ['Total Sheep','Total Cattle','Total Beef Cattle','Total Dairy Cattle (including Bobby Calves)','Total Deer','Total Pigs','Total poultry','Total goats','Total Lambs Marked and/or Tailed','Number of Farm Holdings','Total Area of Farms','Kiwifruit','Wine grapes','Avocados','Apples','Blueberries','Dairy Cows and Heifers, in Milk or Calf','Chickens for meat production/broilers','Total Beef Cattle','Total Ram and Wether Hoggets']\nsub = df[df.measure.isin(keys)]\np = sub.pivot_table(index='year_ended_june', columns='measure', values='value', aggfunc='first')\nprint(p.notna().sum().to_string())\nprint(sub.groupby('measure').value.count().to_string())\nprint(df.year_ended_june.value_counts().sort_index().to_string()[:1500])\nprint(df.groupby('year_ended_june').measure.nunique().to_string())\n",
-  "import pandas as pd\ndf = pd.read_csv(\"{data}/dataset.csv\")\nprint(\"dups:\", df.duplicated(['year_ended_june','measure']).sum())\nd = df[df.duplicated(['year_ended_june','measure'], keep=False)]\nprint(d.head(10).to_string())\nkeys = ['Total Sheep','Total Beef Cattle','Total Dairy Cattle (including Bobby Calves)','Total Deer','Total Pigs','Total goats','Total poultry','Total Cattle','Number of Farm Holdings','Total Area of Farms']\nsub = df[df.measure.isin(keys)]\np = sub.pivot_table(index='year_ended_june', columns='measure', values='value', aggfunc='first')\npd.set_option('display.width',250)\nprint(p.loc[1930:2024:3].to_string())\nfor k in keys:\n    s = sub[sub.measure==k]\n    print(k, s.year_ended_june.min(), s.year_ended_june.max(), s.year_ended_june.nunique(), len(s))\n",
-  "import pandas as pd, numpy as np\ndf = pd.read_csv(\"{data}/dataset.csv\")\nrows=[]\nfor m,g in df.groupby('measure'):\n    g=g.sort_values('year_ended_june')\n    if g.value.le(0).any(): \n        pass\n    s=g.set_index('year_ended_june').value\n    s=s[s>0]\n    if len(s)<2: continue\n    y0,y1=s.index.min(),s.index.max()\n    # use first and last years with at least 1 obs\n    span=y1-y0\n    rows.append(dict(measure=m,unit=g.value_label.iloc[0],y0=y0,y1=y1,v0=s.iloc[0],v1=s.iloc[-1],n=len(s),pct=(s.iloc[-1]/s.iloc[0]-1)*100,\n                     cagr=((s.iloc[-1]/s.iloc[0])**(1/span)-1)*100 if span>0 else np.nan))\nr=pd.DataFrame(rows)\nr=r[(r.n>=15)&(r.y1>=2020)]\npd.set_option('display.width',250)\nprint(r.sort_values('pct',ascending=False).head(40).to_string())\nprint(r.sort_values('pct').head(20).to_string())\n",
-  "import pandas as pd, numpy as np, os\ndf = pd.read_csv(\"{data}/dataset.csv\")\ndef ser(m):\n    return df[df.measure==m].set_index('year_ended_june').value.sort_index()\nlines = {'Sheep':'Total Sheep','Beef cattle':'Total Beef Cattle','Dairy cattle':'Total Dairy Cattle (including Bobby Calves)','Deer':'Total Deer','Pigs':'Total Pigs','Goats':'Total goats'}\nwide = pd.DataFrame({k:ser(v) for k,v in lines.items()})\nw = wide.loc[1990:2024]\nprint(w.isna().sum())\nidx = w/w.loc[1990]*100\nprint(idx.round(0).to_string())\n# peak and latest\nfor k,v in lines.items():\n    s=ser(v); print(k, 'peak', s.idxmax(), s.max(), 'latest', s.index.max(), s.iloc[-1], round((s.iloc[-1]/s.max()-1)*100,1))\n",
-  "import pandas as pd, numpy as np\ndf = pd.read_csv(\"{data}/dataset.csv\")\ncands = ['Wine grapes','Avocados','Cherries','Kiwifruit','Apples','Blueberries','Total Deer','Dairy Cows and Heifers, in Milk or Calf','Mean average number of broilers on the farm','Chickens for meat production/broilers','Total goats','Total Sheep','Total Beef Cattle','Total Pigs','Onions','Broccoli','Lettuce','Barley (yield)','Maize (yield)','Wheat (yield)','Alpacas and Llamas','Eggs from hens','Velvet harvested (green weight)','Total poultry','Total Dairy Cattle (including Bobby Calves)','Land used for horticulture','Plantations of Exotic Trees','Olives (net area planted)','Macadamias','Hectares effluent sprayed over','Oranges','Lemons','Mandarins']\nout=[]\nfor m in cands:\n    s=df[df.measure==m].set_index('year_ended_june').value.sort_index()\n    out.append((m, s.index.min(), s.index.max(), s.get(1990,np.nan), s.get(2002,np.nan), s.get(2024,np.nan), df[df.measure==m].value_label.iloc[0]))\nfor o in out: print(o)\n",
-  "import pandas as pd, numpy as np, os\ndf = pd.read_csv(\"{data}/dataset.csv\")\ndef ser(m): return df[df.measure==m].set_index('year_ended_june').value.sort_index()\nlines = {'Sheep':'Total Sheep','Dairy cattle':'Total Dairy Cattle (including Bobby Calves)','Beef cattle':'Total Beef Cattle','Deer':'Total Deer','Pigs':'Total Pigs'}\nw = pd.DataFrame({k:ser(v) for k,v in lines.items()}).loc[1990:2024]\nidx = (w/w.loc[1990]*100).round(1)\nout = idx.reset_index().rename(columns={'year_ended_june':'Year'})\nout['Year']=out['Year'].astype(str)\noutdir=\"{out}\"\ntry:\n    os.makedirs(outdir, exist_ok=True)\n    idx.to_csv(os.path.join(outdir,\"livestock_index_1990.csv\"))\n    print(\"saved\")\nexcept Exception as e: print(\"save failed\", e)\nprint(out.to_json(orient='records'))\n"
+  "import os\nbase=\"{data}\"\nfor f in os.listdir(base) if os.path.exists(base) else []:\n    print(f)\nprint(open(os.path.join(base,\"readme.md\")).read() if os.path.exists(base) else \"missing\")\n",
+  "import os\nbase=\"{data}\"\np=os.path.join(base,\"dataset.csv\")\nprint(os.path.exists(p))\nimport pandas as pd\nif os.path.exists(p):\n    df=pd.read_csv(p)\n    print(df.shape); print(df.head(20).to_string()); print(df.columns.tolist())\n",
+  "import pandas as pd\np=\"{data}/dataset.csv\"\ndf=pd.read_csv(p)\nprint(df.measure.value_counts().to_string())\nprint(df.groupby('measure').year_ended_june.agg(['min','max','count']).to_string())\nprint(df.value_label.unique())\nprint(df.value_unit.unique())\n",
+  "import pandas as pd\np=\"{data}/dataset.csv\"\ndf=pd.read_csv(p)\nkeys=['Total Sheep','Total Lambs Marked and/or Tailed','Total Beef Cattle','Total Dairy Cattle (including Bobby Calves)','Total Cattle','Total Pigs','Total poultry','Chickens for meat production/broilers','Total Deer','Total goats','Total Area of Farms','Number of Farm Holdings','Total Sheep other than Ewes/Ewe Hoggets put to Ram','Hens for Egg Production','Horses','Alpacas and Llamas']\nfor k in keys:\n    s=df[df.measure==k].sort_values('year_ended_june')\n    print(k, s.value_label.unique(), len(s), s.year_ended_june.min(), s.year_ended_june.max())\n    print(s.set_index('year_ended_june').value.to_dict() if len(s)<0 else s[['year_ended_june','value']].iloc[::5].to_string(index=False))\n    print()\n",
+  "import pandas as pd\np=\"{data}/dataset.csv\"\ndf=pd.read_csv(p)\nkeys={'Total Sheep':'Sheep','Total Beef Cattle':'Beef cattle','Total Dairy Cattle (including Bobby Calves)':'Dairy cattle','Total Pigs':'Pigs','Chickens for meat production/broilers':'Broiler chickens','Total Deer':'Deer','Total goats':'Goats'}\nout={}\nfor k,v in keys.items():\n    s=df[df.measure==k].set_index('year_ended_june').value.sort_index()\n    out[v]=s\n    pk=s.idxmax(); print(f\"{v}: n={len(s)} first={s.index.min()} {s.iloc[0]:,} peak={pk} {s.max():,} latest={s.index.max()} {s.iloc[-1]:,} latest/peak={s.iloc[-1]/s.max():.2f}\")\n    for y in [1980,1990,2000,2010,2020,2024]:\n        if y in s.index: print('  ',y, f\"{s[y]:,}\", f\"{s[y]/s.max()*100:.0f}% of peak\")\n# sheep series in detail near peak\nprint(out['Sheep'].loc[1978:1992].to_string())\n",
+  "import pandas as pd, numpy as np\np=\"{data}/dataset.csv\"\ndf=pd.read_csv(p)\nrows=[]\nfor m,g in df.groupby('measure'):\n    s=g.set_index('year_ended_june').value.sort_index()\n    s=s[~s.index.duplicated()]\n    base=s[(s.index>=1990)&(s.index<=1995)]\n    end=s[(s.index>=2020)]\n    if len(base)==0 or len(end)==0: continue\n    b_y=base.index.min(); e_y=end.index.max()\n    b=base.iloc[0]; e=end.iloc[-1]\n    if b<=0 or len(s)<10: continue\n    span=e_y-b_y\n    cagr=(e/b)**(1/span)-1\n    rows.append((m,b_y,b,e_y,e,round(e/b,2),round(cagr*100,2),g.value_label.iloc[0],len(s)))\nr=pd.DataFrame(rows,columns=['measure','base_y','base','end_y','end','ratio','cagr_pct','unit','n']).sort_values('cagr_pct',ascending=False)\npd.set_option('display.width',250)\nprint(r.head(45).to_string(index=False))\nprint(r[r.base>=1000].tail(25).to_string(index=False))\n",
+  "import pandas as pd\np=\"{data}/dataset.csv\"\ndf=pd.read_csv(p)\nkeys={'Total Sheep':'Sheep','Total Beef Cattle':'Beef cattle','Total Pigs':'Pigs','Total Deer':'Deer','Total Dairy Cattle (including Bobby Calves)':'Dairy cattle'}\nw={}\nfor k,v in keys.items():\n    s=df[df.measure==k].groupby('year_ended_june').value.first()\n    w[v]=s\nW=pd.DataFrame(w)\nprint(W.loc[1988:2024].to_string())\nprint(W.dropna().index.tolist())\n",
+  "import pandas as pd, os, json\np=\"{data}/dataset.csv\"\ndf=pd.read_csv(p)\nkeys={'Total Sheep':'Sheep','Total Beef Cattle':'Beef cattle','Total Pigs':'Pigs','Total Deer':'Deer','Total Dairy Cattle (including Bobby Calves)':'Dairy cattle'}\nw={}\nfor k,v in keys.items():\n    w[v]=df[df.measure==k].groupby('year_ended_june').value.first()\nW=pd.DataFrame(w).loc[1990:2024].dropna()\nI=(W/W.loc[1990]*100).round(1)\nout=I.reset_index().rename(columns={'year_ended_june':'Year'})\nout['Year']=out['Year'].astype(int)\nprint(out.to_string(index=False))\nprint(W.loc[[1990,2024]].to_string())\noutdir=\"{out}\"\nos.makedirs(outdir,exist_ok=True)\nout.to_csv(os.path.join(outdir,\"livestock_index_1990_100.csv\"),index=False)\nprint(json.dumps(out.to_dict(orient='records')))\n"
  ],
- "reply": "I made one Datawrapper line chart for the sheep question. The second question is answered in the text below, not charted.\n\n**Chart:** \"Sheep numbers have fallen far faster than other livestock since 1990.\" It plots sheep, dairy cattle, beef cattle, deer and pigs, indexed to 1990 = 100, for 1990–2024.\n- Edit link: https://app.datawrapper.de/edit/fake1/visualize#refine\n- The chart's data and settings check out when I read them back. The preview image the tool returned showed three placeholder bars, not this line chart, so please open the edit link to confirm it renders correctly.\n- I did not publish it.\n\n**Findings (animal counts, 1990 to 2024):**\n- **Is sheep decline unique?** No, but it is the steepest. Sheep fell 59% (57.9m to 23.6m). Deer fell 27%, pigs 38% and beef cattle 20%. Dairy cattle rose 70%.\n- **Which industries grew most?** In the dataset, the largest gains from 1990 to 2024 were:\n  - Wine grape area: +596% (5,408 to 37,627 ha)\n  - Cherry area: +374%\n  - Avocado area: +220%\n  - Blueberry area: +129%\n  - Meat-chicken numbers: +148% (5.1m to 12.7m)\n  - Onion area: +119%\n\n  Kiwifruit and apple area each fell about 16%.\n\n**Choices and caveats:**\n- The dataset has no meat output in kilograms, so \"meat production\" is proxied by animal numbers. I did not use the goat series because it has large gaps and a steep early drop.\n- The data has no population figures, so I could not check the article's \"22 sheep per person\" to \"4.5\" claim. I left out sheep per person rather than add outside population data.\n- The source has no rows for 1997–98 or 2000–01. The lines skip those years.\n- The chart's notes say it describes trends only and does not explain them.\n\nI saved the indexed table as `livestock_index_1990.csv` in `runs/2026-02-17/haiku`.",
- "seconds": 78.1,
- "cost_usd": 0.021386244999999998,
- "input_tokens": 584569,
- "output_tokens": 15885
+ "reply": "The chart is published as a draft in your account at https://app.datawrapper.de/edit/uAEhG/visualize, with the data stored correctly. Sheep numbers fell 59% from 1990 to 2024, more than pigs or beef cattle, but this is a count of animals, not meat output.\n\n**Chart:** \"Sheep numbers have fallen 59% since 1990, further than beef cattle or pigs.\" It's an overlaid line chart, indexed to 1990 = 100, with dairy cattle as a non-meat contrast.\n\n**Q1: Is sheep's decline unique?** No, but it is the steepest of the meat animals.\n- Sheep: 57.9m → 23.6m (−59% since 1990; −66% from the 1982 peak of 70.3m).\n- Pigs: −38%. Beef cattle: −20%. Deer: −27% from 1990, but up to 180 (index) at the 2004 peak and falling since.\n- Broiler chickens are near record levels: 17.1m (2002) → 19.2m (2024), +12%. They're left off the chart because the data starts in 2002.\n- The dataset has animal numbers, not kilograms of meat, so I can't say whether meat output followed the same pattern.\n\n**Q2: Which industries grew most?** Dairy cattle, by a wide margin among livestock: 3.44m → 5.84m (+70%) since 1990. Horticulture grew fastest in percentage terms, such as wine grapes (5,408 → 37,627 ha) and avocados (1,354 → 4,337 ha), but from small bases. Urea and fertiliser rose a lot, but they are inputs, not production.\n\n**Checks:** I recomputed the 1990→2024 changes from the CSV, and they match the chart. The 4.5 sheep-per-person figure in the brief is not in this dataset, so I didn't verify it.\n\n**Things to fix:**\n- `s7LCy` is a broken first attempt (small multiples, not one chart). Delete it by hand: the delete tool is disabled in this session.\n- The tool reports \"no data\" on `uAEhG` after each update, but the stored data is complete, so I treated the warning as spurious.\n- I left out 1997–98 and 2000–01, where no series has data. The x-axis spacing is therefore uneven in those gaps.\n- The data file is saved at `runs/review/2026-02-17/haiku/livestock_index_1990_100.csv`.",
+ "seconds": 104.7,
+ "cost_usd": 0.02191887,
+ "input_tokens": 608270,
+ "output_tokens": 19634
 }

@@ -30,6 +30,8 @@ prune docs/_build
 prune docs/benchmarks
 recursive-include docs/_static *.css *.png
 recursive-include benchmarks *.py *.json Dockerfile
+prune benchmarks/data
+prune benchmarks/runs
 recursive-include scripts *.py *.json *.sh
 recursive-include .claude-plugin *
 recursive-include openclaw-plugin *

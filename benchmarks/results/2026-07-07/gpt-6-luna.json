@@ -5,110 +5,116 @@
   "chart_type": "line",
   "data": [
    {
-    "Period": "1994–99",
-    "Decision": 0.1583710407239819,
-    "KO/TKO": 0.45701357466063347,
-    "Submission": 0.38461538461538464
+    "Period starts": 1994,
+    "Decision": 10.3,
+    "KO/TKO": 42.6,
+    "Submission": 45.2
    },
    {
-    "Period": "2000–04",
-    "Decision": 0.336734693877551,
-    "KO/TKO": 0.4489795918367347,
-    "Submission": 0.21428571428571427
+    "Period starts": 1998,
+    "Decision": 31.6,
+    "KO/TKO": 43.4,
+    "Submission": 23.0
    },
    {
-    "Period": "2005–09",
-    "Decision": 0.3538083538083538,
-    "KO/TKO": 0.3771498771498772,
-    "Submission": 0.2690417690417691
+    "Period starts": 2002,
+    "Decision": 28.6,
+    "KO/TKO": 47.4,
+    "Submission": 22.4
    },
    {
-    "Period": "2010–14",
-    "Decision": 0.488013698630137,
-    "KO/TKO": 0.3144977168949772,
-    "Submission": 0.19748858447488585
+    "Period starts": 2006,
+    "Decision": 36.2,
+    "KO/TKO": 36.6,
+    "Submission": 26.6
    },
    {
-    "Period": "2015–19",
-    "Decision": 0.5029362416107382,
-    "KO/TKO": 0.3181208053691275,
-    "Submission": 0.17936295302013422
+    "Period starts": 2010,
+    "Decision": 47.5,
+    "KO/TKO": 31.2,
+    "Submission": 19.6
    },
    {
-    "Period": "2020–25",
-    "Decision": 0.5033422459893048,
-    "KO/TKO": 0.3195187165775401,
-    "Submission": 0.17713903743315507
+    "Period starts": 2014,
+    "Decision": 48.8,
+    "KO/TKO": 31.5,
+    "Submission": 18.3
+   },
+   {
+    "Period starts": 2018,
+    "Decision": 50.5,
+    "KO/TKO": 31.4,
+    "Submission": 16.6
+   },
+   {
+    "Period starts": 2022,
+    "Decision": 49.5,
+    "KO/TKO": 31.2,
+    "Submission": 18.1
    }
   ],
   "chart_config": {
-   "title": "Decisions now make up about half of UFC bouts",
-   "intro": "The mix of outcomes shifted over time: decisions rose from 16% of these bouts in 1994–99 to about 50% since 2010. This is a historical pattern, not evidence of why outcomes changed.",
-   "notes": "Share of bouts with a listed decision, KO/TKO (including doctor stoppages), or submission outcome. Other outcomes are excluded. Classified bouts by period: 221, 196, 814, 1,752, 2,384, 2,992. Source data covers 1994–2025; 2026 is omitted because the year is incomplete.",
-   "source_name": "TidyTuesday: UFC fights (fightr)",
+   "title": "UFC bouts shifted from submissions to decisions",
+   "intro": "Across four-year windows, decision bouts rose from 10% in 1994–97 to about half by 2022–25, while submissions fell from 45% to 18%. KO/TKO has stayed near one-third since 2010.",
+   "notes": "Each point covers the four calendar years starting with the year shown. Shares use all bouts in each period as the denominator; the small “Other” category (including overturned results, disqualifications and bouts that could not continue) is not plotted. 2026 is partial and excluded.",
+   "source_name": "TidyTuesday, fightr package — ufc_fights.csv",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07",
-   "aria_description": "Line chart showing UFC fight outcome shares by era from 1994 through 2025. Decision outcomes rose from about 16 percent in 1994–99 to 50 percent in 2020–25. KO/TKO outcomes fell from about 46 percent to 32 percent, and submissions from 38 percent to 18 percent.",
+   "aria_description": "Line chart of outcome shares across four-year windows from 1994 through 2025. Decision outcomes increase from about 10% in 1994–97 to about 50% in 2022–25, submission outcomes fall from 45% to 18%, and KO/TKO outcomes decline from 43% to roughly 31%.",
+   "x_column": "Period starts",
+   "x_grid_format": "0",
+   "y_grid_format": "0%",
    "custom_range_y": [
     0,
-    0.6
+    60
    ],
-   "y_grid_format": "0%",
    "y_grid": "on",
    "x_grid": "off",
-   "tooltip_number_format": "0%",
    "interpolation": "linear",
+   "color_category": {
+    "Decision": "#0072B2",
+    "KO/TKO": "#555555",
+    "Submission": "#CC6677"
+   },
    "lines": [
     {
      "column": "Decision",
      "title": "Decision",
-     "color": "#315A7D",
+     "color": "#0072B2",
      "width": "style2",
-     "symbols": {
-      "on": "every",
-      "shape": "circle",
-      "size": 5
-     },
      "direct_label": true
     },
     {
      "column": "KO/TKO",
      "title": "KO/TKO",
-     "color": "#C6532D",
-     "width": "style2",
-     "symbols": {
-      "on": "every",
-      "shape": "circle",
-      "size": 5
-     },
+     "color": "#555555",
+     "width": "style1",
      "direct_label": true
     },
     {
      "column": "Submission",
      "title": "Submission",
-     "color": "#25877A",
+     "color": "#CC6677",
      "width": "style2",
-     "symbols": {
-      "on": "every",
-      "shape": "circle",
-      "size": 5
-     },
      "direct_label": true
     }
    ],
+   "show_tooltips": true,
+   "tooltip_number_format": "0.[0]%",
    "plot_height_mode": "fixed",
-   "plot_height_fixed": 360
+   "plot_height_fixed": 380
   }
  },
  "code": [
-  "import os\nbase='{data}'\nprint(os.path.isdir(base), os.listdir(base) if os.path.isdir(base) else 'unavailable')",
-  "import os, pandas as pd\nbase='{data}'\nwith open(os.path.join(base,'readme.md')) as f: print(f.read()[:16000])\nfor fn in os.listdir(base):\n if fn.endswith('.csv'):\n  df=pd.read_csv(os.path.join(base,fn), nrows=4)\n  print('\\n###',fn, 'sample',df.shape, list(df.columns))\n  print(df.to_string(index=False, max_cols=40))",
-  "import pandas as pd, os\nbase='{data}'\nfor fn in os.listdir(base):\n if fn.endswith('.csv'):\n  d=pd.read_csv(os.path.join(base,fn))\n  print(fn, d.shape)\n  print(d.dtypes.to_string())\n  if fn=='ufc_fights.csv':\n   print('dates',d.date.min(),d.date.max(),'methods',d.method.value_counts(dropna=False).head(20).to_dict())\n  if fn=='ultimate_ufc_dataset.csv': print(d.head(2).to_string(index=False))",
-  "import pandas as pd, os, numpy as np\nbase='{data}'\ndf=pd.read_csv(os.path.join(base,'ufc_fights.csv'))\ndf['date']=pd.to_datetime(df['date'],errors='coerce')\nprint(df.groupby(df.date.dt.year).size().to_string())\nprint('\\nYear methods labeled:')\nprint(df[df.method.notna()].groupby([df.date.dt.year,'method']).size().unstack(fill_value=0).tail(18).to_string())\ncore=['KO/TKO',\"TKO - Doctor's Stoppage\",'Submission','Decision - Unanimous','Decision - Split','Decision - Majority']\ndf=df[df.method.isin(core)].copy()\ndf['finish_group']=df.method.map({'KO/TKO':'KO/TKO',\"TKO - Doctor's Stoppage\":'KO/TKO','Submission':'Submission','Decision - Unanimous':'Decision','Decision - Split':'Decision','Decision - Majority':'Decision'})\ndf['year']=df.date.dt.year\nfor freq in [3,5]:\n df['period']=(df.year//freq)*freq\n tab=pd.crosstab(df.period,df.finish_group)\n pct=tab.div(tab.sum(axis=1),axis=0)*100\n print('\\nperiod',freq)\n print(pd.concat([tab.sum(axis=1).rename('n'),pct.round(1)],axis=1).to_string())",
-  "import pandas as pd, os\nbase='{data}'\ndf=pd.read_csv(os.path.join(base,'ufc_fights.csv'))\ndf['date']=pd.to_datetime(df.date,errors='coerce')\ncoremap={'KO/TKO':'KO/TKO',\"TKO - Doctor's Stoppage\":'KO/TKO','Submission':'Submission','Decision - Unanimous':'Decision','Decision - Split':'Decision','Decision - Majority':'Decision'}\ndf=df[df.method.isin(coremap)].copy(); df['finish_group']=df.method.map(coremap); df=df[df.date.dt.year<=2025]\nperiods=[('1994–99',1994,1999),('2000–04',2000,2004),('2005–09',2005,2009),('2010–14',2010,2014),('2015–19',2015,2019),('2020–25',2020,2025)]\nfor lab,a,b in periods:\n g=df[df.date.dt.year.between(a,b)]\n print(lab,len(g),g.finish_group.value_counts().to_dict(),(g.finish_group.value_counts(normalize=True)*100).round(2).to_dict())\nprint('Unmapped methods among completed:',pd.read_csv(os.path.join(base,'ufc_fights.csv')).method.value_counts(dropna=False).to_string())"
+  "import os\nbase='{data}'\nprint(os.path.isdir(base), os.listdir(base) if os.path.isdir(base) else 'missing')",
+  "import pandas as pd, os\nbase='{data}'\nfor f in ['readme.md','ufc_athletes.csv','ufc_fights.csv','ufc_rankings_dataset.csv','ufcstats_data.csv','ultimate_ufc_dataset.csv']:\n p=os.path.join(base,f)\n if f.endswith('.md'):\n  print('\\n###',f,'\\n',open(p).read()[:14000])\n else:\n  d=pd.read_csv(p,nrows=5)\n  print('\\n###',f, 'shape preview',d.shape,'cols',d.columns.tolist())\n  print(d.to_string(index=False)[:5000])",
+  "import pandas as pd, os\nbase='{data}'\nfor fn in ['ufc_fights.csv','ufc_athletes.csv','ufc_rankings_dataset.csv','ufcstats_data.csv','ultimate_ufc_dataset.csv']:\n d=pd.read_csv(os.path.join(base,fn))\n print('\\n',fn, d.shape)\n print(d.dtypes.to_string())\n print(d.head(3).to_string(index=False))\n if 'method' in d: print('\\nmethods',d.method.value_counts(dropna=False).head(30).to_string())\n",
+  "import pandas as pd, numpy as np, os\np='{data}/ufc_fights.csv'\nd=pd.read_csv(p)\nd['date']=pd.to_datetime(d['date'], errors='coerce')\nd['year']=d.date.dt.year\nprint('dates',d.date.min(),d.date.max(),'rows dates',d.date.notna().sum(),'missing method',d.method.isna().sum())\nprint('counts per year')\nprint(d.groupby('year').size().to_string())\nprint('\\nmethods full')\nprint(d.method.value_counts(dropna=False).to_string())\n# map categories\n\ndef cat(m):\n if pd.isna(m): return 'Missing'\n m=str(m).lower()\n if 'decision' in m: return 'Decision'\n if 'submission' in m: return 'Submission'\n if 'ko/tko' in m or 'doctor' in m: return 'KO/TKO'\n return 'Other / no contest'\nd['finish_type']=d.method.map(cat)\nprint('\\ncategories',d.finish_type.value_counts().to_string())\nprint('\\nYear percentages selected:')\nct=pd.crosstab(d.year,d.finish_type,normalize='index').mul(100).round(1)\nct['n']=d.groupby('year').size()\nprint(ct.loc[1994:2026].to_string())\nprint('\\n4yr groups 1994-2025')\nd=d[d.year.between(1994,2025)].copy()\nd['period']=((d.year-1994)//4*4+1994).astype(int)\nt=pd.crosstab(d.period,d.finish_type)\npct=t.div(t.sum(axis=1),axis=0)*100\nprint(pd.concat([t.sum(axis=1).rename('bouts'),pct.round(1)],axis=1).to_string())",
+  "import pandas as pd, os\np='{data}/ufc_fights.csv'\nd=pd.read_csv(p)\nd['date']=pd.to_datetime(d.date)\nd['year']=d.date.dt.year\ndef classify(m):\n m=str(m).lower()\n if 'decision' in m: return 'Decision'\n if 'submission' in m: return 'Submission'\n if 'ko/tko' in m or 'doctor' in m: return 'KO/TKO'\n return 'Other'\nd['type']=d.method.map(classify)\nd=d[d.year.between(1994,2025)].copy()\nd['period_start']=(1994+((d.year-1994)//4)*4).astype(int)\ncounts=pd.crosstab(d.period_start,d.type)\nshares=counts.div(counts.sum(axis=1),axis=0)*100\nrows=[]\nfor year,row in shares.iterrows():\n rows.append({'Period starts':int(year),'Decision':round(row.get('Decision',0),1),'KO/TKO':round(row.get('KO/TKO',0),1),'Submission':round(row.get('Submission',0),1),'Bouts':int(counts.loc[year].sum())})\nprint(rows)\nprint('summary values',shares.loc[[1994,2022],['Decision','KO/TKO','Submission']].round(2).to_dict())",
+  "import pandas as pd, numpy as np\nsrc='{data}/ufc_fights.csv'\nd=pd.read_csv(src)\nd['year']=pd.to_datetime(d['date']).dt.year\ndef category(m):\n m=str(m).lower()\n if 'decision' in m: return 'Decision'\n if 'submission' in m: return 'Submission'\n if 'ko/tko' in m or 'doctor' in m: return 'KO/TKO'\n return 'Other'\nd['category']=d.method.map(category)\nd=d[d.year.between(1994,2025)].copy()\nd['period']=(1994+4*((d.year-1994)//4)).astype(int)\nagg=(d.groupby(['period','category']).size().unstack(fill_value=0))\nagg['total']=agg.sum(axis=1)\nshares=agg.div(agg.total,axis=0)*100\nprint('source totals through 2025:',len(d),'periods:',len(agg),'Other bouts:',int(agg.Other.sum()),'Other share:',round(agg.Other.sum()/len(d)*100,2))\nfor a,b in [(1994,2022)]:\n print(f\"{a}-97 n={agg.loc[a,'total']}: Decision={shares.loc[a,'Decision']:.2f}% KO/TKO={shares.loc[a,'KO/TKO']:.2f}% Submission={shares.loc[a,'Submission']:.2f}%\")\n print(f\"{b}-25 n={agg.loc[b,'total']}: Decision={shares.loc[b,'Decision']:.2f}% KO/TKO={shares.loc[b,'KO/TKO']:.2f}% Submission={shares.loc[b,'Submission']:.2f}%\")\nprint('KO/TKO grouped 2010+:',shares.loc[[2010,2014,2018,2022],'KO/TKO'].round(2).tolist())\nprint('per-period percentages used for chart:')\nprint(shares[['Decision','KO/TKO','Submission']].round(1).to_string())"
  ],
- "reply": "Created an unpublished Datawrapper line chart: [Decisions now make up about half of UFC bouts](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt groups fights into six eras and tracks the share ending in a decision, KO/TKO, or submission. Decision outcomes rose from 16% in 1994–99 to about 50% in 2020–25; submissions fell from 38% to 18%. The chart notes the period sample sizes and excludes other outcomes.",
- "seconds": 64.5,
+ "reply": "Created and previewed the [UFC outcome trends chart](https://app.datawrapper.de/edit/GCJMh/visualize#refine). I removed the unintended bout-count series after it appeared in the first preview; the revised chart shows only outcome shares.\n\nThe source data confirms the headline: decisions rose from 10.3% of bouts in 1994–97 to 49.5% in 2022–25, while submissions fell from 45.2% to 18.1%. KO/TKO held near 31% in each four-year period from 2010 onward. Percentages use all bouts in each period; 2026 is excluded because it is incomplete.",
+ "seconds": 82.3,
  "cost_usd": null,
- "input_tokens": 224765,
- "output_tokens": 5724
+ "input_tokens": 383662,
+ "output_tokens": 6705
 }

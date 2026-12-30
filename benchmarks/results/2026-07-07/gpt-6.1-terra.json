@@ -2,229 +2,65 @@
  "task_id": "2026-07-07",
  "model": "gpt-6.1-terra",
  "chart": {
-  "chart_type": "line",
-  "chart_config": {
-   "title": "UFC wins increasingly go to the judges",
-   "intro": "Share of recorded bouts with a winner, by method and year, 1994–2025",
-   "notes": "Includes 8,323 bouts with a winner; excludes draws and no contests. KO/TKO includes doctor stoppages. Other methods remain in the denominator but are not shown. Early years have fewer bouts (24–52 per year through 2004); 2026 is excluded as a partial year. The dataset begins in 1994. Trends are descriptive, not evidence of causation.",
-   "source_name": "TidyTuesday / fightr / UFCStats",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07",
-   "custom_range_y": [
-    0,
-    70
-   ],
-   "color_category": {
-    "Decision": "#bd3038",
-    "KO/TKO": "#247a8c",
-    "Submission": "#b98128"
-   },
-   "y_grid_format": "0'%'",
-   "aria_description": "Line chart of annual UFC winning methods. Decisions rise from zero percent in 1994 to 49.3 percent in 2025, while submissions fall from 64.5 percent to 17.9 percent. KO and TKO account for 32.8 percent in 2025."
-  },
+  "chart_type": "grouped_column",
   "data": [
    {
-    "Year": 1994,
-    "Decision": 0,
-    "KO/TKO": 35.5,
-    "Submission": 64.5
+    "Method": "Decision",
+    "1994–99": 15.1,
+    "2000–04": 32.1,
+    "2005–09": 35.1,
+    "2010–14": 48.4,
+    "2015–19": 49.7,
+    "2020–25": 49.8
    },
    {
-    "Year": 1995,
-    "Decision": 7.9,
-    "KO/TKO": 39.5,
-    "Submission": 52.6
+    "Method": "KO/TKO",
+    "1994–99": 46.1,
+    "2000–04": 44.9,
+    "2005–09": 37.7,
+    "2010–14": 31.5,
+    "2015–19": 32.0,
+    "2020–25": 32.1
    },
    {
-    "Year": 1996,
-    "Decision": 11.6,
-    "KO/TKO": 62.8,
-    "Submission": 25.6
-   },
-   {
-    "Year": 1997,
-    "Decision": 20,
-    "KO/TKO": 32.5,
-    "Submission": 47.5
-   },
-   {
-    "Year": 1998,
-    "Decision": 32,
-    "KO/TKO": 36,
-    "Submission": 32
-   },
-   {
-    "Year": 1999,
-    "Decision": 21.4,
-    "KO/TKO": 61.9,
-    "Submission": 16.7
-   },
-   {
-    "Year": 2000,
-    "Decision": 38.1,
-    "KO/TKO": 33.3,
-    "Submission": 26.2
-   },
-   {
-    "Year": 2001,
-    "Decision": 30.8,
-    "KO/TKO": 43.6,
-    "Submission": 23.1
-   },
-   {
-    "Year": 2002,
-    "Decision": 28.8,
-    "KO/TKO": 55.8,
-    "Submission": 15.4
-   },
-   {
-    "Year": 2003,
-    "Decision": 30.8,
-    "KO/TKO": 46.2,
-    "Submission": 20.5
-   },
-   {
-    "Year": 2004,
-    "Decision": 33.3,
-    "KO/TKO": 41.7,
-    "Submission": 25
-   },
-   {
-    "Year": 2005,
-    "Decision": 24.7,
-    "KO/TKO": 46.6,
-    "Submission": 28.8
-   },
-   {
-    "Year": 2006,
-    "Decision": 32.9,
-    "KO/TKO": 37.3,
-    "Submission": 29.7
-   },
-   {
-    "Year": 2007,
-    "Decision": 36.1,
-    "KO/TKO": 31.4,
-    "Submission": 32
-   },
-   {
-    "Year": 2008,
-    "Decision": 31.8,
-    "KO/TKO": 42.8,
-    "Submission": 25.4
-   },
-   {
-    "Year": 2009,
-    "Decision": 42.7,
-    "KO/TKO": 35.2,
-    "Submission": 21.6
-   },
-   {
-    "Year": 2010,
-    "Decision": 48.4,
-    "KO/TKO": 27.6,
-    "Submission": 23.6
-   },
-   {
-    "Year": 2011,
-    "Decision": 49.2,
-    "KO/TKO": 32.2,
-    "Submission": 18.6
-   },
-   {
-    "Year": 2012,
-    "Decision": 46.8,
-    "KO/TKO": 31.5,
-    "Submission": 21
-   },
-   {
-    "Year": 2013,
-    "Decision": 47.3,
-    "KO/TKO": 34.6,
-    "Submission": 17.8
-   },
-   {
-    "Year": 2014,
-    "Decision": 49.8,
-    "KO/TKO": 30.8,
-    "Submission": 19.2
-   },
-   {
-    "Year": 2015,
-    "Decision": 47.2,
-    "KO/TKO": 33.4,
-    "Submission": 19
-   },
-   {
-    "Year": 2016,
-    "Decision": 49.9,
-    "KO/TKO": 31.7,
-    "Submission": 18.4
-   },
-   {
-    "Year": 2017,
-    "Decision": 49.1,
-    "KO/TKO": 32.7,
-    "Submission": 17.9
-   },
-   {
-    "Year": 2018,
-    "Decision": 48.4,
-    "KO/TKO": 32.2,
-    "Submission": 19.2
-   },
-   {
-    "Year": 2019,
-    "Decision": 53.8,
-    "KO/TKO": 30.2,
-    "Submission": 15.8
-   },
-   {
-    "Year": 2020,
-    "Decision": 49.7,
-    "KO/TKO": 31.4,
-    "Submission": 18.5
-   },
-   {
-    "Year": 2021,
-    "Decision": 50.5,
-    "KO/TKO": 34.4,
-    "Submission": 14.7
-   },
-   {
-    "Year": 2022,
-    "Decision": 46.6,
-    "KO/TKO": 33.8,
-    "Submission": 19.4
-   },
-   {
-    "Year": 2023,
-    "Decision": 48,
-    "KO/TKO": 31.5,
-    "Submission": 20.2
-   },
-   {
-    "Year": 2024,
-    "Decision": 54.8,
-    "KO/TKO": 28.7,
-    "Submission": 16.2
-   },
-   {
-    "Year": 2025,
-    "Decision": 49.3,
-    "KO/TKO": 32.8,
-    "Submission": 17.9
+    "Method": "Submission",
+    "1994–99": 38.8,
+    "2000–04": 21.4,
+    "2005–09": 26.9,
+    "2010–14": 19.8,
+    "2015–19": 18.0,
+    "2020–25": 17.8
    }
-  ]
+  ],
+  "chart_config": {
+   "title": "UFC fights increasingly go the distance",
+   "intro": "Decisions rose from 15% of bouts with a winner in 1994–99 to about half in 2020–25. Submissions fell from 39% to 18%.",
+   "notes": "Share of bouts with a winner, by event date. Draws and no contests excluded; disqualifications included in the denominator but not shown (23 bouts). KO/TKO includes doctor stoppages. The supplied fight data begins in 1994 and 2026 is excluded as an incomplete year. Periods contain 219, 196, 814, 1,748, 2,368 and 2,978 bouts, respectively.",
+   "source_name": "TidyTuesday / fightr / UFCStats",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-07-07",
+   "color_category": {
+    "Decision": "#bb292d",
+    "KO/TKO": "#404c5d",
+    "Submission": "#c99538"
+   },
+   "custom_range_y": [
+    0,
+    60
+   ],
+   "y_grid_format": "0%",
+   "show_value_labels": "hover",
+   "show_color_key": true,
+   "aria_description": "Grouped columns show decisions rising from 15.1% of decisive bouts in 1994–99 to 49.8% in 2020–25, while submissions fall from 38.8% to 17.8%. Knockouts and technical knockouts fall from 46.1% to 32.1%."
+  }
  },
  "code": [
-  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read()[:20000])",
-  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'ufc_fights.csv'); print('shape',d.shape); print(d.head(4).to_string()); print('methods',d.method.value_counts(dropna=False).to_string()); print('results',d.groupby(['f1_result','f2_result'],dropna=False).size().to_string()); print('date range',d.date.min(),d.date.max()); print('duplicates',d.fight_url.duplicated().sum()); print('years',pd.to_datetime(d.date,errors='coerce').dt.year.value_counts().sort_index().to_string())",
-  "import pandas as pd, numpy as np\np='{data}/'; d=pd.read_csv(p+'ufc_fights.csv'); d['year']=pd.to_datetime(d.date).dt.year; d=d[(d.year<=2025)&(((d.f1_result=='W')&(d.f2_result=='L'))|((d.f1_result=='L')&(d.f2_result=='W')))]; d['type']=np.select([d.method.str.startswith('Decision'),d.method.isin(['KO/TKO',\"TKO - Doctor's Stoppage\"]),d.method.eq('Submission')],['Decision','KO/TKO','Submission'],default='Other'); x=pd.crosstab(d.year,d.type); pct=x.div(x.sum(axis=1),axis=0).mul(100); print(pd.concat([x.sum(axis=1).rename('n'),pct],axis=1).round(1).to_string()); print('n',len(d),'other',d.type.value_counts().to_dict())",
-  "import pandas as pd,numpy as np\np='{data}/ufc_fights.csv'; d=pd.read_csv(p); d['Year']=pd.to_datetime(d.date).dt.year; d=d[(d.Year<=2025)&(((d.f1_result=='W')&(d.f2_result=='L'))|((d.f1_result=='L')&(d.f2_result=='W')))]; d['type']=np.select([d.method.str.startswith('Decision'),d.method.isin(['KO/TKO',\"TKO - Doctor's Stoppage\"]),d.method.eq('Submission')],['Decision','KO/TKO','Submission'],default='Other'); t=pd.crosstab(d.Year,d.type); out=t[['Decision','KO/TKO','Submission']].div(t.sum(axis=1),axis=0).mul(100).round(1).reset_index(); print(out.to_json(orient='records'))"
+  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read()[:30000])",
+  "import pandas as pd, os\np='{data}'\nfor f in os.listdir(p):\n if f.endswith('.csv'):\n  d=pd.read_csv(p+'/'+f,low_memory=False); print('\\n',f,d.shape, list(d.columns)); print(d.head(2).to_string(index=False)[:2500])\n",
+  "import pandas as pd\np='{data}/'\nf=pd.read_csv(p+'ufc_fights.csv');print('duplicates',f.fight_url.duplicated().sum());print('results',f.groupby(['f1_result','f2_result'],dropna=False).size().to_string());print('methods',f.method.value_counts(dropna=False).to_string());print('dates',f.date.min(),f.date.max())\nf['year']=pd.to_datetime(f.date).dt.year; f=f[(f.year<=2025)&(((f.f1_result=='W')&(f.f2_result=='L'))|((f.f1_result=='L')&(f.f2_result=='W')))];print('n',len(f));f['period']=pd.cut(f.year,[1992,1999,2004,2009,2014,2019,2025],labels=['1993–99','2000–04','2005–09','2010–14','2015–19','2020–25']); f['category']=f.method.map(lambda x: 'Decision' if str(x).startswith('Decision') else ('KO/TKO' if str(x) in ['KO/TKO','TKO - Doctor\\'s Stoppage'] else ('Submission' if str(x)=='Submission' else 'Other')));t=pd.crosstab(f.period,f.category); print(t.to_string());print((t.div(t.sum(axis=1),axis=0)*100).round(1).to_string());print(f[f.category=='Other'].method.value_counts(dropna=False).to_string())\nu=pd.read_csv(p+'ultimate_ufc_dataset.csv');print('title',u.title_bout.value_counts(dropna=False), 'winner',u.winner.value_counts(dropna=False));print('odds availability',u[['r_odds','b_odds','winner']].dropna().shape)\n"
  ],
- "reply": "Created [UFC wins increasingly go to the judges](https://app.datawrapper.de/edit/fake1/visualize#refine) in Datawrapper.\n\nThe chart shows winning methods from 1994–2025, with notes on small early-year samples and the limits of causal interpretation.",
- "seconds": 31.1,
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/4AV43/visualize#refine). Decisions rose from 15% of bouts with a winner in 1994–99 to 50% in 2020–25.\n\nI checked the figures against the data and reviewed the chart preview.",
+ "seconds": 34.2,
  "cost_usd": null,
- "input_tokens": 102911,
- "output_tokens": 2088
+ "input_tokens": 140435,
+ "output_tokens": 1718
 }

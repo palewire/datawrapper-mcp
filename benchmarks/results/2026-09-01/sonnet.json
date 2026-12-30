@@ -2,66 +2,4923 @@
  "task_id": "2026-09-01",
  "model": "sonnet",
  "chart": {
-  "chart_type": "stacked_bar",
+  "chart_type": "scatter",
   "data": [
    {
-    "Type": "Palaces (median year 1716)",
-    "Before 1200": 5.3,
-    "1200–1499": 11.8,
-    "1500–1699": 29.2,
-    "1700 or later": 53.6
+    "Landmark": "Great Wall of China",
+    "Language editions": 192,
+    "Views in a year": 1441865.0,
+    "Group": "Other landmarks",
+    "Country": "China"
    },
    {
-    "Type": "Fortresses (1667)",
-    "Before 1200": 9,
-    "1200–1499": 11,
-    "1500–1699": 35.1,
-    "1700 or later": 44.9
+    "Landmark": "Malmö Castle",
+    "Language editions": 24,
+    "Views in a year": 11129.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
    },
    {
-    "Type": "Castles (1350)",
-    "Before 1200": 22.9,
-    "1200–1499": 42.7,
-    "1500–1699": 23.4,
-    "1700 or later": 11
+    "Landmark": "Rabati Castle",
+    "Language editions": 24,
+    "Views in a year": 11067.0,
+    "Group": "Other landmarks",
+    "Country": "Georgia"
    },
    {
-    "Type": "Ruins (1294)",
-    "Before 1200": 27.7,
-    "1200–1499": 52.4,
-    "1500–1699": 14.2,
-    "1700 or later": 5.7
+    "Landmark": "Ivangorod Fortress",
+    "Language editions": 24,
+    "Views in a year": 12518.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Por-Bazhyn",
+    "Language editions": 24,
+    "Views in a year": 14484.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Derawar Fort",
+    "Language editions": 24,
+    "Views in a year": 28450.0,
+    "Group": "Other landmarks",
+    "Country": "Pakistan"
+   },
+   {
+    "Landmark": "Raigad Fort",
+    "Language editions": 24,
+    "Views in a year": 143855.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Fort Zeelandia (Taiwan)",
+    "Language editions": 24,
+    "Views in a year": 32522.0,
+    "Group": "Other landmarks",
+    "Country": "Taiwan"
+   },
+   {
+    "Landmark": "Paphos Castle",
+    "Language editions": 24,
+    "Views in a year": 9520.0,
+    "Group": "Other landmarks",
+    "Country": "Cyprus"
+   },
+   {
+    "Landmark": "Canossa Castle",
+    "Language editions": 24,
+    "Views in a year": 10898.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "York Castle",
+    "Language editions": 24,
+    "Views in a year": 69285.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Lincoln Castle",
+    "Language editions": 24,
+    "Views in a year": 34683.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Château de Coucy",
+    "Language editions": 24,
+    "Views in a year": 19078.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Beeston Castle",
+    "Language editions": 24,
+    "Views in a year": 18674.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Castle of Chaumont-sur-Loire",
+    "Language editions": 24,
+    "Views in a year": 26686.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Château de Langeais",
+    "Language editions": 24,
+    "Views in a year": 9450.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Wallenstein Palace",
+    "Language editions": 24,
+    "Views in a year": 13211.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Colditz Castle",
+    "Language editions": 24,
+    "Views in a year": 101232.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Abdeen Palace",
+    "Language editions": 24,
+    "Views in a year": 38059.0,
+    "Group": "Other landmarks",
+    "Country": "Egypt"
+   },
+   {
+    "Landmark": "Alcazaba of Málaga",
+    "Language editions": 24,
+    "Views in a year": 61636.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Häme Castle",
+    "Language editions": 24,
+    "Views in a year": 9836.0,
+    "Group": "Other landmarks",
+    "Country": "Finland"
+   },
+   {
+    "Landmark": "Presidential Palace (Warsaw)",
+    "Language editions": 25,
+    "Views in a year": 23237.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Kafes",
+    "Language editions": 25,
+    "Views in a year": 31055.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Palazzo Grassi",
+    "Language editions": 25,
+    "Views in a year": 7867.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Palazzo Montecitorio",
+    "Language editions": 25,
+    "Views in a year": 25499.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Jal Mahal",
+    "Language editions": 25,
+    "Views in a year": 94574.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Palazzina di caccia of Stupinigi",
+    "Language editions": 25,
+    "Views in a year": 12543.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Palazzo del Te",
+    "Language editions": 25,
+    "Views in a year": 14612.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Golubac",
+    "Language editions": 24,
+    "Views in a year": 23525.0,
+    "Group": "Other landmarks",
+    "Country": "Serbia"
+   },
+   {
+    "Landmark": "Yusupov Palace on Moika",
+    "Language editions": 25,
+    "Views in a year": 31637.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Ehrenbreitstein Fortress",
+    "Language editions": 25,
+    "Views in a year": 24961.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Sans-Souci Palace",
+    "Language editions": 25,
+    "Views in a year": 36484.0,
+    "Group": "Other landmarks",
+    "Country": "Haiti"
+   },
+   {
+    "Landmark": "Juyongguan",
+    "Language editions": 25,
+    "Views in a year": 11890.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Poenari Castle",
+    "Language editions": 24,
+    "Views in a year": 83235.0,
+    "Group": "Other landmarks",
+    "Country": "Romania"
+   },
+   {
+    "Landmark": "Palace of the Grand Master of the Knights of Rhodes",
+    "Language editions": 24,
+    "Views in a year": 44036.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Pidhirtsi Castle",
+    "Language editions": 24,
+    "Views in a year": 7797.0,
+    "Group": "Other landmarks",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Schloss Esterházy",
+    "Language editions": 24,
+    "Views in a year": 15578.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Machaerus",
+    "Language editions": 25,
+    "Views in a year": 34006.0,
+    "Group": "Other landmarks",
+    "Country": "Jordan"
+   },
+   {
+    "Landmark": "Huis ten Bosch",
+    "Language editions": 25,
+    "Views in a year": 47394.0,
+    "Group": "Other landmarks",
+    "Country": "Netherlands"
+   },
+   {
+    "Landmark": "Palazzo Rucellai",
+    "Language editions": 24,
+    "Views in a year": 13819.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Palácio da Alvorada",
+    "Language editions": 24,
+    "Views in a year": 31789.0,
+    "Group": "Other landmarks",
+    "Country": "Brazil"
+   },
+   {
+    "Landmark": "Eszterházy Palace",
+    "Language editions": 23,
+    "Views in a year": 15746.0,
+    "Group": "Other landmarks",
+    "Country": "Hungary"
+   },
+   {
+    "Landmark": "Jelgava Palace",
+    "Language editions": 23,
+    "Views in a year": 14811.0,
+    "Group": "Other landmarks",
+    "Country": "Latvia"
+   },
+   {
+    "Landmark": "Saxon Palace",
+    "Language editions": 23,
+    "Views in a year": 19795.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Anichkov Palace",
+    "Language editions": 23,
+    "Views in a year": 15251.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Palace of the Porphyrogenitus",
+    "Language editions": 23,
+    "Views in a year": 20920.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Palazzo Ducale Mantua",
+    "Language editions": 23,
+    "Views in a year": 9840.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Malacañang Palace",
+    "Language editions": 23,
+    "Views in a year": 94561.0,
+    "Group": "Other landmarks",
+    "Country": "Philippines"
+   },
+   {
+    "Landmark": "Château de Cheverny",
+    "Language editions": 23,
+    "Views in a year": 13369.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Soestdijk Palace",
+    "Language editions": 23,
+    "Views in a year": 28265.0,
+    "Group": "Other landmarks",
+    "Country": "Netherlands"
+   },
+   {
+    "Landmark": "Presidential Palace (Helsinki)",
+    "Language editions": 23,
+    "Views in a year": 15874.0,
+    "Group": "Other landmarks",
+    "Country": "Finland"
+   },
+   {
+    "Landmark": "Palace of Blachernae",
+    "Language editions": 23,
+    "Views in a year": 25529.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Château de Saint-Cloud",
+    "Language editions": 23,
+    "Views in a year": 51983.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Palacio de López",
+    "Language editions": 23,
+    "Views in a year": 9465.0,
+    "Group": "Other landmarks",
+    "Country": "Paraguay"
+   },
+   {
+    "Landmark": "Ludwigsburg Palace",
+    "Language editions": 23,
+    "Views in a year": 23398.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Belweder",
+    "Language editions": 23,
+    "Views in a year": 26359.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Palazzo Madama and Casaforte degli Acaja, Turin",
+    "Language editions": 23,
+    "Views in a year": 17598.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Royal Palace (Phnom Penh)",
+    "Language editions": 23,
+    "Views in a year": 37226.0,
+    "Group": "Other landmarks",
+    "Country": "Cambodia"
+   },
+   {
+    "Landmark": "Merdeka Palace",
+    "Language editions": 24,
+    "Views in a year": 25570.0,
+    "Group": "Other landmarks",
+    "Country": "Indonesia"
+   },
+   {
+    "Landmark": "Marienberg Fortress",
+    "Language editions": 23,
+    "Views in a year": 14689.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Dunfermline Palace",
+    "Language editions": 23,
+    "Views in a year": 22109.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Branicki Palace",
+    "Language editions": 24,
+    "Views in a year": 7471.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Okayama Castle",
+    "Language editions": 24,
+    "Views in a year": 12291.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Yumen Pass",
+    "Language editions": 24,
+    "Views in a year": 23371.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Antonia Fortress",
+    "Language editions": 23,
+    "Views in a year": 38612.0,
+    "Group": "Other landmarks",
+    "Country": "Israel"
+   },
+   {
+    "Landmark": "Berg Castle",
+    "Language editions": 23,
+    "Views in a year": 22380.0,
+    "Group": "Other landmarks",
+    "Country": "Luxembourg"
+   },
+   {
+    "Landmark": "Ankara Castle",
+    "Language editions": 23,
+    "Views in a year": 11986.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Blarney Castle",
+    "Language editions": 23,
+    "Views in a year": 62981.0,
+    "Group": "Other landmarks",
+    "Country": "Ireland"
+   },
+   {
+    "Landmark": "Nizhny Novgorod Kremlin",
+    "Language editions": 23,
+    "Views in a year": 13342.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Montfort Castle",
+    "Language editions": 23,
+    "Views in a year": 13957.0,
+    "Group": "Other landmarks",
+    "Country": "Israel"
+   },
+   {
+    "Landmark": "Gwalior Fort",
+    "Language editions": 23,
+    "Views in a year": 110168.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Castel Sant'Elmo",
+    "Language editions": 23,
+    "Views in a year": 19532.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Papal Palace of Castel Gandolfo",
+    "Language editions": 23,
+    "Views in a year": 93718.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Moorish Castle",
+    "Language editions": 23,
+    "Views in a year": 17890.0,
+    "Group": "Other landmarks",
+    "Country": "Gibraltar"
+   },
+   {
+    "Landmark": "Marksburg",
+    "Language editions": 23,
+    "Views in a year": 18733.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Monmouth Castle",
+    "Language editions": 23,
+    "Views in a year": 20414.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Corfe Castle",
+    "Language editions": 23,
+    "Views in a year": 75796.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Fortress of Louisbourg",
+    "Language editions": 23,
+    "Views in a year": 47006.0,
+    "Group": "Other landmarks",
+    "Country": "Canada"
+   },
+   {
+    "Landmark": "Palazzo Carignano",
+    "Language editions": 23,
+    "Views in a year": 16129.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Charlottenlund Palace",
+    "Language editions": 25,
+    "Views in a year": 10943.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "ʻIolani Palace",
+    "Language editions": 25,
+    "Views in a year": 65934.0,
+    "Group": "Other landmarks",
+    "Country": "United States"
+   },
+   {
+    "Landmark": "Inuyama Castle",
+    "Language editions": 27,
+    "Views in a year": 16949.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Hikone Castle",
+    "Language editions": 27,
+    "Views in a year": 22086.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Saint Hilarion Castle",
+    "Language editions": 26,
+    "Views in a year": 10459.0,
+    "Group": "Other landmarks",
+    "Country": "Cyprus"
+   },
+   {
+    "Landmark": "Čachtice Castle",
+    "Language editions": 26,
+    "Views in a year": 52785.0,
+    "Group": "Other landmarks",
+    "Country": "Slovakia"
+   },
+   {
+    "Landmark": "Ananuri",
+    "Language editions": 26,
+    "Views in a year": 16356.0,
+    "Group": "Other landmarks",
+    "Country": "Georgia"
+   },
+   {
+    "Landmark": "Hohenwerfen Castle",
+    "Language editions": 26,
+    "Views in a year": 77672.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Osu Castle",
+    "Language editions": 26,
+    "Views in a year": 30156.0,
+    "Group": "Other landmarks",
+    "Country": "Ghana"
+   },
+   {
+    "Landmark": "City Palace, Jaipur",
+    "Language editions": 20,
+    "Views in a year": 83726.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Orava Castle",
+    "Language editions": 26,
+    "Views in a year": 64255.0,
+    "Group": "Other landmarks",
+    "Country": "Slovakia"
+   },
+   {
+    "Landmark": "Bled Castle",
+    "Language editions": 26,
+    "Views in a year": 22335.0,
+    "Group": "Other landmarks",
+    "Country": "Slovenia"
+   },
+   {
+    "Landmark": "Goryōkaku",
+    "Language editions": 26,
+    "Views in a year": 34640.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Hluboká Castle",
+    "Language editions": 26,
+    "Views in a year": 13228.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Glücksburg Castle",
+    "Language editions": 26,
+    "Views in a year": 31256.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Tsaritsyno Park + palace",
+    "Language editions": 26,
+    "Views in a year": 8223.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Istana Nurul Iman",
+    "Language editions": 26,
+    "Views in a year": 100665.0,
+    "Group": "Other landmarks",
+    "Country": "Brunei"
+   },
+   {
+    "Landmark": "Akasaka Palace",
+    "Language editions": 26,
+    "Views in a year": 55378.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Rozafa Fortress",
+    "Language editions": 26,
+    "Views in a year": 26429.0,
+    "Group": "Other landmarks",
+    "Country": "Albania"
+   },
+   {
+    "Landmark": "Changgyeonggung",
+    "Language editions": 26,
+    "Views in a year": 25130.0,
+    "Group": "Other landmarks",
+    "Country": "South Korea"
+   },
+   {
+    "Landmark": "Château du Haut-Koenigsbourg",
+    "Language editions": 27,
+    "Views in a year": 27979.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Marble Palace (Saint Petersburg)",
+    "Language editions": 27,
+    "Views in a year": 12805.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Montréal Castle",
+    "Language editions": 27,
+    "Views in a year": 9828.0,
+    "Group": "Other landmarks",
+    "Country": "Jordan"
+   },
+   {
+    "Landmark": "Pharaoh's Island",
+    "Language editions": 27,
+    "Views in a year": 11895.0,
+    "Group": "Other landmarks",
+    "Country": "Egypt"
+   },
+   {
+    "Landmark": "Beaufort Castle (Lebanon)",
+    "Language editions": 27,
+    "Views in a year": 242223.0,
+    "Group": "Other landmarks",
+    "Country": "Lebanon"
+   },
+   {
+    "Landmark": "Vyborg Castle",
+    "Language editions": 27,
+    "Views in a year": 10404.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Alcazaba y Murallas del Cerro de San Cristóbal",
+    "Language editions": 27,
+    "Views in a year": 13792.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Tsarevets",
+    "Language editions": 27,
+    "Views in a year": 14752.0,
+    "Group": "Other landmarks",
+    "Country": "Bulgaria"
+   },
+   {
+    "Landmark": "Yedikule Fortress",
+    "Language editions": 27,
+    "Views in a year": 17090.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Alnwick Castle",
+    "Language editions": 27,
+    "Views in a year": 168875.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Babylon Fortress",
+    "Language editions": 27,
+    "Views in a year": 31644.0,
+    "Group": "Other landmarks",
+    "Country": "Egypt"
+   },
+   {
+    "Landmark": "Royal Castle of Laeken",
+    "Language editions": 27,
+    "Views in a year": 26581.0,
+    "Group": "Other landmarks",
+    "Country": "Belgium"
+   },
+   {
+    "Landmark": "Castel dell'Ovo",
+    "Language editions": 27,
+    "Views in a year": 34408.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Schleißheim palace complex",
+    "Language editions": 27,
+    "Views in a year": 18722.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Grandmaster's Palace",
+    "Language editions": 27,
+    "Views in a year": 16282.0,
+    "Group": "Other landmarks",
+    "Country": "Malta"
+   },
+   {
+    "Landmark": "Ca' Rezzonico",
+    "Language editions": 27,
+    "Views in a year": 17855.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Grassalkovich Palace",
+    "Language editions": 27,
+    "Views in a year": 15885.0,
+    "Group": "Other landmarks",
+    "Country": "Slovakia"
+   },
+   {
+    "Landmark": "Ali Qapu",
+    "Language editions": 27,
+    "Views in a year": 13857.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Jaisalmer Fort",
+    "Language editions": 27,
+    "Views in a year": 68267.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Lake Palace",
+    "Language editions": 25,
+    "Views in a year": 44093.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Palace of Zarzuela",
+    "Language editions": 26,
+    "Views in a year": 83665.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Boukoleon Palace",
+    "Language editions": 26,
+    "Views in a year": 23877.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Ark of Bukhara",
+    "Language editions": 25,
+    "Views in a year": 33402.0,
+    "Group": "Other landmarks",
+    "Country": "Uzbekistan"
+   },
+   {
+    "Landmark": "Kyrenia Castle",
+    "Language editions": 25,
+    "Views in a year": 12432.0,
+    "Group": "Other landmarks",
+    "Country": "Northern Cyprus"
+   },
+   {
+    "Landmark": "Klis Fortress",
+    "Language editions": 25,
+    "Views in a year": 23850.0,
+    "Group": "Other landmarks",
+    "Country": "Croatia"
+   },
+   {
+    "Landmark": "Belogradchik Fortress",
+    "Language editions": 25,
+    "Views in a year": 16372.0,
+    "Group": "Other landmarks",
+    "Country": "Bulgaria"
+   },
+   {
+    "Landmark": "Fort St. George",
+    "Language editions": 25,
+    "Views in a year": 59370.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Castle of Good Hope",
+    "Language editions": 25,
+    "Views in a year": 35094.0,
+    "Group": "Other landmarks",
+    "Country": "South Africa"
+   },
+   {
+    "Landmark": "Ranikot Fort",
+    "Language editions": 25,
+    "Views in a year": 26052.0,
+    "Group": "Other landmarks",
+    "Country": "Pakistan"
+   },
+   {
+    "Landmark": "Kuelap",
+    "Language editions": 25,
+    "Views in a year": 10758.0,
+    "Group": "Other landmarks",
+    "Country": "Peru"
+   },
+   {
+    "Landmark": "Ranthambore Fort",
+    "Language editions": 25,
+    "Views in a year": 40331.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Königstein Fortress",
+    "Language editions": 25,
+    "Views in a year": 40465.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Palazzo dei Normanni",
+    "Language editions": 25,
+    "Views in a year": 38173.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Château de Loches",
+    "Language editions": 25,
+    "Views in a year": 9016.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Château Gaillard",
+    "Language editions": 25,
+    "Views in a year": 58348.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Château d'Ussé",
+    "Language editions": 25,
+    "Views in a year": 10166.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "New Palace (Potsdam)",
+    "Language editions": 25,
+    "Views in a year": 24841.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Heian Palace",
+    "Language editions": 25,
+    "Views in a year": 21052.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Wewelsburg",
+    "Language editions": 25,
+    "Views in a year": 131243.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Yonghe Temple",
+    "Language editions": 26,
+    "Views in a year": 35919.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Arsuf",
+    "Language editions": 25,
+    "Views in a year": 8163.0,
+    "Group": "Other landmarks",
+    "Country": "Israel"
+   },
+   {
+    "Landmark": "Gifu Castle",
+    "Language editions": 25,
+    "Views in a year": 15348.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Łazienki Palace",
+    "Language editions": 26,
+    "Views in a year": 11016.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Chapultepec Castle",
+    "Language editions": 26,
+    "Views in a year": 117394.0,
+    "Group": "Other landmarks",
+    "Country": "Mexico"
+   },
+   {
+    "Landmark": "Palace of Queluz",
+    "Language editions": 26,
+    "Views in a year": 18422.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Caerphilly Castle",
+    "Language editions": 26,
+    "Views in a year": 62025.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Castle of Pierrefonds",
+    "Language editions": 26,
+    "Views in a year": 42975.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Urquhart Castle",
+    "Language editions": 26,
+    "Views in a year": 75520.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Rochester Castle",
+    "Language editions": 26,
+    "Views in a year": 57864.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Vajdahunyad Castle",
+    "Language editions": 25,
+    "Views in a year": 43386.0,
+    "Group": "Other landmarks",
+    "Country": "Hungary"
+   },
+   {
+    "Landmark": "Glamis Castle",
+    "Language editions": 26,
+    "Views in a year": 120287.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Alexander Palace",
+    "Language editions": 26,
+    "Views in a year": 77036.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Royal Palace of La Granja de San Ildefonso",
+    "Language editions": 26,
+    "Views in a year": 24572.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Vorontsov Palace (Alupka)",
+    "Language editions": 26,
+    "Views in a year": 16796.0,
+    "Group": "Other landmarks",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Kremlin Senate",
+    "Language editions": 26,
+    "Views in a year": 26284.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Sintra National Palace",
+    "Language editions": 26,
+    "Views in a year": 28237.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Haga Palace",
+    "Language editions": 26,
+    "Views in a year": 22491.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Fushimi Castle",
+    "Language editions": 26,
+    "Views in a year": 47536.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Dumbarton Castle",
+    "Language editions": 26,
+    "Views in a year": 36787.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Palace of Ardashir",
+    "Language editions": 23,
+    "Views in a year": 7651.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Odawara Castle",
+    "Language editions": 23,
+    "Views in a year": 22242.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Zhengyangmen",
+    "Language editions": 23,
+    "Views in a year": 15982.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Bunratty Castle",
+    "Language editions": 20,
+    "Views in a year": 30684.0,
+    "Group": "Other landmarks",
+    "Country": "Ireland"
+   },
+   {
+    "Landmark": "Palanok Castle",
+    "Language editions": 20,
+    "Views in a year": 7397.0,
+    "Group": "Other landmarks",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Aragonese Castle",
+    "Language editions": 20,
+    "Views in a year": 27618.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Belvoir Fortress",
+    "Language editions": 20,
+    "Views in a year": 10849.0,
+    "Group": "Other landmarks",
+    "Country": "Israel"
+   },
+   {
+    "Landmark": "Vilnius Castle Complex",
+    "Language editions": 20,
+    "Views in a year": 9467.0,
+    "Group": "Other landmarks",
+    "Country": "Lithuania"
+   },
+   {
+    "Landmark": "Czocha Castle",
+    "Language editions": 20,
+    "Views in a year": 9338.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Rumkale",
+    "Language editions": 20,
+    "Views in a year": 8522.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Kerak Castle",
+    "Language editions": 20,
+    "Views in a year": 62927.0,
+    "Group": "Other landmarks",
+    "Country": "Jordan"
+   },
+   {
+    "Landmark": "Qal'at Ja'bar",
+    "Language editions": 20,
+    "Views in a year": 10050.0,
+    "Group": "Other landmarks",
+    "Country": "Syria"
+   },
+   {
+    "Landmark": "Kamerlengo Castle",
+    "Language editions": 20,
+    "Views in a year": 6446.0,
+    "Group": "Other landmarks",
+    "Country": "Croatia"
+   },
+   {
+    "Landmark": "Krujë Fortress",
+    "Language editions": 20,
+    "Views in a year": 9555.0,
+    "Group": "Other landmarks",
+    "Country": "Albania"
+   },
+   {
+    "Landmark": "Lovrijenac",
+    "Language editions": 20,
+    "Views in a year": 15010.0,
+    "Group": "Other landmarks",
+    "Country": "Croatia"
+   },
+   {
+    "Landmark": "Oreshek Fortress",
+    "Language editions": 20,
+    "Views in a year": 6409.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Castle Clinton",
+    "Language editions": 20,
+    "Views in a year": 42953.0,
+    "Group": "Other landmarks",
+    "Country": "United States"
+   },
+   {
+    "Landmark": "Palamidi",
+    "Language editions": 20,
+    "Views in a year": 49986.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Fort Breendonk",
+    "Language editions": 20,
+    "Views in a year": 15959.0,
+    "Group": "Other landmarks",
+    "Country": "Belgium"
+   },
+   {
+    "Landmark": "Borgholm Castle",
+    "Language editions": 20,
+    "Views in a year": 8388.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Fort Ticonderoga",
+    "Language editions": 20,
+    "Views in a year": 172447.0,
+    "Group": "Other landmarks",
+    "Country": "United States"
+   },
+   {
+    "Landmark": "Trosky Castle",
+    "Language editions": 20,
+    "Views in a year": 83520.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Imperial City of Hue",
+    "Language editions": 20,
+    "Views in a year": 83100.0,
+    "Group": "Other landmarks",
+    "Country": "Vietnam"
+   },
+   {
+    "Landmark": "Palace of Facets",
+    "Language editions": 21,
+    "Views in a year": 14737.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Quinta da Regaleira",
+    "Language editions": 21,
+    "Views in a year": 122685.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Achilleion",
+    "Language editions": 21,
+    "Views in a year": 81248.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Sponza Palace",
+    "Language editions": 21,
+    "Views in a year": 9220.0,
+    "Group": "Other landmarks",
+    "Country": "Croatia"
+   },
+   {
+    "Landmark": "Palazzo Corsini",
+    "Language editions": 21,
+    "Views in a year": 10002.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Palazzo dei Conservatori",
+    "Language editions": 21,
+    "Views in a year": 6852.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Marble Palace (Tehran)",
+    "Language editions": 21,
+    "Views in a year": 19553.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Alanya Castle",
+    "Language editions": 20,
+    "Views in a year": 11022.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Hirosaki Castle",
+    "Language editions": 21,
+    "Views in a year": 20838.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Kōchi Castle",
+    "Language editions": 21,
+    "Views in a year": 12677.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Palace of Venaria",
+    "Language editions": 21,
+    "Views in a year": 14342.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Casa Loma",
+    "Language editions": 21,
+    "Views in a year": 125077.0,
+    "Group": "Other landmarks",
+    "Country": "Canada"
+   },
+   {
+    "Landmark": "Citadel of Qaitbay",
+    "Language editions": 21,
+    "Views in a year": 63153.0,
+    "Group": "Other landmarks",
+    "Country": "Egypt"
+   },
+   {
+    "Landmark": "Spandau Citadel",
+    "Language editions": 21,
+    "Views in a year": 15732.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Cittadella, Gozo",
+    "Language editions": 21,
+    "Views in a year": 36538.0,
+    "Group": "Other landmarks",
+    "Country": "Malta"
+   },
+   {
+    "Landmark": "Fortifications of Xi'an",
+    "Language editions": 21,
+    "Views in a year": 24052.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Kanazawa Castle",
+    "Language editions": 21,
+    "Views in a year": 21953.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Heijō Palace",
+    "Language editions": 21,
+    "Views in a year": 14923.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Castillo de la Real Fuerza",
+    "Language editions": 20,
+    "Views in a year": 11029.0,
+    "Group": "Other landmarks",
+    "Country": "Cuba"
+   },
+   {
+    "Landmark": "Rocca a Mare",
+    "Language editions": 20,
+    "Views in a year": 31370.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Palazzo Madama",
+    "Language editions": 20,
+    "Views in a year": 17380.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Palazzo Pubblico (San Marino)",
+    "Language editions": 20,
+    "Views in a year": 8045.0,
+    "Group": "Other landmarks",
+    "Country": "San Marino"
+   },
+   {
+    "Landmark": "Palacio de la Magdalena",
+    "Language editions": 20,
+    "Views in a year": 11161.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Frederiksberg Palace",
+    "Language editions": 20,
+    "Views in a year": 8443.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "City Palace",
+    "Language editions": 20,
+    "Views in a year": 13559.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Flavian Palace",
+    "Language editions": 20,
+    "Views in a year": 13252.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "El Badi Palace",
+    "Language editions": 20,
+    "Views in a year": 15497.0,
+    "Group": "Other landmarks",
+    "Country": "Morocco"
+   },
+   {
+    "Landmark": "Tatoi Palace",
+    "Language editions": 20,
+    "Views in a year": 87381.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Daming Palace",
+    "Language editions": 20,
+    "Views in a year": 33148.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Ahsan Manzil",
+    "Language editions": 20,
+    "Views in a year": 47227.0,
+    "Group": "Other landmarks",
+    "Country": "Bangladesh"
+   },
+   {
+    "Landmark": "Palazzo Borghese",
+    "Language editions": 20,
+    "Views in a year": 9902.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Ca' Vendramin Calergi",
+    "Language editions": 20,
+    "Views in a year": 9086.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Hillsborough Castle",
+    "Language editions": 20,
+    "Views in a year": 51695.0,
+    "Group": "Other landmarks",
+    "Country": "Northern Ireland"
+   },
+   {
+    "Landmark": "Palace of Placentia",
+    "Language editions": 20,
+    "Views in a year": 135071.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Okazaki Castle",
+    "Language editions": 20,
+    "Views in a year": 13726.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Matsuyama Castle",
+    "Language editions": 20,
+    "Views in a year": 12292.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Presidential Mansion",
+    "Language editions": 20,
+    "Views in a year": 19548.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Fort Ricasoli",
+    "Language editions": 20,
+    "Views in a year": 13295.0,
+    "Group": "Other landmarks",
+    "Country": "Malta"
+   },
+   {
+    "Landmark": "Ulriksdal Palace",
+    "Language editions": 20,
+    "Views in a year": 7290.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Orangery Palace",
+    "Language editions": 20,
+    "Views in a year": 9202.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Shivneri Fort",
+    "Language editions": 20,
+    "Views in a year": 50647.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Kraton Ngayogyakarta Hadiningrat",
+    "Language editions": 20,
+    "Views in a year": 18056.0,
+    "Group": "Other landmarks",
+    "Country": "Indonesia"
+   },
+   {
+    "Landmark": "Dunrobin Castle",
+    "Language editions": 20,
+    "Views in a year": 67479.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Schloss Wilhelmshöhe",
+    "Language editions": 20,
+    "Views in a year": 7030.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Château de Brissac",
+    "Language editions": 20,
+    "Views in a year": 10466.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Caerlaverock Castle",
+    "Language editions": 20,
+    "Views in a year": 47126.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Doune Castle",
+    "Language editions": 20,
+    "Views in a year": 71629.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Royal Palace of El Pardo",
+    "Language editions": 20,
+    "Views in a year": 30656.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Château des ducs de Bretagne",
+    "Language editions": 20,
+    "Views in a year": 10709.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Château Lafite Rothschild",
+    "Language editions": 20,
+    "Views in a year": 53564.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Babelsberg Palace",
+    "Language editions": 20,
+    "Views in a year": 6471.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Hellbrunn Palace",
+    "Language editions": 20,
+    "Views in a year": 12974.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Château de Rambouillet",
+    "Language editions": 20,
+    "Views in a year": 21554.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Karlsruhe Palace",
+    "Language editions": 20,
+    "Views in a year": 15861.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Marienburg Castle",
+    "Language editions": 20,
+    "Views in a year": 49612.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Gödöllő Palace",
+    "Language editions": 20,
+    "Views in a year": 12722.0,
+    "Group": "Other landmarks",
+    "Country": "Hungary"
+   },
+   {
+    "Landmark": "Veste Coburg",
+    "Language editions": 20,
+    "Views in a year": 18694.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Ishak Pasha Palace",
+    "Language editions": 21,
+    "Views in a year": 12342.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Presidential Palace of Vietnam",
+    "Language editions": 21,
+    "Views in a year": 17288.0,
+    "Group": "Other landmarks",
+    "Country": "Vietnam"
+   },
+   {
+    "Landmark": "Gresham Palace",
+    "Language editions": 21,
+    "Views in a year": 10245.0,
+    "Group": "Other landmarks",
+    "Country": "Hungary"
+   },
+   {
+    "Landmark": "Kenilworth Castle",
+    "Language editions": 22,
+    "Views in a year": 61271.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Schwetzingen Palace",
+    "Language editions": 22,
+    "Views in a year": 9300.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Château de Valençay",
+    "Language editions": 22,
+    "Views in a year": 14695.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Grand Ducal Palace",
+    "Language editions": 22,
+    "Views in a year": 26227.0,
+    "Group": "Other landmarks",
+    "Country": "Luxembourg"
+   },
+   {
+    "Landmark": "Stroganov Palace",
+    "Language editions": 22,
+    "Views in a year": 6600.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Het Loo Palace",
+    "Language editions": 22,
+    "Views in a year": 36886.0,
+    "Group": "Other landmarks",
+    "Country": "Netherlands"
+   },
+   {
+    "Landmark": "Kew Palace",
+    "Language editions": 22,
+    "Views in a year": 83367.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Nottingham Castle",
+    "Language editions": 22,
+    "Views in a year": 40369.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Palazzo della Cancelleria",
+    "Language editions": 22,
+    "Views in a year": 13770.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Villa Farnese",
+    "Language editions": 22,
+    "Views in a year": 22262.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "La Fortaleza",
+    "Language editions": 22,
+    "Views in a year": 30609.0,
+    "Group": "Other landmarks",
+    "Country": "United States"
+   },
+   {
+    "Landmark": "Doge's Palace (Genoa)",
+    "Language editions": 22,
+    "Views in a year": 8921.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Al-Azm Palace",
+    "Language editions": 22,
+    "Views in a year": 7776.0,
+    "Group": "Other landmarks",
+    "Country": "Syria"
+   },
+   {
+    "Landmark": "Belém Palace",
+    "Language editions": 22,
+    "Views in a year": 24564.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Gyeonghuigung",
+    "Language editions": 22,
+    "Views in a year": 7055.0,
+    "Group": "Other landmarks",
+    "Country": "South Korea"
+   },
+   {
+    "Landmark": "Palazzo Pubblico",
+    "Language editions": 22,
+    "Views in a year": 19409.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "State Kremlin Palace",
+    "Language editions": 22,
+    "Views in a year": 27124.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Palazzo Ducale",
+    "Language editions": 22,
+    "Views in a year": 10597.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Rhuddlan Castle",
+    "Language editions": 22,
+    "Views in a year": 9357.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Carlisle Castle",
+    "Language editions": 22,
+    "Views in a year": 26371.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Gravensteen",
+    "Language editions": 22,
+    "Views in a year": 74258.0,
+    "Group": "Other landmarks",
+    "Country": "Belgium"
+   },
+   {
+    "Landmark": "Forchtenstein Castle",
+    "Language editions": 22,
+    "Views in a year": 6775.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Kufstein Fortress",
+    "Language editions": 22,
+    "Views in a year": 8001.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Castello Estense",
+    "Language editions": 22,
+    "Views in a year": 14065.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Skokloster Castle",
+    "Language editions": 22,
+    "Views in a year": 9639.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Lublin Castle",
+    "Language editions": 22,
+    "Views in a year": 7413.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Van Fortress",
+    "Language editions": 22,
+    "Views in a year": 12065.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Falkland Palace",
+    "Language editions": 22,
+    "Views in a year": 37400.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Castle of Guimarães",
+    "Language editions": 22,
+    "Views in a year": 14763.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Modlin Fortress",
+    "Language editions": 22,
+    "Views in a year": 17459.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Fort Saint Elmo",
+    "Language editions": 22,
+    "Views in a year": 31826.0,
+    "Group": "Other landmarks",
+    "Country": "Malta"
+   },
+   {
+    "Landmark": "Masmak Fort",
+    "Language editions": 22,
+    "Views in a year": 22092.0,
+    "Group": "Other landmarks",
+    "Country": "Saudi Arabia"
+   },
+   {
+    "Landmark": "Fort Copacabana",
+    "Language editions": 22,
+    "Views in a year": 8647.0,
+    "Group": "Other landmarks",
+    "Country": "Brazil"
+   },
+   {
+    "Landmark": "Fort William (West Bengal)",
+    "Language editions": 22,
+    "Views in a year": 51707.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Sigmaringen Castle",
+    "Language editions": 22,
+    "Views in a year": 31652.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Old Castle",
+    "Language editions": 22,
+    "Views in a year": 6701.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Petrovaradin Fortress",
+    "Language editions": 22,
+    "Views in a year": 21088.0,
+    "Group": "Other landmarks",
+    "Country": "Serbia"
+   },
+   {
+    "Landmark": "Kinsky Palace",
+    "Language editions": 22,
+    "Views in a year": 8609.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Old Royal Palace",
+    "Language editions": 22,
+    "Views in a year": 36931.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Royal Palace of Milan",
+    "Language editions": 22,
+    "Views in a year": 17946.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Carisbrooke Castle",
+    "Language editions": 21,
+    "Views in a year": 29174.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Fraxinetum",
+    "Language editions": 21,
+    "Views in a year": 37107.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Château de Montségur",
+    "Language editions": 21,
+    "Views in a year": 23872.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Dunvegan Castle",
+    "Language editions": 21,
+    "Views in a year": 46401.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Guédelon Castle",
+    "Language editions": 21,
+    "Views in a year": 100853.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Winchester Castle",
+    "Language editions": 21,
+    "Views in a year": 39584.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Dolbadarn Castle",
+    "Language editions": 21,
+    "Views in a year": 23748.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Dunstanburgh Castle",
+    "Language editions": 21,
+    "Views in a year": 20631.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Fredensborg Palace",
+    "Language editions": 21,
+    "Views in a year": 23014.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "Château de Sully-sur-Loire",
+    "Language editions": 21,
+    "Views in a year": 6358.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Rova of Antananarivo",
+    "Language editions": 21,
+    "Views in a year": 28190.0,
+    "Group": "Other landmarks",
+    "Country": "Madagascar"
+   },
+   {
+    "Landmark": "São Bento Palace",
+    "Language editions": 21,
+    "Views in a year": 11623.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Palacio Episcopal de Astorga",
+    "Language editions": 21,
+    "Views in a year": 10267.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "National Palace (Haiti)",
+    "Language editions": 21,
+    "Views in a year": 44628.0,
+    "Group": "Other landmarks",
+    "Country": "Haiti"
+   },
+   {
+    "Landmark": "Basilica Palladiana",
+    "Language editions": 21,
+    "Views in a year": 14002.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Palace of Aachen",
+    "Language editions": 21,
+    "Views in a year": 35645.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Gottorf Castle",
+    "Language editions": 21,
+    "Views in a year": 17299.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Monnow Bridge",
+    "Language editions": 21,
+    "Views in a year": 6973.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Jaigarh Fort",
+    "Language editions": 21,
+    "Views in a year": 40880.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Gagron Fort",
+    "Language editions": 21,
+    "Views in a year": 16035.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Kalinjar Fort",
+    "Language editions": 22,
+    "Views in a year": 27809.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Karim Khan Citadel",
+    "Language editions": 22,
+    "Views in a year": 7351.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Citadella, Budapest",
+    "Language editions": 22,
+    "Views in a year": 19591.0,
+    "Group": "Other landmarks",
+    "Country": "Hungary"
+   },
+   {
+    "Landmark": "Tre Kronor Castle",
+    "Language editions": 21,
+    "Views in a year": 29829.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Hammershus",
+    "Language editions": 21,
+    "Views in a year": 11885.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "Valère Castle",
+    "Language editions": 21,
+    "Views in a year": 6468.0,
+    "Group": "Other landmarks",
+    "Country": "Switzerland"
+   },
+   {
+    "Landmark": "Alcázar de los Reyes Cristianos",
+    "Language editions": 21,
+    "Views in a year": 18726.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Castle of the Moors",
+    "Language editions": 21,
+    "Views in a year": 32392.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Muiderslot",
+    "Language editions": 21,
+    "Views in a year": 11114.0,
+    "Group": "Other landmarks",
+    "Country": "Netherlands"
+   },
+   {
+    "Landmark": "Vianden Castle",
+    "Language editions": 21,
+    "Views in a year": 19354.0,
+    "Group": "Other landmarks",
+    "Country": "Luxembourg"
+   },
+   {
+    "Landmark": "Cape Coast Castle",
+    "Language editions": 21,
+    "Views in a year": 69822.0,
+    "Group": "Other landmarks",
+    "Country": "Ghana"
+   },
+   {
+    "Landmark": "Kolossi Castle",
+    "Language editions": 21,
+    "Views in a year": 19216.0,
+    "Group": "Other landmarks",
+    "Country": "Cyprus"
+   },
+   {
+    "Landmark": "Kaunas Castle",
+    "Language editions": 21,
+    "Views in a year": 12026.0,
+    "Group": "Other landmarks",
+    "Country": "Lithuania"
+   },
+   {
+    "Landmark": "Fortaleza Ozama",
+    "Language editions": 21,
+    "Views in a year": 15403.0,
+    "Group": "Other landmarks",
+    "Country": "Dominican Republic"
+   },
+   {
+    "Landmark": "Bala Hissar",
+    "Language editions": 21,
+    "Views in a year": 20375.0,
+    "Group": "Other landmarks",
+    "Country": "Afghanistan"
+   },
+   {
+    "Landmark": "San Carlos de la Cabaña Fortress",
+    "Language editions": 21,
+    "Views in a year": 16302.0,
+    "Group": "Other landmarks",
+    "Country": "Cuba"
+   },
+   {
+    "Landmark": "Fort St Angelo",
+    "Language editions": 21,
+    "Views in a year": 23738.0,
+    "Group": "Other landmarks",
+    "Country": "Malta"
+   },
+   {
+    "Landmark": "Bellver Castle",
+    "Language editions": 27,
+    "Views in a year": 25596.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Königsberg Castle",
+    "Language editions": 27,
+    "Views in a year": 87170.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Château de Saumur",
+    "Language editions": 27,
+    "Views in a year": 16610.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Jiayuguan",
+    "Language editions": 28,
+    "Views in a year": 28081.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Royal Castle in Warsaw",
+    "Language editions": 43,
+    "Views in a year": 52071.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Stirling Castle",
+    "Language editions": 43,
+    "Views in a year": 158881.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Amber Fort",
+    "Language editions": 43,
+    "Views in a year": 161567.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Holyrood Palace",
+    "Language editions": 43,
+    "Views in a year": 163213.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Casbah of Algiers",
+    "Language editions": 43,
+    "Views in a year": 56301.0,
+    "Group": "Other landmarks",
+    "Country": "Algeria"
+   },
+   {
+    "Landmark": "Shanhai Pass",
+    "Language editions": 42,
+    "Views in a year": 48533.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Bahla Fort",
+    "Language editions": 42,
+    "Views in a year": 15071.0,
+    "Group": "Other landmarks",
+    "Country": "Oman"
+   },
+   {
+    "Landmark": "Toompea Castle",
+    "Language editions": 43,
+    "Views in a year": 15663.0,
+    "Group": "Other landmarks",
+    "Country": "Estonia"
+   },
+   {
+    "Landmark": "Bojnice Castle",
+    "Language editions": 42,
+    "Views in a year": 13054.0,
+    "Group": "Other landmarks",
+    "Country": "Slovakia"
+   },
+   {
+    "Landmark": "Zwinger",
+    "Language editions": 42,
+    "Views in a year": 33664.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Golconda",
+    "Language editions": 42,
+    "Views in a year": 154805.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Château de Vincennes",
+    "Language editions": 41,
+    "Views in a year": 65200.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Bodiam Castle",
+    "Language editions": 41,
+    "Views in a year": 135820.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Erebuni Fortress",
+    "Language editions": 41,
+    "Views in a year": 15255.0,
+    "Group": "Other landmarks",
+    "Country": "Armenia"
+   },
+   {
+    "Landmark": "Château de Blois",
+    "Language editions": 41,
+    "Views in a year": 22272.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Linderhof Palace",
+    "Language editions": 41,
+    "Views in a year": 71959.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Schwerin Castle",
+    "Language editions": 42,
+    "Views in a year": 46179.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Vaux-le-Vicomte",
+    "Language editions": 41,
+    "Views in a year": 65074.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Gyeongbokgung",
+    "Language editions": 44,
+    "Views in a year": 198389.0,
+    "Group": "Other landmarks",
+    "Country": "South Korea"
+   },
+   {
+    "Landmark": "Amalienborg",
+    "Language editions": 44,
+    "Views in a year": 53065.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "Rohtas Fort",
+    "Language editions": 46,
+    "Views in a year": 29001.0,
+    "Group": "Other landmarks",
+    "Country": "Pakistan"
+   },
+   {
+    "Landmark": "Lahore Fort",
+    "Language editions": 46,
+    "Views in a year": 72570.0,
+    "Group": "Other landmarks",
+    "Country": "Pakistan"
+   },
+   {
+    "Landmark": "Würzburg Residence",
+    "Language editions": 46,
+    "Views in a year": 39471.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Château de Chenonceau",
+    "Language editions": 46,
+    "Views in a year": 118024.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Qasr Amra",
+    "Language editions": 46,
+    "Views in a year": 16391.0,
+    "Group": "Other landmarks",
+    "Country": "Jordan"
+   },
+   {
+    "Landmark": "Mariinskyi Palace",
+    "Language editions": 46,
+    "Views in a year": 56786.0,
+    "Group": "Other landmarks",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Alamut Castle",
+    "Language editions": 45,
+    "Views in a year": 127650.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Stockholm Palace",
+    "Language editions": 44,
+    "Views in a year": 64110.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Brest Fortress",
+    "Language editions": 45,
+    "Views in a year": 33510.0,
+    "Group": "Other landmarks",
+    "Country": "Belarus"
+   },
+   {
+    "Landmark": "Palais des Papes",
+    "Language editions": 45,
+    "Views in a year": 81471.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Royal Palace of Madrid",
+    "Language editions": 45,
+    "Views in a year": 168362.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Tokyo Imperial Palace",
+    "Language editions": 45,
+    "Views in a year": 260433.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Palace of Whitehall",
+    "Language editions": 45,
+    "Views in a year": 213618.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Palace of the Parliament",
+    "Language editions": 45,
+    "Views in a year": 249554.0,
+    "Group": "Other landmarks",
+    "Country": "Romania"
+   },
+   {
+    "Landmark": "Sforza Castle",
+    "Language editions": 44,
+    "Views in a year": 99875.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Lichtenstein Castle",
+    "Language editions": 44,
+    "Views in a year": 35161.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Berlin Palace",
+    "Language editions": 45,
+    "Views in a year": 118103.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Palais Bourbon",
+    "Language editions": 41,
+    "Views in a year": 48430.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Imperial Citadel of Thăng Long",
+    "Language editions": 41,
+    "Views in a year": 38138.0,
+    "Group": "Other landmarks",
+    "Country": "Vietnam"
+   },
+   {
+    "Landmark": "Khotyn Fortress",
+    "Language editions": 40,
+    "Views in a year": 12862.0,
+    "Group": "Other landmarks",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Dublin Castle",
+    "Language editions": 38,
+    "Views in a year": 94625.0,
+    "Group": "Other landmarks",
+    "Country": "Ireland"
+   },
+   {
+    "Landmark": "Rosenborg Castle",
+    "Language editions": 38,
+    "Views in a year": 48792.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "Palazzo Farnese",
+    "Language editions": 38,
+    "Views in a year": 30001.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Hohenschwangau Castle",
+    "Language editions": 38,
+    "Views in a year": 57198.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Cité de Carcassonne",
+    "Language editions": 38,
+    "Views in a year": 45219.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Louvre Palace",
+    "Language editions": 38,
+    "Views in a year": 156177.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Château d'Amboise",
+    "Language editions": 38,
+    "Views in a year": 90587.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Špilberk Castle",
+    "Language editions": 27,
+    "Views in a year": 12355.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Kumamoto Castle",
+    "Language editions": 38,
+    "Views in a year": 42774.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Matsumoto Castle",
+    "Language editions": 37,
+    "Views in a year": 67512.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Royal Alcázar of Segovia",
+    "Language editions": 37,
+    "Views in a year": 85993.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Acrocorinth",
+    "Language editions": 37,
+    "Views in a year": 31938.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Livadia Palace",
+    "Language editions": 37,
+    "Views in a year": 41129.0,
+    "Group": "Other landmarks",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Domus Aurea",
+    "Language editions": 37,
+    "Views in a year": 108130.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Beaumaris Castle",
+    "Language editions": 37,
+    "Views in a year": 60439.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Namhansanseong",
+    "Language editions": 36,
+    "Views in a year": 18232.0,
+    "Group": "Other landmarks",
+    "Country": "South Korea"
+   },
+   {
+    "Landmark": "Miramare Castle",
+    "Language editions": 38,
+    "Views in a year": 47497.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Chengde Mountain Resort",
+    "Language editions": 39,
+    "Views in a year": 30878.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Edo Castle",
+    "Language editions": 39,
+    "Views in a year": 112405.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Château d'If",
+    "Language editions": 39,
+    "Views in a year": 179922.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Eltz Castle",
+    "Language editions": 40,
+    "Views in a year": 229477.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Hohensalzburg Fortress",
+    "Language editions": 40,
+    "Views in a year": 67152.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Heidelberg Castle",
+    "Language editions": 40,
+    "Views in a year": 82259.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Hwaseong Fortress",
+    "Language editions": 40,
+    "Views in a year": 51441.0,
+    "Group": "Other landmarks",
+    "Country": "South Korea"
+   },
+   {
+    "Landmark": "Royal Palace of Aranjuez",
+    "Language editions": 40,
+    "Views in a year": 23081.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Sandringham House",
+    "Language editions": 40,
+    "Views in a year": 532058.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Christiansborg Palace",
+    "Language editions": 40,
+    "Views in a year": 76758.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "Nagoya Castle",
+    "Language editions": 40,
+    "Views in a year": 44358.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Caernarfon Castle",
+    "Language editions": 39,
+    "Views in a year": 107982.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Vaduz Castle",
+    "Language editions": 39,
+    "Views in a year": 57808.0,
+    "Group": "Other landmarks",
+    "Country": "Liechtenstein"
+   },
+   {
+    "Landmark": "Shuri Castle",
+    "Language editions": 39,
+    "Views in a year": 77827.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Vyšehrad",
+    "Language editions": 39,
+    "Views in a year": 49922.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Pena Palace",
+    "Language editions": 39,
+    "Views in a year": 103233.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Royal Palaces of Abomey",
+    "Language editions": 39,
+    "Views in a year": 12527.0,
+    "Group": "Other landmarks",
+    "Country": "Benin"
+   },
+   {
+    "Landmark": "Lateran Palace",
+    "Language editions": 39,
+    "Views in a year": 71902.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Mukden Palace",
+    "Language editions": 39,
+    "Views in a year": 30415.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Conwy Castle",
+    "Language editions": 39,
+    "Views in a year": 79272.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Durham Castle",
+    "Language editions": 46,
+    "Views in a year": 27094.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Reales Alcázares",
+    "Language editions": 46,
+    "Views in a year": 158728.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Hohenzollern Castle",
+    "Language editions": 46,
+    "Views in a year": 238309.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Bam Citadel",
+    "Language editions": 47,
+    "Views in a year": 19312.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Schönbrunn Palace",
+    "Language editions": 64,
+    "Views in a year": 241319.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Prague Castle",
+    "Language editions": 64,
+    "Views in a year": 225977.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Balmoral Castle",
+    "Language editions": 62,
+    "Views in a year": 403211.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Summer Palace",
+    "Language editions": 61,
+    "Views in a year": 138783.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Belvedere (Vienna)",
+    "Language editions": 60,
+    "Views in a year": 114787.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Ani",
+    "Language editions": 59,
+    "Views in a year": 163070.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Apostolic Palace",
+    "Language editions": 59,
+    "Views in a year": 205019.0,
+    "Group": "Other landmarks",
+    "Country": "Vatican City"
+   },
+   {
+    "Landmark": "Élysée Palace",
+    "Language editions": 66,
+    "Views in a year": 179253.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Doge's Palace",
+    "Language editions": 59,
+    "Views in a year": 117193.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Golestan Palace",
+    "Language editions": 59,
+    "Views in a year": 166709.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Tuileries Palace",
+    "Language editions": 59,
+    "Views in a year": 184388.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Hawa Mahal",
+    "Language editions": 59,
+    "Views in a year": 216762.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Castel Sant'Angelo",
+    "Language editions": 58,
+    "Views in a year": 268941.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Wartburg",
+    "Language editions": 58,
+    "Views in a year": 48561.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Castel del Monte",
+    "Language editions": 58,
+    "Views in a year": 48389.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Edinburgh Castle",
+    "Language editions": 57,
+    "Views in a year": 266047.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Drottningholm Palace",
+    "Language editions": 59,
+    "Views in a year": 55108.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Masada",
+    "Language editions": 70,
+    "Views in a year": 219200.0,
+    "Group": "Other landmarks",
+    "Country": "Israel"
+   },
+   {
+    "Landmark": "Himeji Castle",
+    "Language editions": 73,
+    "Views in a year": 275178.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Winter Palace",
+    "Language editions": 75,
+    "Views in a year": 267162.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Palace of Versailles",
+    "Language editions": 108,
+    "Views in a year": 756430.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Forbidden City",
+    "Language editions": 104,
+    "Views in a year": 666289.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Acropolis of Athens",
+    "Language editions": 96,
+    "Views in a year": 542385.0,
+    "Group": "Other landmarks",
+    "Country": "Greece"
+   },
+   {
+    "Landmark": "Kremlin",
+    "Language editions": 95,
+    "Views in a year": 375196.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Alhambra",
+    "Language editions": 95,
+    "Views in a year": 576475.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Buckingham Palace",
+    "Language editions": 93,
+    "Views in a year": 732313.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Neuschwanstein Castle",
+    "Language editions": 91,
+    "Views in a year": 876367.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Tower of London",
+    "Language editions": 88,
+    "Views in a year": 665273.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Bastille",
+    "Language editions": 86,
+    "Views in a year": 206632.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Windsor Castle",
+    "Language editions": 85,
+    "Views in a year": 675390.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Fatehpur Sikri",
+    "Language editions": 82,
+    "Views in a year": 168372.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Potala Palace",
+    "Language editions": 82,
+    "Views in a year": 219275.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Royal Monastery of San Lorenzo de El Escorial",
+    "Language editions": 81,
+    "Views in a year": 174712.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Topkapı Palace",
+    "Language editions": 78,
+    "Views in a year": 258501.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Agra Fort",
+    "Language editions": 77,
+    "Views in a year": 169474.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Krak des Chevaliers",
+    "Language editions": 76,
+    "Views in a year": 133601.0,
+    "Group": "Other landmarks",
+    "Country": "Syria"
+   },
+   {
+    "Landmark": "Red Fort",
+    "Language editions": 75,
+    "Views in a year": 388558.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Belém Tower",
+    "Language editions": 57,
+    "Views in a year": 154139.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Habsburg Castle",
+    "Language editions": 36,
+    "Views in a year": 126034.0,
+    "Group": "Other landmarks",
+    "Country": "Switzerland"
+   },
+   {
+    "Landmark": "Malbork Castle",
+    "Language editions": 57,
+    "Views in a year": 207941.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Palace of Fontainebleau",
+    "Language editions": 56,
+    "Views in a year": 114167.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Takht-e Soleyman",
+    "Language editions": 49,
+    "Views in a year": 22385.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Kernavė",
+    "Language editions": 49,
+    "Views in a year": 18354.0,
+    "Group": "Other landmarks",
+    "Country": "Lithuania"
+   },
+   {
+    "Landmark": "Charlottenburg Palace",
+    "Language editions": 49,
+    "Views in a year": 39955.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Palace of the Shirvanshahs",
+    "Language editions": 49,
+    "Views in a year": 32526.0,
+    "Group": "Other landmarks",
+    "Country": "Azerbaijan"
+   },
+   {
+    "Landmark": "Fasil Ghebbi",
+    "Language editions": 49,
+    "Views in a year": 26314.0,
+    "Group": "Other landmarks",
+    "Country": "Ethiopia"
+   },
+   {
+    "Landmark": "Palazzo Vecchio",
+    "Language editions": 48,
+    "Views in a year": 142211.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Grand Palace",
+    "Language editions": 48,
+    "Views in a year": 117483.0,
+    "Group": "Other landmarks",
+    "Country": "Thailand"
+   },
+   {
+    "Landmark": "Changdeokgung",
+    "Language editions": 50,
+    "Views in a year": 72509.0,
+    "Group": "Other landmarks",
+    "Country": "South Korea"
+   },
+   {
+    "Landmark": "Chillon Castle",
+    "Language editions": 48,
+    "Views in a year": 49552.0,
+    "Group": "Other landmarks",
+    "Country": "Switzerland"
+   },
+   {
+    "Landmark": "Spiš Castle",
+    "Language editions": 47,
+    "Views in a year": 48701.0,
+    "Group": "Other landmarks",
+    "Country": "Slovakia"
+   },
+   {
+    "Landmark": "Buda Castle",
+    "Language editions": 47,
+    "Views in a year": 111189.0,
+    "Group": "Other landmarks",
+    "Country": "Hungary"
+   },
+   {
+    "Landmark": "Terezín",
+    "Language editions": 47,
+    "Views in a year": 56355.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Qazan Kremlin",
+    "Language editions": 47,
+    "Views in a year": 25924.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Fort Jesus Museum",
+    "Language editions": 47,
+    "Views in a year": 29654.0,
+    "Group": "Other landmarks",
+    "Country": "Kenya"
+   },
+   {
+    "Landmark": "Generalife",
+    "Language editions": 47,
+    "Views in a year": 32886.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Nesvizh Castle",
+    "Language editions": 47,
+    "Views in a year": 17529.0,
+    "Group": "Other landmarks",
+    "Country": "Belarus"
+   },
+   {
+    "Landmark": "Bratislava Castle",
+    "Language editions": 47,
+    "Views in a year": 42211.0,
+    "Group": "Other landmarks",
+    "Country": "Slovakia"
+   },
+   {
+    "Landmark": "Bran Castle",
+    "Language editions": 50,
+    "Views in a year": 255562.0,
+    "Group": "Other landmarks",
+    "Country": "Romania"
+   },
+   {
+    "Landmark": "Karlštejn Castle",
+    "Language editions": 50,
+    "Views in a year": 38437.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Osaka Castle",
+    "Language editions": 51,
+    "Views in a year": 231093.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Kronborg Castle",
+    "Language editions": 55,
+    "Views in a year": 82588.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "Château de Chambord",
+    "Language editions": 55,
+    "Views in a year": 147427.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Catherine Palace",
+    "Language editions": 55,
+    "Views in a year": 67917.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Hofburg Palace",
+    "Language editions": 55,
+    "Views in a year": 167311.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Kensington Palace",
+    "Language editions": 54,
+    "Views in a year": 320557.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Palace of Caserta",
+    "Language editions": 54,
+    "Views in a year": 119594.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Suomenlinna",
+    "Language editions": 53,
+    "Views in a year": 62313.0,
+    "Group": "Other landmarks",
+    "Country": "Finland"
+   },
+   {
+    "Landmark": "Sanssouci Palace",
+    "Language editions": 53,
+    "Views in a year": 120371.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Hampton Court Palace",
+    "Language editions": 53,
+    "Views in a year": 229919.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Dolmabahçe Palace",
+    "Language editions": 53,
+    "Views in a year": 159780.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Luxembourg Palace",
+    "Language editions": 53,
+    "Views in a year": 70733.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Quirinal Palace",
+    "Language editions": 53,
+    "Views in a year": 109746.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Nymphenburg Palace",
+    "Language editions": 52,
+    "Views in a year": 92496.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Diocletian's Palace",
+    "Language editions": 52,
+    "Views in a year": 175894.0,
+    "Group": "Other landmarks",
+    "Country": "Croatia"
+   },
+   {
+    "Landmark": "Peter and Paul Fortress",
+    "Language editions": 52,
+    "Views in a year": 52312.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "St James's Palace",
+    "Language editions": 51,
+    "Views in a year": 255173.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Palais-Royal",
+    "Language editions": 51,
+    "Views in a year": 77957.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Neuf-Brisach",
+    "Language editions": 56,
+    "Views in a year": 39542.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Kamianets-Podilskyi Castle",
+    "Language editions": 36,
+    "Views in a year": 15038.0,
+    "Group": "Other landmarks",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Gripsholm Castle",
+    "Language editions": 38,
+    "Views in a year": 18126.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Palazzo Venezia",
+    "Language editions": 32,
+    "Views in a year": 41669.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Fort Eben-Emael",
+    "Language editions": 32,
+    "Views in a year": 29281.0,
+    "Group": "Other landmarks",
+    "Country": "Belgium"
+   },
+   {
+    "Landmark": "Arundel Castle",
+    "Language editions": 32,
+    "Views in a year": 168535.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Moritzburg Castle",
+    "Language editions": 29,
+    "Views in a year": 14969.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Nuremberg Castle",
+    "Language editions": 32,
+    "Views in a year": 52084.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Leeds Castle",
+    "Language editions": 32,
+    "Views in a year": 73132.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Château d'Azay-le-Rideau",
+    "Language editions": 32,
+    "Views in a year": 13231.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Belgrade Fortress",
+    "Language editions": 32,
+    "Views in a year": 41122.0,
+    "Group": "Other landmarks",
+    "Country": "Serbia"
+   },
+   {
+    "Landmark": "Deoksugung",
+    "Language editions": 32,
+    "Views in a year": 34272.0,
+    "Group": "Other landmarks",
+    "Country": "South Korea"
+   },
+   {
+    "Landmark": "Akershus Fortress",
+    "Language editions": 36,
+    "Views in a year": 60047.0,
+    "Group": "Other landmarks",
+    "Country": "Norway"
+   },
+   {
+    "Landmark": "Taq-i Kisra",
+    "Language editions": 32,
+    "Views in a year": 55503.0,
+    "Group": "Other landmarks",
+    "Country": "Iraq"
+   },
+   {
+    "Landmark": "Royal Palace, Oslo",
+    "Language editions": 32,
+    "Views in a year": 40292.0,
+    "Group": "Other landmarks",
+    "Country": "Norway"
+   },
+   {
+    "Landmark": "Castle Howard",
+    "Language editions": 29,
+    "Views in a year": 156819.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Prince's Palace",
+    "Language editions": 32,
+    "Views in a year": 89609.0,
+    "Group": "Other landmarks",
+    "Country": "Monaco"
+   },
+   {
+    "Landmark": "Palazzo Strozzi",
+    "Language editions": 32,
+    "Views in a year": 14300.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Beylerbeyi Palace",
+    "Language editions": 32,
+    "Views in a year": 31946.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Royal Palace of Turin",
+    "Language editions": 32,
+    "Views in a year": 29985.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Kumbhalgarh",
+    "Language editions": 32,
+    "Views in a year": 118516.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Sarmizegetusa Regia",
+    "Language editions": 32,
+    "Views in a year": 37700.0,
+    "Group": "Other landmarks",
+    "Country": "Romania"
+   },
+   {
+    "Landmark": "Leinster House",
+    "Language editions": 29,
+    "Views in a year": 66022.0,
+    "Group": "Other landmarks",
+    "Country": "Ireland"
+   },
+   {
+    "Landmark": "Mysore Palace",
+    "Language editions": 29,
+    "Views in a year": 207954.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Hôtel Matignon",
+    "Language editions": 33,
+    "Views in a year": 41563.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Çırağan Palace",
+    "Language editions": 33,
+    "Views in a year": 36797.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Bamburgh Castle",
+    "Language editions": 29,
+    "Views in a year": 256908.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Chehel Sotun",
+    "Language editions": 33,
+    "Views in a year": 31154.0,
+    "Group": "Other landmarks",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Chufut-Kale",
+    "Language editions": 32,
+    "Views in a year": 11922.0,
+    "Group": "Other landmarks",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Citadel of Erbil",
+    "Language editions": 33,
+    "Views in a year": 39523.0,
+    "Group": "Other landmarks",
+    "Country": "Iraq"
+   },
+   {
+    "Landmark": "Aljafería",
+    "Language editions": 32,
+    "Views in a year": 30460.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Hochosterwitz Castle",
+    "Language editions": 32,
+    "Views in a year": 18371.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Liechtenstein Castle",
+    "Language editions": 32,
+    "Views in a year": 14445.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Saint Michael's Castle",
+    "Language editions": 32,
+    "Views in a year": 18499.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Linlithgow Palace",
+    "Language editions": 29,
+    "Views in a year": 64756.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Dunnottar Castle",
+    "Language editions": 29,
+    "Views in a year": 89044.0,
+    "Group": "Other landmarks",
+    "Country": "Scotland"
+   },
+   {
+    "Landmark": "Hever Castle",
+    "Language editions": 29,
+    "Views in a year": 129180.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Yıldız Palace",
+    "Language editions": 33,
+    "Views in a year": 34300.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Kadriorg Palace",
+    "Language editions": 32,
+    "Views in a year": 16320.0,
+    "Group": "Other landmarks",
+    "Country": "Estonia"
+   },
+   {
+    "Landmark": "Narikala",
+    "Language editions": 29,
+    "Views in a year": 15394.0,
+    "Group": "Other landmarks",
+    "Country": "Georgia"
+   },
+   {
+    "Landmark": "Gaochang",
+    "Language editions": 30,
+    "Views in a year": 24925.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Citadel of Aleppo",
+    "Language editions": 30,
+    "Views in a year": 43906.0,
+    "Group": "Other landmarks",
+    "Country": "Syria"
+   },
+   {
+    "Landmark": "Sándor Palace",
+    "Language editions": 30,
+    "Views in a year": 17258.0,
+    "Group": "Other landmarks",
+    "Country": "Hungary"
+   },
+   {
+    "Landmark": "Mehrangarh Fort",
+    "Language editions": 30,
+    "Views in a year": 96580.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Lalbagh Fort",
+    "Language editions": 30,
+    "Views in a year": 36240.0,
+    "Group": "Other landmarks",
+    "Country": "Bangladesh"
+   },
+   {
+    "Landmark": "Palazzo Medici Riccardi",
+    "Language editions": 30,
+    "Views in a year": 48328.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Olavinlinna Castle",
+    "Language editions": 30,
+    "Views in a year": 14711.0,
+    "Group": "Other landmarks",
+    "Country": "Finland"
+   },
+   {
+    "Landmark": "Chinon Castle",
+    "Language editions": 30,
+    "Views in a year": 25799.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Château de Chantilly",
+    "Language editions": 30,
+    "Views in a year": 68116.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Munich Residence",
+    "Language editions": 30,
+    "Views in a year": 76117.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Clos Lucé",
+    "Language editions": 30,
+    "Views in a year": 25010.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Royal Palace of Brussels",
+    "Language editions": 30,
+    "Views in a year": 45264.0,
+    "Group": "Other landmarks",
+    "Country": "Belgium"
+   },
+   {
+    "Landmark": "Uraniborg",
+    "Language editions": 30,
+    "Views in a year": 27073.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Tauride Palace",
+    "Language editions": 30,
+    "Views in a year": 22396.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Harlech Castle",
+    "Language editions": 30,
+    "Views in a year": 52221.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Citadelle Laferrière",
+    "Language editions": 32,
+    "Views in a year": 60053.0,
+    "Group": "Other landmarks",
+    "Country": "Haiti"
+   },
+   {
+    "Landmark": "Margat",
+    "Language editions": 31,
+    "Views in a year": 11616.0,
+    "Group": "Other landmarks",
+    "Country": "Syria"
+   },
+   {
+    "Landmark": "Putin's Palace",
+    "Language editions": 31,
+    "Views in a year": 227434.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Turku Castle",
+    "Language editions": 31,
+    "Views in a year": 14240.0,
+    "Group": "Other landmarks",
+    "Country": "Finland"
+   },
+   {
+    "Landmark": "Kalat",
+    "Language editions": 29,
+    "Views in a year": 13383.0,
+    "Group": "Other landmarks",
+    "Country": "Pakistan"
+   },
+   {
+    "Landmark": "Castle of Saint George",
+    "Language editions": 31,
+    "Views in a year": 75893.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "Ljubljana Castle",
+    "Language editions": 31,
+    "Views in a year": 22514.0,
+    "Group": "Other landmarks",
+    "Country": "Slovenia"
+   },
+   {
+    "Landmark": "Tintagel Castle",
+    "Language editions": 31,
+    "Views in a year": 100779.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Dresden Castle",
+    "Language editions": 31,
+    "Views in a year": 24575.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Hiroshima Castle",
+    "Language editions": 31,
+    "Views in a year": 50637.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Mirabell Palace",
+    "Language editions": 31,
+    "Views in a year": 25516.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Château de Villandry",
+    "Language editions": 31,
+    "Views in a year": 13261.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Azuchi Castle",
+    "Language editions": 29,
+    "Views in a year": 47566.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Rock of Cashel",
+    "Language editions": 29,
+    "Views in a year": 93146.0,
+    "Group": "Other landmarks",
+    "Country": "Ireland"
+   },
+   {
+    "Landmark": "Palace of Mafra",
+    "Language editions": 31,
+    "Views in a year": 23698.0,
+    "Group": "Other landmarks",
+    "Country": "Portugal"
+   },
+   {
+    "Landmark": "National Palace (Mexico)",
+    "Language editions": 31,
+    "Views in a year": 81130.0,
+    "Group": "Other landmarks",
+    "Country": "Mexico"
+   },
+   {
+    "Landmark": "Cecilienhof",
+    "Language editions": 31,
+    "Views in a year": 35822.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Český Krumlov Castle",
+    "Language editions": 29,
+    "Views in a year": 20440.0,
+    "Group": "Other landmarks",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Kyoto Imperial Palace",
+    "Language editions": 33,
+    "Views in a year": 85350.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Palace of Moncloa",
+    "Language editions": 29,
+    "Views in a year": 21028.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Gatchina Palace",
+    "Language editions": 29,
+    "Views in a year": 9267.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Château de Saint-Germain-en-Laye",
+    "Language editions": 35,
+    "Views in a year": 67436.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Mariinsky Palace",
+    "Language editions": 29,
+    "Views in a year": 9959.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Bergpark Wilhelmshöhe",
+    "Language editions": 35,
+    "Views in a year": 16500.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Chittorgarh Fort",
+    "Language editions": 28,
+    "Views in a year": 180210.0,
+    "Group": "Other landmarks",
+    "Country": "India"
+   },
+   {
+    "Landmark": "Herrenchiemsee",
+    "Language editions": 35,
+    "Views in a year": 61893.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Warwick Castle",
+    "Language editions": 35,
+    "Views in a year": 147195.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Great Palace of Constantinople",
+    "Language editions": 28,
+    "Views in a year": 78372.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Norbulingka",
+    "Language editions": 35,
+    "Views in a year": 33351.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Ca' Foscari",
+    "Language editions": 28,
+    "Views in a year": 11554.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Ca' d'Oro",
+    "Language editions": 35,
+    "Views in a year": 24748.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Darul Aman Palace",
+    "Language editions": 28,
+    "Views in a year": 19820.0,
+    "Group": "Other landmarks",
+    "Country": "Afghanistan"
+   },
+   {
+    "Landmark": "Ludlow Castle",
+    "Language editions": 28,
+    "Views in a year": 50728.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Peleș Castle",
+    "Language editions": 35,
+    "Views in a year": 110429.0,
+    "Group": "Other landmarks",
+    "Country": "Romania"
+   },
+   {
+    "Landmark": "Lambeth Palace",
+    "Language editions": 35,
+    "Views in a year": 71286.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Clarence House",
+    "Language editions": 35,
+    "Views in a year": 20000.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Cardiff Castle",
+    "Language editions": 28,
+    "Views in a year": 63905.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Frederiksborg Palace",
+    "Language editions": 35,
+    "Views in a year": 33903.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "Jasna Góra Monastery",
+    "Language editions": 35,
+    "Views in a year": 31348.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Elmina Castle",
+    "Language editions": 35,
+    "Views in a year": 74694.0,
+    "Group": "Other landmarks",
+    "Country": "Ghana"
+   },
+   {
+    "Landmark": "Château de Malmaison",
+    "Language editions": 28,
+    "Views in a year": 62008.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Predjama Castle",
+    "Language editions": 35,
+    "Views in a year": 55433.0,
+    "Group": "Other landmarks",
+    "Country": "Slovenia"
+   },
+   {
+    "Landmark": "Fujian Tulou",
+    "Language editions": 36,
+    "Views in a year": 58322.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Royal Pavilion",
+    "Language editions": 36,
+    "Views in a year": 132963.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Bellevue Palace",
+    "Language editions": 36,
+    "Views in a year": 17986.0,
+    "Group": "Other landmarks",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Dover Castle",
+    "Language editions": 36,
+    "Views in a year": 85319.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Royal Palace of Amsterdam",
+    "Language editions": 36,
+    "Views in a year": 55017.0,
+    "Group": "Other landmarks",
+    "Country": "Netherlands"
+   },
+   {
+    "Landmark": "Palace of Shaki Khans",
+    "Language editions": 36,
+    "Views in a year": 29578.0,
+    "Group": "Other landmarks",
+    "Country": "Azerbaijan"
+   },
+   {
+    "Landmark": "Fort Sumter",
+    "Language editions": 36,
+    "Views in a year": 221738.0,
+    "Group": "Other landmarks",
+    "Country": "United States"
+   },
+   {
+    "Landmark": "Hearst Castle",
+    "Language editions": 28,
+    "Views in a year": 298576.0,
+    "Group": "Other landmarks",
+    "Country": "United States"
+   },
+   {
+    "Landmark": "Trakai Island Castle",
+    "Language editions": 36,
+    "Views in a year": 50500.0,
+    "Group": "Other landmarks",
+    "Country": "Lithuania"
+   },
+   {
+    "Landmark": "Ambras Castle",
+    "Language editions": 35,
+    "Views in a year": 30195.0,
+    "Group": "Other landmarks",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Corvin Castle",
+    "Language editions": 35,
+    "Views in a year": 167736.0,
+    "Group": "Other landmarks",
+    "Country": "Romania"
+   },
+   {
+    "Landmark": "Baba Vida",
+    "Language editions": 28,
+    "Views in a year": 10061.0,
+    "Group": "Other landmarks",
+    "Country": "Bulgaria"
+   },
+   {
+    "Landmark": "Bodrum Castle",
+    "Language editions": 28,
+    "Views in a year": 30740.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Rundāle Palace",
+    "Language editions": 33,
+    "Views in a year": 24240.0,
+    "Group": "Other landmarks",
+    "Country": "Latvia"
+   },
+   {
+    "Landmark": "Château d'Angers",
+    "Language editions": 29,
+    "Views in a year": 20326.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Palau Güell",
+    "Language editions": 33,
+    "Views in a year": 37326.0,
+    "Group": "Other landmarks",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Nijō Castle",
+    "Language editions": 29,
+    "Views in a year": 80668.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Grand Kremlin Palace",
+    "Language editions": 33,
+    "Views in a year": 100778.0,
+    "Group": "Other landmarks",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Queen's House",
+    "Language editions": 33,
+    "Views in a year": 45250.0,
+    "Group": "Other landmarks",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Fort Boyard",
+    "Language editions": 33,
+    "Views in a year": 72067.0,
+    "Group": "Other landmarks",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Pembroke Castle",
+    "Language editions": 33,
+    "Views in a year": 69699.0,
+    "Group": "Other landmarks",
+    "Country": "Wales"
+   },
+   {
+    "Landmark": "Palazzo Chigi",
+    "Language editions": 33,
+    "Views in a year": 34121.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Three Towers of San Marino",
+    "Language editions": 28,
+    "Views in a year": 12252.0,
+    "Group": "Other landmarks",
+    "Country": "San Marino"
+   },
+   {
+    "Landmark": "Badaling",
+    "Language editions": 35,
+    "Views in a year": 65968.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Wawel Castle",
+    "Language editions": 33,
+    "Views in a year": 100808.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Egeskov Castle",
+    "Language editions": 33,
+    "Views in a year": 11212.0,
+    "Group": "Other landmarks",
+    "Country": "Denmark"
+   },
+   {
+    "Landmark": "Kalmar Castle",
+    "Language editions": 33,
+    "Views in a year": 10639.0,
+    "Group": "Other landmarks",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Tower of David",
+    "Language editions": 34,
+    "Views in a year": 89334.0,
+    "Group": "Other landmarks",
+    "Country": "Israel"
+   },
+   {
+    "Landmark": "Smederevo Fortress",
+    "Language editions": 28,
+    "Views in a year": 11278.0,
+    "Group": "Other landmarks",
+    "Country": "Serbia"
+   },
+   {
+    "Landmark": "Royal Palace of Naples",
+    "Language editions": 30,
+    "Views in a year": 31612.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Matsue Castle",
+    "Language editions": 34,
+    "Views in a year": 13574.0,
+    "Group": "Other landmarks",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Palazzo Barberini",
+    "Language editions": 34,
+    "Views in a year": 32177.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Fort Ross",
+    "Language editions": 34,
+    "Views in a year": 97400.0,
+    "Group": "Other landmarks",
+    "Country": "United States"
+   },
+   {
+    "Landmark": "Old Summer Palace",
+    "Language editions": 35,
+    "Views in a year": 122905.0,
+    "Group": "Other landmarks",
+    "Country": "China"
+   },
+   {
+    "Landmark": "Castel Nuovo",
+    "Language editions": 34,
+    "Views in a year": 44857.0,
+    "Group": "Other landmarks",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Rumeli Hisarı",
+    "Language editions": 34,
+    "Views in a year": 32548.0,
+    "Group": "Other landmarks",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Książ Castle and park complex",
+    "Language editions": 34,
+    "Views in a year": 37264.0,
+    "Group": "Other landmarks",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Devín Castle",
+    "Language editions": 34,
+    "Views in a year": 19225.0,
+    "Group": "Other landmarks",
+    "Country": "Slovakia"
+   },
+   {
+    "Landmark": "Pskov Krom",
+    "Language editions": 20,
+    "Views in a year": 3415.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Castle of Almansa",
+    "Language editions": 20,
+    "Views in a year": 1503.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Old Grodno Castle",
+    "Language editions": 20,
+    "Views in a year": 4876.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Belarus"
+   },
+   {
+    "Landmark": "Loarre Castle",
+    "Language editions": 28,
+    "Views in a year": 7065.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Yeni-Kale",
+    "Language editions": 28,
+    "Views in a year": 2696.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Château de Belœil",
+    "Language editions": 20,
+    "Views in a year": 5053.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Belgium"
+   },
+   {
+    "Landmark": "Thimlich Ohinga",
+    "Language editions": 27,
+    "Views in a year": 5229.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Kenya"
+   },
+   {
+    "Landmark": "Trenčín Castle",
+    "Language editions": 27,
+    "Views in a year": 6613.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Slovakia"
+   },
+   {
+    "Landmark": "Diyarbakır Fortress",
+    "Language editions": 29,
+    "Views in a year": 7803.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Château de Montsoreau",
+    "Language editions": 100,
+    "Views in a year": 11059.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Codnor Castle",
+    "Language editions": 20,
+    "Views in a year": 5101.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "England"
+   },
+   {
+    "Landmark": "Ca' Pesaro",
+    "Language editions": 27,
+    "Views in a year": 6078.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Litomyšl Chateau",
+    "Language editions": 28,
+    "Views in a year": 3900.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Hasht Behesht Palace",
+    "Language editions": 26,
+    "Views in a year": 4105.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Koporye",
+    "Language editions": 26,
+    "Views in a year": 4049.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Staszic Palace",
+    "Language editions": 20,
+    "Views in a year": 2970.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Museo Civico di Storia Naturale di Milano",
+    "Language editions": 20,
+    "Views in a year": 4234.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Gusuku Sites and Related Properties of the Kingdom of Ryukyu",
+    "Language editions": 28,
+    "Views in a year": 5994.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Ruzhany Palace",
+    "Language editions": 23,
+    "Views in a year": 2150.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Belarus"
+   },
+   {
+    "Landmark": "Qasr al-Hayr al-Sharqi",
+    "Language editions": 20,
+    "Views in a year": 3993.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Syria"
+   },
+   {
+    "Landmark": "Maruoka Castle",
+    "Language editions": 22,
+    "Views in a year": 6569.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Gaziantep Castle",
+    "Language editions": 24,
+    "Views in a year": 6290.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Turkey"
+   },
+   {
+    "Landmark": "Poznań Fortress",
+    "Language editions": 24,
+    "Views in a year": 4721.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Palazzo Chiericati",
+    "Language editions": 22,
+    "Views in a year": 5048.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Saint Elisabeth Fortress",
+    "Language editions": 33,
+    "Views in a year": 4207.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Riga Castle",
+    "Language editions": 40,
+    "Views in a year": 10848.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Latvia"
+   },
+   {
+    "Landmark": "Fondaco dei Turchi",
+    "Language editions": 22,
+    "Views in a year": 5918.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Hermann Castle",
+    "Language editions": 39,
+    "Views in a year": 10921.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Estonia"
+   },
+   {
+    "Landmark": "Kuressaare Castle",
+    "Language editions": 39,
+    "Views in a year": 11045.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Estonia"
+   },
+   {
+    "Landmark": "Fort Thüngen",
+    "Language editions": 22,
+    "Views in a year": 2084.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Luxembourg"
+   },
+   {
+    "Landmark": "Korela Fortress",
+    "Language editions": 22,
+    "Views in a year": 5175.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Lida Castle",
+    "Language editions": 24,
+    "Views in a year": 2223.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Belarus"
+   },
+   {
+    "Landmark": "Soroca Fort",
+    "Language editions": 22,
+    "Views in a year": 6343.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Moldova"
+   },
+   {
+    "Landmark": "Amberd",
+    "Language editions": 22,
+    "Views in a year": 6237.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Armenia"
+   },
+   {
+    "Landmark": "Qasr al-Hayr al-Gharbi",
+    "Language editions": 23,
+    "Views in a year": 4401.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Syria"
+   },
+   {
+    "Landmark": "Princely Abbey of Corvey",
+    "Language editions": 39,
+    "Views in a year": 11021.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Germany"
+   },
+   {
+    "Landmark": "Örebro Castle",
+    "Language editions": 23,
+    "Views in a year": 5087.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Vadstena Castle",
+    "Language editions": 22,
+    "Views in a year": 3855.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Genoese Fortress",
+    "Language editions": 23,
+    "Views in a year": 6000.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Museo Poldi Pezzoli",
+    "Language editions": 23,
+    "Views in a year": 5906.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Konopiště Castle",
+    "Language editions": 35,
+    "Views in a year": 825.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Kroměříž Castle",
+    "Language editions": 35,
+    "Views in a year": 4740.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Palazzo Rosso",
+    "Language editions": 23,
+    "Views in a year": 2957.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Italy"
+   },
+   {
+    "Landmark": "Castillo de San Pedro de la Roca",
+    "Language editions": 36,
+    "Views in a year": 4045.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Cuba"
+   },
+   {
+    "Landmark": "Eggenberg Castle, Graz",
+    "Language editions": 39,
+    "Views in a year": 8128.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Austria"
+   },
+   {
+    "Landmark": "Presidential Palace of Lithuania",
+    "Language editions": 26,
+    "Views in a year": 7540.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Lithuania"
+   },
+   {
+    "Landmark": "Veliki Tabor Castle",
+    "Language editions": 21,
+    "Views in a year": 2935.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Croatia"
+   },
+   {
+    "Landmark": "Larnaca Castle",
+    "Language editions": 21,
+    "Views in a year": 5731.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Cyprus"
+   },
+   {
+    "Landmark": "Melilla la Vieja",
+    "Language editions": 53,
+    "Views in a year": 2090.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Spain"
+   },
+   {
+    "Landmark": "Ujazdów Castle",
+    "Language editions": 20,
+    "Views in a year": 5582.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Nyköping Castle",
+    "Language editions": 20,
+    "Views in a year": 4264.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Läckö Castle",
+    "Language editions": 20,
+    "Views in a year": 5935.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Sweden"
+   },
+   {
+    "Landmark": "Nakijin Castle",
+    "Language editions": 20,
+    "Views in a year": 5485.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Japan"
+   },
+   {
+    "Landmark": "Qal'at Bani Hammad",
+    "Language editions": 51,
+    "Views in a year": 8288.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Algeria"
+   },
+   {
+    "Landmark": "Citadel of the Hồ Dynasty",
+    "Language editions": 51,
+    "Views in a year": 7671.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Vietnam"
+   },
+   {
+    "Landmark": "Mir Castle Complex",
+    "Language editions": 49,
+    "Views in a year": 13134.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Belarus"
+   },
+   {
+    "Landmark": "Buffavento Castle",
+    "Language editions": 25,
+    "Views in a year": 5970.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Northern Cyprus"
+   },
+   {
+    "Landmark": "Qasr Kharana",
+    "Language editions": 25,
+    "Views in a year": 5028.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Jordan"
+   },
+   {
+    "Landmark": "Gediminas' Tower",
+    "Language editions": 31,
+    "Views in a year": 6432.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Lithuania"
+   },
+   {
+    "Landmark": "Babak Castle",
+    "Language editions": 21,
+    "Views in a year": 4984.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Iran"
+   },
+   {
+    "Landmark": "Haapsalu Castle",
+    "Language editions": 31,
+    "Views in a year": 4595.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Estonia"
+   },
+   {
+    "Landmark": "Menshikov Palace (Saint Petersburg)",
+    "Language editions": 21,
+    "Views in a year": 2944.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Russia"
+   },
+   {
+    "Landmark": "Palace of Tau",
+    "Language editions": 32,
+    "Views in a year": 8495.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Château de Foix",
+    "Language editions": 21,
+    "Views in a year": 4923.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "France"
+   },
+   {
+    "Landmark": "Lubart's Castle",
+    "Language editions": 32,
+    "Views in a year": 6342.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Ukraine"
+   },
+   {
+    "Landmark": "Khertvisi",
+    "Language editions": 21,
+    "Views in a year": 3857.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Georgia"
+   },
+   {
+    "Landmark": "Navahrudak Castle",
+    "Language editions": 21,
+    "Views in a year": 2042.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Belarus"
+   },
+   {
+    "Landmark": "Český Šternberk Castle",
+    "Language editions": 21,
+    "Views in a year": 3992.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Czech Republic"
+   },
+   {
+    "Landmark": "Będzin Castle",
+    "Language editions": 24,
+    "Views in a year": 4640.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Poland"
+   },
+   {
+    "Landmark": "Qasr Mshatta",
+    "Language editions": 21,
+    "Views in a year": 2062.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Jordan"
+   },
+   {
+    "Landmark": "Kreva Castle",
+    "Language editions": 24,
+    "Views in a year": 3258.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Belarus"
+   },
+   {
+    "Landmark": "Citadel of Salah Ed-Din",
+    "Language editions": 43,
+    "Views in a year": 9312.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Syria"
+   },
+   {
+    "Landmark": "Kantara Castle",
+    "Language editions": 31,
+    "Views in a year": 7060.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Northern Cyprus"
+   },
+   {
+    "Landmark": "Gremi",
+    "Language editions": 20,
+    "Views in a year": 5782.0,
+    "Group": "Under 300 views per language edition",
+    "Country": "Georgia"
    }
   ],
   "chart_config": {
-   "title": "Palaces tend to be newer than fortresses, and much newer than castles",
-   "intro": "Landmarks by founding year, as a percentage of each type with a known year. The median founding year is in brackets.",
-   "notes": "Founding year is known for 3,610 of 5,793 landmarks, ranging from 56% of castles to 77% of palaces, and some years are estimates. Ruins are dated by when they were founded, not when they fell into ruin. The pattern does not hold everywhere: in France and Poland, dated palaces are typically older than dated fortresses.",
-   "source_name": "Castlemap, based on Wikidata",
-   "source_url": "https://thecastlemap.com/data/",
-   "byline": "TidyTuesday, 1 September 2026",
-   "stack_percentages": true,
-   "show_color_key": true,
-   "show_value_labels": true,
-   "value_label_format": "0",
-   "thick_bars": true,
+   "title": "A Loire château is in 100 Wikipedias, but few read its English page",
+   "intro": "Only three of 5,793 castles, fortresses, palaces and ruins have articles in more languages than the Château de Montsoreau. Yet its English article drew 11,059 views in a year, against 876,367 for Neuschwanstein Castle, which has 91 editions. Shown: the 690 landmarks with 20 or more.",
+   "notes": "Red: fewer than 300 English-article views per language edition; the median of these 690 landmarks is 981. Views are for English Wikipedia only, over the 365 days before the data was collected in 2026. Both scales are logarithmic.",
+   "source_name": "Castlemap (Wikidata, Wikipedia), via TidyTuesday",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-09-01",
+   "x_column": "Language editions",
+   "y_column": "Views in a year",
+   "x_log": true,
+   "y_log": true,
+   "x_range": [
+    19,
+    280
+   ],
+   "y_range": [
+    600,
+    2000000
+   ],
+   "x_ticks": [
+    20,
+    30,
+    50,
+    100,
+    200
+   ],
+   "y_ticks": [
+    1000,
+    10000,
+    100000,
+    1000000
+   ],
+   "x_format": "0,0",
+   "y_format": "0,0",
+   "color_column": "Group",
    "color_category": {
-    "Before 1200": "#08306b",
-    "1200–1499": "#2171b5",
-    "1500–1699": "#9ecae1",
-    "1700 or later": "#f2b447"
+    "Other landmarks": "#b4b4b4",
+    "Under 300 views per language edition": "#c71e1d"
    },
-   "aria_description": "Stacked bars of founding period by landmark type. Founded in 1700 or later: palaces 54%, fortresses 45%, castles 11%, ruins 6%."
+   "show_color_key": false,
+   "opacity": 0.75,
+   "fixed_size": 4,
+   "label_column": "Landmark",
+   "auto_labels": false,
+   "add_labels": [
+    "Château de Montsoreau",
+    "Great Wall of China",
+    "Palace of Versailles",
+    "Neuschwanstein Castle",
+    "Melilla la Vieja",
+    "Citadel of the Hồ Dynasty"
+   ],
+   "highlight_labeled": true,
+   "regression": false,
+   "regression_method": "custom",
+   "custom_line": {
+    "pt-from": [
+     20,
+     6000
+    ],
+    "pt-to": [
+     192,
+     57600
+    ]
+   },
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 480,
+   "tooltip_title": "{{ landmark }}",
+   "tooltip_body": "{{ country }}<br>{{ language_editions }} language editions<br>{{ views_in_a_year }} English-article views",
+   "aria_description": "Scatter plot of 690 landmarks comparing the number of Wikipedia language editions with yearly English article views. Views generally rise with the number of languages. Château de Montsoreau, with 100 editions and 11,059 views, sits far below landmarks with a similar number of languages.",
+   "custom_lines": ""
   }
  },
  "code": [
-  "\nimport pandas as pd\nd='{data}/'\nprint(open(d+'readme.md').read())\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.shape); print(df.dtypes); print(df.head(10).T); print(df.isna().mean())\n",
-  "\nimport pandas as pd, numpy as np\nd='{data}/'\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.category.value_counts())\nc=pd.crosstab(df.country,df.category); c['all']=c.sum(1); print(c.sort_values('all',ascending=False).head(20))\ng=df.groupby('category').year\nprint(g.describe()); print(df.assign(h=df.year.notna()).groupby('category').h.mean(), df.year_approx.mean())\ndf['c']=(np.floor((df.year-1)/100)+1)\nt=df[df.year.notna()]\nb=pd.cut(t.year,[-1e5,500,1000,1100,1200,1300,1400,1500,1600,1700,1800,1900,2100])\nx=pd.crosstab(b,t.category); print(x); print((x/x.sum()*100).round(1))\ndf['ratio']=df.pageviews/df.sitelinks\nprint(df[df.sitelinks>=25].sort_values('ratio').head(25)[['name','country','category','sitelinks','pageviews','fame_rank']].to_string())\nprint(df.sitelinks.describe(), df.pageviews.describe())\n",
-  "\nimport pandas as pd\nd='{data}/'\ndf=pd.read_csv(d+'world_castles.csv')\nt=df.dropna(subset=['year']).copy()\nt['p']=pd.cut(t.year,[-1e6,1199,1499,1699,3000],labels=['Before 1200','1200–1499','1500–1699','1700 or later'])\nn=t.category.value_counts()\nx=pd.crosstab(t.category,t.p,normalize='index')*100\nx=x.loc[['ruin','castle','fortress','palace']]\nprint(x.round(1),n,t.groupby('category').year.median(),df.category.value_counts())\nprint('documented only',t[t.year_approx==0].groupby('category').year.median())\nm=t.groupby(['country','category']).year.agg(['median','size']).unstack()\ns=m[(m['size']['palace']>=10)&(m['size']['fortress']>=10)]\nprint(s[[('median','fortress'),('median','palace'),('size','fortress'),('size','palace')]])\n"
+  "\nd='{data}/'\nprint(open(d+'readme.md').read())\nimport pandas as pd\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.shape); print(df.head(15).to_string()); print(df.dtypes); print(df.isna().sum())\n",
+  "\nd='{data}/'\nimport pandas as pd, numpy as np\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.category.value_counts())\nct=pd.crosstab(df.country,df.category); ct['all']=ct.sum(1); print(ct.sort_values('all',ascending=False).head(25))\nprint(ct.sort_values('castle',ascending=False).head(15))\nprint(df.iso.isna().sum(), df[df.iso.isna()].country.unique())\ny=df.dropna(subset=['year'])\nprint(y.groupby('category').year.describe())\nprint(df.assign(m=df.year.isna()).groupby('category').m.mean())\nprint(y.groupby('category').year_approx.mean())\nbins=[-10000,500,1000,1200,1300,1400,1500,1600,1700,1800,1900,2100]\nt=pd.crosstab(y.category,pd.cut(y.year,bins,right=False),normalize='index'); print(t.T.round(3))\nprint(pd.crosstab(y.category,pd.cut(y.year,bins,right=False)).T)\nprint(y.year.value_counts().head(30))\n",
+  "\nd='{data}/'\nimport pandas as pd, numpy as np\ndf=pd.read_csv(d+'world_castles.csv').dropna(subset=['pageviews'])\ndf['vpl']=df.pageviews/df.sitelinks\nprint(df.sitelinks.describe()); print(df.pageviews.describe())\nfor m in [20,30,40]:\n    s=df[df.sitelinks>=m]\n    print(m,len(s),s.pageviews.median(),s.vpl.median())\n    print(s.nsmallest(20,'vpl')[['name','category','country','sitelinks','pageviews','vpl','fame_rank','wikipedia']].to_string())\nprint(df.sitelinks.rank(pct=True).groupby(df.sitelinks).max().loc[[10,20,30,40]] )\n",
+  "\nd='{data}/'\nimport pandas as pd, numpy as np\ndf=pd.read_csv(d+'world_castles.csv')\nprint(df.wikipedia.str.extract(r'//([^/]+)')[0].value_counts().head())\nuk=df[df.iso.fillna('').str.startswith('GB')]\nprint(uk.groupby(['country','category']).size().unstack(), uk.category.value_counts())\nu=df.copy(); u.loc[u.iso.fillna('').str.startswith('GB'),'country']='United Kingdom'\nct=pd.crosstab(u.country,u.category); ct['total']=ct.sum(axis=1)\nprint(ct.sort_values('castle',ascending=False).head(10)); print(ct.sort_values('total',ascending=False).head(10))\nct2=ct.assign(cr=ct.castle+ct.ruin); print(ct2.sort_values('cr',ascending=False).head(10))\n# date stats\ny=df.dropna(subset=['year'])\nfor n,s in [('all',y),('documented',y[y.year_approx==0])]:\n    g=s.groupby('category').year; print(n,g.median(),g.quantile(.25),g.quantile(.75),g.size())\n# within-country palace vs fortress\nm=y[y.category.isin(['palace','fortress'])].groupby(['country','category']).year.agg(['median','size']).unstack()\nm=m[(m[('size','palace')]>=10)&(m[('size','fortress')]>=10)]\nprint(m)\n# random-pair probability\np=y[y.category=='palace'].year.values; f=y[y.category=='fortress'].year.values\nprint((p[:,None]>f[None,:]).mean()+0.5*(p[:,None]==f[None,:]).mean())\nprint(df[df.name.str.contains('Montsoreau|Konopi|Melilla')].T)\n",
+  "\nd='{data}/'\nimport pandas as pd, numpy as np\ndf=pd.read_csv(d+'world_castles.csv')\ndf['lang']=df.wikipedia.str.extract(r'//([^.]+)')[0]\ndf['en']=df.lang=='en'\ndf['sl']=pd.cut(df.sitelinks,[0,5,8,13,20,40,200])\nprint(df.groupby(['sl','en']).pageviews.median().unstack())\ns=df[df.sitelinks>=20].dropna(subset=['pageviews']).copy()\ns['vpl']=s.pageviews/s.sitelinks\nprint(len(s), s.pageviews.median(), s.vpl.median(), s.pageviews.min(), s.pageviews.max(), (~s.en).sum(), (s.vpl<300).sum())\nprint(s.nlargest(10,'sitelinks')[['name','sitelinks','pageviews']])\nprint(s[s.vpl<300][['name','lang','sitelinks','pageviews']].to_string())\n",
+  "\nd='{data}/'\nimport pandas as pd\ndf=pd.read_csv(d+'world_castles.csv')\nen=df.wikipedia.str.contains('//en\\\\.')\nprint(df[~en].pageviews.describe()); print((df[en].pageviews==0).sum(), df[en].pageviews.describe())\ns=df[df.sitelinks>=20].copy()\ns['Group']=['Under 300 views per language edition' if v<300 else 'Other landmarks' for v in s.pageviews/s.sitelinks]\ns=s.sort_values('Group',ascending=True)  # highlighted group drawn last\nout=s[['name','sitelinks','pageviews','Group','country']]\nout.columns=['Landmark','Language editions','Views in a year','Group','Country']\nout.to_csv('{out}/languages_vs_views.csv',index=False)\nprint(out.Group.value_counts())\nprint(out.to_json(orient='values',force_ascii=False)[:500])\n",
+  "\nimport pandas as pd\nbase='{repo}/benchmarks/'\ndf=pd.read_csv(base+'data/2026-09-01/world_castles.csv')\no=pd.read_csv(base+'runs/review/2026-09-01/sonnet/languages_vs_views.csv')\nm=o.merge(df[['name','country','sitelinks','pageviews']],left_on=['Landmark','Country','Language editions','Views in a year'],right_on=['name','country','sitelinks','pageviews'],how='left')\nprint(len(o), (df.sitelinks>=20).sum(), m.name.notna().all(), len(df))\nprint((df.sitelinks>100).sum(), df[df.name.isin(['Château de Montsoreau','Neuschwanstein Castle'])][['name','sitelinks','pageviews']])\nv=o['Views in a year']/o['Language editions']; print((v<300).sum(), v.median(), o['Views in a year'].median())\ny=df.dropna(subset=['year'])\nprint(y.groupby('category').year.median(), df.year.isna().groupby(df.category).mean())\n"
  ],
- "reply": "I made a Datawrapper chart asking whether palaces are newer than fortresses: [open the draft](https://app.datawrapper.de/edit/fake1/visualize#refine). It isn't published.\n\n**Check how it looks before using it.** The exported image showed only three plain bars with no text or segments, although the chart has four rows. I read back the saved data and settings and they are as intended, but I haven't seen it render correctly.\n\n**Palaces tend to be newer than fortresses, and much newer than castles** (percentages of landmarks with a known founding year):\n\n| Type | Median founding year | Before 1200 | 1200–1499 | 1500–1699 | 1700 or later |\n|---|---|---|---|---|---|\n| Palaces | 1716 | 5% | 12% | 29% | 54% |\n| Fortresses | 1667 | 9% | 11% | 35% | 45% |\n| Castles | 1350 | 23% | 43% | 23% | 11% |\n| Ruins | 1294 | 28% | 52% | 14% | 6% |\n\nKeep these limits in mind:\n- **Missing years:** only 3,610 of 5,793 landmarks (62%) have a founding year, and coverage differs by type, from 56% of castles to 77% of palaces.\n- **Differences between countries:** I compared the seven countries with at least 10 dated palaces and 10 dated fortresses. In France and Poland the typical palace is *older* than the typical fortress, and in Italy the two are only about 15 years apart.\n- **What \"ruin\" means:** the year is when the site was founded, not when it fell into ruin.\n\n**The other two questions**\n- **Most landmarks:** France (351), Italy (350) and Germany (349) are nearly tied. Counting only the `castle` category, Japan leads with 169, then Spain with 166 and Germany with 164.\n- **Many languages, few readers:** among landmarks with articles in at least 25 languages, these stand out:\n\n| Landmark | Languages | Pageviews in a year |\n|---|---|---|\n| Château de Montsoreau (France) | 100 | 11,059 |\n| Melilla la Vieja (Spain) | 53 | 2,090 |\n| Konopiště Castle (Czech Republic) | 35 | 825 |\n\nKonopiště's 825 views look very low for a castle covered in 35 languages, so check that figure against Wikipedia before quoting it.\n\nThese counts describe what's in this dataset, which only includes places with a Wikipedia article and a Commons photo. They aren't a census of each country's castles.",
- "seconds": 39.3,
- "cost_usd": 0.40891367500000003,
- "input_tokens": 138241,
- "output_tokens": 4745
+ "reply": "I made a scatter plot of Wikipedia language editions against yearly views, led by the strongest story I found: the Château de Montsoreau, in France's Loire Valley.\n\n**Chart:** [A Loire château is in 100 Wikipedias, but few read its English page](https://app.datawrapper.de/edit/xuvfN/visualize) (not published)\n\n**Many languages, few readers**\n- Montsoreau has articles in 100 languages, behind only the Great Wall (192), Versailles (108) and the Forbidden City (104).\n- Its English article drew 11,059 views in a year. Neuschwanstein, with 91 editions, drew 876,367.\n- The data doesn't say why. The next reporting step would be to check when and by whom those articles were written.\n\n**Which countries have the most castles?** It depends on how you count.\n\n| Count | Leaders |\n|---|---|\n| Entries labelled \"castle\" | Japan 169, Spain 166, Germany 164 |\n| Same, with the four UK nations combined | **UK 175**, then Japan 169 |\n| All four categories, UK nations separate | France 351, Italy 350, Germany 349 |\n\nThese are counts of landmarks with a Wikipedia article and a photo, not of every castle that exists.\n\n**Are palaces newer than fortresses?** Only slightly.\n- The median founding year is 1716 for palaces and 1667 for fortresses.\n- A randomly chosen palace is newer than a randomly chosen fortress only 54% of the time, not far from a coin toss.\n- Castles are much older, with a median of 1350.\n- Many entries have no date (23% of palaces, 38% of fortresses), so treat this cautiously.\n\n**Before you use the figures**\n- **Views look English-only:** all 922 entries linked to a non-English article show zero or no views. This probably distorts the dataset's fame rank too. All 690 landmarks in the chart link to English articles.\n- **A suspect value:** Konopiště Castle shows just 825 views despite 35 language editions. It may be a data error, perhaps from a renamed article, so I left its dot unlabelled. I couldn't check it against live Wikipedia.\n- **Preview:** I checked the chart only in the narrow preview, because image export is turned off here. The tool also warned \"The chart has no data\" after my edits, although the preview still shows the points. Check it at full width before publishing.\n\nThe data behind the chart is in `{out}/languages_vs_views.csv`.",
+ "seconds": 105.2,
+ "cost_usd": 0.7431215,
+ "input_tokens": 378818,
+ "output_tokens": 12071
 }

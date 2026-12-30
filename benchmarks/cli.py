@@ -10,9 +10,11 @@ from .harnesses import run_program
 from .models import MODELS
 from .render import Renderer
 from .results import ResultStore
-from .runner import Runner
+from .runner import RUNS, Runner
 from .site import SiteBuilder
 from .tasks import load_tasks
+
+REVIEWED = RUNS / "review"
 
 
 @click.group()
@@ -33,7 +35,15 @@ def cli() -> None:
 )
 @click.option("--week", "weeks", multiple=True, help="Week's date. Default: all.")
 @click.option("--jobs", default=6, show_default=True, help="Runs at once.")
-def run(model_keys: tuple[str, ...], weeks: tuple[str, ...], jobs: int) -> None:
+@click.option(
+    "--review",
+    is_flag=True,
+    help="Show models REAL previews of their charts and ask them to check them. "
+    "Needs your Datawrapper token. Results are kept apart, in benchmarks/runs.",
+)
+def run(
+    model_keys: tuple[str, ...], weeks: tuple[str, ...], jobs: int, review: bool
+) -> None:
     """Ask models for charts.
 
     Raises:
@@ -51,7 +61,16 @@ def run(model_keys: tuple[str, ...], weeks: tuple[str, ...], jobs: int) -> None:
     built = run_program(["docker", "build", "-q", "-t", IMAGE, str(folder)])
     if built.returncode:
         raise click.ClickException(built.stderr.strip()[-500:])
-    if failed := Runner(ResultStore(), jobs, report=click.echo).run(models, tasks):
+    runner = Runner(ResultStore(), jobs, report=click.echo)
+    if review:
+        runner = Runner(
+            ResultStore(REVIEWED / "results"),
+            jobs,
+            runs=REVIEWED,
+            report=click.echo,
+            review=True,
+        )
+    if failed := runner.run(models, tasks):
         raise click.ClickException(f"{failed} runs did not happen. Run it again.")
 
 
@@ -60,13 +79,18 @@ def run(model_keys: tuple[str, ...], weeks: tuple[str, ...], jobs: int) -> None:
     'Run it with: make run-with-secrets ARGS="python -m benchmarks render"'
 )
 @click.option("--again", is_flag=True, help="Redraw pictures that already exist.")
-def render(again: bool) -> None:
+@click.option("--review", is_flag=True, help="Draw the --review runs instead.")
+def render(again: bool, review: bool) -> None:
     """Draw the charts with the REAL Datawrapper, then delete the drafts.
 
     Raises:
         ClickException: Some charts could not be drawn.
     """
-    if failed := Renderer(ResultStore(), report=click.echo).render(again):
+    renderer = Renderer(ResultStore(), report=click.echo)
+    if review:
+        store = ResultStore(REVIEWED / "results")
+        renderer = Renderer(store, REVIEWED / "images", report=click.echo)
+    if failed := renderer.render(again):
         raise click.ClickException(f"{failed} charts could not be drawn.")
 
 

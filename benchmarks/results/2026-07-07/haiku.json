@@ -5,146 +5,154 @@
   "chart_type": "line",
   "data": [
    {
-    "Year": 2006,
+    "Year": "2006",
     "KO/TKO": 37.3,
     "Submission": 29.7,
     "Decision": 32.9
    },
    {
-    "Year": 2007,
+    "Year": "2007",
     "KO/TKO": 31.4,
     "Submission": 32,
     "Decision": 36.7
    },
    {
-    "Year": 2008,
+    "Year": "2008",
     "KO/TKO": 42.8,
     "Submission": 25.4,
     "Decision": 31.8
    },
    {
-    "Year": 2009,
+    "Year": "2009",
     "KO/TKO": 35.2,
     "Submission": 21.6,
     "Decision": 43.2
    },
    {
-    "Year": 2010,
+    "Year": "2010",
     "KO/TKO": 27.4,
     "Submission": 23.4,
     "Decision": 49.2
    },
    {
-    "Year": 2011,
+    "Year": "2011",
     "KO/TKO": 32,
     "Submission": 18.5,
     "Decision": 49.5
    },
    {
-    "Year": 2012,
+    "Year": "2012",
     "KO/TKO": 31.5,
     "Submission": 21,
     "Decision": 47.4
    },
    {
-    "Year": 2013,
+    "Year": "2013",
     "KO/TKO": 34.6,
     "Submission": 17.8,
     "Decision": 47.6
    },
    {
-    "Year": 2014,
+    "Year": "2014",
     "KO/TKO": 30.8,
     "Submission": 19.2,
     "Decision": 50
    },
    {
-    "Year": 2015,
+    "Year": "2015",
     "KO/TKO": 33.4,
     "Submission": 19,
     "Decision": 47.6
    },
    {
-    "Year": 2016,
+    "Year": "2016",
     "KO/TKO": 31.2,
     "Submission": 18.2,
     "Decision": 50.6
    },
    {
-    "Year": 2017,
+    "Year": "2017",
     "KO/TKO": 32.4,
     "Submission": 17.8,
     "Decision": 49.8
    },
    {
-    "Year": 2018,
+    "Year": "2018",
     "KO/TKO": 32.1,
     "Submission": 19.1,
     "Decision": 48.7
    },
    {
-    "Year": 2019,
+    "Year": "2019",
     "KO/TKO": 30,
     "Submission": 15.7,
     "Decision": 54.3
    },
    {
-    "Year": 2020,
+    "Year": "2020",
     "KO/TKO": 31.2,
     "Submission": 18.4,
     "Decision": 50.4
    },
    {
-    "Year": 2021,
+    "Year": "2021",
     "KO/TKO": 34.2,
     "Submission": 14.6,
     "Decision": 51.2
    },
    {
-    "Year": 2022,
+    "Year": "2022",
     "KO/TKO": 33.7,
     "Submission": 19.3,
     "Decision": 47
    },
    {
-    "Year": 2023,
+    "Year": "2023",
     "KO/TKO": 31.2,
     "Submission": 20,
     "Decision": 48.7
    },
    {
-    "Year": 2024,
+    "Year": "2024",
     "KO/TKO": 28.8,
     "Submission": 16.2,
     "Decision": 55
    },
    {
-    "Year": 2025,
+    "Year": "2025",
     "KO/TKO": 32.6,
     "Submission": 17.8,
     "Decision": 49.6
    }
   ],
   "chart_config": {
-   "title": "Decisions have grown into about half of UFC finishes",
-   "intro": "Share of UFC bouts ending by KO/TKO, submission and decision, per year, 2006–2025",
+   "title": "Decisions now end about half of UFC bouts",
+   "intro": "Share of finished UFC bouts by method, 2006–2025 (%)",
    "x_column": "Year",
    "y_grid_format": "0",
-   "value_labels_format": "0.0",
-   "notes": "Share of bouts with a finish method, per calendar year. Decisions include unanimous, split and majority decisions. KO/TKO includes doctor's stoppages. Excludes overturned, DQ, no-contest and other results. Shows 2006–2025 only: 2026 is partial, and 1994–2005 had 24–73 bouts a year, too few for stable shares. Bout counts per year range from 158 (2006) to 518 (2025). Descriptive only: the data do not explain why finish patterns changed.",
-   "source_name": "UFCStats via the fightr R package (TidyTuesday 2026-07-07)",
-   "source_url": "http://ufcstats.com/"
+   "notes": "Finishes counted: KO/TKO (incl. doctor's stoppage), submission, and decision (unanimous, split, majority). Excludes overturned, no-contest, DQ and draw results. Years before 2006 had fewer than 75 bouts each, so they are left out. 2026 is partial and excluded.",
+   "source_name": "UFC fight data (ufcstats.com via fightr)",
+   "source_url": "http://ufcstats.com/",
+   "color_category": {
+    "Decision": "#1d4e89",
+    "KO/TKO": "#d7263d",
+    "Submission": "#e09f3e"
+   }
   }
  },
  "code": [
-  "import os\nd=\"{data}\"\ntry:\n    for f in os.listdir(d):\n        p=os.path.join(d,f); print(f, os.path.getsize(p))\n    print(open(os.path.join(d,\"readme.md\")).read())\nexcept Exception as e:\n    print(\"ERR\",e)",
-  "import pandas as pd\nd=\"{data}/\"\nf=pd.read_csv(d+\"ufc_fights.csv\")\nprint(f.shape); print(f.dtypes); print(f.head(3).T)\nprint(f['method'].value_counts(dropna=False).head(30))\nf['date']=pd.to_datetime(f['date'],errors='coerce')\nprint(f['date'].min(), f['date'].max(), f['date'].isna().sum())",
-  "import pandas as pd\nd=\"{data}/\"\nf=pd.read_csv(d+\"ufc_fights.csv\")\nf['date']=pd.to_datetime(f['date'])\ndef cat(m):\n    if pd.isna(m): return None\n    if m.startswith('KO') or m.startswith('TKO'): return 'KO/TKO'\n    if m=='Submission': return 'Submission'\n    if m.startswith('Decision'): return 'Decision'\n    return None\nf['cat']=f['method'].map(cat)\ng=f.dropna(subset=['cat']).copy()\ng['year']=g.date.dt.year\nt=pd.crosstab(g.year,g.cat)\nt['n']=t.sum(axis=1)\npd.set_option('display.max_rows',100)\nprint(t)",
-  "import pandas as pd\nd=\"{data}/\"\nf=pd.read_csv(d+\"ufc_fights.csv\")\nf['date']=pd.to_datetime(f['date'])\ndef cat(m):\n    if pd.isna(m): return None\n    if m.startswith('KO') or m.startswith('TKO'): return 'KO/TKO'\n    if m=='Submission': return 'Submission'\n    if m.startswith('Decision'): return 'Decision'\n    return None\nf['cat']=f['method'].map(cat)\ng=f.dropna(subset=['cat']).copy()\ng['year']=g.date.dt.year\nt=pd.crosstab(g.year,g.cat)\nt=t.loc[2006:2025]\ns=(t.div(t.sum(axis=1),axis=0)*100).round(1)\ns['Year']=s.index.astype(str)\nout=s[['Year','KO/TKO','Submission','Decision']]\nprint(out.to_string())\nimport os\nos.makedirs(\"{out}\",exist_ok=True)\nout.to_csv(\"{out}/finish_shares.csv\",index=False)"
+  "import os\nbase=\"{data}\"\nfor f in os.listdir(base) if os.path.exists(base) else []:\n    print(f, os.path.getsize(os.path.join(base,f)))\nprint(os.path.exists(base))\n",
+  "import os\nbase=\"{data}\"\nprint(open(os.path.join(base,\"readme.md\")).read()[:6000])\n",
+  "import os\nbase=\"{data}\"\nt=open(os.path.join(base,\"readme.md\")).read()\nprint(t[6000:])\n",
+  "import pandas as pd, os\nbase=\"{data}\"\nfor f in [\"ufc_athletes.csv\",\"ufc_fights.csv\",\"ufc_rankings_dataset.csv\",\"ufcstats_data.csv\",\"ultimate_ufc_dataset.csv\"]:\n    df=pd.read_csv(os.path.join(base,f), low_memory=False)\n    print(\"==\",f,df.shape)\n    print(list(df.columns))\n    print(df.head(2).T.to_string()[:1500])\n",
+  "import pandas as pd, os\nbase=\"{data}\"\nf=pd.read_csv(os.path.join(base,\"ufc_fights.csv\"), low_memory=False)\nprint(f['date'].min(), f['date'].max())\nprint(f['method'].value_counts(dropna=False).head(40))\nprint(f['f1_result'].value_counts(dropna=False))\nprint(f['fight_url'].nunique(), len(f))\nprint(f.duplicated().sum())\n",
+  "import pandas as pd, os\nbase=\"{data}\"\nu=pd.read_csv(os.path.join(base,\"ultimate_ufc_dataset.csv\"), low_memory=False)\nprint(u['date'].min(), u['date'].max(), len(u))\nprint(u['winner'].value_counts(dropna=False))\nprint(u['title_bout'].value_counts(dropna=False))\nprint(u[['r_odds','b_odds','r_ev','b_ev']].describe().T)\nprint(u[['r_ev','b_ev','r_odds','b_odds','winner']].head(10))\n",
+  "import pandas as pd, os, numpy as np\nbase=\"{data}\"\nf=pd.read_csv(os.path.join(base,\"ufc_fights.csv\"), low_memory=False)\nf['date']=pd.to_datetime(f['date'])\ndef cat(m):\n    if pd.isna(m): return None\n    m=str(m)\n    if m.startswith('KO/TKO') or m.startswith('TKO'): return 'KO/TKO'\n    if m.startswith('Submission'): return 'Submission'\n    if m.startswith('Decision'): return 'Decision'\n    return None\nf['cat']=f['method'].map(cat)\ng=f.dropna(subset=['cat']).copy()\ng['year']=g['date'].dt.year\nt=pd.crosstab(g['year'],g['cat'])\nt['total']=t.sum(axis=1)\npct=t[['KO/TKO','Submission','Decision']].div(t['total'],axis=0)*100\nprint(pd.concat([t,pct.round(1)],axis=1).to_string())\n# by 5-year period\ng['period']=(g['year']//5)*5\np=pd.crosstab(g['period'],g['cat'])\nprint((p.div(p.sum(axis=1),axis=0)*100).round(1).to_string())\nprint(p.sum(axis=1).to_string())\n",
+  "import pandas as pd, os\nbase=\"{data}\"\nout=\"{out}\"\nf=pd.read_csv(os.path.join(base,\"ufc_fights.csv\"), low_memory=False)\nf['date']=pd.to_datetime(f['date'])\ndef cat(m):\n    if pd.isna(m): return None\n    m=str(m)\n    if m.startswith('KO/TKO') or m.startswith('TKO'): return 'KO/TKO'\n    if m.startswith('Submission'): return 'Submission'\n    if m.startswith('Decision'): return 'Decision'\n    return None\nf['cat']=f['method'].map(cat)\ng=f.dropna(subset=['cat']).copy()\ng['year']=g['date'].dt.year\nt=pd.crosstab(g['year'],g['cat'])\nt['total']=t.sum(axis=1)\npct=(t[['KO/TKO','Submission','Decision']].div(t['total'],axis=0)*100).round(1)\nres=pct.loc[1997:2025].reset_index()\nres['fights']=t.loc[1997:2025,'total'].values\nres['year']=res['year'].astype(str)\nprint(res.to_string())\ntry:\n    os.makedirs(out,exist_ok=True)\n    res.to_csv(os.path.join(out,\"finish_share_by_year.csv\"),index=False)\n    print(\"saved\", out)\nexcept Exception as e:\n    print(\"save failed\", e)\n"
  ],
- "reply": "I made one Datawrapper line chart showing how UFC finish methods have shifted from 2006 to 2025. I could not confirm that it renders correctly.\n\n**Chart:** https://app.datawrapper.de/edit/fake1/visualize#refine (chart ID `fake1`)\n\n- **Headline:** \"Decisions have grown into about half of UFC finishes\"\n- **What it shows:** the yearly share of bouts ending by KO/TKO, submission, or decision.\n- **Main pattern:** decisions rose from about a third of finishes in 2006–07 to roughly half from 2010 on, and reached 55% in 2024. Submissions fell from about 30% in 2006 to around 15–20% in recent years. KO/TKO stayed around 30–35% throughout.\n- **Choices I made:**\n  - I used 2006–2025. Before 2006 each year had only 24–73 bouts, too few for stable shares, and 2026 is partial.\n  - Decisions include unanimous, split and majority decisions. KO/TKO includes doctor's stoppages.\n  - Overturned, DQ, no-contest and other results are excluded.\n  - The notes say the data don't explain why the patterns changed.\n- **Not published:** I didn't publish it, since you didn't ask for that.\n\n**Problems you should check:**\n- The preview image returned by the tool shows three horizontal bars, not three lines. The stored record has the correct line type, title, notes and all 20 years of data, so the preview may be a placeholder rather than the real rendering. Please open the chart and check it.\n- The connection check failed with \"The fake Datawrapper API has no get …/v3/me\". The chart URLs also use a `fake1` ID. I can't tell whether this chart lives in your real Datawrapper account, so please confirm it appears there before relying on it.\n\nThe yearly percentages are saved at `runs/2026-07-07/haiku/finish_shares.csv`.",
- "seconds": 32.7,
- "cost_usd": 0.009423975,
- "input_tokens": 264073,
- "output_tokens": 5779
+ "reply": "The chart is finished: [Decisions now end about half of UFC bouts](https://app.datawrapper.de/edit/guI3Y/visualize#refine) (ID `guI3Y`, unpublished). I chose the question about how finish methods have changed over UFC history, because `ufc_fights.csv` covers it directly.\n\n**What the data shows**\n- Decisions rose from 32.9% of finishes in 2006 to 49.6% in 2025. They peaked at 55.0% in 2024.\n- Submissions fell from 29.7% to 17.8%.\n- KO/TKO stayed roughly flat, from 37.3% to 32.6%, with a range of about 27–43% across the period.\n\n**Choices I made**\n- **Method buckets:** KO/TKO includes doctor's stoppages. Decision includes unanimous, split and majority decisions. I dropped overturned, no-contest, DQ, draw and \"could not continue\" results, since they are not finishes in the usual sense.\n- **Years:** I charted 2006–2025. Before 2006 there were 24–73 bouts a year, so single-year shares swing widely (for example, 59% KO/TKO in 1999). 2026 is partial, so I left it out. The chart notes say this.\n- **Colours:** I gave each method its own colour after the first preview showed the KO/TKO and Decision lines were too similar.\n\n**Checks**\n- I recomputed the yearly shares from the raw file and checked a few by hand, such as 2006: 52 of 158 decisions is 32.9%, and 59 of 158 KO/TKOs is 37.3%.\n- The chart data in Datawrapper matches the table I computed. An update warning said \"the chart has no data\", but `get_chart` shows all 20 yearly rows, so I treated that warning as spurious.\n- The preview shows no remaining layout problems.\n- The yearly table is saved as `finish_share_by_year.csv` in `runs/review/2026-07-07/haiku`. That file covers 1997–2025 because I saved it before narrowing the chart to 2006 onward.\n\n**Not done:** I did not chart the other three questions, including the betting-odds accuracy on title bouts, so the graphic answers only the finish-method question. I can take up one of the others next if you want a second chart.",
+ "seconds": 57.0,
+ "cost_usd": 0.010584145,
+ "input_tokens": 308517,
+ "output_tokens": 8045
 }

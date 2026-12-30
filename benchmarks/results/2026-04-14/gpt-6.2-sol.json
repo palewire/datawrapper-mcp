@@ -2,50 +2,56 @@
  "task_id": "2026-04-14",
  "model": "gpt-6.2-sol",
  "chart": {
-  "chart_type": "bar",
-  "data": [
-   {
-    "Standardized field": "Age",
-    "Logbook labels with varying values": 3
-   },
-   {
-    "Standardized field": "Wandering albatross plumage phase",
-    "Logbook labels with varying values": 1
-   },
-   {
-    "Standardized field": "Scientific name",
-    "Logbook labels with varying values": 0
-   },
-   {
-    "Standardized field": "Other plumage phase",
-    "Logbook labels with varying values": 0
-   },
-   {
-    "Standardized field": "Sex",
-    "Logbook labels with varying values": 0
-   }
-  ],
+  "chart_type": "table",
   "chart_config": {
-   "title": "Four seabird logbook labels vary across standardized records",
-   "intro": "Of 321 distinct logbook labels, three had varying age entries and one had a varying wandering albatross plumage phase. “Subantarctic skua AD” was coded adult in six rows and juvenile in two.",
-   "notes": "Counts are distinct logbook labels with more than one recorded state for a field. Blank versus filled counts as variation and accounts for three of the four labels. The 691 rows with no birds recorded are excluded.",
+   "title": "Two seabird sightings marked adult were coded as juvenile",
+   "intro": "In 48,328 New Zealand seabird logbook entries from 1969–1990, most explicit codes carried through to the standardized fields. These cases show where the wording and the fields diverge.",
+   "striped": true,
+   "mobile_fallback": true,
+   "notes": "Counts are observation records. The audit excluded 691 no-bird records and interpreted ADF as adult female. The fields matched 10,178 of 10,180 recognized age codes, all 9,573 PL1–PL5 codes, all 81 other plumage codes and all 4 sex codes. The royal albatross rows overlap. Each of the 310 distinct log entries with a scientific name mapped to a single name.",
    "source_name": "Te Papa Tongarewa via TidyTuesday",
-   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
-   "block_labels": true,
-   "show_value_labels": true,
-   "sort_bars": false,
-   "base_color": "#24777C",
-   "aria_description": "Bar chart of five standardized fields. Three logbook labels vary in age, one varies in wandering albatross plumage phase, and zero vary in scientific name, other plumage phase, or sex."
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14"
+  },
+  "data": {
+   "Logbook wording": [
+    "Subantarctic skua AD",
+    "Arctic / Common tern",
+    "Antarctic fulmar",
+    "Wandering albatross sensu lato",
+    "Royal albatross entries with PL codes",
+    "Royal albatross sensu lato PL6",
+    "Unidentified entries with no scientific name"
+   ],
+   "Standardized result": [
+    "Age is juvenile. Six other entries with the same wording say adult.",
+    "Age is adult, with no age code in the wording.",
+    "Age is subadult, with no age code in the wording.",
+    "Wandering plumage is white patch on wing, with no phase code in the wording.",
+    "The wandering albatross plumage field is populated for royal albatrosses.",
+    "Wandering plumage is white. The dictionary lists five phase values, and PL5 also maps to white.",
+    "Includes 220 entries logged as “All dark petrel (unidentified).”"
+   ],
+   "Records": [
+    2,
+    1,
+    1,
+    1,
+    14,
+    1,
+    410
+   ]
   }
  },
  "code": [
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print((p/'readme.md').read_text()[-10000:]); d=pd.read_csv(p/'birds.csv',low_memory=False); print(d.shape);print(d.columns.tolist())",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); t=(p/'readme.md').read_text(); print(t[:6800]);d=pd.read_csv(p/'birds.csv'); cols=d.columns[[2,3,5,6,7,8]];print(d[cols].nunique());print(d.groupby(cols[0])[list(cols[1:])].nunique(dropna=False).gt(1).sum()); print(d[cols].drop_duplicates().head(65).to_string(index=False))",
-  "import pandas as pd\np='{data}/';d=pd.read_csv(p+'birds.csv'); c='species_common_name'; f=['species_scientific_name','age','wan_plumage_phase','plumage_phase','sex'];g=d.groupby(c);print(d[c].isna().sum());print(g[f].nunique().gt(1).sum());print(g[f].nunique(dropna=False).loc[lambda x:x.gt(1).any(axis=1)]); print(d[d[c].isin(g[f].nunique(dropna=False).loc[lambda x:x.gt(1).any(axis=1)].index)].groupby([c]+f,dropna=False).size().to_string());print(d[f].isna().sum());print('\\n'.join(l.split('|')[1:4].__str__() for l in open(p+'readme.md') if l.startswith(tuple('|'+x for x in [c]+f))))"
+  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()); import pandas as pd\nb=pd.read_csv(p/'birds.csv');print(b.shape);print(b.head().to_string())",
+  "import pandas as p\nb=p.read_csv('{data}/birds.csv'); c=['species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex']; d=b[c]; print(d.shape,d.isna().sum()); g=d.fillna('∅').value_counts().reset_index(name='n'); print(len(g)); print(g[(g.iloc[:,2:6]!='∅').any(axis=1)].to_string(index=False,max_rows=100)); print(g[g.species_scientific_name.eq('∅')].to_string(index=False)); print(g[g.species_common_name.duplicated(False)].to_string(index=False,max_rows=70))",
+  "import pandas as p,re\nb=p.read_csv('{data}/birds.csv').dropna(subset=['species_common_name']); s=b.species_common_name; cols=['age','wan_plumage_phase','plumage_phase','sex']; maps=[dict(AD='adult',SUBAD='subadult',IMM='immature',JUV='juvenile'),dict(zip(['PL1','PL2','PL3','PL4','PL5'],['all brown','brown plumage breaking','white patch on wing','wing patch breaking','white'])),dict(DRK='dark',INT='intermediate',LGHT='light',WHT='white'),dict(M='male',F='female')]; print(b.groupby('species_common_name').species_scientific_name.nunique().value_counts());print(s[b.species_scientific_name.isna()].value_counts().to_string()); print(b[['species_common_name','plumage_phase','sex']].drop_duplicates().query('plumage_phase.notna() or sex.notna()').to_string(index=False));\nfor c,m in zip(cols,maps):\n e=s.str.extract(r'\\b('+'|'.join(m)+r')\\b',expand=False).map(m); a=b[c]; flags=[e.notna()&a.isna(),e.isna()&a.notna(),e.notna()&a.notna()&e.ne(a)];print(c,e.notna().sum(),[f.sum() for f in flags]);print(b.loc[flags[0]|flags[1]|flags[2],['species_common_name',c]].value_counts(dropna=False).to_string())\nprint(s[s.str.contains(r'\\b[A-Z0-9]{2,}\\b')].str.extractall(r'\\b([A-Z][A-Z0-9]+)\\b')[0].value_counts().to_string())",
+  "import pandas as p\nb=p.read_csv('{data}/birds.csv',low_memory=False); d=b.dropna(subset=['species_common_name']); s=d.species_common_name; t=d.species_scientific_name; pat=r'\\b(AD|SUBAD|IMM|JUV|ADF|PL[1-6]|LGHT|DRK|INT|WHITE|M|F)\\b'; print((t.notna()&t.str.contains(pat,regex=True,na=False)).sum()); f=s.str.findall(pat).str.join(' ').ne(t.fillna('').str.findall(pat).str.join(' ')); print(d[f][['species_common_name','species_scientific_name','age','wan_plumage_phase']].value_counts(dropna=False).to_string());print(d[s.str.contains('PL6|Royal albatross.*PL|Subantarctic skua AD')][['species_common_name','species_scientific_name','age','wan_plumage_phase']].value_counts(dropna=False).to_string())",
+  "import pandas as p\nb=p.read_csv('{data}/birds.csv',low_memory=False).dropna(subset=['species_common_name']); s=b.species_common_name\nfor c,m in {'age':dict(AD='adult',ADF='adult',SUBAD='subadult',IMM='immature',JUV='juvenile'),'wan_plumage_phase':dict(zip(['PL1','PL2','PL3','PL4','PL5'],['all brown','brown plumage breaking','white patch on wing','wing patch breaking','white'])),'plumage_phase':dict(DRK='dark',INT='intermediate',LGHT='light',WHITE='white'),'sex':dict(ADF='female',M='male')}.items():\n e=s.str.extract(r'\\b('+'|'.join(m)+r')\\b',expand=False).map(m); a=b[c]; print(c, e.notna().sum(),(e.notna()&e.eq(a)).sum(), b.loc[e.fillna('').ne(a.fillna('')),['species_common_name',c]].value_counts().to_dict())\nprint(b[b.wan_plumage_phase.notna()&~s.str.startswith('Wandering')].groupby(s).size()); print(b.loc[s.eq('Subantarctic skua AD'),['bird_observation_id','age']].to_string(index=False)); print(len(b),b.species_scientific_name.notna().sum())"
  ],
- "reply": "[Open the Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\n**The same logbook label didn’t always yield the same standardized fields.** Among 321 distinct labels, three varied in age and one varied in wandering albatross plumage phase. Scientific name, other plumage phase, and sex were consistent within each label.\n\nThe clearest discrepancy was **“Subantarctic skua AD”**. Six rows were coded adult and two were coded juvenile. The other three labels varied between a blank and a filled value.\n\nThe chart treats blanks as a distinct state and excludes 691 rows marked as having no birds recorded. It measures consistency across repeated labels. A consistently coded label can still contain a transcription or classification error.",
- "seconds": 23.8,
+ "reply": "The logbook and standardized fields usually agreed. The clearest exception was **two Subantarctic skua sightings marked `AD` that were coded as juvenile**. Six other sightings with the same wording were coded as adult.\n\nAcross 48,328 sighting records, 10,178 of 10,180 recognized age codes agreed, as did all 9,573 `PL1`–`PL5` codes, 81 other plumage codes, and four sex codes. All 410 blank scientific names came from entries labeled unidentified. I treated `ADF` as adult female and checked scientific-name mappings for consistency across identical logbook wording.\n\nI checked the figures against `birds.csv` and reviewed the Datawrapper preview after shortening a column label and clarifying the row about blank scientific names. [Open the Datawrapper graphic](https://app.datawrapper.de/edit/SABHy/visualize#refine)",
+ "seconds": 54.9,
  "cost_usd": null,
- "input_tokens": 84761,
- "output_tokens": 1043
+ "input_tokens": 168866,
+ "output_tokens": 2798
 }

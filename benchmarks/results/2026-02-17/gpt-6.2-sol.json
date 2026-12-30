@@ -4,101 +4,96 @@
  "chart": {
   "chart_type": "bar",
   "chart_config": {
-   "title": "New Zealand’s sheep flocks shrank as broiler numbers grew",
-   "intro": "Percentage change between the years ended June 2002 and June 2024, for selected agricultural measures. Deer, pigs and beef cattle also declined.",
-   "notes": "Livestock figures count animals. Harvest and egg figures measure physical output, and crop area measures hectares. Each percentage uses its own 2002 baseline.",
+   "title": "New Zealand lost sheep, deer, pigs and beef cattle",
+   "intro": "Percentage change from 2002 to 2024, years ended June. Broiler numbers rose, deer velvet led gains in harvested output, and the area growing cherries and wine grapes more than doubled.",
+   "notes": "Livestock figures are animal counts. Output is measured in kilograms for deer velvet, dozens for eggs and tonnes for maize. Crop area is measured in hectares. Growth rankings use series with data in both years and exclude farm inputs. The sheep flock peaked at 70.3 million in 1982 and fell to 23.6 million in 2024.",
    "source_name": "Stats NZ via Figure.NZ and TidyTuesday",
    "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
-   "groups_column": "Measure type",
-   "group_by_column": true,
+   "groups_column": "Measure",
    "show_group_labels": true,
    "show_category_labels": true,
-   "label_column": "Measure",
-   "bar_column": "Change",
    "sort_bars": false,
    "show_value_labels": true,
-   "value_label_format": "+0%;-0%;0%",
-   "color_by_column": true,
-   "color_column": "Direction",
+   "value_label_format": "+0%;−0%;0%",
+   "color_column": "Color",
    "color_category": {
-    "Decline": "#A54F39",
-    "Growth": "#17776C"
+    "Sheep": "#A34A24",
+    "Other livestock": "#637583",
+    "Output": "#00766D",
+    "Area": "#51763F"
    },
    "show_color_key": false,
-   "aria_description": "Grouped horizontal bars show changes from 2002 to 2024. Deer fell 57% and sheep 40%, while broiler chickens rose 12%. Deer velvet led the selected output measures at 96% growth, and cherry area rose 144%."
+   "get_the_data": true
   },
   "data": {
-   "Measure": [
+   "Series": [
     "Deer",
     "Sheep",
     "Pigs",
     "Beef cattle",
     "Broiler chickens",
     "Dairy cattle",
-    "Deer velvet (kg)",
-    "Hen eggs (dozens)",
-    "Maize (tonnes)",
-    "Wheat (tonnes)",
+    "Deer velvet",
+    "Hen eggs",
+    "Maize",
     "Cherries",
     "Wine grapes",
     "Blueberries"
    ],
    "Change": [
-    -0.57,
-    -0.404,
-    -0.288,
-    -0.181,
-    0.123,
-    0.131,
-    0.956,
-    0.676,
-    0.642,
-    0.541,
-    1.44,
-    1.175,
-    0.76
+    -57,
+    -40.4,
+    -28.8,
+    -18.1,
+    12.3,
+    13.1,
+    95.6,
+    67.6,
+    64.2,
+    144,
+    117.497,
+    76
    ],
-   "Measure type": [
+   "Measure": [
     "Livestock counts",
     "Livestock counts",
     "Livestock counts",
     "Livestock counts",
     "Livestock counts",
     "Livestock counts",
-    "Physical output",
-    "Physical output",
-    "Physical output",
-    "Physical output",
-    "Crop area",
-    "Crop area",
-    "Crop area"
+    "Largest gains in recorded output",
+    "Largest gains in recorded output",
+    "Largest gains in recorded output",
+    "Largest gains in crop area",
+    "Largest gains in crop area",
+    "Largest gains in crop area"
    ],
-   "Direction": [
-    "Decline",
-    "Decline",
-    "Decline",
-    "Decline",
-    "Growth",
-    "Growth",
-    "Growth",
-    "Growth",
-    "Growth",
-    "Growth",
-    "Growth",
-    "Growth",
-    "Growth"
+   "Color": [
+    "Other livestock",
+    "Sheep",
+    "Other livestock",
+    "Other livestock",
+    "Other livestock",
+    "Other livestock",
+    "Output",
+    "Output",
+    "Output",
+    "Area",
+    "Area",
+    "Area"
    ]
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()); print((p/'dataset.csv').open().readline())",
-  "import pandas as p\nd=p.read_csv('{data}/dataset.csv'); print(d.shape); print(d.dropna(subset=['value']).groupby(['measure','value_label']).year_ended_june.agg(['min','max','size']).to_string()); print(d.head())",
-  "import pandas as p\nx=p.read_csv('{data}/dataset.csv'); d=x.pivot(index='year_ended_june',columns='measure',values='value'); z=d.loc[[2002,2024]].T.dropna(); z['pct']=(100*(z[2024]/z[2002]-1)).round(1); print(z.sort_values('pct').to_string()[-5500:]); print(z[z.index.str.contains('Total|broiler|yield',case=False)].to_string())",
-  "import pandas as p\nd=p.read_csv('{data}/dataset.csv'); print(d[(d.year_ended_june==2024)&d.measure.str.contains('Velvet|Wine grapes|Cherries|Total Sheep|Eggs from')].to_string(index=False))"
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print((p/'readme.md').read_text()); d=pd.read_csv(p/'dataset.csv'); print(d.shape,d.head().to_string())",
+  "import pandas as pd\np='{data}/dataset.csv';d=pd.read_csv(p);g=d.dropna(subset=['value']).groupby(['measure','value_label'],dropna=False).year_ended_june.agg(['min','max','count']);print(g.to_string())",
+  "import pandas as pd\nD=pd.read_csv('{data}/dataset.csv'); print(D[D.measure.str.match('Total')].groupby('measure').year_ended_june.agg(['min','max']).to_string()); print(D[D.value_label.str.contains('Tonnes|Dozens|litre',case=False,na=False)].measure.unique()); print(D.duplicated(['measure','year_ended_june']).sum()); x=D.pivot(index='measure',columns='year_ended_june',values='value'); x['change']=(x[2024]/x[2002]-1)*100;print(x[[2002,2024,'change']].sort_values('change',ascending=False).head(35).to_string());print(x.loc[x.index.str.match('Total|Chickens for'),[2002,2024,'change']].to_string()); s=D[D.measure.eq('Total Sheep')];print(s.loc[s.value.idxmax()])",
+  "import pandas as pd\nD=pd.read_csv('{data}/dataset.csv');print(D[D.measure.str.contains('Velvet|Wine grapes|Cherries|Blueberries')].groupby(['measure','value_label']).size()); print(D[D.year_ended_june.eq(2024)].value_label.unique());print(D[D.measure.isin(['Total Sheep','Total Deer','Total Pigs','Total Beef Cattle','Chickens for meat production/broilers']) & D.year_ended_june.between(2002,2024)].groupby('measure').value.agg(['min','max','count']))",
+  "import pandas as pd\nD=pd.read_csv('{data}/dataset.csv'); x=D.pivot(index=['measure','value_label'],columns='year_ended_june',values='value'); x['pct']=100*(x[2024]/x[2002]-1); y=x.dropna(subset=['pct']); print(y[y.index.get_level_values(1).isin(['Tonnes','Kilograms','Dozens'])][[2002,2024,'pct']].sort_values('pct',ascending=False).to_string());print(y[y.index.get_level_values(1).isin(['Hectares','Square metres'])].pct.nlargest(6));print(y.loc[y.index.get_level_values(0).isin(['Total Deer','Total Sheep','Total Pigs','Total Beef Cattle','Chickens for meat production/broilers','Total Dairy Cattle (including Bobby Calves)']),'pct'])"
  ],
- "reply": "Created a [Datawrapper chart comparing changes in New Zealand agriculture from 2002 to 2024](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nSheep numbers fell **40%**, from 39.6 million to 23.6 million. Deer, pigs, and beef cattle also declined, while broiler chicken numbers rose **12%**. These figures track animal counts. Comparing meat production would require data on slaughter volumes or meat weight.\n\nAmong the physical outputs shown, deer velvet grew the most (**96%**), followed by hen eggs (**68%**) and maize (**64%**). Cherry area expanded **144%**, and wine grape area expanded **118%**. I used 2002 and 2024 as common endpoints and grouped the measures by what they quantify.",
- "seconds": 26.7,
+ "reply": "Created a Datawrapper chart comparing New Zealand’s agricultural measures over the common 2002–2024 period. I checked all 12 values against the source data and reviewed the final preview. [Open the Datawrapper draft](https://app.datawrapper.de/edit/YmNke/visualize#refine)\n\n- **Sheep weren’t alone.** Sheep numbers fell 40%, alongside deer (57%), pigs (29%) and beef cattle (18%). Broiler chicken numbers rose 12%. These figures track animal counts. The dataset has no meat tonnage series.\n- **Deer velvet led recorded output growth.** Harvested velvet rose 96% even as deer numbers fell. Egg production grew 68% and maize tonnage rose 64%.\n- **Cherries led growth in crop area.** Cherry hectares increased 144%, wine grape hectares 117% and blueberry hectares 76%. [Source data](https://figure.nz/table/TSQ8lkuKnyzfERF3)",
+ "seconds": 50.2,
  "cost_usd": null,
- "input_tokens": 105086,
- "output_tokens": 1149
+ "input_tokens": 163054,
+ "output_tokens": 2180
 }

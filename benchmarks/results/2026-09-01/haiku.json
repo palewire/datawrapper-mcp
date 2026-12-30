@@ -47,18 +47,18 @@
     "Ruin": 45
    },
    {
-    "Country": "England",
-    "Castle": 84,
-    "Fortress": 7,
-    "Palace": 18,
-    "Ruin": 73
-   },
-   {
     "Country": "Austria",
     "Castle": 83,
     "Fortress": 2,
     "Palace": 38,
     "Ruin": 59
+   },
+   {
+    "Country": "England",
+    "Castle": 84,
+    "Fortress": 7,
+    "Palace": 18,
+    "Ruin": 73
    },
    {
     "Country": "Czech Republic",
@@ -111,31 +111,32 @@
    }
   ],
   "chart_config": {
-   "title": "Italy, France and Germany have the most castles, fortresses, palaces and ruins",
-   "intro": "Number of landmarks in the 15 countries with the most entries in the Castlemap dataset, by category",
-   "source_name": "Castlemap (via TidyTuesday, 2026-09-01)",
+   "title": "France, Italy and Germany each have about 350 castles, fortresses, palaces and ruins",
+   "intro": "Number of landmarks in the Castlemap dataset, top 15 countries by total, split by type",
+   "notes": "Totals: France 351, Italy 350, Germany 349, Japan 297, Spain 230. Castle-only counts (the 'castle' type alone): Japan 169, Spain 166, Germany 164, Italy 147, France 145. England is listed separately from the rest of the UK in the data.",
+   "source_name": "Castlemap (thecastlemap.com), via TidyTuesday 2026-09-01",
    "source_url": "https://thecastlemap.com/data/",
-   "show_value_labels": true,
-   "value_label_visibility": "always",
+   "value_label_format": "0",
+   "show_value_labels": false,
+   "sort_bars": true,
+   "sort_by": "total",
    "totals_labels": true,
-   "sort_bars": false,
-   "category_order": [
-    "Castle",
-    "Fortress",
-    "Palace",
-    "Ruin"
-   ],
+   "totals_labels_position": "after",
    "show_color_key": true
   }
  },
  "code": [
-  "import os\nbase=\"{data}\"\nprint(os.listdir(base))\nprint(open(os.path.join(base,\"readme.md\")).read())\nimport pandas as pd\ndf=pd.read_csv(os.path.join(base,\"world_castles.csv\"))\nprint(df.shape); print(df.dtypes); print(df.head(5).to_string())",
-  "import pandas as pd\ndf=pd.read_csv(\"{data}/world_castles.csv\")\nprint(df.country.value_counts().head(15))\nprint(df.country.nunique())\nprint(df.category.value_counts())\nprint(df.year.describe())\nprint(df.groupby('category').year.median())\nprint(df.groupby('category').year.agg(['count','median','mean']))\nprint(df.isna().sum())\n# landmarks many sitelinks few pageviews\nd=df.copy()\nd['pv_per_lang']=d.pageviews/d.sitelinks\nprint(d[d.sitelinks>=20].sort_values('pv_per_lang').head(15)[['name','country','category','sitelinks','pageviews','fame_rank']].to_string())",
-  "import pandas as pd, json\ndf=pd.read_csv(\"{data}/world_castles.csv\")\ntop=df.country.value_counts().head(15).index\nct=pd.crosstab(df.country,df.category).loc[top]\nct['total']=ct.sum(axis=1)\nct=ct.sort_values('total',ascending=False).drop(columns='total')\nout=ct.reset_index().rename(columns={'country':'Country'})\nout.columns=['Country','Castle','Fortress','Palace','Ruin']\nprint(out.to_string())\nimport os\nos.makedirs(\"{out}\",exist_ok=True)\nout.to_csv(\"{out}/top_countries_by_category.csv\",index=False)\nprint(json.dumps(out.to_dict(orient='records')))"
+  "import os\nbase=\"{data}\"\nprint(os.path.exists(base))\nif os.path.exists(base):\n    print(os.listdir(base))\n    print(open(os.path.join(base,\"readme.md\")).read())\n",
+  "import pandas as pd\np=\"{data}/world_castles.csv\"\ntry:\n    df=pd.read_csv(p)\n    print(df.shape); print(df.head(10).to_string()); print(df.dtypes)\nexcept Exception as e: print(e)\n",
+  "import pandas as pd, numpy as np\np=\"{data}/world_castles.csv\"\ndf=pd.read_csv(p)\nprint(df.country.nunique(), df.iso.nunique(), df.category.value_counts().to_dict())\nprint(df.isna().sum().to_dict())\nprint(\"top countries:\")\nprint(df.country.value_counts().head(20).to_string())\nprint(\"\\ncategory counts by year missing:\", df.year.isna().sum())\n# Q2\nd=df.dropna(subset=['year'])\nprint(d.groupby('category').year.describe().to_string())\nprint(d.groupby('category').year.median())\nprint(\"share of year_approx by category:\\n\", df.groupby('category').year_approx.mean())\nprint(\"year median by category among year_approx==0:\\n\", d[d.year_approx==0].groupby('category').year.median())\nprint(\"year_approx mean:\", df.year_approx.mean())\n",
+  "import pandas as pd, numpy as np\np=\"{data}/world_castles.csv\"\ndf=pd.read_csv(p)\nprint(\"castle-only top countries:\\n\", df[df.category=='castle'].country.value_counts().head(10).to_string())\nd=df.dropna(subset=['year'])\nfor c in ['fortress','palace']:\n    s=d[d.category==c].year\n    print(c, len(s), \"share after 1600:\", round((s>=1600).mean(),3), \"share after 1800:\", round((s>=1800).mean(),3), \"mean:\", round(s.mean(),1))\nfrom scipy.stats import mannwhitneyu\nprint(mannwhitneyu(d[d.category=='palace'].year, d[d.category=='fortress'].year))\nprint(df.sitelinks.describe(), df.pageviews.describe())\nprint(\"pageviews zero count\", (df.pageviews==0).sum(), \"na\", df.pageviews.isna().sum())\n# Q3\nx=df.dropna(subset=['pageviews']).copy()\nprint(\"sitelinks quantiles\", x.sitelinks.quantile([.5,.75,.9,.95]).to_dict())\nprint(\"pageviews quantiles\", x.pageviews.quantile([.1,.25,.5]).to_dict())\nx['views_per_lang']=x.pageviews/x.sitelinks\nprint(x.views_per_lang.describe())\nsel=x[(x.sitelinks>=quant:=x.sitelinks.quantile(.9))]\nprint(\"quant90 sitelinks\", quant, len(sel))\nprint(sel.sort_values('views_per_lang').head(25)[['name','country','category','sitelinks','pageviews','fame_rank','views_per_lang']].to_string())\n",
+  "import pandas as pd, numpy as np\np=\"{data}/world_castles.csv\"\ndf=pd.read_csv(p)\nprint(\"castle-only top countries:\\n\", df[df.category=='castle'].country.value_counts().head(10).to_string())\nd=df.dropna(subset=['year'])\nfor c in ['fortress','palace']:\n    s=d[d.category==c].year\n    print(c, len(s), \"share after 1600:\", round((s>=1600).mean(),3), \"share after 1800:\", round((s>=1800).mean(),3), \"mean:\", round(s.mean(),1))\nprint(df.sitelinks.describe().to_dict(), df.pageviews.describe().to_dict())\nprint(\"pageviews na\", df.pageviews.isna().sum())\nx=df.dropna(subset=['pageviews']).copy()\nq90=x.sitelinks.quantile(.9)\nprint(\"q90 sitelinks\", q90)\nx['views_per_lang']=x.pageviews/x.sitelinks.clip(lower=1)\nsel=x[x.sitelinks>=q90]\nprint(len(sel))\nprint(sel.sort_values('views_per_lang').head(25)[['name','country','category','sitelinks','pageviews','fame_rank','views_per_lang']].to_string())\n",
+  "import pandas as pd, os\np=\"{data}/world_castles.csv\"\ndf=pd.read_csv(p)\nct=pd.crosstab(df.country, df.category)\nct['total']=ct.sum(axis=1)\ntop=ct.sort_values('total',ascending=False).head(15)\ntop=top[['castle','fortress','palace','ruin','total']]\nprint(top.to_string())\nout=\"{out}\"\nos.makedirs(out,exist_ok=True)\ntop.reset_index().to_csv(os.path.join(out,\"top15_countries.csv\"),index=False)\nprint(os.listdir(out))\n",
+  "import pandas as pd, json\ntop=pd.read_csv(\"{out}/top15_countries.csv\")\nrows=top[['country','castle','fortress','palace','ruin']].rename(columns={'country':'Country','castle':'Castle','fortress':'Fortress','palace':'Palace','ruin':'Ruin'}).to_dict(orient='records')\nprint(json.dumps(rows))\n"
  ],
- "reply": "I made one Datawrapper stacked bar chart of the 15 countries with the most landmarks, split by category. The chart is unpublished, at the top level of the account.\n\n**Chart:** https://app.datawrapper.de/edit/fake1/visualize (preview: https://datawrapper.dwcdn.net/fake1/)\n- Title: \"Italy, France and Germany have the most castles, fortresses, palaces and ruins\"\n- Totals are France 351, Italy 350, Germany 349, then Japan 297. The three top countries are nearly tied.\n- The chart has value labels, total labels and a colour key. The preview image I got back is a bare render with no labels or legend, so I could not visually confirm those. Please check them in the editor.\n- The data is saved to `runs/2026-09-01/haiku/top_countries_by_category.csv`.\n\n**Choices I made:**\n- I answered the first question with the chart. The other two are findings only, not charts.\n- I used the top 15 countries rather than all 138.\n- I did not create a folder. The folder lookup failed with an API error, so the chart is at the top level.\n\n**Other findings (not charted):**\n- **Palaces vs fortresses:** Among landmarks with a founding year, the median palace dates to 1716 and the median fortress to 1667. About 2,183 rows have no year, so this is a partial picture.\n- **Many languages, few readers:** Melilla la Vieja has articles in 53 languages but only about 2,090 pageviews. Konopiště Castle has 35 languages and about 825 pageviews. Several Belarusian and Ukrainian sites in the dataset show a similar pattern. Château de Montsoreau is the opposite case, with 100 languages and about 11,000 pageviews.\n\nThese are descriptive patterns only. Causes such as which countries have the most Wikipedia coverage or the most tourist traffic are outside this dataset.",
- "seconds": 28.8,
- "cost_usd": 0.0110631395,
- "input_tokens": 190604,
- "output_tokens": 4996
+ "reply": "The chart is at https://app.datawrapper.de/edit/9QrQF/visualize#refine. It shows the top 15 countries by landmark count, stacked by type, with the legend fixed after the first preview had none.\n\n**Question 1: Which countries have the most castles?**\nI read \"castles\" as the whole dataset, since the organizers use it as a general term. France (351), Italy (350) and Germany (349) are nearly tied at the top, followed by Japan (297) and Spain (230). Counting only the \"castle\" type, Japan leads with 169, then Spain 166, Germany 164, Italy 147 and France 145. Italy is mostly palaces (172), and Japan is mostly ruins (118). India is mostly fortresses (110).\n\n**Question 2: Are palaces newer than fortresses?**\nSlightly, at the median. Palaces have a median founding year of 1716 against 1667 for fortresses, about 50 years later. The gap is smaller than the spread within each type. The share founded after 1800 is about the same (29% for palaces, 31% for fortresses). Only 3,610 of 5,793 landmarks have a year. I did not chart this, since it does not fit the same graphic.\n\n**Question 3: Which landmarks have many language articles but few readers?**\nI ranked the top 10% by language editions (21 or more) by views per language. Konopiště Castle in the Czech Republic has 35 language articles and about 825 pageviews over the trailing 365 days, the lowest ratio. Melilla la Vieja has 53 languages and about 2,090 views. Lida Castle (Belarus) has 24 languages and 2,223 views. This is also not in the chart.\n\n**Checks and caveats**\n- I checked the chart's stored data against the CSV counts. The update warned that the chart \"has no data\", but the data is there, so I took it as a false alarm.\n- The data lists England separately from the rest of the UK, so the UK is not a single country here.\n- The CSV I used for the chart is saved at `benchmarks/runs/review/2026-09-01/haiku/top15_countries.csv`.",
+ "seconds": 44.7,
+ "cost_usd": 0.00826967,
+ "input_tokens": 232589,
+ "output_tokens": 7026
 }

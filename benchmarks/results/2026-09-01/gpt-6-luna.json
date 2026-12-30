@@ -5,73 +5,71 @@
   "chart_type": "dot_plot",
   "data": [
    {
-    "Landmark type": "Ruins",
-    "25th percentile": 1177,
-    "Median": 1294,
-    "75th percentile": 1409
+    "Category": "Palace",
+    "25th percentile": 1554,
+    "Median": 1716,
+    "75th percentile": 1824
    },
    {
-    "Landmark type": "Castles",
-    "25th percentile": 1200,
-    "Median": 1350,
-    "75th percentile": 1568
-   },
-   {
-    "Landmark type": "Fortresses",
+    "Category": "Fortress",
     "25th percentile": 1544,
     "Median": 1667,
     "75th percentile": 1828
    },
    {
-    "Landmark type": "Palaces",
-    "25th percentile": 1554,
-    "Median": 1716,
-    "75th percentile": 1824
+    "Category": "Castle",
+    "25th percentile": 1200,
+    "Median": 1350,
+    "75th percentile": 1568
+   },
+   {
+    "Category": "Ruin",
+    "25th percentile": 1177,
+    "Median": 1294,
+    "75th percentile": 1409
    }
   ],
   "chart_config": {
-   "title": "When were castles, fortresses and palaces founded?",
-   "intro": "Among landmarks with a recorded founding year, median dates are later for palaces (1716) and fortresses (1667) than for castles (1350) and ruins (1294). Each row shows the 25th percentile, median and 75th percentile.",
-   "notes": "Founding years are sometimes estimates. Years are missing for 2,183 of 5,793 landmarks (38%). These are descriptive differences in this dataset.",
+   "title": "Palaces are only 49 years later than fortresses at the median",
+   "intro": "Among landmarks with a recorded founding year (718 palaces; 735 fortresses), the median is 1716 for palaces and 1667 for fortresses. Their middle halves span nearly the same period: 1554–1824 and 1544–1828.",
+   "notes": "Dots show the 25th percentile, median and 75th percentile of recorded founding years. Dates are missing for 23% of palaces and 38% of fortresses; estimated dates are included. The dataset covers 5,793 listed landmarks, not every historic site worldwide.",
    "source_name": "Castlemap via TidyTuesday",
    "source_url": "https://thecastlemap.com/data/",
-   "aria_description": "Dot plot comparing the 25th percentile, median and 75th percentile of founding year for ruins, castles, fortresses and palaces. Ruins median 1294; castles 1350; fortresses 1667; palaces 1716. Founding years are absent for 38 percent of listed landmarks.",
-   "label_column": "Landmark type",
-   "category_order": [
-    "25th percentile",
-    "Median",
-    "75th percentile"
-   ],
+   "aria_description": "Dot plot comparing recorded founding years for castles, fortresses, palaces and ruins. Each row shows the 25th percentile, median and 75th percentile. Palace median 1716; fortress median 1667; their middle ranges overlap almost completely.",
+   "base_color": "#a8a8a8",
    "color_category": {
-    "25th percentile": "#9AB6C8",
-    "Median": "#315A70",
-    "75th percentile": "#9AB6C8"
+    "25th percentile": "#9ca3af",
+    "Median": "#b44b32",
+    "75th percentile": "#9ca3af"
    },
    "show_color_key": true,
-   "axis_label_format": "0",
+   "highlight_range": true,
    "custom_range": [
-    1000,
+    1100,
     1900
    ],
    "custom_grid_lines": [
-    1000,
     1200,
     1400,
     1600,
     1800
    ],
-   "value_label_visibility": "hover",
-   "base_color": "#315A70"
+   "axis_label_format": "0",
+   "sort_bars": false,
+   "label_column": "Category",
+   "value_label_visibility": "show"
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint((p/'readme.md').read_text())\nimport pandas as pd\nf=p/'world_castles.csv'\ndf=pd.read_csv(f)\nprint('\\nshape',df.shape)\nprint(df.dtypes)\nprint(df.head(5).to_string())",
-  "import pandas as pd, numpy as np\npd.set_option('display.max_rows',100)\np='{data}/world_castles.csv'\ndf=pd.read_csv(p)\nprint('missing\\n',df.isna().sum().to_string())\nprint('\\ncategories\\n',df.category.value_counts().to_string())\nprint('\\ntop countries counts\\n',df.country.value_counts().head(20).to_string())\nprint('\\ncategory year stats (year available)\\n',df.dropna(subset=['year']).groupby('category').year.agg(['count','median','mean']).sort_values('median').to_string())\nprint('\\ncountry category cross top10\\n',pd.crosstab(df.country,df.category).assign(total=df.country.value_counts()).sort_values('total',ascending=False).head(12).to_string())\nprint('\\nsitelinks and views corr',df[['sitelinks','pageviews']].corr(method='spearman').iloc[0,1])\nprint('\\nhigh sitelinks lowest views\\n',df.sort_values(['sitelinks','pageviews'],ascending=[False,True])[['name','country','category','sitelinks','pageviews','fame_rank']].head(20).to_string(index=False))\nprint('\\ncategory median founded year quantiles\\n',df.dropna(subset=['year']).groupby('category').year.quantile([.1,.25,.5,.75,.9]).unstack().to_string())",
-  "import pandas as pd\np='{data}/world_castles.csv'\ndf=pd.read_csv(p)\nvalid=df.dropna(subset=['year'])\nout=valid.groupby('category').year.agg(q1=lambda x:x.quantile(.25), median='median', q3=lambda x:x.quantile(.75), n='count')\nout=out.loc[['ruin','castle','fortress','palace']]\nprint(out.round(0).astype(int).to_string())\nprint('valid',len(valid),'total',len(df),'missing',len(df)-len(valid),'pct_missing',round((len(df)-len(valid))/len(df)*100,1))"
+  "import os\npaths=['{data}','/private/var/folders/6r/n52p5x5d75g981jf51_nzhc00000gp/T/tmphomaot75/work']\nfor p in paths:\n print(p, os.path.exists(p), os.listdir(p)[:10] if os.path.isdir(p) else '')",
+  "from pathlib import Path\nbase=Path('{data}')\nprint((base/'readme.md').read_text())\nimport pandas as pd\ndf=pd.read_csv(base/'world_castles.csv')\nprint('\\nSHAPE',df.shape)\nprint('\\nCOLUMNS',df.dtypes.to_string())\nprint('\\nSAMPLE\\n',df.head(8).to_string())\nprint('\\nNULLS\\n',df.isna().sum().to_string())",
+  "import pandas as pd, numpy as np\nbase='{data}'\ndf=pd.read_csv(base+'/world_castles.csv')\nprint('COUNTRIES',df.country.nunique(),'CATEGORIES\\n',df.category.value_counts().to_string())\nprint('\\nCOUNTRY RANK\\n',df.groupby('country').size().sort_values(ascending=False).head(20).to_string())\nprint('\\nCATEGORY YEAR DATA')\nfor c,g in df.groupby('category'):\n x=g.year.dropna()\n print(c, 'n',len(g),'dated',len(x),'missing',g.year.isna().mean(),'median',x.median(),'mean',x.mean(),'q25/75',x.quantile(.25),x.quantile(.75),'approx share',g.loc[g.year.notna(),'year_approx'].mean())\nprint('\\nYEAR distribution century samples')\nprint(pd.crosstab(df.category,df.century.isna(),margins=True))\nprint('\\nSITELINKS TOP WITH LOW PAGEVIEWS: >25 languages and pageview rank/value')\nsub=df[df.sitelinks>=25].sort_values('pageviews')\nprint(sub[['name','country','category','sitelinks','pageviews','fame_rank']].head(20).to_string(index=False))\nprint('\\nCORRELATION',df[['sitelinks','pageviews']].corr(method='spearman').iloc[0,1])\nprint('\\nTOP COUNTRIES composition')\nprint(df[df.country.isin(df.country.value_counts().head(10).index)].pivot_table(index='country',columns='category',values='qid',aggfunc='count',fill_value=0).assign(total=lambda d:d.sum(axis=1)).sort_values('total',ascending=False).to_string())\nprint('\\nOther stats')\nprint('Known year counts',df.year.notna().sum(),'of',len(df))\nprint('Year < -1000 etc',df.year.quantile([0,.01,.1,.25,.5,.75,.9,.99,1]).to_string())",
+  "import pandas as pd\np='{data}/world_castles.csv'; d=pd.read_csv(p)\nfor c,g in d.groupby('category'):\n print(c, 'total',len(g),'dated',g.year.notna().sum(),'missing',g.year.isna().sum(), 'documented',((g.year.notna())&(g.year_approx==0)).sum(),'approx',((g.year.notna())&(g.year_approx==1)).sum())\n print('q1 med q3',g.year.quantile(.25),g.year.median(),g.year.quantile(.75))\nprint('counts totals',d.year.notna().sum(), d.year.isna().sum())",
+  "import pandas as pd\np='{data}/world_castles.csv'; d=pd.read_csv(p)\nfor c in ['palace','fortress','castle','ruin']:\n g=d[(d.category==c)&d.year.notna()]\n print(f'{c}: n={len(g)}, q1={g.year.quantile(.25):.2f}, median={g.year.median():.2f}, q3={g.year.quantile(.75):.2f}, missing={d[d.category==c].year.isna().mean():.1%}')\nprint('palace minus fortress median:', d[(d.category=='palace')].year.median()-d[(d.category=='fortress')].year.median())"
  ],
- "reply": "Created a Datawrapper dot plot comparing founding year distributions across ruins, castles, fortresses and palaces. It shows the 25th percentile, median and 75th percentile for each type, with the missing-date caveat included.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nAmong landmarks with a recorded date, the median is 1716 for palaces and 1667 for fortresses. The chart is saved as a draft and has not been published.",
- "seconds": 39.4,
+ "reply": "Created a dot plot comparing founding year quartiles across palaces, fortresses, castles and ruins.\n\nThe main finding is modest: palaces’ median recorded founding year is 1716, 49 years later than fortresses’ 1667. Their middle 50% ranges overlap broadly: 1554–1824 for palaces and 1544–1828 for fortresses. I checked the plotted values against the dataset; the chart notes the dated-record counts, missing dates and estimated years.\n\nThe country leaders are nearly tied—France has 351 landmarks, Italy 350 and Germany 349. For the language-versus-readership question, one example among landmarks with at least 25 language editions is Konopiště Castle: 35 editions and 825 pageviews over the trailing year. I chose the date comparison for the graphic because it shows both the median difference and how much the distributions overlap.\n\nI reviewed the Datawrapper preview after updating it; the quartile markers, ranges, legend and notes render clearly.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/inXeN/visualize#refine) — it remains unpublished.",
+ "seconds": 109.4,
  "cost_usd": null,
- "input_tokens": 151637,
- "output_tokens": 3205
+ "input_tokens": 328961,
+ "output_tokens": 9508
 }

@@ -14,6 +14,7 @@ from datawrapper.exceptions import FailedRequestError
 
 from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.config import CHART_TYPES
+from datawrapper_mcp.label_fixes import LabelFixer
 
 from .results import ResultStore, RunResult
 
@@ -89,6 +90,8 @@ def build_chart(arguments: dict[str, Any]) -> DraftChart:
     ).chart_class
     chart = chart_class.model_validate(config)
     ChartData(data).apply_to(chart)
+    # The same label fixes the server makes before it saves a chart.
+    LabelFixer(chart).fix()
     return cast("DraftChart", chart)
 
 

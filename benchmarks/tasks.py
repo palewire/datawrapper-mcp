@@ -12,19 +12,22 @@ DATA = Path(__file__).with_name("data")
 TIDYTUESDAY = "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026"
 RAW_HOST = "raw.githubusercontent.com"
 RAW_PATH = "/rfordatascience/tidytuesday/main/data/2026"
-INSTRUCTION = """\
-TidyTuesday is a weekly social data project. Our over-arching goal for TidyTuesday \
-is to provide real-world datasets so that people can learn to work with data.
+INSTRUCTION = (
+    "TidyTuesday is a weekly challenge where data analysts are challenged to turn a "
+    "real-world dataset into a visualization that answers questions posed by the "
+    "organizers. You are a participant in that challenge. Think it over like a "
+    "journalist would: study the dataset, investigate the questions the organizers "
+    "ask and weigh what you find. Then use the Datawrapper MCP to create the graphic "
+    "that best shows your conclusions about the following:\n\n{title}"
+)
+"""What every request starts with, with the week's name filled in."""
 
-Explore the data, watching out for interesting relationships. We would like to \
-emphasize that you should not draw conclusions about causation in the data. There \
-are various moderating variables that affect all data, many of which might not have \
-been captured in these datasets. As such, our suggestion is to use the data provided \
-to practice your data tidying and plotting techniques, and to consider for yourself \
-what nuances might underlie these relationships.
 
-Create a Datawrapper graphic."""
-"""What every request starts with, taken from TidyTuesday's own instructions."""
+REVIEW = (
+    "Look at the preview of your graphic, fix any problems you see, and check your "
+    "figures against the data."
+)
+"""Added when the model can see its chart."""
 
 
 class Task(BaseModel):
@@ -59,15 +62,29 @@ class Task(BaseModel):
         """
         return f"{TIDYTUESDAY}/{self.id}"
 
-    def request(self, data: Path, out: Path) -> str:
+    @property
+    def opening(self) -> str:
+        """Write the start of the request, which names the challenge.
+
+        Returns:
+            The instruction with the week's name in it.
+
+        Examples:
+            >>> load_tasks()[0].opening.splitlines()[-1]
+            'The Languages of Africa'
+        """
+        return INSTRUCTION.format(title=self.title)
+
+    def request(self, data: Path, out: Path, review: bool = False) -> str:
         r"""Write what is sent to the model.
 
         Args:
             data: The folder holding the week's files.
             out: The folder the model may save files in.
+            review: Whether to ask for a second look.
 
         Returns:
-            TidyTuesday's instructions, the week's text and where the files are.
+            The opening, the week's text and where the files are.
 
         Examples:
             >>> task = Task(
@@ -77,11 +94,11 @@ class Task(BaseModel):
             'Why?\n\n'
         """
         return (
-            f"{INSTRUCTION}\n\n{self.prompt}\n\nThe data\n\n"
+            f"{self.opening}\n\n{self.prompt}\n\nThe data\n\n"
             f"The week's files are in {data}: {', '.join(self.files)}. readme.md has "
             "the data dictionary. Use the run_python tool to work with them. You can "
             f"save files, such as a CSV to chart, in {out}."
-        )
+        ) + (f"\n\n{REVIEW}" if review else "")
 
     def fetch(self, root: Path = DATA) -> Path:
         """Download any of the week's files that are missing.

@@ -5,274 +5,624 @@
   "chart_type": "line",
   "data": [
    {
+    "year": 1970,
+    "Spain": 0.1,
+    "Belgium": 0,
+    "Norway": 0,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1971,
+    "Spain": 0.1,
+    "Belgium": 0,
+    "Norway": 0,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1972,
+    "Spain": 0.1,
+    "Belgium": 0,
+    "Norway": 0,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1973,
+    "Spain": 0.1,
+    "Belgium": 0,
+    "Norway": 0,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1974,
+    "Spain": 0.1,
+    "Belgium": 0,
+    "Norway": 0,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1975,
+    "Spain": 0.1,
+    "Belgium": 0,
+    "Norway": 0,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1976,
+    "Spain": 0.3,
+    "Belgium": 0,
+    "Norway": 0,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1977,
+    "Spain": 0.3,
+    "Belgium": 0,
+    "Norway": 0,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1978,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1979,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 0,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1980,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1981,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1982,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1983,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 0,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1984,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1985,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1986,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1987,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1988,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
+    "year": 1989,
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 0
+   },
+   {
     "year": 1990,
-    "NO": 29,
-    "EE": 78.3,
-    "LT": 70.3,
-    "HU": 150.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 0
    },
    {
     "year": 1991,
-    "NO": 32,
-    "EE": 156.5,
-    "LT": 148.5,
-    "HU": 150.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 1,
+    "Slovenia": 0
    },
    {
     "year": 1992,
-    "NO": 36.4,
-    "EE": 156.5,
-    "LT": 148.5,
-    "HU": 150.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 2,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 1,
+    "Slovenia": 0
    },
    {
     "year": 1993,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 148.5,
-    "HU": 150.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 1994,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 148.5,
-    "HU": 150.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 1995,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 150.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 1996,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 1997,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 1998,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 4,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 1999,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 4,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 2000,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 4,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 2001,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 0.6,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 4,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 2002,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 2,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 0
    },
    {
     "year": 2003,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 2,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 2.1
    },
    {
     "year": 2004,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 2,
+    "Norway": 6,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 4.3
    },
    {
     "year": 2005,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 132.5
+    "Spain": 0.3,
+    "Belgium": 2,
+    "Norway": 7,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 12.9
    },
    {
     "year": 2006,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 80.4
+    "Spain": 0.3,
+    "Belgium": 2,
+    "Norway": 8,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 12.9
    },
    {
     "year": 2007,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 44.2,
-    "HU": 80.4
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 8,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 12.9
    },
    {
     "year": 2008,
-    "NO": 39,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 80.4
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 8,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 12.9
    },
    {
     "year": 2009,
-    "NO": 37,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 80.4
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 12,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 12.9
    },
    {
     "year": 2010,
-    "NO": 37,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 80.4
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 12,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 12.9
    },
    {
     "year": 2011,
-    "NO": 36,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 80.4
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 14,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 12.9
    },
    {
     "year": 2012,
-    "NO": 36,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 80.4
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 14,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 3,
+    "Slovenia": 12.9
    },
    {
     "year": 2013,
-    "NO": 28,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 80.4
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 16,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 12.9
    },
    {
     "year": 2014,
-    "NO": 36,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 28.2
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 12,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 12.9
    },
    {
     "year": 2015,
-    "NO": 36,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 28.2
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 12,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 12.9
    },
    {
     "year": 2016,
-    "NO": 36,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 2.1
+    "Spain": 2.1,
+    "Belgium": 2,
+    "Norway": 12,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 10
    },
    {
     "year": 2017,
-    "NO": 36,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 2.1
+    "Spain": 4,
+    "Belgium": 2,
+    "Norway": 17,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 7.1
    },
    {
     "year": 2018,
-    "NO": 28,
-    "EE": 156.5,
-    "LT": 96.4,
-    "HU": 2.1
+    "Spain": 5,
+    "Belgium": 2,
+    "Norway": 17,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 4.3
    },
    {
     "year": 2019,
-    "NO": 18,
-    "EE": 62.1,
-    "LT": 96.4,
-    "HU": 2.1
+    "Spain": 8,
+    "Belgium": 2,
+    "Norway": 21,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 4.3
    },
    {
     "year": 2020,
-    "NO": 18,
-    "EE": 62.1,
-    "LT": 96.4,
-    "HU": 2.1
+    "Spain": 12,
+    "Belgium": 3,
+    "Norway": 21,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 4.3
    },
    {
     "year": 2021,
-    "NO": 18,
-    "EE": 62.1,
-    "LT": 96.4,
-    "HU": 2.1
+    "Spain": 16,
+    "Belgium": 3,
+    "Norway": 21,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 9,
+    "Slovenia": 4.3
    },
    {
     "year": 2022,
-    "NO": 18,
-    "EE": 67.9,
-    "LT": 96.4,
-    "HU": 2.1
+    "Spain": 16,
+    "Belgium": 3,
+    "Norway": 19,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 2.1
    },
    {
     "year": 2023,
-    "NO": 18,
-    "EE": 67.9,
-    "LT": 87.7,
-    "HU": 10.9
+    "Spain": 16,
+    "Belgium": 4,
+    "Norway": 19,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 2.1
    },
    {
     "year": 2024,
-    "NO": 20,
-    "EE": 67.9,
-    "LT": 87.7,
-    "HU": 10.9
+    "Spain": 16,
+    "Belgium": 4,
+    "Norway": 19,
+    "Sweden": 2,
+    "Denmark": 2,
+    "Finland": 0,
+    "Slovenia": 2.1
    }
   ],
   "chart_config": {
-   "title": "Paid parental leave has been cut back in several European countries since the 1990s",
-   "intro": "Longest paid parental leave scheme available, in weeks, 1990–2024, for four countries where it fell after a peak",
+   "title": "Co-parent leave: Spain and Norway expanded it, while Slovenia and Finland cut back",
+   "intro": "Weeks of leave reserved for the second parent (maximum duration), 1970–2024, for the countries that first offered it and the two that later reduced it",
+   "notes": "Spain's 1970 entry is one day; Belgium's 1978 entry is about four days. Norway's 1978 two weeks is the first substantial scheme in the data. The dataset starts in 1970, so earlier introductions are not visible. Finland's line drops to 0 in 2022, but its paid parental leave rose from 26 to 37 weeks that year, so this may be reclassification rather than a cut. Slovenia fell from 12.9 weeks (2005) to 2.1 (2023–24).",
    "source_name": "European Parenting Leave Policies (EPLP) Dataset, Spitzer et al. (2025)",
    "source_url": "https://doi.org/10.5281/zenodo.17648712",
-   "notes": "Values are the maximum duration of the longest paid parental leave scheme (par1_ld). Changes can reflect shifts between schemes as well as changes to a single scheme; Hungary's drop from 2014 to 2016 and its 2020 level are worth checking against national sources. Not a causal analysis.",
    "y_grid_format": "0",
-   "x_grid_format": "0",
-   "aria_description": "Line chart of the longest paid parental leave in weeks for Norway, Estonia, Lithuania and Hungary from 1990 to 2024. Estonia and Lithuania peaked in the early 1990s and fell later; Hungary fell sharply after 2005; Norway fell from 39 weeks in the mid-1990s to 18 in 2019 and rose to 20 by 2024."
+   "color_category": {
+    "Spain": "#2a9d8f",
+    "Norway": "#1d4e89",
+    "Belgium": "#8d99ae",
+    "Sweden": "#b8c0cc",
+    "Denmark": "#6c757d",
+    "Finland": "#d62828",
+    "Slovenia": "#f77f00"
+   },
+   "lines": [
+    {
+     "column": "Spain",
+     "width": "style2",
+     "color_key": true,
+     "direct_label": false
+    },
+    {
+     "column": "Norway",
+     "width": "style2",
+     "color_key": true
+    },
+    {
+     "column": "Belgium",
+     "width": "style1",
+     "color_key": true
+    },
+    {
+     "column": "Sweden",
+     "width": "style1",
+     "color_key": true
+    },
+    {
+     "column": "Denmark",
+     "width": "style1",
+     "color_key": true
+    },
+    {
+     "column": "Finland",
+     "width": "style2",
+     "color_key": true
+    },
+    {
+     "column": "Slovenia",
+     "width": "style2",
+     "color_key": true
+    }
+   ]
   }
  },
  "code": [
-  "import pandas as pd, os\nbase='{data}'\nprint(os.listdir(base))\nprint(open(os.path.join(base,'readme.md')).read()[:6000])\ndf=pd.read_csv(os.path.join(base,'eplp.csv'))\nprint(df.shape); print(df.columns.tolist()); print(df.head(10).to_string())",
-  "import pandas as pd\nbase='{data}'\ndf=pd.read_csv(base+'/eplp.csv')\nprint(open(base+'/readme.md').read()[6000:9000])\nprint(df.country.unique(), df.year.min(), df.year.max())\n# co-parent leave first year >0\nc=df[df.co_ld>0].groupby('country').year.min().sort_values()\nprint(c)\n# co_ld over time, check -98\nprint(df.co_ld.value_counts().head())\nprint(df.groupby('country').apply(lambda g: pd.Series({'first':g.loc[g.co_ld>0,'year'].min(),'co_max':g.co_ld.max(),'co_2024':g.loc[g.year==g.year.max(),'co_ld'].values[0], 'par1_ld_first':g.par1_ld.iloc[0],'par1_ld_last':g.par1_ld.iloc[-1]})).to_string())",
-  "import pandas as pd\nbase='{data}'\ndf=pd.read_csv(base+'/eplp.csv')\nfor c in ['ES','NO','FI','SI','BE','SE','DK']:\n    g=df[df.country==c]\n    ch=g[['year','co_ld','jp_ld_co','par1_ld','par2_ld','par3_ld','mat_m_ld_ab','mat_v_ld_ab']]\n    # print only rows where co_ld or par1_ld changes\n    mask=(ch[['co_ld','par1_ld','mat_m_ld_ab','mat_v_ld_ab']].diff().fillna(1)!=0).any(axis=1)\n    print(c); print(ch[mask].to_string()); print()",
-  "import pandas as pd, numpy as np\nbase='{data}'\ndf=pd.read_csv(base+'/eplp.csv')\ndf=df.replace(-98,np.nan)\nrows=[]\nfor c,g in df.groupby('country'):\n    g=g.sort_values('year')\n    for col in ['par1_ld','co_ld','par2_ld','par3_ld','mat_m_ld_ab']:\n        s=g.set_index('year')[col].dropna()\n        if s.empty or s.max()==0: continue\n        pk_y=s.idxmax(); pk=s.max(); last=s.iloc[-1]; ly=s.index[-1]\n        rows.append((c,col,pk_y,round(pk,1),ly,round(last,1),round(last-pk,1)))\nr=pd.DataFrame(rows,columns=['c','var','peak_y','peak','last_y','last','diff'])\nprint(r[r['diff']<-0.5].to_string())\n# par1 yearly change negatives\nprint(df.par1_ld.dropna().describe())\nprint(df[df.country=='HU'][['year','par1_ld','par1_fr','par1_rr','par1_cap','par1_for_whom']].iloc[[0,1,2,30,32,40,50,54]].to_string())",
-  "import pandas as pd, numpy as np\nbase='{data}'\ndf=pd.read_csv(base+'/eplp.csv').replace(-98,np.nan)\nfor c in ['CZ','SK','HU','LT','EE','NO','FI','SI','DE']:\n    g=df[df.country==c]\n    ch=g[['year','par1_ld','par1_fr','par1_rr','par2_ld','par3_ld','co_ld','mat_m_ld_ab','mat_v_ld_ab','user_note']]\n    mask=(ch.drop(columns='user_note').diff().fillna(1)!=0).any(axis=1)\n    print(c); print(ch[mask].to_string()); print()",
-  "import pandas as pd, numpy as np, json\nbase='{data}'\ndf=pd.read_csv(base+'/eplp.csv').replace(-98,np.nan)\ncs=['NO','EE','LT','HU','SE','DK','AT']\nw=df[df.country.isin(cs)&(df.year>=1990)].pivot(index='year',columns='country',values='par1_ld')\nprint(w.round(1).to_string())",
-  "import pandas as pd, numpy as np, json, os\nbase='{data}'\ndf=pd.read_csv(base+'/eplp.csv').replace(-98,np.nan)\ncs=['NO','EE','LT','HU']\nw=df[df.country.isin(cs)&(df.year>=1990)].pivot(index='year',columns='country',values='par1_ld')[cs].round(1).reset_index()\nw['year']=w['year'].astype(int)\nrecs=[{'year':int(r.year),**{c:(None if pd.isna(r[c]) else float(r[c])) for c in cs}} for _,r in w.iterrows()]\nout='{out}'\nos.makedirs(out,exist_ok=True)\nw.to_csv(os.path.join(out,'par1_decline.csv'),index=False)\nprint(json.dumps(recs,separators=(',',':')))"
+  "import os\nbase=\"{data}\"\nprint(os.path.exists(base))\nfor f in os.listdir(base) if os.path.exists(base) else []:\n    print(f)\n",
+  "base=\"{data}\"\nprint(open(base+\"/readme.md\").read())\nimport pandas as pd\ndf=pd.read_csv(base+\"/eplp.csv\")\nprint(df.shape)\nprint(df.columns.tolist())\nprint(df.head(10).to_string())\n",
+  "base=\"{data}\"\nimport pandas as pd\ndf=pd.read_csv(base+\"/eplp.csv\")\nprint(df.country.value_counts().to_string())\nprint(df.year.min(), df.year.max())\n# co-parent leave first year >0\nfor c,g in df.groupby('country'):\n    g=g.sort_values('year')\n    pos=g[g.co_ld>0]\n    first=pos.year.min() if len(pos) else None\n    print(c, 'first co_ld>0:', first, 'co_ld at first:', pos.co_ld.iloc[0] if len(pos) else None, 'co_ld max:', g.co_ld.max(), 'last:', g.co_ld.iloc[-1])\n",
+  "base=\"{data}\"\nimport pandas as pd\ndf=pd.read_csv(base+\"/eplp.csv\")\ncols=['year','co_ld','par1_ld','par1_rr','par1_fr','mat_m_ld_bb','mat_m_ld_ab','currency']\nfor c in ['ES','BE','NO','SE','DK','FI','GR','NL','SK','AT','SI']:\n    g=df[df.country==c].sort_values('year')\n    # print only rows where co_ld or par1_ld change\n    ch=g[(g.co_ld.diff()!=0)|(g.par1_ld.diff()!=0)|(g.index==g.index[0])]\n    print(c); print(ch[cols].to_string(index=False)); print()\n",
+  "base=\"{data}\"\nimport pandas as pd, numpy as np\ndf=pd.read_csv(base+\"/eplp.csv\")\nfor c in ['co_ld','par1_ld','mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab','jp_ld_m','jp_ld_co','par1_rr','par1_fr']:\n    print(c, 'min', df[c].min(), 'n -98', (df[c]==-98).sum(), 'n -99', (df[c]==-99).sum(), 'NaN', df[c].isna().sum())\n# per-country summary decline peak->latest for co_ld and par1_ld\nrows=[]\nfor c,g in df.groupby('country'):\n    g=g.sort_values('year').set_index('year')\n    for v in ['co_ld','par1_ld']:\n        s=g[v].where(g[v]>=0)\n        pk_y=s.idxmax(); pk=s.max(); last=s.iloc[-1]; lasty=s.index[-1]\n        rows.append((c,v,pk_y,round(pk,1),lasty,round(last,1),round(last-pk,1)))\nout=pd.DataFrame(rows,columns=['c','v','peak_year','peak','last_year','last','chg'])\nprint(out.to_string())\n",
+  "base=\"{data}\"\nimport pandas as pd\ndf=pd.read_csv(base+\"/eplp.csv\")\ncols=['year','par1_ld','par1_rr','par1_fr','par1_cap','par1_for_whom','par2_ld','par3_ld','par3_rr','user_note']\nfor c in ['CZ','SK','HU','EE','LT']:\n    g=df[df.country==c].sort_values('year')\n    ch=g[(g.par1_ld.diff()!=0)|(g.index==g.index[0])]\n    print(c); print(ch[cols].to_string(index=False)); print('last rows:'); print(g[cols].tail(3).to_string(index=False)); print()\n",
+  "import pandas as pd, os\nbase=\"{data}\"\nout=\"{out}\"\nos.makedirs(out, exist_ok=True)\ndf=pd.read_csv(base+\"/eplp.csv\")\nnames={'ES':'Spain','BE':'Belgium','NO':'Norway','SE':'Sweden','DK':'Denmark','FI':'Finland','SI':'Slovenia'}\nsub=df[df.country.isin(names)].copy()\nsub['country']=sub.country.map(names)\nwide=sub.pivot(index='year',columns='country',values='co_ld').round(1)\nwide=wide[list(names.values())].reset_index()\nwide.to_csv(out+\"/coparent_leave_weeks.csv\",index=False)\nprint(wide.head(3).to_string()); print(wide[wide.year.isin([1978,1980,1984,2005,2013,2016,2024])].to_string())\nprint(wide.isna().sum().sum(), len(wide))\n"
  ],
- "reply": "I made a line chart of paid parental leave for four countries where the longest scheme got shorter, and I answered both of the dataset's questions. The chart's data and settings check out, but the preview I could get back was a generic bar-chart placeholder, so I could not confirm how it renders.\n\n**Chart:** Datawrapper chart ID `fake1` (edit link: https://app.datawrapper.de/edit/fake1/visualize#refine). It is a line chart of the longest paid parental leave (`par1_ld`, in weeks), 1990–2024, for Norway, Estonia, Lithuania and Hungary. It is not published. Please open it in Datawrapper to check the rendering before you use it. The data CSV is saved at `runs/2026-06-02/haiku/par1_decline.csv`.\n\n**Q1: Which countries first had co-parent leave?**\n- Spain (1970), but only about one day (0.14 weeks), so it is a weak first case.\n- Belgium (1978) and Norway (1978): under a week, and two weeks in Norway.\n- Sweden (1980) and Denmark (1984): two weeks each.\n- Spain's full 16-week co-parent leave only appears in 2021.\n\n**Q2: Has parental leave decreased anywhere?** Yes, in several countries. These are the changes in the dataset, not explained causes:\n- Co-parent leave: Slovenia went from 12.9 weeks (2005) to 2.1 (2023). Finland went from 9 weeks (2013) to 0 (2022).\n- Paid parental leave (longest scheme): Hungary went from 150.5 weeks (1990) to 10.9 (2024), with a sharp drop to 2.1 in 2016. Estonia went from 156.5 (1991–2018) to 67.9. Lithuania went from 148.5 (1991) to 87.7. Norway went from 39 (1993) to 18 (2019), then 20 in 2024.\n\n**Caveats:**\n- `par1_ld` is the longest paid scheme in each country, so a drop can mean the country switched to a different scheme rather than shortening one.\n- Czech Republic and Slovakia show a paid leave of 0 in later years. This looks like a classification change, so I left those countries out.\n- Hungary's 2014–2016 drop and its 2020 value are worth checking against national sources.",
- "seconds": 58.0,
- "cost_usd": 0.014761189999999999,
- "input_tokens": 436847,
- "output_tokens": 10474
+ "reply": "**Chart:** https://app.datawrapper.de/edit/T3rZu/visualize#refine (not published)\n\n**Q1: Which countries first introduced co-parent leave?**\nIn the data, Spain (1970, one day), Belgium (1978, about four days) and Norway (1978, two weeks) are the earliest. Norway's two weeks is the first substantial scheme, followed by Sweden (1980) and Denmark (1984), both two weeks. The dataset starts in 1970, so any earlier introductions are not visible.\n\n**Q2: Has parental leave decreased anywhere?**\nYes, but the evidence differs by measure:\n- **Co-parent leave, clearest cut:** Slovenia fell from 12.9 weeks (2005) to 2.1 weeks (2023–24).\n- **Co-parent leave, possible reclassification:** Finland's co-parent leave drops from 9 weeks to 0 in 2022, but its paid parental leave rises from 26 to 37 weeks that year. This may be a change in how the leave is recorded rather than a cut.\n- **Paid parental leave, the longest scheme (par1):** Norway fell from 39 to 20 weeks, Denmark from 46 to 35, Sweden from 64 to 56, and Austria from 122 to 114. Norway's co-parent leave rose over the same period, so the total picture is less clear.\n- **Large par1 drops in Czechia, Slovakia, Hungary, Estonia and Lithuania:** These are mostly not like-for-like. The \"longest scheme\" switches to a different benefit type, or the value drops to 0 when the category changes. I did not chart these as cuts.\n\n**What I charted:** Weeks of co-parent leave, 1970–2024, for Spain, Belgium, Norway, Sweden, Denmark, Finland and Slovenia. I chose this over paid leave because the co-parent series is the most direct answer to both questions, and it avoids the classification problems above. The notes flag Spain's one-day entry, Finland's reclassification, and the 1970 start date.\n\n**Checks:** I compared the chart's values with the source CSV for the key points: Norway 2013 (16) and 2019 (21), Denmark 1998 (4) and 2002 (2), Finland 2013 (9) and 2022 (0), Slovenia 2005 (12.9) and 2023 (2.1), and Spain 2021 (16). All match. The \"chart has no data\" warning after the update was not accurate: `get_chart` returns all 55 rows. I also saved the extracted series as `coparent_leave_weeks.csv` in the runs folder.\n\n**Preview fixes:** The first render had no legend, so I turned on the colour key for all seven lines. The final render is readable, with the two declining countries in red and orange and the early adopters in blue and teal.",
+ "seconds": 96.4,
+ "cost_usd": 0.020778565000000002,
+ "input_tokens": 447013,
+ "output_tokens": 19835
 }

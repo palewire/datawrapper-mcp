@@ -2,96 +2,45 @@
  "task_id": "2026-03-24",
  "model": "haiku",
  "chart": {
-  "chart_type": "line",
-  "data": [
-   {
-    "Digits included": "10",
-    "Largest gap from 10% (percentage points)": 20
-   },
-   {
-    "Digits included": "20",
-    "Largest gap from 10% (percentage points)": 10
-   },
-   {
-    "Digits included": "50",
-    "Largest gap from 10% (percentage points)": 6
-   },
-   {
-    "Digits included": "100",
-    "Largest gap from 10% (percentage points)": 4
-   },
-   {
-    "Digits included": "200",
-    "Largest gap from 10% (percentage points)": 4
-   },
-   {
-    "Digits included": "500",
-    "Largest gap from 10% (percentage points)": 2.8
-   },
-   {
-    "Digits included": "1,000",
-    "Largest gap from 10% (percentage points)": 1.6
-   },
-   {
-    "Digits included": "2,000",
-    "Largest gap from 10% (percentage points)": 0.9
-   },
-   {
-    "Digits included": "5,000",
-    "Largest gap from 10% (percentage points)": 0.82
-   },
-   {
-    "Digits included": "10,000",
-    "Largest gap from 10% (percentage points)": 0.52
-   },
-   {
-    "Digits included": "20,000",
-    "Largest gap from 10% (percentage points)": 0.41
-   },
-   {
-    "Digits included": "50,000",
-    "Largest gap from 10% (percentage points)": 0.266
-   },
-   {
-    "Digits included": "100,000",
-    "Largest gap from 10% (percentage points)": 0.137
-   },
-   {
-    "Digits included": "200,000",
-    "Largest gap from 10% (percentage points)": 0.099
-   },
-   {
-    "Digits included": "500,000",
-    "Largest gap from 10% (percentage points)": 0.071
-   },
-   {
-    "Digits included": "1,000,000",
-    "Largest gap from 10% (percentage points)": 0.045
-   }
-  ],
+  "chart_type": "column",
+  "data": {
+   "Digits counted": [
+    "First 100",
+    "First 1,000",
+    "First 10,000",
+    "First 100,000",
+    "All 1,000,000"
+   ],
+   "Largest gap from 10% (percentage points)": [
+    3,
+    1.6,
+    0.53,
+    0.14,
+    0.05
+   ]
+  },
   "chart_config": {
-   "title": "The digits of π settle toward 10% each as more are included",
-   "intro": "Largest gap between any digit's share (0–9) and 10%, by how many decimal digits of π are included",
-   "source_name": "TidyTuesday 2026-03-24 (one million digits of π)",
-   "y_grid_format": "0.0",
-   "x_grid_format": "",
-   "value_labels_format": "0.0",
-   "base_color": "#c71e1d",
-   "notes": "Digits counted after the leading 3 (1,000,000 decimal digits). Checkpoints shown at 1-2-5 steps. Shows how far the most over- or under-represented digit is from an even 10% share. Descriptive only; no causal claims. Over 1,000,000 digits, all ten digits are within 0.045 percentage points of 10%. A chi-square test on the full counts gives 5.5 (df = 9), which is consistent with uniform frequencies.",
-   "x_column": "Digits included"
+   "title": "The digits of π settle toward 10% each as more are counted",
+   "intro": "Largest gap between any single digit's share (0–9) and 10%, in percentage points, at each checkpoint",
+   "notes": "All 1,000,001 digits (including the leading 3): each digit appears between 9.95% and 10.04%. Chi-square test against uniform: χ² = 5.51, 9 df, p = 0.79, so no evidence of bias. From 1,000 digits on, each 10× increase cuts the gap by roughly 3×, as chance predicts. Longest run: seven 3s, starting at digit 710,101.",
+   "source_name": "One Million Digits of Pi, TidyTuesday 2026-03-24",
+   "value_labels_format": "0.00",
+   "show_value_labels": "always",
+   "y_grid_format": "0",
+   "sort_values": false,
+   "base_color": "#2e6f9e"
   }
  },
  "code": [
-  "import os\nbase = \"{data}\"\nprint(os.path.exists(base))\nif os.path.exists(base):\n    print(os.listdir(base))\n    print(open(os.path.join(base, \"readme.md\")).read()[:3000])\n",
-  "import pandas as pd\nbase = \"{data}\"\nprint(open(base+\"/readme.md\").read()[3000:])\ndf = pd.read_csv(base+\"/pi_digits.csv\")\nprint(df.shape); print(df.head()); print(df.dtypes); print(df.tail(3))\n",
-  "import pandas as pd, numpy as np, os\nfrom scipy.stats import chisquare\nbase = \"{data}\"\ndf = pd.read_csv(base+\"/pi_digits.csv\")\ndec = df[df.digit_position>1].reset_index(drop=True)  # decimal digits only\nprint(len(dec))\ncounts = dec.digit.value_counts().sort_index()\nprint(counts.to_dict())\nprint((counts/len(dec)).round(5).to_dict())\nprint(chisquare(counts.values))\n# runs\nd = dec.digit.values\nprint(\"max run\", max(len(list(g)) for _,g in __import__('itertools').groupby(d)))\n# cumulative shares at log-spaced checkpoints\npos = np.unique(np.logspace(1, np.log10(len(dec)), 60).astype(int))\nrows=[]\nonehot = np.eye(10)[d]\ncum = np.cumsum(onehot, axis=0)\nfor p in pos:\n    rows.append([p]+list((cum[p-1]/p).round(4)))\ncs = pd.DataFrame(rows, columns=[\"n\"]+[str(i) for i in range(10)])\nprint(cs.iloc[[0,10,20,30,40,50,-1]])\n# stabilise: max abs deviation from 0.1 over time\ndev = np.abs(cum/np.arange(1,len(d)+1)[:,None]-0.1).max(axis=1)\nfor thr in [0.01,0.005,0.002,0.001]:\n    idx = np.where(dev<thr)[0]\n    # first index after which always below threshold\n    bad = np.where(dev>=thr)[0]\n    print(thr, (bad[-1]+2 if len(bad) else 0))\n",
-  "import pandas as pd, numpy as np, os, itertools\nbase = \"{data}\"\ndf = pd.read_csv(base+\"/pi_digits.csv\")\ndec = df[df.digit_position>1].reset_index(drop=True)\nprint(len(dec))\ncounts = dec.digit.value_counts().sort_index()\nprint(counts.to_dict())\nexp = len(dec)/10\nchi2 = ((counts-exp)**2/exp).sum()\nprint(\"chi2\", chi2, \"df 9; p approx: 95% crit 16.92, 99% crit 21.67\")\nd = dec.digit.values\nprint(\"max run\", max(len(list(g)) for _,g in itertools.groupby(d)))\nonehot = np.eye(10)[d]\ncum = np.cumsum(onehot, axis=0)\nn = np.arange(1,len(d)+1)[:,None]\ndev = np.abs(cum/n-0.1).max(axis=1)\nfor thr in [0.01,0.005,0.002,0.001]:\n    bad = np.where(dev>=thr)[0]\n    print(thr, \"stays within from n=\", (bad[-1]+2 if len(bad) else 1))\n# birthday-like check: first occurrence of \"0101\"? skip\nnp.save(\"/private/var/folders/6r/n52p5x5d75g981jf51_nzhc00000gp/T/tmpti_imou7/work/dev.npy\", dev)\n",
-  "import pandas as pd, numpy as np, json\nbase = \"{data}\"\ndf = pd.read_csv(base+\"/pi_digits.csv\")\nd = df[df.digit_position>1].digit.values\ncum = np.cumsum(np.eye(10)[d], axis=0)\nn = np.arange(1,len(d)+1)\nmaxdev = np.abs(cum/n[:,None]-0.1).max(axis=1)*100  # percentage points\npts = []\nfor e in range(1,7):\n    for m in [1,2,5]:\n        v = m*10**e\n        if v<=len(d): pts.append(v)\npts.append(len(d))\nrows=[]\nfor p in pts:\n    rows.append({\"Digits included\": f\"{p:,}\", \"Largest gap from 10% (percentage points)\": round(float(maxdev[p-1]),3)})\nout = pd.DataFrame(rows)\nprint(out.to_string())\nimport os\nos.makedirs(\"{out}\", exist_ok=True)\nout.to_csv(\"{out}/pi_convergence.csv\", index=False)\n",
-  "import pandas as pd\nout = pd.read_csv(\"{out}/pi_convergence.csv\").drop_duplicates()\nout.to_csv(\"{out}/pi_convergence.csv\", index=False)\nprint(out.to_json(orient=\"records\"))\n"
+  "import os\nbase = \"{data}\"\nprint(os.path.exists(base))\nif os.path.exists(base):\n    print(os.listdir(base))\n    print(open(os.path.join(base,\"readme.md\")).read())\n    with open(os.path.join(base,\"pi_digits.csv\")) as f:\n        for i,line in enumerate(f):\n            if i<5: print(repr(line[:200]))\n    print(sum(1 for _ in open(os.path.join(base,\"pi_digits.csv\"))))\n",
+  "import pandas as pd, numpy as np\nbase = \"{data}\"\ndf = pd.read_csv(f\"{base}/pi_digits.csv\")\nprint(df.shape, df.dtypes.to_dict())\nprint(df.head(3)); print(df.tail(3))\nprint(\"pos contiguous:\", (df.digit_position.values == np.arange(1,len(df)+1)).all())\nprint(\"digit range:\", df.digit.min(), df.digit.max(), \"nulls:\", df.isna().sum().to_dict())\nd = df.digit.values\nc = np.bincount(d, minlength=10)\nprint(\"counts:\", c.tolist(), \"total\", c.sum())\nprint(\"pct:\", np.round(c/c.sum()*100,4).tolist())\n# chi-square\nexp = len(d)/10\nchi = ((c-exp)**2/exp).sum()\nfrom math import isclose\ntry:\n    from scipy.stats import chisquare\n    print(\"chi2 p:\", chisquare(c).pvalue, \"stat\", chisquare(c).statistic)\nexcept Exception as e:\n    print(\"no scipy\", e, \"manual chi\", chi)\nprint(\"pi first 50:\", \"\".join(map(str,d[:50])))\nprint(\"last 10:\", \"\".join(map(str,d[-10:])))\n# birthday-like: first occurrence of sequences\ns = \"\".join(map(str,d))\nfor pat in [\"0101\",\"1234\",\"999999\",\"0000000\",\"314159\",\"12345\",\"2026\",\"0314\",\"031400\"]:\n    i = s.find(pat)\n    print(pat, i+1 if i>=0 else None)\n",
+  "import pandas as pd, numpy as np, math\nbase = \"{data}\"\nd = pd.read_csv(f\"{base}/pi_digits.csv\").digit.values\nn=len(d)\n# chi-square p-value with 9 df via series (no scipy) -> use regularized gamma\ndef gammaincc_upper(a,x):\n    # Q(a,x) via continued fraction / series\n    if x<a+1:\n        s=1/a; term=1/a; k=1\n        while True:\n            term*=x/(a+k); s+=term; k+=1\n            if abs(term)<1e-14*abs(s): break\n        return 1-s*math.exp(-x+a*math.log(x)-math.lgamma(a))\n    b=x+1-a; c=1e10; dd=1/b; h=dd\n    for i in range(1,10000):\n        an=-i*(i-a); b+=2\n        dd=an*dd+b; dd=1/dd if dd!=0 else 1e-300\n        c=b+an/c; de=dd*c; h*=de\n        if abs(de-1)<1e-14: break\n    return math.exp(-x+a*math.log(x)-math.lgamma(a))*h\nc=np.bincount(d,minlength=10); exp=n/10\nstat=((c-exp)**2/exp).sum()\nprint(\"chi2 stat\",stat,\"p\",gammaincc_upper(4.5,stat/2))\n# running shares at log-spaced checkpoints\ncs = np.zeros((n,10),dtype=np.int64)\noh = np.eye(10,dtype=np.int64)[d]\ncum = np.cumsum(oh,axis=0)\npos = np.unique(np.round(np.logspace(1,math.log10(n),60)).astype(int))\nrows=[]\nfor p in pos:\n    sh = cum[p-1]/p*100\n    dev = np.abs(sh-10)\n    rows.append((p, round(dev.max(),4), round(sh.min(),3), round(sh.max(),3)))\nfor r in rows[::4]: print(r)\nprint(rows[-1])\n# first position after which max dev stays below thresholds\nmaxdev = np.abs(cum/np.arange(1,n+1)[:,None]*100-10).max(axis=1)\nfor thr in [1.0,0.5,0.25,0.1]:\n    bad = np.where(maxdev>=thr)[0]\n    last_bad = bad[-1]+1 if len(bad) else 0\n    print(\"stays within\", thr, \"pp from position\", last_bad+1, \"first in-band\", np.argmax(maxdev<thr)+1)\n",
+  "import pandas as pd, numpy as np\nbase = \"{data}\"\nd = pd.read_csv(f\"{base}/pi_digits.csv\").digit.values\nn=len(d)\n# run lengths\nchange = np.flatnonzero(np.diff(d)!=0)\nstarts = np.concatenate(([0],change+1)); ends=np.concatenate((change,[n-1]))\nlens = ends-starts+1\nprint(\"max run\", lens.max(), \"digit\", d[starts[lens.argmax()]], \"start pos\", starts[lens.argmax()]+1)\nprint(\"count runs by length:\")\nvals, counts = np.unique(lens, return_counts=True)\nfor k in range(1,8):\n    obs = (lens==k).sum()\n    # expected number of runs of exactly length k in n iid uniform digits: (n-k-1)*0.9*0.1^k approx, plus edges\n    exp = (n-k+1)*0.1**(k-1)*0.9 if k>0 else 0\n    exp = (n-k-1)*(0.9**2)*(0.1**k)+ 2*0.9*0.1**k*0  # approx\n    print(k, obs, round(exp,1))\nprint(\"runs of length>=5:\", (lens>=5).sum(), \"expected approx\", round(n*0.1**4*0.9*... if False else 0,1))\n# longest run distribution per random expectation: P(run>=k) ~ 1-(1-0.1^k)^n ... skip\n# doubles count\nprint(\"pairs of equal adjacent digits:\", (d[1:]==d[:-1]).sum(), \"expected ~\", round((n-1)*0.1))\n# most frequent 2-digit and 3-digit blocks\nfrom collections import Counter\ns=\"\".join(map(str,d))\nc2=Counter(s[i:i+2] for i in range(n-1)); print(\"2-digit most common\", c2.most_common(3), \"least\", c2.most_common()[-3:])\nc3=Counter(s[i:i+3] for i in range(n-2)); print(\"3-digit top\", c3.most_common(3), \"min\", min(c3.values()), \"max\", max(c3.values()))\n",
+  "import pandas as pd, numpy as np\nbase = \"{data}\"\nd = pd.read_csv(f\"{base}/pi_digits.csv\").digit.values\nn=len(d)\nout=[]\nfor p in [100,1000,10000,100000,1000000]:\n    c=np.bincount(d[:p],minlength=10)\n    sh=c/p*100\n    out.append({\"digits\":f\"{p:,}\",\"max_gap_pp\":round(float(np.abs(sh-10).max()),3),\"min_share\":round(sh.min(),2),\"max_share\":round(sh.max(),2)})\nprint(out)\n# verify longest run\ns=d; i=709999\nprint(s[i:i+9] if False else \"\".join(map(str,d[709995:710110])))\nprint(\"run check\", set(d[709100:709100+1]))\nprint(\"full-counts at 1e6 incl leading 3:\", np.bincount(d,minlength=10).tolist())\n"
  ],
- "reply": "I made a line chart of how the digit frequencies settle toward 10% as more digits are included, but the chart preview doesn't match what I built, so please check it in Datawrapper before using it.\n\n**The chart:** `fake1`, edit at https://app.datawrapper.de/edit/fake1/visualize#refine. The stored settings are a line chart with the correct 16 data points, title, intro and notes. However, both the create call and the PNG export returned an image of three plain horizontal bars, not my line chart. I could not confirm the rendering from here. The folder listing also returned an error saying the Datawrapper API is fake, so this may not be a real Datawrapper account. I did not put the chart in a folder.\n\n**What it shows:** The y-axis is the largest gap between any digit's share and 10%, in percentage points, at checkpoints from 10 to 1,000,000 digits.\n- 10 digits: 20 points. 100 digits: 4 points. 1,000 digits: 1.6 points.\n- 10,000 digits: 0.52 points. 100,000 digits: 0.14 points.\n- 1,000,000 digits: 0.045 points.\n\n**Findings from the full data:**\n- The file has 1,000,001 rows. Position 1 is the leading \"3\", so I analysed the 1,000,000 decimal digits.\n- Counts range from 99,548 (digit 6) to 100,359 (digit 5). Each digit is within about 0.5% of 100,000.\n- A chi-square test gives 5.5 on 9 degrees of freedom, well below the 5% critical value of 16.9, so the counts are consistent with uniform frequencies.\n- The longest run of one repeated digit is 7.\n- \"Stabilise\" depends on the threshold. The largest gap falls below 1 point from about 3,950 digits, below 0.5 points from about 12,100, and below 0.1 points from about 368,500.\n\n**Choices I made:**\n- The birthday question is not analysed, because the dataset has no birthday input.\n- The chart plots the largest gap on a linear axis, with checkpoints in 1-2-5 steps. It is a single line rather than ten, because ten overlapping lines near 10% would be hard to read.\n- The notes state that the result is descriptive and makes no causal claim.\n\nThe checkpoint table is saved at `runs/2026-03-24/haiku/pi_convergence.csv`.",
- "seconds": 36.3,
- "cost_usd": 0.008336165,
- "input_tokens": 197799,
- "output_tokens": 6543
+ "reply": "The chart is built and checked against the data: [Edit link](https://app.datawrapper.de/edit/ZZOj9/visualize#refine). I haven't published it.\n\n**Answers to the questions (all 1,000,001 digits, including the leading 3):**\n\n- **Uniform across 0–9?** Yes, as far as chance can tell. Shares run from 9.95% (digit 6) to 10.04% (digit 5). The chi-square test gives χ² = 5.51, 9 df, p = 0.79.\n- **Exactly 1/10 each?** No. Counts differ slightly, from 99,548 (6) to 100,359 (5), which is normal sampling noise.\n- **Does it converge?** Yes. The largest gap from 10% falls from 3.0 points at 100 digits, to 1.6 at 1,000, 0.53 at 10,000, 0.14 at 100,000 and 0.05 at 1,000,000. Past 1,000 digits, each 10× step cuts the gap by about 3×, which is what chance predicts.\n- **When does it \"stabilise\" near 10%?** The answer depends on the threshold. Every digit stays within 1 point of 10% from digit ~3,950 on, within 0.5 points from ~12,100, within 0.25 points from ~52,400, and within 0.1 points from ~368,500.\n- **Runs:** The longest run is seven 3s, starting at digit 710,101. Run lengths follow the random-digit pattern: about 810,000 runs of length 1, 81,000 of length 2, 8,000 of length 3, and so on. Adjacent equal pairs number 100,072, against about 100,000 expected.\n- **Birthday:** You didn't give me one, so I haven't searched for it. Send me the digit string (e.g. DDMMYY) and I can find its first position.\n\n**Choices I made:**\n\n- I charted convergence, not the digit shares. The shares all sit at about 10%, so a bar chart would look flat. The shrinking gap is the more informative picture.\n- The chart uses five checkpoints, not every position, so the y-axis is a plain linear scale.\n- The category labels are text (\"First 100\", \"All 1,000,000\"). The first draft used bare numbers, and the preview drew those as the values, so the bars showed 100 to 1,000,000 instead of the gaps. I fixed that and re-checked the preview.\n\n**Caveats:**\n\n- The save reported \"the chart has no data\" after my last edit. The stored config still contains all five rows and the preview draws them correctly, so I think the warning is spurious, but I haven't confirmed it on the Datawrapper side.\n- The readme says \"one million digits\", but the file has 1,000,001 digits because the leading 3 is included. I used the full file and noted this on the chart.",
+ "seconds": 71.2,
+ "cost_usd": 0.01083664,
+ "input_tokens": 266341,
+ "output_tokens": 11048
 }

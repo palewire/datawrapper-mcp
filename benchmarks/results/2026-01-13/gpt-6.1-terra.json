@@ -6,70 +6,65 @@
   "data": [
    {
     "Language": "Arabic",
-    "Countries": 12
+    "Native speakers (millions)": 150
+   },
+   {
+    "Language": "Hausa",
+    "Native speakers (millions)": 54
+   },
+   {
+    "Language": "Yoruba",
+    "Native speakers (millions)": 45
    },
    {
     "Language": "Fulani",
-    "Countries": 10
+    "Native speakers (millions)": 40
    },
    {
-    "Language": "Mooré",
-    "Countries": 8
+    "Language": "Oromo",
+    "Native speakers (millions)": 37.0719
    },
    {
-    "Language": "Soninke",
-    "Countries": 8
+    "Language": "Amharic",
+    "Native speakers (millions)": 35
    },
    {
-    "Language": "Gourmanché",
-    "Countries": 6
+    "Language": "Igbo",
+    "Native speakers (millions)": 31
    },
    {
-    "Language": "Lozi",
-    "Countries": 6
+    "Language": "Somali",
+    "Native speakers (millions)": 21.93794
    },
    {
-    "Language": "Bariba",
-    "Countries": 5
+    "Language": "Lingala",
+    "Native speakers (millions)": 21
    },
    {
-    "Language": "Khwe",
-    "Countries": 5
-   },
-   {
-    "Language": "Mampruli",
-    "Countries": 5
-   },
-   {
-    "Language": "Portuguese",
-    "Countries": 5
-   },
-   {
-    "Language": "Swahili",
-    "Countries": 5
+    "Language": "Malagasy",
+    "Native speakers (millions)": 18
    }
   ],
   "chart_config": {
-   "title": "Arabic and Fulani span the most listed countries",
-   "intro": "Number of distinct country names associated with each language in the dataset; all languages listed in at least five countries.",
-   "notes": "Selected languages only. Country names were extracted from Wikipedia's official-status descriptions, not from a complete survey of where languages are spoken. Duplicate language–country pairs are counted once. Name matching can misidentify countries (for example, Guinea within Guinea-Bissau), so counts are approximate.",
-   "source_name": "TidyTuesday / Wikipedia, Languages of Africa",
+   "title": "Arabic stands apart in native speakers across Africa",
+   "intro": "Estimated native speakers within Africa, in millions · 10 largest languages in the dataset",
+   "notes": "Estimates are rounded to one decimal and may refer to different years. The dataset covers selected languages, not every African language. Country rows repeat language-wide totals; each language is counted once.",
+   "source_name": "TidyTuesday, Languages of Africa (Wikipedia)",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
-   "label_column": "Language",
-   "bar_column": "Countries",
+   "base_color": "#426b78",
    "show_value_labels": true,
-   "base_color": "#287b78",
-   "sort_bars": false,
-   "aria_description": "Arabic is associated with 12 distinct country names and Fulani with 10. Mooré and Soninke have 8 each; Gourmanché and Lozi have 6; five other languages have 5 each. These are approximate counts from extracted official-status descriptions."
+   "value_label_format": "0.0",
+   "sort_bars": true,
+   "aria_description": "Arabic has an estimated 150 million native speakers in Africa, followed by Hausa at 54 million and Yoruba at 45 million."
   }
  },
  "code": [
-  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read())\ndf=pd.read_csv(p+'africa.csv')\nprint('\\nSHAPE',df.shape,'\\nCOLUMNS',df.columns.tolist())\nprint(df.head(12).to_string())\nprint(df.info())",
-  "import pandas as pd\nx=pd.read_csv('{data}/africa.csv')\ny=x.drop_duplicates(['language','country'])\nprint('languages',x.language.nunique(),'pairs',len(y),'duplicates',len(x)-len(y))\nprint('\\nCOUNTRIES\\n',y.groupby('country').language.nunique().sort_values(ascending=False).head(25).to_string())\nprint('\\nLANGUAGES\\n',y.groupby('language').country.nunique().sort_values(ascending=False).head(25).to_string())\nfor l in y.groupby('language').country.nunique().sort_values(ascending=False).head(12).index:\n print(l,':',', '.join(y.loc[y.language==l,'country'].sort_values()))\nprint('\\nCountry names',sorted(y.country.unique()))"
+  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read())\ndf=pd.read_csv(p+'africa.csv')\nprint(df.shape); print(df.to_string(index=False)[:18000]); print(df.dtypes)",
+  "import pandas as pd\np='{data}/africa.csv'\nd=pd.read_csv(p)\nprint('rows',len(d),'languages',d.language.nunique(),'unique pairs',len(d.drop_duplicates(['language','country'])))\nprint('inconsistent languages',d.groupby('language')[['family','native_speakers']].nunique().query('family>1 or native_speakers>1').to_string())\na=d.drop_duplicates(['language','family','native_speakers']); print(a.sort_values('native_speakers',ascending=False).head(25).to_string(index=False)); print('\\nfamily sums'); print(a.groupby('family').agg(languages=('language','size'),speakers=('native_speakers','sum')).sort_values('speakers',ascending=False).to_string()); print('\\ncountries'); print(d.groupby('country').language.nunique().sort_values(ascending=False).head(15).to_string())"
  ],
- "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It compares languages by the number of country names listed in the dataset, with notes on its limitations.",
- "seconds": 19.9,
+ "reply": "[View and edit the chart](https://app.datawrapper.de/edit/jYsIw/visualize#refine)\n\nArabic leads the dataset with an estimated 150 million native speakers in Africa, followed by Hausa at 54 million. I checked the figures and preview; the chart is unpublished.",
+ "seconds": 27.8,
  "cost_usd": null,
- "input_tokens": 59829,
- "output_tokens": 965
+ "input_tokens": 76560,
+ "output_tokens": 1006
 }

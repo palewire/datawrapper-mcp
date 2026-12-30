@@ -9,15 +9,15 @@
     "City links": 344
    },
    {
-    "Country pair": "Japan – United States",
+    "Country pair": "Japan – U.S.",
     "City links": 213
    },
    {
-    "Country pair": "Germany – United States",
+    "Country pair": "Mexico – U.S.",
     "City links": 150
    },
    {
-    "Country pair": "Mexico – United States",
+    "Country pair": "Germany – U.S.",
     "City links": 150
    },
    {
@@ -29,7 +29,7 @@
     "City links": 129
    },
    {
-    "Country pair": "China – United States",
+    "Country pair": "China – U.S.",
     "City links": 110
    },
    {
@@ -43,49 +43,32 @@
    {
     "Country pair": "Hungary – Poland",
     "City links": 92
-   },
-   {
-    "Country pair": "Czechia – Poland",
-    "City links": 79
-   },
-   {
-    "Country pair": "Germany – United Kingdom",
-    "City links": 74
-   },
-   {
-    "Country pair": "France – Germany",
-    "City links": 70
-   },
-   {
-    "Country pair": "Lithuania – Poland",
-    "City links": 70
-   },
-   {
-    "Country pair": "China – Russia",
-    "City links": 68
    }
   ],
   "chart_config": {
-   "title": "Germany and Poland lead recorded twin-city links",
-   "intro": "The 15 country pairs with the most city-to-city links in the TidyTuesday dataset.",
-   "notes": "Each link connects two cities; direction is ignored. Only links between different countries are included. Counts reflect the dataset’s coverage and may not capture every agreement.",
-   "source_name": "TidyTuesday · Twinned Cities; original data: bothness / Wikidata",
+   "title": "Germany and Poland lead the world's recorded city partnerships",
+   "intro": "The 10 country pairs with the most recorded twin-city links.",
+   "notes": "All 191 country labels connect when cities are grouped by country, but the city-level network has 364 separate components. Saint Petersburg, Russia, has the most city partners (96). Each undirected link is counted once; domestic links are excluded from the ranking. The Wikidata-based dataset is incomplete and includes territories among its country labels.",
+   "source_name": "TidyTuesday / bothness, Twinned Cities",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-05-12",
    "label_column": "Country pair",
    "bar_column": "City links",
    "show_value_labels": true,
+   "base_color": "#326b73",
    "sort_bars": false,
-   "base_color": "#287c83",
-   "aria_description": "Bar chart of the 15 most connected country pairs. Germany and Poland lead with 344 links, followed by Japan and the United States with 213. Germany and the United States and Mexico and the United States each have 150."
+   "block_labels": false,
+   "aria_description": "Bar chart of the ten country pairs with the most recorded twin-city links. Germany–Poland leads with 344, followed by Japan–United States with 213; Mexico–United States and Germany–United States each have 150."
   }
  },
  "code": [
-  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read())\nimport pandas as pd\nfor f in ['cities.csv','links.csv']:\n d=pd.read_csv(p+'/'+f); print('\\n',f,d.shape); print(d.head().to_string()); print(d.dtypes.to_string())",
-  "import pandas as pd, numpy as np\nfrom collections import Counter, defaultdict\np='{data}/'\nc=pd.read_csv(p+'cities.csv'); l=pd.read_csv(p+'links.csv'); print('duplicate ids',c.id.duplicated().sum(),'missing country',c.country.isna().sum())\ne=pd.DataFrame(np.sort(l[['source','target']].values,axis=1),columns=['a','b']); print('duplicate undirected',e.duplicated().sum(),'self',sum(e.a==e.b)); e=e.drop_duplicates(); print('unmatched',sum(~e.a.isin(c.id)),sum(~e.b.isin(c.id)))\nx=e.merge(c[['id','country','name']],left_on='a',right_on='id').merge(c[['id','country','name']],left_on='b',right_on='id',suffixes=('_a','_b')); print('missing countries',x[['country_a','country_b']].isna().any(axis=1).sum()); x=x.dropna(subset=['country_a','country_b']); x=x[x.country_a!=x.country_b]; pairs=pd.DataFrame(np.sort(x[['country_a','country_b']].values,axis=1),columns=['a','b']); print('international',len(x)); print(pairs.value_counts().head(25).to_string()); print('city degrees',pd.concat([e.a,e.b]).value_counts().head(10).rename_axis('id').reset_index(name='degree').merge(c,on='id')[['name','country','degree']].to_string(index=False))\n# connected components across countries, including isolates\nadj=defaultdict(set)\nfor a,b in pairs.itertuples(index=False): adj[a].add(b); adj[b].add(a)\ncs=set(c.country.dropna()); components=[]\nwhile cs:\n start=cs.pop(); seen={start}; todo=[start]\n while todo:\n  for n in adj[todo.pop()]-seen: seen.add(n); cs.discard(n); todo.append(n)\n components.append(seen)\nprint('countries',c.country.nunique(),'components',sorted([len(v) for v in components],reverse=True)); print('isolates', [next(iter(v)) for v in components if len(v)==1])"
+  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read())",
+  "import pandas as pd\np='{data}/'\nc=pd.read_csv(p+'cities.csv'); l=pd.read_csv(p+'links.csv'); print(c.shape,l.shape); print(c.head().to_string(index=False)); print(l.head().to_string(index=False)); print('missing',c.isna().sum().to_dict(),l.isna().sum().to_dict()); print('duplicate cities',c.id.duplicated().sum()); print('missing ids',len((set(l.source)|set(l.target))-set(c.id))); print('duplicate undirected',len(l)-len({tuple(sorted(x)) for x in l[['source','target']].itertuples(index=False,name=None)})); print('self links',sum(l.source==l.target))",
+  "import pandas as pd, collections\np='{data}/'\nc=pd.read_csv(p+'cities.csv'); l=pd.read_csv(p+'links.csv'); ci=c.set_index('id'); edges=l.assign(a=l.source.map(ci.country),b=l.target.map(ci.country)); cross=edges[edges.a!=edges.b].copy(); pairs=collections.Counter(tuple(sorted(x)) for x in cross[['a','b']].itertuples(index=False,name=None)); print('countries',c.country.nunique(),'cross',len(cross),'domestic',len(edges)-len(cross)); print('pairs',pairs.most_common(20)); d=pd.concat([l.source,l.target]).value_counts(); print('top cities'); print(c.set_index('id').loc[d.head(12).index,['name','country']].assign(degree=d.head(12)).to_string());\nadj={x:set() for x in c.country};\nfor a,b in pairs: adj[a].add(b); adj[b].add(a)\nremaining=set(adj); components=[]\nwhile remaining:\n stack=[remaining.pop()]; comp=set(stack)\n while stack:\n  for n in adj[stack.pop()] & remaining: remaining.remove(n); comp.add(n); stack.append(n)\n components.append(comp)\nprint('components',len(components),sorted([(len(x), sorted(x) if len(x)<10 else '') for x in components],reverse=True)); print('countries examples',sorted(c.country.unique()))",
+  "import pandas as pd, collections\np='{data}/'\nc=pd.read_csv(p+'cities.csv'); l=pd.read_csv(p+'links.csv'); lookup=c.set_index('id'); a=l.source.map(lookup.country); b=l.target.map(lookup.country); count=collections.Counter(tuple(sorted((x,y))) for x,y in zip(a,b) if x!=y); print('ranking:',count.most_common(10)); print('St Petersburg partners',sum(l.source.eq('Q656')|l.target.eq('Q656'))); adj={i:set() for i in c.id};\nfor x,y in l.itertuples(index=False,name=None): adj[x].add(y);adj[y].add(x)\nr=set(adj); sizes=[]\nwhile r:\n s=[r.pop()]; n=0\n while s:\n  x=s.pop();n+=1; neigh=adj[x]&r;r.difference_update(neigh);s.extend(neigh)\n sizes.append(n)\nprint('city graph components',len(sizes),'largest',max(sizes),'isolates',sum(x==1 for x in sizes)); print('country counts',len(set(c.country)))"
  ],
- "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). Germany and Poland lead the dataset with 344 recorded twin-city links.",
- "seconds": 21.6,
+ "reply": "[View the Datawrapper graphic](https://app.datawrapper.de/edit/3zTEA/visualize).\n\nGermany–Poland leads with 344 links. All 191 country labels connect when grouped by country, while the city network has 364 separate components. Saint Petersburg has the most recorded partners: 96.",
+ "seconds": 39.6,
  "cost_usd": null,
- "input_tokens": 57763,
- "output_tokens": 1281
+ "input_tokens": 97850,
+ "output_tokens": 1989
 }

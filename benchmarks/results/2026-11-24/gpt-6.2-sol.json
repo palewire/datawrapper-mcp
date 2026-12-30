@@ -2,91 +2,98 @@
  "task_id": "2026-11-24",
  "model": "gpt-6.2-sol",
  "chart": {
-  "chart_type": "bar",
-  "chart_config": {
-   "title": "Specific filming spots make up 57% of UK records and 7% of Canada’s",
-   "intro": "Share of Wikidata production–location links that name a specific spot, among the 12 countries with the most recorded links.",
-   "notes": "Specific spots include buildings, streets, parks and studios. Other links name a city, town or district. Each link pairs one production with one place. Shares describe Wikidata coverage.",
-   "source_name": "Movie Scene Map / Wikidata (P915), via TidyTuesday",
-   "source_url": "https://moviescenemap.com/data/",
-   "label_column": "Country",
-   "bar_column": "Specific spot share",
-   "show_value_labels": true,
-   "value_label_format": "0.0%",
-   "sort_bars": true,
-   "custom_range": [
-    0,
-    1
-   ],
-   "base_color": "#276D78",
-   "aria_description": "Horizontal bar chart comparing the share of filming location links that name a specific spot. The United Kingdom ranks highest at 57.4%, followed by the Czech Republic at 50.9%. Canada ranks lowest at 6.9% among the 12 countries shown."
-  },
+  "chart_type": "table",
   "data": {
-   "Country": [
-    "United Kingdom",
-    "Czech Republic",
-    "France",
-    "Germany",
-    "Sweden",
-    "Finland",
-    "Australia",
-    "Russia",
-    "Italy",
-    "United States",
-    "Spain",
-    "Canada"
+   "Decade": [
+    "1880s",
+    "1890s",
+    "1900s",
+    "1910s",
+    "1920s",
+    "1930s",
+    "1940s",
+    "1950s",
+    "1960s",
+    "1970s",
+    "1980s",
+    "1990s",
+    "2000s",
+    "2010s",
+    "2020–26"
    ],
-   "Specific spot share": [
-    0.57372,
-    0.50909,
-    0.35439,
-    0.30493,
-    0.26276,
-    0.22573,
-    0.22559,
-    0.20433,
-    0.20348,
-    0.14514,
-    0.13699,
-    0.06943
+   "Leading city or town": [
+    "Hanover, Leeds and Paris",
+    "Baku",
+    "Fort Lee",
+    "Fort Lee",
+    "Los Angeles",
+    "Berlin and Kernville",
+    "New York City",
+    "Paris",
+    "Paris",
+    "New York City",
+    "New York City",
+    "Los Angeles",
+    "Los Angeles",
+    "Los Angeles",
+    "Los Angeles"
    ],
-   "Specific spot links": [
-    1109,
-    252,
-    836,
-    229,
-    103,
-    93,
-    67,
-    85,
-    152,
-    845,
-    160,
-    104
-   ],
-   "Total links": [
-    1933,
-    495,
-    2359,
-    751,
-    392,
-    412,
-    297,
-    416,
-    747,
-    5822,
-    1168,
-    1498
+   "Productions": [
+    1,
+    5,
+    10,
+    51,
+    15,
+    7,
+    13,
+    34,
+    48,
+    76,
+    132,
+    177,
+    266,
+    352,
+    80
+   ]
+  },
+  "chart_config": {
+   "title": "From Fort Lee to Paris to Los Angeles",
+   "intro": "Los Angeles leads overall with 1,113 productions, followed by New York City (1,064), Paris (508), Vancouver (491) and London (372). The leaders by release decade tell a different story.",
+   "notes": "Counts cover entries for whole cities, towns or districts. Decades use first release, omit unknown years and end in 2026. Overall totals use all records. Each tied place has the count shown.",
+   "source_name": "Movie Scene Map / Wikidata P915",
+   "source_url": "https://moviescenemap.com/data/",
+   "striped": true,
+   "compact_mode": true,
+   "pagination": false,
+   "get_the_data": true,
+   "columns": [
+    {
+     "column": "Decade",
+     "width": 0.22
+    },
+    {
+     "column": "Leading city or town",
+     "width": 0.48
+    },
+    {
+     "column": "Productions",
+     "width": 0.3,
+     "bar": {
+      "style": "slim",
+      "color": "#176b67"
+     }
+    }
    ]
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()[-8500:])",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); a,b,c=[pd.read_csv(p/f'{x}.csv') for x in ['productions','production_locations','locations']]; d=b.merge(c,on='location_id',validate='many_to_one'); print(a.groupby('kind').n_locations.agg(['size','mean','median'])); print(c[c.resolution=='town'].nlargest(5,'n_productions')[['name','n_productions']]); g=d.dropna(subset=['country']).groupby('country').resolution.agg(total='size',exact=lambda x:x.eq('exact').sum()).nlargest(12,'total'); print(g.assign(pct=(100*g.exact/g.total).round(1)))"
+  "from pathlib import Path\np=Path('{data}'); print(p.exists()); print((p/'readme.md').read_text());\nfor f in p.glob('*.csv'): print(f.name, f.open().readline())",
+  "import pandas as d\nfrom pathlib import Path\np=Path('{data}'); a,b,c=[d.read_csv(p/(x+'.csv')) for x in ['production_locations','productions','locations']]; assert not a.duplicated().any(); assert a.groupby('production_id').size().equals(b.set_index('production_id').n_locations.sort_index()); assert a.groupby('location_id').size().equals(c.set_index('location_id').n_productions.sort_index()); j=a.merge(b,validate='m:1').merge(c,validate='m:1'); t=j.query('resolution==\"town\"').copy(); print(t.groupby(['location_id','name']).size().nlargest(10)); t['decade']=t.year//10*10; print(t.groupby(['decade','name']).size().reset_index(name='n').sort_values(['decade','n'],ascending=[True,False]).groupby('decade').head(2).to_string(index=False)); print(b.groupby('kind').n_locations.agg(['size','mean','median',lambda x:(x>1).mean()])); k=j.assign(exact=j.resolution.eq('exact')).groupby('country').exact.agg(['size','sum','mean']); print(k[k['size']>=100].sort_values('mean',ascending=False).round(3)); print(j.country.isna().sum(), t.year.isna().sum()); print(c[c.name.isin(['London','New York City','Los Angeles'])][['name','location_id','country']])",
+  "import pandas as p\nfrom pathlib import Path\nx=Path('{data}'); a,b,c=[p.read_csv(x/(i+'.csv')) for i in ['production_locations','productions','locations']]; j=a.merge(b).merge(c); t=j.query('resolution==\"town\" and year<=2026').copy(); t['Decade']=(t.year//10*10).astype(int); g=t.groupby(['Decade','location_id','name']).size().rename('n').reset_index(); w=g[g.n.eq(g.groupby('Decade').n.transform('max'))]; print(w.to_string(index=False));print(j.query('year>2026').shape);print(b.groupby('kind').n_locations.agg(['sum',lambda s:s.gt(1).sum()]));print(j.resolution.value_counts())"
  ],
- "reply": "I created a [Datawrapper bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine) comparing the 12 countries with the most recorded Wikidata filming-location links.\n\nSpecific spots accounted for **57.4%** of links in the United Kingdom, **50.9%** in the Czech Republic, and **6.9%** in Canada. Each link pairs one production with one place. The percentages describe how precisely Wikidata records filming locations.",
- "seconds": 18.3,
+ "reply": "I created three Datawrapper panels, checked the figures against the source CSVs, and reviewed the rendered previews. I widened the city-name column after seeing names wrap in the first preview.\n\n- **Los Angeles leads overall, but the leaders changed by decade.** Los Angeles has 1,113 recorded productions, followed by New York City with 1,064. Fort Lee led in the 1900s and 1910s, Paris in the 1950s and 1960s, and New York City in the 1970s and 1980s. Los Angeles led every decade from the 1990s through the partial 2020s. The ranking uses whole-city, town, or district records and groups productions by first release. [City leaders by decade](https://app.datawrapper.de/edit/Wg6Cf/visualize#refine)\n- **TV series have more recorded locations on average.** They average 1.97 places versus 1.63 for films. The median is one for both, but 31.6% of series have multiple recorded locations, compared with 27.0% of films. [TV series and films](https://app.datawrapper.de/edit/m6iQG/visualize#refine)\n- **The United Kingdom has the highest share of records naming a specific spot** among countries and territories with at least 100 production–place links. The UK leads at 57.4%, followed by the Czech Republic at 50.9% and Japan at 47.2%. These percentages measure the detail of Wikidata’s records. The source gives no scene-level information. [Location detail by country](https://app.datawrapper.de/edit/i7HQz/visualize#refine)",
+ "seconds": 62.3,
  "cost_usd": null,
- "input_tokens": 63289,
- "output_tokens": 828
+ "input_tokens": 208206,
+ "output_tokens": 2552
 }

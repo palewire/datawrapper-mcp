@@ -11,15 +11,52 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from datawrapper import get_chart
 
-from .harnesses import HARNESSES, Harness, NotRunError, Server, Transcript
+from .harnesses import (
+    HARNESSES,
+    ROOT,
+    Call,
+    Harness,
+    NotRunError,
+    Server,
+    Transcript,
+)
 from .models import Model
+from .render import DATAWRAPPER_ERRORS, PICTURE_WIDTH
 from .results import ResultStore, RunResult
 from .tasks import DATA, Task
 
 RUNS = Path(__file__).with_name("runs")
 # Words that mean the provider wants us to slow down.
 RATE_LIMITED = re.compile(r"429|529|rate.?limit|too many requests|overloaded", re.I)
+
+
+def delete_draft(chart_id: str) -> None:
+    """Move one draft to the Datawrapper trash.
+
+    Args:
+        chart_id: The draft.
+
+    Examples:
+        >>> delete_draft("abcde")  # doctest: +SKIP
+    """
+    get_chart(chart_id).delete()
+
+
+def draft_picture(chart_id: str) -> bytes:
+    """Draw one of the model's own drafts.
+
+    Args:
+        chart_id: The draft.
+
+    Returns:
+        The PNG.
+
+    Examples:
+        >>> draft_picture("abcde")  # doctest: +SKIP
+    """
+    return bytes(get_chart(chart_id).export_png(width=PICTURE_WIDTH, zoom=1))
 
 
 def inline(arguments: dict[str, Any], folders: tuple[Path, ...]) -> dict[str, Any]:
@@ -49,6 +86,46 @@ def inline(arguments: dict[str, Any], folders: tuple[Path, ...]) -> dict[str, An
     else:
         rows = json.loads(path.read_text("utf-8"))
     return arguments | {"data": rows}
+
+
+def final_chart(
+    calls: list[Call], folders: tuple[Path, ...]
+) -> tuple[str, dict[str, Any]] | None:
+    """Work out the chart a model ended on.
+
+    A model may make more than one. The one it last created or changed counts,
+    with only its own changes folded in.
+
+    Args:
+        calls: The tool calls, in order.
+        folders: The only folders a data file may be read from.
+
+    Returns:
+        The chart's ID and the arguments that draw it, or None if it made none.
+
+    Examples:
+        >>> first = Call("create_chart", {"chart_type": "bar"}, made="a")
+        >>> second = Call("create_chart", {"chart_type": "line"}, made="b")
+        >>> final_chart([first, second], ())
+        ('b', {'chart_type': 'line'})
+    """
+    charts: dict[str, dict[str, Any]] = {}
+    last = None
+    for call in calls:
+        if call.error is not None:
+            continue
+        if call.name == "create_chart" and call.made:
+            last = call.made
+            charts[last] = inline(call.arguments, folders)
+        elif call.name == "update_chart" and call.arguments.get("chart_id") in charts:
+            last = call.arguments["chart_id"]
+            chart = charts[last]
+            change = inline(call.arguments, folders)
+            config = chart.get("chart_config") or {}
+            chart["chart_config"] = config | (change.get("chart_config") or {})
+            if change.get("data"):
+                chart["data"] = change["data"]
+    return (last, charts[last]) if last else None
 
 
 def to_result(
@@ -81,28 +158,19 @@ def to_result(
         >>> run.reply
         'Saved to {out}/a.csv'
     """
+    # Models sometimes retype a path, so the folders above are taken out too.
+    folders = ((out, "{out}"), (data, "{data}"), (ROOT, "{repo}"), (Path.home(), "~"))
 
     def hide(text: str) -> str:
-        for folder, name in ((out, "{out}"), (data, "{data}")):
+        for folder, name in folders:
             text = text.replace(str(folder), name)
         return text
 
-    chart: dict[str, Any] | None = None
-    for call in transcript.calls:
-        if call.error is not None:
-            continue
-        if call.name == "create_chart" and chart is None:
-            chart = inline(call.arguments, (data, out))
-        elif call.name == "update_chart" and chart is not None:
-            change = inline(call.arguments, (data, out))
-            config = chart.get("chart_config") or {}
-            chart["chart_config"] = config | (change.get("chart_config") or {})
-            if change.get("data"):
-                chart["data"] = change["data"]
+    chart = final_chart(transcript.calls, (data, out))
     return RunResult(
         task_id=task.id,
         model=model.key,
-        chart=chart,
+        chart=chart[1] if chart else None,
         code=[
             hide(str(c.arguments.get("code", "")))
             for c in transcript.calls
@@ -188,6 +256,9 @@ class Runner:
         report: Where to send progress messages.
         throttle: Shared pause for rate limits.
         harnesses: How to reach each kind of model.
+        review: Whether models see real previews and are asked to check them.
+        delete: Deletes one draft. Tests pass a fake.
+        picture: Draws one draft. Tests pass a fake.
     """
 
     store: ResultStore
@@ -200,6 +271,9 @@ class Runner:
     harnesses: dict[str, Harness] = field(
         default_factory=lambda: {name: kind() for name, kind in HARNESSES.items()}
     )
+    review: bool = False
+    delete: Callable[[str], None] = delete_draft
+    picture: Callable[[str], bytes] = draft_picture
 
     def run(self, models: list[Model], tasks: list[Task]) -> int:
         """Run every missing pair of model and week.
@@ -247,20 +321,82 @@ class Runner:
         data = (self.data / task.id).resolve()
         out = (self.runs / task.id / model.key).resolve()
         out.mkdir(parents=True, exist_ok=True)
+        # Beside the model's folder, not in it, so the model cannot change it.
+        drafts = out.with_suffix(".drafts") if self.review else None
+        server = Server(data, out, drafts=drafts)
         for attempt in range(1, self.attempts + 1):
             self.throttle.wait()
             try:
                 transcript = self.harnesses[model.harness].ask(
-                    task.request(data, out), model.name, Server(data, out)
+                    task.request(data, out, self.review), model.name, server
                 )
             except NotRunError as error:
                 self.report(f"{name}: attempt {attempt} did not run, {error}")
                 if RATE_LIMITED.search(str(error)):
                     self.throttle.slow_down()
                 continue
-            result = to_result(task, model, transcript, data, out)
-            self.store.save(result)
+            else:
+                result = to_result(task, model, transcript, data, out)
+                self.store.save(result)
+                # Before the draft is deleted below.
+                if drafts:
+                    self._keep_picture(result, transcript, (data, out))
+            finally:
+                if drafts:
+                    self._clean(drafts)
             made = "made a chart" if result.chart else "made no chart"
             self.report(f"{name}: {made} in {result.seconds:.0f}s")
             return True
         return False
+
+    def _keep_picture(
+        self, result: RunResult, transcript: Transcript, folders: tuple[Path, ...]
+    ) -> None:
+        """Save a picture of the chart a model ended on, from its own draft.
+
+        If it cannot be drawn now, the render command can rebuild it later.
+
+        Args:
+            result: The run.
+            transcript: What the model did.
+            folders: The only folders a data file may be read from.
+
+        Examples:
+            >>> runner._keep_picture(result, transcript, ())  # doctest: +SKIP
+        """
+        path = self.runs / "images" / result.model / f"{result.task_id}.png"
+        path.unlink(missing_ok=True)
+        chart = final_chart(transcript.calls, folders)
+        if not chart:
+            return
+        try:
+            picture = self.picture(chart[0])
+        # The run still counts without its picture.
+        except DATAWRAPPER_ERRORS as error:
+            self.report(f"{result.model} week {result.task_id}: no picture, {error}")
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(picture)
+
+    def _clean(self, drafts: Path) -> None:
+        """Delete the drafts one run made.
+
+        A draft that cannot be deleted stays listed in the file.
+
+        Args:
+            drafts: The file listing them.
+
+        Examples:
+            >>> Runner(ResultStore())._clean(Path("nowhere"))
+        """
+        if not drafts.is_file():
+            return
+        left = []
+        for chart_id in drafts.read_text("utf-8").split():
+            try:
+                self.delete(chart_id)
+            # One draft that will not delete should not stop the rest.
+            except DATAWRAPPER_ERRORS:
+                self.report(f"Could not delete draft {chart_id}. Delete it by hand.")
+                left.append(chart_id)
+        drafts.write_text("".join(f"{i}\n" for i in left), encoding="utf-8")

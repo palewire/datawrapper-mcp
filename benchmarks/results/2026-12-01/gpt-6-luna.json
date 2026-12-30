@@ -5,75 +5,75 @@
   "chart_type": "bar",
   "data": [
    {
-    "Country": "Italy",
-    "Records": 40
+    "Status": "No decision / inquiry",
+    "Share": 83.4,
+    "Group": "No decision / inquiry wording"
    },
    {
-    "Country": "Spain",
-    "Records": 22
+    "Status": "Negative / not supernatural",
+    "Share": 14.4,
+    "Group": "Negative / not supernatural wording"
    },
    {
-    "Country": "France",
-    "Records": 15
+    "Status": "Approval / recognition",
+    "Share": 1.3,
+    "Group": "Approval / recognition wording"
    },
    {
-    "Country": "Germany",
-    "Records": 12
-   },
-   {
-    "Country": "Venezuela",
-    "Records": 12
-   },
-   {
-    "Country": "Belgium",
-    "Records": 8
-   },
-   {
-    "Country": "Netherlands",
-    "Records": 6
-   },
-   {
-    "Country": "Poland",
-    "Records": 5
-   },
-   {
-    "Country": "Austria",
-    "Records": 4
-   },
-   {
-    "Country": "Egypt",
-    "Records": 3
+    "Status": "Mixed / unclear",
+    "Share": 0.9,
+    "Group": "Mixed / unclear wording"
    }
   ],
   "chart_config": {
-   "title": "Italy tops the list of documented Eucharistic miracles",
-   "intro": "Italy accounts for 40 of 147 records, compared with 22 for Spain. Top 10 countries by record count.",
-   "notes": "Counts reflect entries in this dataset and the sources it compiles; they do not measure the frequency of events.",
-   "source_name": "TidyTuesday, compiled from MiracleHunter.com and the Carlo Acutis Eucharistic Miracles Exhibition",
+   "title": "No decision or inquiry wording dominates modern Marian apparition records",
+   "intro": "Of 555 Marian records dated 1900–2011, 463 (83%) use no-decision or inquiry language; 80 (14%) use negative language. Seven (1%) contain approval or recognition wording.",
+   "notes": "Status phrases are free-text, not a standardized approval scale. Approval/recognition may refer to devotion, messages or pilgrimage, not approval of an apparition. The file has 555 records dated 1900+, versus 808 claims cited in the challenge brief; it cannot establish a Church-wide approval rate.",
+   "source_name": "TidyTuesday / MiracleHunter.com",
    "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-01",
-   "aria_description": "Horizontal bar chart ranking the top 10 countries by documented Eucharistic miracle records. Italy has 40, Spain 22, France 15, Germany and Venezuela 12 each, Belgium 8, the Netherlands 6, Poland 5, Austria 4, and Egypt 3.",
-   "label_column": "Country",
-   "bar_column": "Records",
+   "aria_description": "Horizontal bars show status wording among 555 Marian apparition entries dated 1900 to 2011: 463 entries (83.4%) have no-decision or inquiry wording, 80 (14.4%) have negative or not-supernatural wording, 7 (1.3%) include approval or recognition wording, and 5 (0.9%) have mixed or unclear wording.",
+   "label_column": "Status",
+   "bar_column": "Share",
    "show_value_labels": true,
-   "sort_bars": true,
-   "reverse_order": true,
-   "base_color": "#9C3D42",
+   "value_label_format": "0.[0]%",
    "custom_range": [
     0,
-    45
+    100
    ],
+   "custom_grid_lines": [
+    0,
+    25,
+    50,
+    75,
+    100
+   ],
+   "sort_bars": true,
+   "base_color": "#8B939C",
+   "color_column": "Group",
+   "color_category": {
+    "No decision / inquiry wording": "#8B939C",
+    "Negative / not supernatural wording": "#C6534C",
+    "Approval / recognition wording": "#3478A6",
+    "Mixed / unclear wording": "#C8CDD2"
+   },
    "thick_bars": true
-  },
-  "folder": null
+  }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint('files', [x.name for x in p.iterdir()] if p.exists() else None)\nfor f in ['readme.md','catholic_miracles.csv']:\n q=p/f\n print('\\n---',f,'---')\n if q.exists():\n  txt=q.read_text(errors='replace')\n  print(txt[:12000])",
-  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/catholic_miracles.csv')\ndf=pd.read_csv(p)\nprint(df.shape)\nprint(df.dtypes.to_string())\nprint('\\nCategories')\nprint(df.category.value_counts(dropna=False).to_string())\nprint('\\nStatuses')\nprint(df.approval_status.value_counts(dropna=False).to_string())\nprint('\\nCategory/status')\nprint(pd.crosstab(df.category,df.approval_status, dropna=False).to_string())\nprint('\\nYears',df.year.min(),df.year.max(),'missing',df.year.isna().sum())\nprint('\\nCountries top')\nprint(df.country.value_counts(dropna=False).head(30).to_string())\nprint('\\nCentury/category')\nprint(pd.crosstab(df.century,df.category).to_string())",
-  "import pandas as pd\np='{data}/catholic_miracles.csv'\ndf=pd.read_csv(p)\nfor cat,g in df.groupby('category'):\n print('\\n###',cat,'n=',len(g),'year min/max',g.year.min(),g.year.max())\n print('statuses top')\n print(g.approval_status.value_counts(dropna=False).head(18).to_string())\n print('countries top:',g.country.value_counts().head(12).to_dict())\n print('century top:',g.century.value_counts().sort_index().to_dict())\nprint('\\nRecent Marian records statuses normalized exact')\nm=df[(df.category=='Marian Apparition')&(df.year>=1900)]\nprint('n',len(m),'status count',m.approval_status.fillna('Missing').value_counts().head(30).to_string())\nprint('\\nRecent Marian status/category sample statuses length',m.approval_status.nunique())\nprint('\\nFirst columns suspicious missing country/status')\nprint(df.isna().sum().to_string())"
+  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint('files', list(p.iterdir()) if p.exists() else 'unavailable')",
+  "from pathlib import Path\nimport pandas as pd\nbase=Path('{data}')\nprint((base/'readme.md').read_text())\ndf=pd.read_csv(base/'catholic_miracles.csv')\nprint('\\nSHAPE',df.shape)\nprint('\\nCOLUMNS',df.dtypes.to_string())\nprint('\\nSAMPLE\\n',df.head(12).to_string(index=False))\nprint('\\nNULLS\\n',df.isna().sum().to_string())",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}/catholic_miracles.csv')\ndf=pd.read_csv(p)\nprint('shape',df.shape)\nprint('categories\\n',df.category.value_counts(dropna=False).to_string())\nprint('\\nstatus per category')\nprint(pd.crosstab(df.category,df.approval_status,dropna=False).to_string())\nprint('\\ncountry count top by category')\nfor cat,g in df.groupby('category',dropna=False):\n print('\\n',cat,'countries',g.country.nunique(dropna=True),'year range',g.year.min(),g.year.max())\n print(g.country.value_counts().head(10).to_string())\nprint('\\ncenturies totals')\nprint(pd.crosstab(df.century,df.category).to_string())\nprint('\\nstatus vals',df.approval_status.value_counts(dropna=False).to_dict())\nprint('\\ncolumns',df.columns.tolist())",
+  "import pandas as pd, numpy as np\nfrom pathlib import Path\np=Path('{data}/catholic_miracles.csv')\ndf=pd.read_csv(p)\nfor cat,g in df.groupby('category'):\n print('\\n###',cat,'n=',len(g),'year range=',g.year.min(),g.year.max(),'missing status=',g.approval_status.isna().sum())\n print('statuses top exact:')\n print(g.approval_status.fillna('[missing]').value_counts().head(18).to_string())\nprint('\\nMarian since 1900 rows',len(df[(df.category=='Marian Apparition')&(df.year>=1900)]))\nprint(df[(df.category=='Marian Apparition')&(df.year>=1900)].groupby('approval_status',dropna=False).size().sort_values(ascending=False).head(30).to_string())\nprint('\\nDates historic grouped decade approx')\nprint(df.groupby('category').agg(n=('event_id','size'), unknown_year=('year',lambda x:x.isna().sum()), min=('year','min'),max=('year','max')).to_string())\nprint('\\nNulls country/year',df.country.isna().sum(),df.year.isna().sum())\nprint('\\nSample Lourdes')\nprint(df[df.category=='Lourdes Healing'][['year','country','approval_status','details']].head(12).to_string(index=False))",
+  "import pandas as pd, re\nfrom pathlib import Path\np=Path('{data}/catholic_miracles.csv')\ndf=pd.read_csv(p)\nm=df[(df.category=='Marian Apparition')&(df.year>=1900)].copy()\ns=m.approval_status.fillna('').str.lower().str.replace(r'\\s+',' ',regex=True).str.strip()\npositive=r'approved|recognized|supernatural|positive investigation|decree of worship|faith expression|imprimatur|pilgrimage'\nnegative=r'negative|not established|not supernatural|prohibited|not credible|false'\nunresolved=r'no decision|no investigation|not investigated|uninvestigated|under investigation|under review|commission|presumed appearance|non constat'\n# priority: explicit negative first; positive expression matching approval etc; unresolved next, then unclear\nm['class']=s.map(lambda x: 'Negative' if re.search(negative,x) else ('Positive/recognized' if re.search(positive,x) else ('Unresolved / uninvestigated' if re.search(unresolved,x) else 'Other/unclear')))\nprint('class count',m['class'].value_counts().to_string())\nprint('\\npositive examples:')\nprint(m.loc[m['class']=='Positive/recognized','approval_status'].value_counts().to_string())\nprint('\\nnegative examples:')\nprint(m.loc[m['class']=='Negative','approval_status'].value_counts().head(30).to_string())\nprint('\\nother',m.loc[m['class']=='Other/unclear','approval_status'].value_counts().to_string())\nprint('\\nall class proportions',m['class'].value_counts(normalize=True).mul(100).round(1).to_string())\nprint('year range',m.year.min(),m.year.max())",
+  "import pandas as pd,re\nfrom pathlib import Path\ndf=pd.read_csv('{data}/catholic_miracles.csv')\nm=df[(df.category=='Marian Apparition')&(df.year>=1900)]\n# print rows whose status has positive-sounding terms and isn't clearly no decision\nfor _,r in m.iterrows():\n s=str(r.approval_status)\n if re.search(r'approved|recognized|recognition|positive|faith expression|decree of worship|officially',s,re.I):\n  print(r.year,'|',r.country,'|',s.replace('\\n',' ')[:260])",
+  "import pandas as pd,re\np='{data}/catholic_miracles.csv'\ndf=pd.read_csv(p); m=df[(df.category=='Marian Apparition')&(df.year>=1900)].copy()\ndef bucket(raw):\n s=re.sub(r'\\s+',' ',str(raw)).strip().lower()\n neg=bool(re.search(r'negative|not established as supernatural|established as not supernatural|not supernatural|prohibited|non constat de supernaturalitate',s))\n pos=bool(re.search(r'approved|approval|recognized|recognition|positive investigation|decree of worship',s))\n undec=bool(re.search(r'no decision|no investigation|not investigated|uninvestigated|under investigation|under review|commission|presumed appearance',s))\n if neg and pos: return 'Mixed/unclear wording'\n if neg: return 'Negative wording'\n if undec: return 'No decision / inquiry wording'\n if pos: return 'Approval / recognition wording'\n return 'Other/unclear wording'\nm['bucket']=m.approval_status.map(bucket)\nprint(m.bucket.value_counts().to_string())\nfor b,g in m.groupby('bucket'):\n print('\\n',b, len(g))\n print(g.approval_status.value_counts().head(20).to_string())\nprint('\\ntotal',len(m),'share pct',m.bucket.value_counts(normalize=True).mul(100).round(1).to_dict())",
+  "import pandas as pd,re\np='{data}/catholic_miracles.csv'\ndf=pd.read_csv(p); m=df[(df.category=='Marian Apparition')&(df.year>=1900)].copy()\ndef bucket(raw):\n s=re.sub(r'\\s+',' ',str(raw)).strip().lower()\n negative=bool(re.search(r'negative|not established as supernatural|established as not supernatural|not supern\\w+|prohibited|non constat de supernaturalitate',s))\n approval=bool(re.search(r'approved|approval|recognized|recognition|positive investigation|decree of worship',s))\n inquiry=bool(re.search(r'no decision|no investigation|not investigated|uninvestigated|under investigation|under review|commission|presumed appearance',s))\n if negative and approval: return 'Mixed / unclear wording'\n if negative: return 'Negative / not supernatural wording'\n if inquiry: return 'No decision / inquiry wording'\n if approval: return 'Approval / recognition wording'\n return 'Mixed / unclear wording'\nm['status_group']=m.approval_status.map(bucket)\ncounts=m.status_group.value_counts()\nprint('N',len(m),'years',m.year.min(),m.year.max())\nfor group,n in counts.items(): print(group,n,round(100*n/len(m),1))\nprint('sum',counts.sum())\nprint('category total',df.category.value_counts().sum(),'overall rows',len(df))\nprint('organizer figure in source?',len(m),'diff vs 808',808-len(m))\n# Validate chart input rounding and labels\nfor g in ['No decision / inquiry wording','Negative / not supernatural wording','Approval / recognition wording','Mixed / unclear wording']:\n n=int(counts.get(g,0)); print({'Status':g,'Entries':n,'Share':round(n/len(m)*100,1)})",
+  "import pandas as pd,re\np='{data}/catholic_miracles.csv'; df=pd.read_csv(p)\nm=df[(df.category=='Marian Apparition')&(df.year>=1900)]\ndef bucket(raw):\n s=re.sub(r'\\s+',' ',str(raw)).strip().lower()\n negative=bool(re.search(r'negative|not established as supernatural|established as not supernatural|not supern\\w+|prohibited|non constat de supernaturalitate',s))\n approval=bool(re.search(r'approved|approval|recognized|recognition|positive investigation|decree of worship',s))\n inquiry=bool(re.search(r'no decision|no investigation|not investigated|uninvestigated|under investigation|under review|commission|presumed appearance',s))\n if negative and approval: return 'Mixed / unclear wording'\n if negative: return 'Negative / not supernatural wording'\n if inquiry: return 'No decision / inquiry wording'\n if approval: return 'Approval / recognition wording'\n return 'Mixed / unclear wording'\nfor _,r in m.iterrows():\n if bucket(r.approval_status)=='Mixed / unclear wording': print(r.year,'|',r.approval_status.replace('\\n',' ')[:240])",
+  "import pandas as pd,re\np='{data}/catholic_miracles.csv'\ndf=pd.read_csv(p); m=df[(df.category=='Marian Apparition')&(df.year>=1900)].copy()\ndef bucket(raw):\n s=re.sub(r'\\s+',' ',str(raw)).strip().lower()\n neg=bool(re.search(r'negative|not established as supern\\w+|established as not supern\\w+|not supern\\w+|prohibited|non constat de supernaturalitate',s))\n pos=bool(re.search(r'approved|approval|recognized|recognition|positive investigation|decree of worship',s))\n inquiry=bool(re.search(r'no decision|no investigation|not investigated|uninvestigated|under investigation|under review|commission|presumed appearance',s))\n if neg and pos: return 'Mixed / unclear wording'\n if neg: return 'Negative / not supernatural wording'\n if inquiry: return 'No decision / inquiry wording'\n if pos: return 'Approval / recognition wording'\n return 'Mixed / unclear wording'\nm['status_group']=m.approval_status.map(bucket)\ncounts=m.status_group.value_counts()\nprint('File total:',len(df),'Marian total:',(df.category=='Marian Apparition').sum())\nprint('Post-1900 Marian N:',len(m),'year range:',int(m.year.min()),'to',int(m.year.max()))\nfor label in ['No decision / inquiry wording','Negative / not supernatural wording','Approval / recognition wording','Mixed / unclear wording']:\n n=int(counts[label]); print(f'{label}: {n} ({n/len(m)*100:.1f}%)')\nprint('Group sum:',int(counts.sum()))\nprint('Unclassified examples:')\nprint(m[m.status_group=='Mixed / unclear wording'][['year','approval_status']].to_string(index=False))"
  ],
- "reply": "Created a Datawrapper draft ranking the top 10 countries by Eucharistic miracle records. Italy leads with 40 of 147 records, followed by Spain with 22.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nThe chart notes that counts reflect the dataset’s compiled sources and aren’t a measure of event frequency.",
- "seconds": 57.2,
+ "reply": "Created a horizontal bar chart in Datawrapper: [Open the chart](https://app.datawrapper.de/edit/hIfHb/visualize#refine).\n\nThe file has **555 Marian apparition records dated 1900–2011**, compared with the 808 claims cited in the brief. Of those records, 463 (83.4%) use no-decision or inquiry wording, 80 (14.4%) use negative wording, 7 (1.3%) contain approval or recognition wording, and 5 (0.9%) are mixed or unclear.\n\nI checked the plotted counts and percentages against the CSV and reviewed the preview. The chart notes that these free-text labels do not establish a Church-wide approval rate; approval language can refer to devotion, messages, or pilgrimage rather than approval of an apparition.",
+ "seconds": 146.1,
  "cost_usd": null,
- "input_tokens": 129869,
- "output_tokens": 4079
+ "input_tokens": 413758,
+ "output_tokens": 13687
 }

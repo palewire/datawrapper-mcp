@@ -3,7 +3,11 @@
 The model's code runs in a Docker container with no network, which can read the
 week's data and write only to this run's folder.
 
-Run as: python chart_server.py CHECKOUT DATA OUT
+Given a DRAFTS file, it uses the REAL Datawrapper so the model can see its
+chart. It then limits the model to drafts it made itself, and lists them there
+so they can be deleted.
+
+Run as: python chart_server.py CHECKOUT DATA OUT [DRAFTS]
 """
 
 import os
@@ -20,6 +24,17 @@ from fastmcp.tools import ToolResult
 IMAGE = "datawrapper-benchmark-python"
 SECONDS_ALLOWED = 120
 CHARACTERS_SHOWN = 15000
+# The only tools a model may use on a real account.
+DRAFT_TOOLS = frozenset(
+    {
+        "run_python",
+        "get_chart_schema",
+        "get_guide",
+        "create_chart",
+        "update_chart",
+        "get_chart",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -162,13 +177,126 @@ class KeepFilesInside(Middleware):
         return cast("ToolResult", await call_next(context))
 
 
-def main(checkout: Path, data: Path, out: Path) -> None:
-    """Serve the checkout's tools, faking Datawrapper.
+class DraftsOnly(Middleware):
+    """Keep a model on a real account to drafts it made itself."""
+
+    def __init__(self, drafts: Path) -> None:
+        """Remember where to list the drafts.
+
+        Args:
+            drafts: The file. It must be somewhere the model cannot write.
+
+        Examples:
+            >>> DraftsOnly(Path("d")).made
+            set()
+        """
+        self.drafts = drafts
+        self.made: set[str] = set()
+
+    def refusal(self, tool: str, arguments: dict[str, object]) -> str | None:
+        """Say why a call is not allowed.
+
+        Args:
+            tool: The tool.
+            arguments: What the model sent.
+
+        Returns:
+            The reason, or None if the call is allowed.
+
+        Examples:
+            >>> DraftsOnly(Path("d")).refusal("delete_chart", {})
+            'delete_chart is turned off here.'
+            >>> DraftsOnly(Path("d")).refusal("get_chart", {"chart_id": "abc"})
+            'You can only work on charts you created in this task.'
+        """
+        if tool not in DRAFT_TOOLS:
+            return f"{tool} is turned off here."
+        if (
+            tool in ("get_chart", "update_chart")
+            and arguments.get("chart_id") not in self.made
+        ):
+            return "You can only work on charts you created in this task."
+        config = str(arguments.get("chart_config", ""))
+        if arguments.get("folder") or "folder_id" in config or "organization" in config:
+            return "Charts cannot be put in folders or teams here."
+        return None
+
+    async def on_call_tool(
+        self, context: MiddlewareContext, call_next: CallNext
+    ) -> ToolResult:
+        """Check each call, and note each draft made.
+
+        Args:
+            context: The call.
+            call_next: What runs the tool.
+
+        Returns:
+            What the tool returns.
+
+        Raises:
+            ToolError: The call is not allowed.
+
+        Examples:
+            The server calls this on its own::
+
+                await middleware.on_call_tool(context, call_next)
+        """
+        arguments = context.message.arguments or {}
+        # Only the token the benchmark was started with is ever used.
+        arguments.pop("access_token", None)
+        if reason := self.refusal(context.message.name, arguments):
+            raise ToolError(reason)
+        result = cast("ToolResult", await call_next(context))
+        if context.message.name == "create_chart":
+            # Imported here because the server runs this file as a script.
+            from benchmarks.harnesses import created_id
+
+            if chart_id := created_id(result.content):
+                self.made.add(chart_id)
+                with self.drafts.open("a", encoding="utf-8") as listed:
+                    listed.write(f"{chart_id}\n")
+        return result
+
+
+class TextAndPicture(Middleware):
+    """Send models the reply's words and picture, not the app preview.
+
+    Claude Code and Codex hand a model a reply's structured content in place of
+    its text and picture. This server puts its app preview there, so without
+    this the model gets the picture only as a long run of characters.
+    """
+
+    async def on_call_tool(
+        self, context: MiddlewareContext, call_next: CallNext
+    ) -> ToolResult:
+        """Drop the app preview from a reply that has other content.
+
+        Args:
+            context: The call.
+            call_next: What runs the tool.
+
+        Returns:
+            The reply's content.
+
+        Examples:
+            The server calls this on its own::
+
+                await middleware.on_call_tool(context, call_next)
+        """
+        result = cast("ToolResult", await call_next(context))
+        if context.message.name not in ("create_chart", "update_chart"):
+            return result
+        return ToolResult(content=result.content)
+
+
+def main(checkout: Path, data: Path, out: Path, drafts: Path | None = None) -> None:
+    """Serve the checkout's tools, faking Datawrapper unless drafts are listed.
 
     Args:
         checkout: The copy of this project to serve.
         data: The week's files.
         out: Where the model may save files.
+        drafts: When set, use the real Datawrapper and list the drafts here.
 
     Examples:
         The benchmark starts it for each run::
@@ -179,15 +307,19 @@ def main(checkout: Path, data: Path, out: Path) -> None:
     # Imported here so they come from the checkout being served.
     from tests.model.fake_server import fake_datawrapper
 
-    fake_datawrapper()
+    if drafts is None:
+        fake_datawrapper()
 
     from datawrapper_mcp.server import mcp
 
     sandbox = Sandbox(data.resolve(), out.resolve())
+    mcp.add_middleware(TextAndPicture())
     mcp.add_middleware(KeepFilesInside(sandbox))
+    if drafts is not None:
+        mcp.add_middleware(DraftsOnly(drafts))
     mcp.tool(sandbox.run_python)
     mcp.run(transport="stdio", show_banner=False)
 
 
 if __name__ == "__main__":
-    main(*(Path(argument).resolve() for argument in sys.argv[1:4]))
+    main(*(Path(argument).resolve() for argument in sys.argv[1:5]))

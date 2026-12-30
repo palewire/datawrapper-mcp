@@ -2,70 +2,114 @@
  "task_id": "2026-08-18",
  "model": "gpt-6-luna",
  "chart": {
-  "chart_type": "dot_plot",
+  "chart_type": "line",
   "data": [
    {
-    "Section": "Listening",
-    "Academic": 6.838010907,
-    "General training": 6.3645118
+    "Cohort": "2022–23",
+    "English · Academic": 6.8,
+    "German · Academic": 7.6,
+    "English · General": 6.7,
+    "German · General": 7.2
    },
    {
-    "Section": "Reading",
-    "Academic": 7.395086658,
-    "General training": 6.956829381
+    "Cohort": "2023–24",
+    "English · Academic": 6.917854,
+    "German · Academic": 7.614223,
+    "English · General": 6.625606,
+    "German · General": 7.191711
    },
    {
-    "Section": "Writing",
-    "Academic": 6.489287835,
-    "General training": 6.499712459
-   },
-   {
-    "Section": "Speaking",
-    "Academic": 7.254160143,
-    "General training": 7.108837094
+    "Cohort": "2024–25",
+    "English · Academic": 7.057243,
+    "German · Academic": 7.601557,
+    "English · General": 6.795119,
+    "German · General": 7.170172
    }
   ],
   "chart_config": {
-   "title": "For English-first-language test takers, the lowest-scoring section varies by test type",
-   "intro": "2024–2025 mean band scores by IELTS section. Writing is lowest for Academic; Listening is lowest for General Training.",
-   "notes": "Scores are group means on the IELTS 1–9 band scale. These descriptive comparisons do not explain why scores differ.",
-   "source_name": "IELTS Research",
+   "title": "Native English candidates don’t lead IELTS scores",
+   "intro": "German ranked first in both test types in all three cohorts; English placed 3rd–6th among 40 first-language groups.",
+   "notes": "Mean overall band score (1–9). Solid = Academic; dotted = General Training. Cohorts: 2022–23 to 2024–25. Group means; group sizes aren’t shown.",
+   "source_name": "IELTS Test Statistics; TidyTuesday 2026-08-18",
    "source_url": "https://ielts.org/researchers/our-research/test-statistics",
-   "aria_description": "Dot plot comparing IELTS section mean scores for test takers whose first language is English in 2024–2025. Academic scores are Listening 6.84, Reading 7.40, Writing 6.49, Speaking 7.25. General Training scores are Listening 6.36, Reading 6.96, Writing 6.50, Speaking 7.11. Writing is the lowest Academic score; Listening is the lowest General Training score.",
-   "label_column": "Section",
-   "show_color_key": true,
-   "category_labels": {
-    "Academic": "Academic",
-    "General training": "General Training"
-   },
-   "category_order": [
-    "Academic",
-    "General training"
-   ],
-   "color_category": {
-    "Academic": "#376795",
-    "General training": "#C36B3F"
-   },
-   "show_value_labels": true,
-   "value_label_visibility": "always",
-   "range_extent": "custom",
-   "custom_range": [
+   "aria_description": "Line chart comparing the mean overall IELTS band score of first-language English and German candidates in Academic and General Training cohorts from 2022–23 to 2024–25. German ranks first in both test types each year. English ranks between third and sixth among 40 first-language groups.",
+   "x_column": "Cohort",
+   "custom_range_y": [
     5.5,
     8
    ],
-   "axis_label_format": "0.0",
-   "base_color": "#376795"
+   "y_grid_format": "0.0",
+   "x_grid": "on",
+   "y_grid": "on",
+   "interpolation": "linear",
+   "show_tooltips": true,
+   "color_category": {
+    "English · Academic": "#2676A8",
+    "German · Academic": "#C64E3D",
+    "English · General": "#2676A8",
+    "German · General": "#C64E3D"
+   },
+   "lines": [
+    {
+     "column": "English · Academic",
+     "title": "English · Academic",
+     "direct_label": true,
+     "width": "style2",
+     "symbols": {
+      "shape": "circle",
+      "on": "every",
+      "size": 6
+     }
+    },
+    {
+     "column": "German · Academic",
+     "title": "German · Academic",
+     "direct_label": true,
+     "width": "style2",
+     "symbols": {
+      "shape": "circle",
+      "on": "every",
+      "size": 6
+     }
+    },
+    {
+     "column": "English · General",
+     "title": "English · General",
+     "direct_label": true,
+     "width": "style1",
+     "dash": "style1",
+     "symbols": {
+      "shape": "circle",
+      "on": "every",
+      "size": 6
+     }
+    },
+    {
+     "column": "German · General",
+     "title": "German · General",
+     "direct_label": true,
+     "width": "style1",
+     "dash": "style1",
+     "symbols": {
+      "shape": "circle",
+      "on": "every",
+      "size": 6
+     }
+    }
+   ]
   }
  },
  "code": [
-  "from pathlib import Path\np=Path('{data}')\nprint('exists:', p.exists())\nprint('files:', [x.name for x in p.iterdir()] if p.exists() else 'unavailable')",
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\nprint((p/'readme.md').read_text())\nfor name in ['performance_by_first_language.csv','performance_by_nationality.csv','demo_by_first_language.csv','demo_by_nationality.csv','demo_by_reasons.csv']:\n    df=pd.read_csv(p/name)\n    print('\\n###',name,df.shape)\n    print(df.dtypes.to_string())\n    print(df.head(8).to_string(index=False))",
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\nfor f in ['performance_by_first_language.csv','performance_by_nationality.csv','demo_by_first_language.csv','demo_by_nationality.csv','demo_by_reasons.csv']:\n d=pd.read_csv(p/f)\n print('\\n',f)\n for c in ['year','type','part','language','reason','nationality','band']:\n  if c in d:\n   vals=list(pd.unique(d[c]))\n   print(c, vals[:40], 'N=',len(vals))\n# English mean score by year and type, each component\nx=pd.read_csv(p/'performance_by_first_language.csv')\nprint('\\nEnglish entries:')\nprint(x[x.language.str.lower().eq('english')].sort_values(['year','type','part']).to_string(index=False))\n# score range/count language cohorts\nprint('\\nOverall score distributions by part/type/year across languages:')\nprint(x.groupby(['year','type','part']).score.agg(['mean','min','max','count']).round(3).to_string())\n",
-  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\ndf=pd.read_csv(p/'performance_by_first_language.csv')\nsel=df[(df.language=='English')&(df.year=='2024-2025')&(df.part!='overall')].copy()\npart_order=['listening','reading','writing','speaking']\nwide=sel.pivot(index='part',columns='type',values='score').loc[part_order].reset_index()\nwide=wide.rename(columns={'part':'Section','Academic':'Academic','General_Training':'General training'})\nwide['Section']=wide.Section.str.title()\nprint(wide.to_dict(orient='records'))\nprint('Lowest by test type:',wide.set_index('Section').idxmin())"
+  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint('\\n'.join(str(x) for x in sorted(p.iterdir())))\nfor f in sorted(p.iterdir()):\n    print('\\n###',f.name)\n    if f.suffix.lower()=='.md': print(f.read_text()[:20000])\n    elif f.suffix.lower()=='.csv':\n        import pandas as pd\n        df=pd.read_csv(f)\n        print('shape',df.shape,'columns',list(df.columns))\n        print(df.head(5).to_string(index=False))",
+  "import pandas as pd, numpy as np\nbase='{data}/'\nfiles={n:pd.read_csv(base+n+'.csv') for n in ['demo_by_first_language','demo_by_nationality','demo_by_reasons','performance_by_first_language','performance_by_nationality']}\nfor n,d in files.items():\n print('\\n',n,'years',sorted(d.year.unique()),'types',sorted(d.type.unique()))\n key=next(c for c in d.columns if c not in ['type','band','percent','year','part','score'])\n print('categories',d[key].nunique(), sorted(d[key].unique())[:60])\n\nlang=files['performance_by_first_language']\nprint('\\nENGLISH row scores')\nprint(lang[(lang.language.str.lower()=='english')].pivot_table(index=['year','type'],columns='part',values='score').round(3).to_string())\nprint('\\nAggregate mean component scores by year/type')\nprint(lang.groupby(['year','type','part']).score.mean().unstack().round(3).to_string())\nprint('\\nEnglish rank by year/type/part')\nfor (yr,t,part),g in lang.groupby(['year','type','part']):\n vals=g.sort_values('score',ascending=False)\n eng=vals[vals.language.str.lower()=='english'].score\n print(yr,t,part, 'n',len(g),'eng',eng.iloc[0] if len(eng) else None,'rank',int(vals.score.rank(method='min',ascending=False)[vals.language.str.lower()=='english'].iloc[0]) if len(eng) else None,'top',vals.iloc[0].language,round(vals.iloc[0].score,3),'bottom',vals.iloc[-1].language,round(vals.iloc[-1].score,3))\n",
+  "import pandas as pd, numpy as np\nb='{data}/'\nlang=pd.read_csv(b+'performance_by_first_language.csv')\n# rank tables English/German/top and English distance per overall\nfor yr in sorted(lang.year.unique()):\n for typ in ['Academic','General_Training']:\n  g=lang[(lang.year==yr)&(lang.type==typ)&(lang.part=='overall')].sort_values('score',ascending=False).reset_index(drop=True)\n  eg=g[g.language.str.lower()=='english'].iloc[0]\n  de=g[g.language.str.lower()=='german'].iloc[0]\n  print(yr,typ, 'leader',g.iloc[0].language,round(g.iloc[0].score,3),'English',round(eg.score,3),'rank',int(g.index[g.language.str.lower()=='english'][0]+1),'German',round(de.score,3),'gap',round(de.score-eg.score,3),'next cutoff',round(g.score.iloc[2],3))\n# component weakest by language count and types/year, share where writing or reading lowest among four tests\nfor dname in ['performance_by_first_language','performance_by_nationality']:\n d=pd.read_csv(b+dname)\n w=d[d.part!='overall'].pivot_table(index=['type','year',d.columns[1]],columns='part',values='score')\n w['lowest']=w[['listening','reading','writing','speaking']].idxmin(axis=1)\n print('\\n',dname,'lowest parts counts')\n print(w.groupby(['type','year']).lowest.value_counts().unstack(fill_value=0).to_string())\n# reasons estimate distribution binned and cumulative high band percentages\nr=pd.read_csv(b+'demo_by_reasons.csv')\nprint('\\nreason names by latest data')\nprint(r[r.year=='2024-2025'].groupby(['type','reason']).percent.sum().round(3).to_string())\n# compute proportion at 7+ and <6 etc\norder=['<4','4','4.5','5','5.5','6','6.5','7','7.5','8','8.5','9']\nr['band_num']=r.band.map({'<4':3.5})\nr['band_num']=r.band_num.fillna(pd.to_numeric(r.band,errors='coerce'))\np=r[r.year=='2024-2025'].groupby(['type','reason','band']).percent.sum().unstack(fill_value=0)\nprint('\\n7+ % among demographic overall bands latest')\nprint((p[[x for x in p.columns if float(x)>=7]].sum(axis=1)*100).round(1).to_string())\n# score distributions reason differences spread, top/bottom outcomes\nfor key,g in p.groupby(level=0):\n print('\\n',key, 'max 7+ / min')\n z=(g[[x for x in g.columns if float(x)>=7]].sum(axis=1)*100).sort_values(ascending=False)\n print(z.head(4).round(1).to_string()); print(z.tail(4).round(1).to_string())\n",
+  "import pandas as pd, numpy as np\nb='{data}/'\nfor dname in ['performance_by_first_language.csv','performance_by_nationality.csv']:\n d=pd.read_csv(b+dname)\n w=d[d.part!='overall'].pivot_table(index=['type','year',d.columns[1]],columns='part',values='score')\n w['lowest']=w[['listening','reading','writing','speaking']].idxmin(axis=1)\n print('\\n',dname,'lowest parts counts')\n print(w.groupby(['type','year']).lowest.value_counts().unstack(fill_value=0).to_string())\nr=pd.read_csv(b+'demo_by_reasons.csv')\np=r[r.year=='2024-2025'].pivot_table(index=['type','reason'],columns='band',values='percent',aggfunc='sum',fill_value=0)\ncols=[x for x in p.columns if float(x)>=7]\nhi=p[cols].sum(axis=1)*100\nprint('\\n7+ percent by reason (latest cohort)')\nprint(hi.sort_index().round(1).to_string())\nfor typ in ['Academic','General_Training']:\n z=hi.loc[typ].sort_values(ascending=False)\n print('\\n',typ,'range',round(z.max(),1),z.index[0],round(z.min(),1),z.index[-1], 'spread',round(z.max()-z.min(),1))\n# overall language score chart datapoints requested\nprint('\\nseries data')\ng= pd.read_csv(b+'performance_by_first_language.csv')\nfor (typ,lang),sub in g[(g.part=='overall')&g.language.str.lower().isin(['english','german'])].groupby(['type','language']):\n print(typ,lang,sub.sort_values('year')[['year','score']].to_dict('records'))\n",
+  "import pandas as pd\nb='{data}/'\nr=pd.read_csv(b+'demo_by_reasons.csv')\np=r[r.year=='2024-2025'].pivot_table(index=['type','reason'],columns='band',values='percent',aggfunc='sum',fill_value=0)\nbands=['7','7.5','8','8.5','9']\nhi=p.reindex(columns=bands,fill_value=0).sum(axis=1)*100\nprint('Band values',p.columns.tolist())\nprint('\\n7+ percent latest cohort')\nprint(hi.sort_index().round(1).to_string())\nfor typ in ['Academic','General_Training']:\n z=hi.loc[typ].sort_values(ascending=False)\n print('\\n',typ,'range',round(z.max(),1),z.index[0],round(z.min(),1),z.index[-1], 'spread',round(z.max()-z.min(),1))\n# all bands distribution issue totals\nprint('\\nSums latest',r[r.year=='2024-2025'].groupby(['type','reason']).percent.sum().describe())\n",
+  "import pandas as pd\nb='{data}/'\nd=pd.read_csv(b+'performance_by_first_language.csv')\nd=d[d.part.eq('overall')]\nrows=[]\nfor year in sorted(d.year.unique()):\n for kind in ['Academic','General_Training']:\n  g=d[(d.year==year)&(d.type==kind)].copy()\n  assert g.language.nunique()==40 and len(g)==40\n  scores=g.set_index(g.language.str.lower()).score\n  rank=g.score.rank(method='min',ascending=False)\n  eng=g[g.language.str.lower().eq('english')].iloc[0]\n  ger=g[g.language.str.lower().eq('german')].iloc[0]\n  rows.append({'cohort':year,'type':kind,'english':eng.score,'english_rank':int(rank.loc[eng.name]),'german':ger.score,'german_rank':int(rank.loc[ger.name]),'n_languages':len(g)})\nprint(pd.DataFrame(rows).to_string(index=False))"
  ],
- "reply": "Created an unpublished [Datawrapper dot plot](https://app.datawrapper.de/edit/fake1/visualize#refine) comparing IELTS section means for the English first-language group in 2024–2025.\n\nWriting had the lowest mean in Academic (6.49); Listening was lowest in General Training (6.36). The chart notes that these are descriptive group averages on the 1–9 band scale.",
- "seconds": 60.1,
+ "reply": "Created and reviewed the [Datawrapper chart](https://app.datawrapper.de/edit/xlE22/visualize#refine).\n\nAcross all six year and test type comparisons, German first-language groups ranked first among 40 groups. English first-language groups ranked 3rd–6th. The chart shows their mean overall scores across the three cohorts, with solid lines for Academic and dotted lines for General Training. I checked the plotted values and ranks against the source data; the note clarifies that these are group means and group sizes aren’t shown.\n\nOther patterns in the data: writing was the lowest-scoring part for most first-language groups in Academic; in General Training, the most often lowest part shifted from reading in the first two cohorts to listening in 2024–25. For test purpose, the share scoring 7 or higher ranged from 69% for doctor registration to 24% for short-course higher education in Academic, and from 57% to 18% in General Training. These are descriptive group differences, not evidence that test purpose causes score differences.",
+ "seconds": 151.9,
  "cost_usd": null,
- "input_tokens": 165954,
- "output_tokens": 4815
+ "input_tokens": 487372,
+ "output_tokens": 12876
 }
