@@ -834,6 +834,58 @@
       "name": "publish_chart",
       "title": "Publish chart"
     },
+    "publish_for_preview": {
+      "annotations": {
+        "destructive_hint": false,
+        "idempotent_hint": true,
+        "open_world_hint": true,
+        "read_only_hint": false
+      },
+      "description": "Used by the Publish button in the chart preview. Do not call this tool.\nTo publish a chart, use publish_chart instead.",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional Datawrapper API token. When provided, uses the\n          caller's account. When omitted, falls back to the server's\n          DATAWRAPPER_ACCESS_TOKEN env var."
+          },
+          "chart_id": {
+            "description": "ID of the chart to publish",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chart_id"
+        ],
+        "type": "object"
+      },
+      "meta": {
+        "fastmcp": {
+          "tags": []
+        },
+        "ui": {
+          "visibility": [
+            "app"
+          ]
+        }
+      },
+      "name": "publish_for_preview",
+      "output_schema": {
+        "additionalProperties": {
+          "type": "string"
+        },
+        "type": "object"
+      },
+      "title": "Publish chart from the preview"
+    },
     "update_chart": {
       "annotations": {
         "destructive_hint": false,

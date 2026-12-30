@@ -838,3 +838,76 @@ class TestDownloadButtons:
         preview = json.dumps(result.structured_content)
         assert ("download_chart" in preview) is offered
         assert "mine" not in preview
+
+
+class TestPublishButton:
+    """The preview's Publish button, and the tool it calls."""
+
+    CREATE: ClassVar[dict] = {
+        "data": [{"year": 2020, "value": 100}],
+        "chart_type": "bar",
+        "chart_config": {"title": "Test Chart"},
+    }
+
+    async def test_tool_publishes_and_returns_the_link(
+        self, client, mock_api_token, mock_existing_chart_flow
+    ):
+        mock_existing_chart_flow.get_public_url.return_value = "https://dw.example/abc"
+
+        result = await client.call_tool("publish_for_preview", {"chart_id": "abc123"})
+
+        mock_existing_chart_flow.publish.assert_called_once()
+        assert result.structured_content == {
+            "chart_id": "abc123",
+            "public_url": "https://dw.example/abc",
+        }
+
+    async def test_tool_is_marked_as_only_for_the_preview(self, client):
+        tools = {tool.name: tool for tool in await client.list_tools()}
+
+        assert tools["publish_for_preview"].meta["ui"]["visibility"] == ["app"]
+
+    async def test_tool_uses_the_header_token(
+        self, client, mock_api_token, mock_existing_chart_flow
+    ):
+        with patch(
+            "datawrapper_mcp.middleware.get_http_headers",
+            return_value={"authorization": "Bearer header_token"},
+        ):
+            await client.call_tool("publish_for_preview", {"chart_id": "abc123"})
+
+        publish = mock_existing_chart_flow.publish
+        assert publish.call_args.kwargs["access_token"] == "header_token"
+
+    @pytest.mark.parametrize(
+        ("tool", "arguments", "offered"),
+        [
+            ("create_chart", CREATE, True),
+            (
+                "update_chart",
+                {"chart_id": "abc123", "chart_config": {"title": "New"}},
+                True,
+            ),
+            # A published chart's preview has nothing left to publish.
+            ("publish_chart", {"chart_id": "abc123"}, False),
+        ],
+    )
+    async def test_button_is_on_the_right_previews(
+        self, client, mock_api_token, mock_existing_chart_flow, tool, arguments, offered
+    ):
+        result = await client.call_tool(tool, arguments)
+
+        preview = json.dumps(result.structured_content)
+        assert ("publish_for_preview" in preview) is offered
+
+    async def test_button_is_left_out_for_a_token_argument(
+        self, client, mock_api_token, mock_existing_chart_flow
+    ):
+        """The button can't pass on a token that was given as an argument."""
+        result = await client.call_tool(
+            "create_chart", self.CREATE | {"access_token": "mine"}
+        )
+
+        preview = json.dumps(result.structured_content)
+        assert "publish_for_preview" not in preview
+        assert "mine" not in preview

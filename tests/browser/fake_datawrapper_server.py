@@ -104,6 +104,9 @@ def fake_request(
         case "GET", "/v3/charts/fake1/data":
             response.headers["content-type"] = "text/csv"
             response._content = b"fruit,count\nApples,8\n"
+        case "POST", "/v3/charts/fake1/publish":
+            response.headers["content-type"] = "application/json"
+            response._content = json.dumps({"data": {"id": "fake1"}}).encode()
         case "GET", "/v3/charts/fake1/export/svg":
             response.headers["content-type"] = "image/svg+xml"
             response._content = SVG

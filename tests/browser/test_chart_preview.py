@@ -163,11 +163,12 @@ def open_preview(
 
 
 def test_preview_without_downloads(host_url: str) -> None:
-    """An app that can't save files shows the chart and no download buttons."""
+    """An app that can't save files shows no download buttons, but can publish."""
     with open_preview(host_url) as (page, preview):
         # The buttons would appear a moment after the image.
         page.wait_for_timeout(1000)
-        expect(preview.get_by_role("button")).to_have_count(0)
+        expect(preview.get_by_role("button", name="Download")).to_have_count(0)
+        expect(preview.get_by_role("button", name="Publish")).to_be_visible()
 
 
 def test_preview_downloads_a_file(host_url: str) -> None:
@@ -185,3 +186,15 @@ def test_preview_downloads_a_file(host_url: str) -> None:
         pdf.click()
         expect(preview.get_by_text("The PDF couldn't be made")).to_be_visible()
         expect(pdf).to_be_enabled()
+
+
+def test_publish_button_turns_into_the_link(host_url: str) -> None:
+    """Publishing from the preview replaces the button with the live link."""
+    with open_preview(host_url) as (_, preview):
+        publish = preview.get_by_role("button", name="Publish")
+        expect(publish).to_be_enabled()
+        publish.click()
+
+        link = preview.get_by_role("link", name="https://datawrapper.dwcdn.net/fake1/")
+        expect(link).to_be_visible()
+        expect(publish).to_have_count(0)
