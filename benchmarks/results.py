@@ -10,8 +10,6 @@ from pydantic import BaseModel
 RESULTS = Path(__file__).with_name("results")
 LIBRARY = "3.0.0rc5"
 """The datawrapper release the site shows."""
-OLD_LIBRARY = "3.0.0rc4"
-"""The release it is compared with."""
 
 
 class RunResult(BaseModel):

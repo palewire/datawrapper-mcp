@@ -5,6 +5,10 @@
   gap: 1rem;
   margin: 1.5rem 0;
 }
+/* Narrow enough for three across on a desktop screen. */
+.bm-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+}
 .bm-card {
   display: flex;
   flex-direction: column;
@@ -31,10 +35,6 @@ a.bm-card img {
   justify-content: center;
   aspect-ratio: 4 / 3;
   background: rgba(127, 127, 127, 0.1);
-}
-.bm-card p {
-  margin: 0.25rem 0 0;
-  font-size: 0.9em;
 }
 .bm-prompt {
   font-size: 1.15em;
