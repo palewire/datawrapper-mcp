@@ -11,13 +11,16 @@ from datawrapper.charts import BaseChart
 
 from datawrapper_mcp.utils import is_hosted
 
-HOSTED_TEXT_ERROR = (
-    "This hosted server can't open files or read CSV text. Send the rows "
-    "themselves, as a list of records or a dict of arrays.\n\n"
+SEND_ROWS = (
+    "Send the rows themselves, as a list of records or a dict of arrays.\n\n"
     "Examples:\n"
     '  [{"year": 2020, "value": 100}, {"year": 2021, "value": 150}]\n'
     '  {"year": [2020, 2021], "value": [100, 150]}'
 )
+
+HOSTED_TEXT_ERROR = f"This hosted server can't open files or read CSV text. {SEND_ROWS}"
+
+CSV_TEXT_ERROR = f"CSV strings are not supported. Convert the text first. {SEND_ROWS}"
 
 
 class ChartData:
@@ -118,7 +121,7 @@ class ChartData:
                 return ChartData._read_hosted_text(data)
 
             # Check if it's a file path that exists
-            if Path(data).is_file():
+            if ChartData._is_file(data):
                 if data.endswith(".csv"):
                     return pd.read_csv(data)
                 if data.endswith(".json"):
@@ -135,15 +138,7 @@ class ChartData:
 
             # Check if it looks like CSV content (not a file path)
             if "\n" in data and "," in data and not data.strip().startswith(("[", "{")):
-                raise ValueError(
-                    "CSV strings are not supported. Please save to a file first.\n\n"
-                    "Options:\n"
-                    "  1. Save CSV to a file and pass the file path\n"
-                    '  2. Parse CSV to list of dicts: [{"col": val}, ...]\n'
-                    '  3. Parse CSV to dict of arrays: {"col": [vals]}\n\n'
-                    "Example:\n"
-                    '  data = [{"year": 2020, "value": 100}, {"year": 2021, "value": 150}]'
-                )
+                raise ValueError(CSV_TEXT_ERROR)
 
             # Try to parse as JSON string
             try:
@@ -197,6 +192,26 @@ class ChartData:
             '  2. Dict of arrays: {"year": [2020, 2021], "value": [100, 150]}\n'
             "  3. JSON string in either format above"
         )
+
+    @staticmethod
+    def _is_file(text: str) -> bool:
+        """Check whether text is the path of a file on this computer.
+
+        Args:
+            text: A file path, or the data itself as text.
+
+        Returns:
+            True if a file has that path. False if not, including when the text
+            is too long to be a file name, as data sent as text often is.
+
+        Examples:
+            >>> ChartData._is_file("a" * 5000)
+            False
+        """
+        try:
+            return Path(text).is_file()
+        except OSError:
+            return False
 
     @staticmethod
     def _read_hosted_text(text: str) -> pd.DataFrame:

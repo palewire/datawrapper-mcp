@@ -92,6 +92,7 @@ datawrapper_mcp/
 ├── samples.py           # SAMPLES: a tiny working table for each chart type
 ├── chart_data.py        # ChartData: reads rows and puts them on a chart
 ├── errors.py            # ConfigError: plain-language config problems
+├── setting_hints.py     # What to suggest for commonly mistaken setting names
 ├── folders.py           # Folders: find a folder by its path
 ├── preview_app.py       # Chart preview shown inside apps such as Claude
 ├── utils.py             # Server version lookup
