@@ -96,6 +96,8 @@ async def create_chart(
             Other: scatter, table
             Maps: choropleth_map, symbol_map, locator_map
         chart_config: The chart's settings, such as {"title": "Monthly Sales"}.
+            Percent formats such as "0%" do not multiply by 100, so send
+            57.4, not 0.574.
         folder: Path of the folder to create the chart in, such as
             "Newsroom / Elections". Leave it out for the top level.
         access_token: Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer.

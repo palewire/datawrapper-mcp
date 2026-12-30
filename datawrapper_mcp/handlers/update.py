@@ -8,6 +8,7 @@ from mcp.types import ImageContent
 
 from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.errors import ConfigError
+from datawrapper_mcp.label_checks import LabelChecker
 from datawrapper_mcp.types import UpdateChartArgs
 
 from .preview import try_export_preview
@@ -79,6 +80,7 @@ async def update_chart(
     # Look for likely mistakes. This never blocks the save: some charts do these
     # things on purpose, so the assistant sees the list and decides.
     warnings = [str(problem) for problem in chart.check()]
+    warnings += LabelChecker(chart).warnings(warnings)
 
     # Update using Pydantic instance method
     await asyncio.to_thread(chart.update, access_token=token)
