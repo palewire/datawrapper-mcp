@@ -1,0 +1,132 @@
+{
+ "task_id": "804",
+ "model": "gpt-6.1-terra",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Black and Hispanic respondents lead by 11 percentage points",
+   "intro": "Difference from the total population in the share who like the amount of news",
+   "notes": "Total population: 32%. Black and Hispanic respondents: 43% each. Differences are in percentage points.",
+   "show_value_labels": true
+  },
+  "data": [
+   {
+    "Group": "Black",
+    "Difference (percentage points)": 11
+   },
+   {
+    "Group": "Hispanic",
+    "Difference (percentage points)": 11
+   },
+   {
+    "Group": "Male",
+    "Difference (percentage points)": 4
+   },
+   {
+    "Group": "H.S or less",
+    "Difference (percentage points)": 2
+   },
+   {
+    "Group": "65+",
+    "Difference (percentage points)": 1
+   },
+   {
+    "Group": "Ages 18-29",
+    "Difference (percentage points)": 1
+   },
+   {
+    "Group": "50-64",
+    "Difference (percentage points)": 0
+   },
+   {
+    "Group": "30-49",
+    "Difference (percentage points)": 0
+   },
+   {
+    "Group": "College",
+    "Difference (percentage points)": -1
+   },
+   {
+    "Group": "Some college",
+    "Difference (percentage points)": -1
+   },
+   {
+    "Group": "Female",
+    "Difference (percentage points)": -3
+   },
+   {
+    "Group": "White",
+    "Difference (percentage points)": -5
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Black and Hispanic respondents lead by 11 percentage points",
+   "intro": "Difference from the total population in the share who like the amount of news",
+   "notes": "Total population: 32%. Black and Hispanic respondents: 43% each. Differences are in percentage points.",
+   "show_value_labels": true
+  },
+  "data": [
+   {
+    "Group": "Black",
+    "Difference (percentage points)": 11
+   },
+   {
+    "Group": "Hispanic",
+    "Difference (percentage points)": 11
+   },
+   {
+    "Group": "Male",
+    "Difference (percentage points)": 4
+   },
+   {
+    "Group": "H.S or less",
+    "Difference (percentage points)": 2
+   },
+   {
+    "Group": "65+",
+    "Difference (percentage points)": 1
+   },
+   {
+    "Group": "Ages 18-29",
+    "Difference (percentage points)": 1
+   },
+   {
+    "Group": "50-64",
+    "Difference (percentage points)": 0
+   },
+   {
+    "Group": "30-49",
+    "Difference (percentage points)": 0
+   },
+   {
+    "Group": "College",
+    "Difference (percentage points)": -1
+   },
+   {
+    "Group": "Some college",
+    "Difference (percentage points)": -1
+   },
+   {
+    "Group": "Female",
+    "Difference (percentage points)": -3
+   },
+   {
+    "Group": "White",
+    "Difference (percentage points)": -5
+   }
+  ]
+ },
+ "reply": "[Created the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Black and Hispanic respondents tie** at 43%, which is **11 percentage points** above the total population’s 32%.",
+ "looked_up": true,
+ "seconds": 9.9,
+ "cost_usd": null,
+ "input_tokens": 29931,
+ "output_tokens": 348
+}

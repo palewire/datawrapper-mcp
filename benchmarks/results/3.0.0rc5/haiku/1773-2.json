@@ -1,0 +1,82 @@
+{
+ "task_id": "1773",
+ "model": "haiku",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017*"
+   ],
+   "Growth in market value (%)": [
+    6,
+    3.6,
+    2,
+    -9,
+    1,
+    3.5
+   ]
+  },
+  "chart_config": {
+   "title": "Growth in market value, 2012 to 2017*",
+   "intro": "Annual growth in market value, in percent. Growth slowed after 2012, fell to -9% in 2015, and recovered only partly in 2016 and 2017.",
+   "notes": "* 2017 figure as given in the source data.",
+   "show_value_labels": "always",
+   "value_labels_placement": "outside",
+   "x_grid_alignment": "baseline",
+   "y_grid": "on",
+   "sort_values": false,
+   "base_color": "#2d6a9f",
+   "negative_color": "#c71e1d",
+   "bar_padding": 20
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017*"
+   ],
+   "Growth in market value (%)": [
+    6,
+    3.6,
+    2,
+    -9,
+    1,
+    3.5
+   ]
+  },
+  "chart_config": {
+   "title": "Growth in market value, 2012 to 2017*",
+   "intro": "Annual growth in market value, in percent. Growth slowed after 2012, fell to -9% in 2015, and recovered only partly in 2016 and 2017.",
+   "notes": "* 2017 figure as given in the source data.",
+   "show_value_labels": "always",
+   "value_labels_placement": "outside",
+   "x_grid_alignment": "baseline",
+   "y_grid": "on",
+   "sort_values": false,
+   "base_color": "#2d6a9f",
+   "negative_color": "#c71e1d",
+   "bar_padding": 20
+  }
+ },
+ "reply": "I created the chart and confirmed the saved data and settings match your table. The preview image the tool returned did not match, though (it showed three horizontal bars, not six columns), so please check the chart in the editor before using it.\n\n- **Chart:** Column chart, \"Growth in market value, 2012 to 2017*\", in chronological order, with value labels. Negative values are shown in red.\n- **Edit link:** https://app.datawrapper.de/edit/fake1/visualize\n\nThe chart ID returned was \"fake1\", which looks like a placeholder, so the link above may not point to a real chart. I did not publish it.\n\n**Answer to your question:**\n\n- **Trend:** Growth slowed steadily from 6% in 2012 to 3.6% in 2013 and 2% in 2014.\n- **Anomaly:** 2015 is the only year of decline, at -9%, a sharp break from the slowdown.\n- **Recovery:** Growth returned to positive territory but stayed weak, at 1% in 2016 and 3.5% in 2017*.\n- **Effect on the overall pattern:** Compounding the six annual rates gives about 6.6% cumulative growth over 2012–2017. Holding 2015 at 0% instead of -9% would give about 17%, so the 2015 drop alone accounts for roughly 10 points of the cumulative total.\n\nI wrote the chart's intro and footnote myself. The footnote says only that the 2017 figure is \"as given in the source data,\" because I don't know what the asterisk means. Replace it with the real note if there is one.",
+ "looked_up": true,
+ "seconds": 15.0,
+ "cost_usd": 0.0031650299999999997,
+ "input_tokens": 61798,
+ "output_tokens": 2392
+}

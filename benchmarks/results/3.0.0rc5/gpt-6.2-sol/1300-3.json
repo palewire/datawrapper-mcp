@@ -1,0 +1,64 @@
+{
+ "task_id": "1300",
+ "model": "gpt-6.2-sol",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Democratic Party support fell 6 points from May 2008 to March 2012",
+   "intro": "Support dropped from 55% to 48% by April 2009, then fluctuated between 48% and 50%, ending at 49%.",
+   "source_name": "User-provided data",
+   "show_tooltips": true
+  },
+  "data": {
+   "Month": [
+    "2008-05",
+    "2009-04",
+    "2010-04",
+    "2011-03",
+    "2012-03"
+   ],
+   "Democratic Party support (%)": [
+    55,
+    48,
+    50,
+    48,
+    49
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Democratic Party support fell 6 points from May 2008 to March 2012",
+   "intro": "Support dropped from 55% to 48% by April 2009, then fluctuated between 48% and 50%, ending at 49%.",
+   "source_name": "User-provided data",
+   "show_tooltips": true
+  },
+  "data": {
+   "Month": [
+    "2008-05",
+    "2009-04",
+    "2010-04",
+    "2011-03",
+    "2012-03"
+   ],
+   "Democratic Party support (%)": [
+    55,
+    48,
+    50,
+    48,
+    49
+   ]
+  }
+ },
+ "reply": "Democratic Party support fell **6 percentage points**, from **55% in May 2008** to **49% in March 2012**. It dropped to 48% by April 2009 and then fluctuated between 48% and 50%.\n\nThe Datawrapper line chart shows all five Democratic Party observations. [Open the chart draft](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 14.7,
+ "cost_usd": null,
+ "input_tokens": 32514,
+ "output_tokens": 285
+}

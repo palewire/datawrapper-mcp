@@ -1,0 +1,98 @@
+{
+ "task_id": "1222",
+ "model": "gpt-6.1-terra",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "24-hour forecast errors fell by about two-thirds",
+   "intro": "Forecast errors declined from 95.9 in 1989 to 32.0 in 2017.",
+   "y_grid": "on",
+   "custom_range_y": [
+    0,
+    100
+   ]
+  },
+  "data": [
+   {
+    "Year": 1989,
+    "24-hour forecast error": 95.9
+   },
+   {
+    "Year": 1995,
+    "24-hour forecast error": 89.3
+   },
+   {
+    "Year": 2000,
+    "24-hour forecast error": 74.1
+   },
+   {
+    "Year": 2005,
+    "24-hour forecast error": 59.7
+   },
+   {
+    "Year": 2010,
+    "24-hour forecast error": 52.9
+   },
+   {
+    "Year": 2015,
+    "24-hour forecast error": 41.1
+   },
+   {
+    "Year": 2017,
+    "24-hour forecast error": 32.0
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "24-hour forecast errors fell by about two-thirds",
+   "intro": "Forecast errors declined from 95.9 in 1989 to 32.0 in 2017.",
+   "y_grid": "on",
+   "custom_range_y": [
+    0,
+    100
+   ]
+  },
+  "data": [
+   {
+    "Year": 1989,
+    "24-hour forecast error": 95.9
+   },
+   {
+    "Year": 1995,
+    "24-hour forecast error": 89.3
+   },
+   {
+    "Year": 2000,
+    "24-hour forecast error": 74.1
+   },
+   {
+    "Year": 2005,
+    "24-hour forecast error": 59.7
+   },
+   {
+    "Year": 2010,
+    "24-hour forecast error": 52.9
+   },
+   {
+    "Year": 2015,
+    "24-hour forecast error": 41.1
+   },
+   {
+    "Year": 2017,
+    "24-hour forecast error": 32.0
+   }
+  ]
+ },
+ "reply": "[Created the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). The 24-hour forecast error fell from 95.9 in 1989 to 32.0 in 2017, a decrease of about 67%.",
+ "looked_up": true,
+ "seconds": 9.2,
+ "cost_usd": null,
+ "input_tokens": 30014,
+ "output_tokens": 288
+}

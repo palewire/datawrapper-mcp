@@ -1,0 +1,122 @@
+{
+ "task_id": "1712",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Month": "2020-07",
+    "Unique visitors (millions)": 1611
+   },
+   {
+    "Month": "2020-08",
+    "Unique visitors (millions)": 1648
+   },
+   {
+    "Month": "2020-09",
+    "Unique visitors (millions)": 1557
+   },
+   {
+    "Month": "2020-10",
+    "Unique visitors (millions)": 1617
+   },
+   {
+    "Month": "2020-11",
+    "Unique visitors (millions)": 1627
+   },
+   {
+    "Month": "2020-12",
+    "Unique visitors (millions)": 1735
+   },
+   {
+    "Month": "2021-01",
+    "Unique visitors (millions)": 1797
+   },
+   {
+    "Month": "2021-02",
+    "Unique visitors (millions)": 1591
+   },
+   {
+    "Month": "2021-03",
+    "Unique visitors (millions)": 1687
+   }
+  ],
+  "chart_config": {
+   "title": "Unique visitors fluctuated, with a January peak",
+   "intro": "Monthly totals stayed within 1,557–1,797 million. Visitors fell to a low in September, climbed to a high in January, then dropped sharply in February before rebounding in March.",
+   "x_column": "Month",
+   "y_grid": "on",
+   "y_grid_labels": "outside",
+   "scale_y": "linear",
+   "interpolation": "linear",
+   "base_color": "#2C6E9B",
+   "show_tooltips": true,
+   "tooltip_number_format": "0,000"
+  },
+  "folder": null
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Month": "2020-07",
+    "Unique visitors (millions)": 1611
+   },
+   {
+    "Month": "2020-08",
+    "Unique visitors (millions)": 1648
+   },
+   {
+    "Month": "2020-09",
+    "Unique visitors (millions)": 1557
+   },
+   {
+    "Month": "2020-10",
+    "Unique visitors (millions)": 1617
+   },
+   {
+    "Month": "2020-11",
+    "Unique visitors (millions)": 1627
+   },
+   {
+    "Month": "2020-12",
+    "Unique visitors (millions)": 1735
+   },
+   {
+    "Month": "2021-01",
+    "Unique visitors (millions)": 1797
+   },
+   {
+    "Month": "2021-02",
+    "Unique visitors (millions)": 1591
+   },
+   {
+    "Month": "2021-03",
+    "Unique visitors (millions)": 1687
+   }
+  ],
+  "chart_config": {
+   "title": "Unique visitors fluctuated, with a January peak",
+   "intro": "Monthly totals stayed within 1,557–1,797 million. Visitors fell to a low in September, climbed to a high in January, then dropped sharply in February before rebounding in March.",
+   "x_column": "Month",
+   "y_grid": "on",
+   "y_grid_labels": "outside",
+   "scale_y": "linear",
+   "interpolation": "linear",
+   "base_color": "#2C6E9B",
+   "show_tooltips": true,
+   "tooltip_number_format": "0,000"
+  },
+  "folder": null
+ },
+ "reply": "Created the [Datawrapper line chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nVisitors fluctuated rather than following a steady trend: they reached a low of 1,557 million in September, climbed to a high of 1,797 million in January, then fell by 206 million in February before partially rebounding in March. The chart is saved as a draft and hasn’t been published.",
+ "looked_up": true,
+ "seconds": 20.7,
+ "cost_usd": null,
+ "input_tokens": 41993,
+ "output_tokens": 1151
+}

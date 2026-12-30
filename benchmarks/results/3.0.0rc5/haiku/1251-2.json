@@ -1,0 +1,70 @@
+{
+ "task_id": "1251",
+ "model": "haiku",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "data": [
+   {
+    "Country": "India",
+    "Growth": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth": 215.6
+   },
+   {
+    "Country": "Jordan",
+    "Growth": 0
+   }
+  ],
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Percentage growth in values, 2003 to 2009",
+   "intro": "India's values grew 414.1% (2.125 to 10.925), compared with 215.6% for Greece (0.371 to 1.171). Jordan stayed flat at 0.0014.",
+   "label_column": "Country",
+   "bar_column": "Growth",
+   "value_label_format": "0.0\"%\"",
+   "show_value_labels": true,
+   "sort_bars": true,
+   "source_name": "Provided data",
+   "notes": "Percentage growth = (2009 value - 2003 value) / 2003 value x 100."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "data": [
+   {
+    "Country": "India",
+    "Growth": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth": 215.6
+   },
+   {
+    "Country": "Jordan",
+    "Growth": 0
+   }
+  ],
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Percentage growth in values, 2003 to 2009",
+   "intro": "India's values grew 414.1% (2.125 to 10.925), compared with 215.6% for Greece (0.371 to 1.171). Jordan stayed flat at 0.0014.",
+   "label_column": "Country",
+   "bar_column": "Growth",
+   "value_label_format": "0.0\"%\"",
+   "show_value_labels": true,
+   "sort_bars": true,
+   "source_name": "Provided data",
+   "notes": "Percentage growth = (2009 value - 2003 value) / 2003 value x 100."
+  }
+ },
+ "reply": "**India** had the higher percentage growth from 2003 to 2009.\n\n- **India:** 2.125 to 10.925, a growth of **414.1%**\n- **Greece:** 0.371 to 1.171, a growth of **215.6%**\n\nGreece's absolute increase was smaller, but its base was much smaller too, so its percentage growth came in lower. Jordan stayed flat at 0.0014, so 0%.\n\nI made a sorted bar chart of these percentage growth figures, with the title, a short intro stating the numbers, and a note on the formula. The chart is saved as draft (ID `fake1`, [edit link](https://app.datawrapper.de/edit/fake1/visualize#refine)) and not published. The preview image I received showed only the bars, without the labels or title, though the saved settings include them. Please check the labels in the editor before using it.",
+ "looked_up": true,
+ "seconds": 11.9,
+ "cost_usd": 0.0026400599999999996,
+ "input_tokens": 61288,
+ "output_tokens": 1453
+}

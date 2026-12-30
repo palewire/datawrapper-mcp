@@ -1,0 +1,136 @@
+{
+ "task_id": "1706",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2011",
+    "Annual growth (%)": 0.9
+   },
+   {
+    "Year": "2012",
+    "Annual growth (%)": 1.09
+   },
+   {
+    "Year": "2013",
+    "Annual growth (%)": 1.31
+   },
+   {
+    "Year": "2014",
+    "Annual growth (%)": 1.64
+   },
+   {
+    "Year": "2015",
+    "Annual growth (%)": 1.94
+   },
+   {
+    "Year": "2016",
+    "Annual growth (%)": 2.22
+   },
+   {
+    "Year": "2017",
+    "Annual growth (%)": 1.92
+   },
+   {
+    "Year": "2018",
+    "Annual growth (%)": 1.56
+   },
+   {
+    "Year": "2019",
+    "Annual growth (%)": 1.31
+   },
+   {
+    "Year": "2020",
+    "Annual growth (%)": 1.37
+   }
+  ],
+  "chart_config": {
+   "title": "Annual population growth peaked in 2016",
+   "intro": "Year-over-year percentage change in residents, 2011–2020. Growth accelerated through 2016, then generally slowed; it edged up slightly in 2020.",
+   "notes": "Annual growth = (residents in current year − residents in prior year) ÷ residents in prior year × 100. Rates rounded to two decimal places.",
+   "source_name": "User-provided resident counts; growth rates calculated from those counts",
+   "aria_description": "Line chart of annual resident growth rates, rising from 0.90% in 2011 to a peak of 2.22% in 2016, then declining to 1.31% in 2019 before a small increase to 1.37% in 2020.",
+   "x_column": "Year",
+   "y_grid_format": "0.0",
+   "custom_range_y": [
+    0,
+    2.5
+   ],
+   "base_color": "#2878B5",
+   "show_tooltips": true,
+   "tooltip_number_format": "0.00"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2011",
+    "Annual growth (%)": 0.9
+   },
+   {
+    "Year": "2012",
+    "Annual growth (%)": 1.09
+   },
+   {
+    "Year": "2013",
+    "Annual growth (%)": 1.31
+   },
+   {
+    "Year": "2014",
+    "Annual growth (%)": 1.64
+   },
+   {
+    "Year": "2015",
+    "Annual growth (%)": 1.94
+   },
+   {
+    "Year": "2016",
+    "Annual growth (%)": 2.22
+   },
+   {
+    "Year": "2017",
+    "Annual growth (%)": 1.92
+   },
+   {
+    "Year": "2018",
+    "Annual growth (%)": 1.56
+   },
+   {
+    "Year": "2019",
+    "Annual growth (%)": 1.31
+   },
+   {
+    "Year": "2020",
+    "Annual growth (%)": 1.37
+   }
+  ],
+  "chart_config": {
+   "title": "Annual population growth peaked in 2016",
+   "intro": "Year-over-year percentage change in residents, 2011–2020. Growth accelerated through 2016, then generally slowed; it edged up slightly in 2020.",
+   "notes": "Annual growth = (residents in current year − residents in prior year) ÷ residents in prior year × 100. Rates rounded to two decimal places.",
+   "source_name": "User-provided resident counts; growth rates calculated from those counts",
+   "aria_description": "Line chart of annual resident growth rates, rising from 0.90% in 2011 to a peak of 2.22% in 2016, then declining to 1.31% in 2019 before a small increase to 1.37% in 2020.",
+   "x_column": "Year",
+   "y_grid_format": "0.0",
+   "custom_range_y": [
+    0,
+    2.5
+   ],
+   "base_color": "#2878B5",
+   "show_tooltips": true,
+   "tooltip_number_format": "0.00"
+  }
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nAnnual growth accelerated from **0.90% in 2011** to a peak of **2.22% in 2016**, then generally slowed. It reached **1.31% in 2019** and ticked up to **1.37% in 2020**. The chart uses year-over-year rates calculated from the resident counts you provided.",
+ "looked_up": true,
+ "seconds": 21.5,
+ "cost_usd": null,
+ "input_tokens": 29143,
+ "output_tokens": 1658
+}

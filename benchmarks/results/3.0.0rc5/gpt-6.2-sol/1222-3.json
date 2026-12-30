@@ -1,0 +1,50 @@
+{
+ "task_id": "1222",
+ "model": "gpt-6.2-sol",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": "Year,24-hour forecast error\n1989,95.9\n1995,89.3\n2000,74.1\n2005,59.7\n2010,52.9\n2015,41.1\n2017,32.0",
+  "chart_config": {
+   "title": "24-hour forecast errors fell by about two-thirds from 1989 to 2017",
+   "intro": "The error fell at every recorded point, from 95.9 in 1989 to 32.0 in 2017."
+  }
+ },
+ "rejected": "[{'type': 'text', 'text': 'Error in create_chart: Error calling tool \\'create_chart\\': CSV strings are not supported. Please save to a file first.\\n\\nOptions:\\n  1. Save CSV to a file and pass the file path\\n  2. Parse CSV to list of dicts: [{\"col\": val}, ...]\\n  3. Parse CSV to dict of arrays: {\"col\": [vals]}\\n\\nExample:\\n  data = [{\"year\": 2020, \"value\": 100}, {\"year\": 2021, \"value\": 150}]'}]",
+ "accepted": {
+  "chart_type": "line",
+  "data": {
+   "Year": [
+    1989,
+    1995,
+    2000,
+    2005,
+    2010,
+    2015,
+    2017
+   ],
+   "24-hour forecast error": [
+    95.9,
+    89.3,
+    74.1,
+    59.7,
+    52.9,
+    41.1,
+    32
+   ]
+  },
+  "chart_config": {
+   "title": "24-hour forecast errors fell by about two-thirds from 1989 to 2017",
+   "intro": "The error fell at every recorded point, from 95.9 in 1989 to 32.0 in 2017.",
+   "x_grid_format": "0"
+  }
+ },
+ "reply": "The Datawrapper line chart shows that **24-hour forecast errors fell at every recorded point**, from 95.9 in 1989 to 32.0 in 2017, a decline of about 67%.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 13.4,
+ "cost_usd": null,
+ "input_tokens": 44010,
+ "output_tokens": 394
+}

@@ -1,0 +1,78 @@
+{
+ "task_id": "1408",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "The highest value between 2002 and 2010 was 43.",
+   "notes": "Year labels “107” and “109” were interpreted as 2007 and 2009 based on the row order."
+  },
+  "data": {
+   "Year": [
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010"
+   ],
+   "Cable news networks": [
+    0,
+    0,
+    40,
+    43,
+    0,
+    0,
+    40,
+    39,
+    36
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "The highest value between 2002 and 2010 was 43.",
+   "notes": "Year labels “107” and “109” were interpreted as 2007 and 2009 based on the row order."
+  },
+  "data": {
+   "Year": [
+    "2002",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010"
+   ],
+   "Cable news networks": [
+    0,
+    0,
+    40,
+    43,
+    0,
+    0,
+    40,
+    39,
+    36
+   ]
+  }
+ },
+ "reply": "Cable news networks peaked in **2005** at **43**. [Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nI interpreted `107` and `109` as 2007 and 2009 based on their position in the year sequence.",
+ "looked_up": true,
+ "seconds": 10.4,
+ "cost_usd": null,
+ "input_tokens": 32924,
+ "output_tokens": 256
+}

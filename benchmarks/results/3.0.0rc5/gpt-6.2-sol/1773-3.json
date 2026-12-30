@@ -1,0 +1,78 @@
+{
+ "task_id": "1773",
+ "model": "gpt-6.2-sol",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017*"
+   ],
+   "Growth in market value": [
+    0.06,
+    0.036,
+    0.02,
+    -0.09,
+    0.01,
+    0.035
+   ]
+  },
+  "chart_config": {
+   "title": "Market value growth slowed, turned negative in 2015, then recovered",
+   "intro": "Growth fell from 6% in 2012 to 2% in 2014, then dropped 11 percentage points to −9% in 2015. It returned to 1% in 2016 and reached 3.5% in 2017*, still below the 2012 rate.",
+   "notes": "* The meaning of the asterisk was unspecified in the supplied data.",
+   "show_value_labels": "always",
+   "value_labels_format": "0.[0]%",
+   "y_grid_format": "0%",
+   "negative_color": "#b43d32",
+   "sort_values": false,
+   "x_grid_alignment": "bottom"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017*"
+   ],
+   "Growth in market value": [
+    0.06,
+    0.036,
+    0.02,
+    -0.09,
+    0.01,
+    0.035
+   ]
+  },
+  "chart_config": {
+   "title": "Market value growth slowed, turned negative in 2015, then recovered",
+   "intro": "Growth fell from 6% in 2012 to 2% in 2014, then dropped 11 percentage points to −9% in 2015. It returned to 1% in 2016 and reached 3.5% in 2017*, still below the 2012 rate.",
+   "notes": "* The meaning of the asterisk was unspecified in the supplied data.",
+   "show_value_labels": "always",
+   "value_labels_format": "0.[0]%",
+   "y_grid_format": "0%",
+   "negative_color": "#b43d32",
+   "sort_values": false,
+   "x_grid_alignment": "bottom"
+  }
+ },
+ "reply": "[Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nMarket value growth slowed from 6% in 2012 to 2% in 2014, then fell 11 percentage points to −9% in 2015, the only contraction in the series. Growth returned to 1% in 2016 and rose to 3.5% in 2017\\*. That rebound still left market value about 4.9% below its 2014 level after compounding the annual changes.\n\nThe chart retains the asterisk on 2017 because its meaning was unspecified in the supplied data.",
+ "looked_up": true,
+ "seconds": 15.4,
+ "cost_usd": null,
+ "input_tokens": 44528,
+ "output_tokens": 438
+}

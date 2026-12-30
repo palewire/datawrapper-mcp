@@ -1,0 +1,64 @@
+{
+ "task_id": "1240",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Cote d'Ivoire",
+    "Percentage change": 1.317808219178082
+   },
+   {
+    "Country": "Tanzania",
+    "Percentage change": 0.14211528475
+   },
+   {
+    "Country": "Angola",
+    "Percentage change": -0.07685206554
+   }
+  ],
+  "chart_config": {
+   "title": "Cote d’Ivoire had the largest increase from 1970 to 1981",
+   "intro": "Percentage change in value relative to 1970",
+   "show_value_labels": true,
+   "value_label_format": "0.0%",
+   "axis_label_format": "0%",
+   "source_name": "Data provided by the user"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Cote d'Ivoire",
+    "Percentage change": 1.317808219178082
+   },
+   {
+    "Country": "Tanzania",
+    "Percentage change": 0.14211528475
+   },
+   {
+    "Country": "Angola",
+    "Percentage change": -0.07685206554
+   }
+  ],
+  "chart_config": {
+   "title": "Cote d’Ivoire had the largest increase from 1970 to 1981",
+   "intro": "Percentage change in value relative to 1970",
+   "show_value_labels": true,
+   "value_label_format": "0.0%",
+   "axis_label_format": "0%",
+   "source_name": "Data provided by the user"
+  }
+ },
+ "reply": "**Cote d’Ivoire had the greatest percentage increase, rising 131.8%** from 0.0365 in 1970 to 0.0846 in 1981. Tanzania rose 14.2%, and Angola fell 7.7%.\n\n[Open the Datawrapper bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 11.7,
+ "cost_usd": null,
+ "input_tokens": 32697,
+ "output_tokens": 280
+}

@@ -1,0 +1,86 @@
+{
+ "task_id": "1300",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "2008-05-01",
+    "Democratic Party": 55,
+    "Republican Party": 39
+   },
+   {
+    "Date": "2009-04-01",
+    "Democratic Party": 48,
+    "Republican Party": 40
+   },
+   {
+    "Date": "2010-04-01",
+    "Democratic Party": 50,
+    "Republican Party": 37
+   },
+   {
+    "Date": "2011-03-01",
+    "Democratic Party": 48,
+    "Republican Party": null
+   },
+   {
+    "Date": "2012-03-01",
+    "Democratic Party": 49,
+    "Republican Party": 36
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic Party support fell after 2008, then partly recovered by March 2012",
+   "intro": "Support for the Democratic and Republican parties, May 2008 to March 2012",
+   "source_name": "Survey data provided by user",
+   "notes": "The Republican value for March 2011 was 0 in the source data, which looks like a missing value, so it is left blank here."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "2008-05-01",
+    "Democratic Party": 55,
+    "Republican Party": 39
+   },
+   {
+    "Date": "2009-04-01",
+    "Democratic Party": 48,
+    "Republican Party": 40
+   },
+   {
+    "Date": "2010-04-01",
+    "Democratic Party": 50,
+    "Republican Party": 37
+   },
+   {
+    "Date": "2011-03-01",
+    "Democratic Party": 48,
+    "Republican Party": null
+   },
+   {
+    "Date": "2012-03-01",
+    "Democratic Party": 49,
+    "Republican Party": 36
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic Party support fell after 2008, then partly recovered by March 2012",
+   "intro": "Support for the Democratic and Republican parties, May 2008 to March 2012",
+   "source_name": "Survey data provided by user",
+   "notes": "The Republican value for March 2011 was 0 in the source data, which looks like a missing value, so it is left blank here."
+  }
+ },
+ "reply": "I created the line chart, but the preview image I got back does not match it. It showed three horizontal bars. A readback of the saved chart shows a line chart with the correct data, so the chart itself looks right. I haven't checked the rendered version visually.\n\n**Chart:** https://datawrapper.dwcdn.net/fake1/ (editable at https://app.datawrapper.de/edit/fake1/visualize#refine)\n\n**Answer to your question:** Democratic support fell overall, from 55% in May 2008 to 49% in March 2012, a drop of 6 points. It fell 7 points by April 2009 (to 48%), recovered to 50% in April 2010, then slipped back to 48% in March 2011 before ending at 49%. So the trend is a net decline with a partial recovery in the middle.\n\n**Choices I made:**\n- **Missing value:** The Republican figure for March 2011 was 0 in your data, which is most likely a missing value rather than a real 0%. I left it blank so it doesn't show a false collapse. If 0 is correct, tell me and I'll change it.\n- **Dates:** I used the first of each month as the date so the x-axis spaces the points by actual time. The gaps are uneven (one year, then a year, then one year, then about a year), so the spacing matters.\n- **Title and source:** The title states the finding. The source line says \"Survey data provided by user\" as a placeholder. Send me the real source and I'll add it.\n\nI haven't published the chart.",
+ "looked_up": true,
+ "seconds": 13.3,
+ "cost_usd": 0.002975055,
+ "input_tokens": 63947,
+ "output_tokens": 1875
+}

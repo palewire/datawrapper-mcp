@@ -1,0 +1,112 @@
+{
+ "task_id": "1408",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2002",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2003",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2004",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2005",
+    "Cable news networks": 43
+   },
+   {
+    "Year": "2006",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2007",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2008",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2009",
+    "Cable news networks": 39
+   },
+   {
+    "Year": "2010",
+    "Cable news networks": 36
+   }
+  ],
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "The highest value was 43, reached in 2005.",
+   "y_grid": "on",
+   "y_grid_labels": "outside",
+   "show_tooltips": true,
+   "aria_description": "Cable news networks reached their highest value, 43, in 2005. Values shown from 2002 to 2010."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2002",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2003",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2004",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2005",
+    "Cable news networks": 43
+   },
+   {
+    "Year": "2006",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2007",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2008",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2009",
+    "Cable news networks": 39
+   },
+   {
+    "Year": "2010",
+    "Cable news networks": 36
+   }
+  ],
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "The highest value was 43, reached in 2005.",
+   "y_grid": "on",
+   "y_grid_labels": "outside",
+   "show_tooltips": true,
+   "aria_description": "Cable news networks reached their highest value, 43, in 2005. Values shown from 2002 to 2010."
+  }
+ },
+ "reply": "Created the chart: [Open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Cable news networks peaked in 2005**, at 43. I interpreted `107` and `109` as 2007 and 2009.",
+ "looked_up": true,
+ "seconds": 18.6,
+ "cost_usd": null,
+ "input_tokens": 28795,
+ "output_tokens": 1064
+}

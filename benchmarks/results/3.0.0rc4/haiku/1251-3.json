@@ -1,0 +1,56 @@
+{
+ "task_id": "1251",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Country": "India",
+    "Growth 2003–2009 (%)": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth 2003–2009 (%)": 215.6
+   }
+  ],
+  "chart_config": {
+   "title": "India grew faster than Greece from 2003 to 2009",
+   "intro": "Percentage growth in values, 2003 to 2009",
+   "notes": "Growth = (2009 value − 2003 value) / 2003 value. India: 2.125 to 10.925 (+414.1%). Greece: 0.371 to 1.171 (+215.6%).",
+   "value_labels_format": "0.0",
+   "show_value_labels": "always",
+   "y_grid_format": "0"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Country": "India",
+    "Growth 2003–2009 (%)": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth 2003–2009 (%)": 215.6
+   }
+  ],
+  "chart_config": {
+   "title": "India grew faster than Greece from 2003 to 2009",
+   "intro": "Percentage growth in values, 2003 to 2009",
+   "notes": "Growth = (2009 value − 2003 value) / 2003 value. India: 2.125 to 10.925 (+414.1%). Greece: 0.371 to 1.171 (+215.6%).",
+   "value_labels_format": "0.0",
+   "show_value_labels": "always",
+   "y_grid_format": "0"
+  }
+ },
+ "reply": "**India had the higher percentage growth from 2003 to 2009: about +414.1%, against about +215.6% for Greece.**\n\n- India: 2.125 → 10.925, so 10.925 / 2.125 − 1 ≈ 4.141\n- Greece: 0.371 → 1.171, so 1.171 / 0.371 − 1 ≈ 2.156\n\nI made a two-bar column chart of the growth percentages, titled \"India grew faster than Greece from 2003 to 2009\", with the formula and both calculations in the notes. I left Jordan out because you asked only about India and Greece.\n\n**The chart does not render correctly.** The saved settings contain the two rows, title and notes I specified. But both the preview and a PNG export show three unlabeled horizontal bars with no title, value labels or axis. I can't tell whether this is a rendering fault on Datawrapper's side or a problem with the chart itself. The chart ID is `fake1`, which looks like a placeholder, so this may be a test environment. Please open the chart at https://app.datawrapper.de/edit/fake1/visualize before you use it. I have not published it.",
+ "looked_up": true,
+ "seconds": 16.3,
+ "cost_usd": 0.0033469800000000003,
+ "input_tokens": 84302,
+ "output_tokens": 2167
+}

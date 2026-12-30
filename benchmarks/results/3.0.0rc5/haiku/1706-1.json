@@ -1,0 +1,126 @@
+{
+ "task_id": "1706",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2011",
+    "Annual growth rate (%)": 0.9
+   },
+   {
+    "Year": "2012",
+    "Annual growth rate (%)": 1.09
+   },
+   {
+    "Year": "2013",
+    "Annual growth rate (%)": 1.31
+   },
+   {
+    "Year": "2014",
+    "Annual growth rate (%)": 1.64
+   },
+   {
+    "Year": "2015",
+    "Annual growth rate (%)": 1.94
+   },
+   {
+    "Year": "2016",
+    "Annual growth rate (%)": 2.22
+   },
+   {
+    "Year": "2017",
+    "Annual growth rate (%)": 1.92
+   },
+   {
+    "Year": "2018",
+    "Annual growth rate (%)": 1.56
+   },
+   {
+    "Year": "2019",
+    "Annual growth rate (%)": 1.31
+   },
+   {
+    "Year": "2020",
+    "Annual growth rate (%)": 1.37
+   }
+  ],
+  "chart_config": {
+   "title": "Annual population growth rate peaked in 2016 before slowing",
+   "intro": "Year-over-year percentage change in the number of residents, 2011–2020. Growth accelerated from 0.9% in 2011 to 2.2% in 2016, then eased to about 1.3–1.4% in 2019–2020.",
+   "x_column": "Year",
+   "y_grid_format": "0.0",
+   "value_labels_format": "0.00",
+   "show_tooltips": true,
+   "y_grid_label_align": "left",
+   "source_name": "Provided data (residents, 2010–2020)",
+   "notes": "Annual growth rate = (residents in year − residents in prior year) ÷ residents in prior year × 100."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2011",
+    "Annual growth rate (%)": 0.9
+   },
+   {
+    "Year": "2012",
+    "Annual growth rate (%)": 1.09
+   },
+   {
+    "Year": "2013",
+    "Annual growth rate (%)": 1.31
+   },
+   {
+    "Year": "2014",
+    "Annual growth rate (%)": 1.64
+   },
+   {
+    "Year": "2015",
+    "Annual growth rate (%)": 1.94
+   },
+   {
+    "Year": "2016",
+    "Annual growth rate (%)": 2.22
+   },
+   {
+    "Year": "2017",
+    "Annual growth rate (%)": 1.92
+   },
+   {
+    "Year": "2018",
+    "Annual growth rate (%)": 1.56
+   },
+   {
+    "Year": "2019",
+    "Annual growth rate (%)": 1.31
+   },
+   {
+    "Year": "2020",
+    "Annual growth rate (%)": 1.37
+   }
+  ],
+  "chart_config": {
+   "title": "Annual population growth rate peaked in 2016 before slowing",
+   "intro": "Year-over-year percentage change in the number of residents, 2011–2020. Growth accelerated from 0.9% in 2011 to 2.2% in 2016, then eased to about 1.3–1.4% in 2019–2020.",
+   "x_column": "Year",
+   "y_grid_format": "0.0",
+   "value_labels_format": "0.00",
+   "show_tooltips": true,
+   "y_grid_label_align": "left",
+   "source_name": "Provided data (residents, 2010–2020)",
+   "notes": "Annual growth rate = (residents in year − residents in prior year) ÷ residents in prior year × 100."
+  }
+ },
+ "reply": "I created a Datawrapper line chart of the year-over-year growth rate for 2011–2020. Its chart ID is `fake1`, and its edit link is https://app.datawrapper.de/edit/fake1/visualize#refine. I did not publish it.\n\nThe chart's stored settings and data are correct: a line chart with the 10 growth values, a title, an intro, and a note on the formula. The preview image returned with the chart looked like a three-bar chart, not a line chart, so I could not confirm the visual layout. Please open the edit link to check how it renders.\n\n**Annual growth rate (residents, year over year)**\n\n| Year | Growth rate |\n|---|---|\n| 2011 | 0.90% |\n| 2012 | 1.09% |\n| 2013 | 1.31% |\n| 2014 | 1.64% |\n| 2015 | 1.94% |\n| 2016 | 2.22% |\n| 2017 | 1.92% |\n| 2018 | 1.56% |\n| 2019 | 1.31% |\n| 2020 | 1.37% |\n\n**Trends and patterns**\n\n- **Acceleration (2011–2016):** Growth rose every year, from 0.90% to a peak of 2.22% in 2016. The yearly gain in residents also grew, from about 25,000 in 2011 to about 66,000 in 2016.\n- **Peak in 2016:** 2016 was the high point of the decade.\n- **Deceleration (2017–2019):** Growth fell for three straight years, to 1.92%, 1.56% and 1.31%.\n- **Stabilization (2019–2020):** Growth held near 1.3–1.4%. It ticked up slightly to 1.37% in 2020, so the 2020 data shows no sharp drop.\n- **Overall:** The population grew every year, but the pace was never steady. Growth more than doubled between 2011 and 2016 and then gave back most of that gain.\n\nI computed each rate as (this year − prior year) ÷ prior year × 100, using the figures you provided. The source label on the chart says \"Provided data,\" so you may want to replace it with the original source.",
+ "looked_up": true,
+ "seconds": 16.5,
+ "cost_usd": 0.00369063,
+ "input_tokens": 65134,
+ "output_tokens": 3106
+}

@@ -1,0 +1,200 @@
+{
+ "task_id": "1756",
+ "model": "opus",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": "claude-opus-5-6",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittances (US$ million)": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittances (US$ million)": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittances (US$ million)": 586
+   },
+   {
+    "Country": "China",
+    "Remittances (US$ million)": 335
+   },
+   {
+    "Country": "India",
+    "Remittances (US$ million)": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittances (US$ million)": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittances (US$ million)": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittances (US$ million)": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittances (US$ million)": 67
+   },
+   {
+    "Country": "France",
+    "Remittances (US$ million)": 40
+   },
+   {
+    "Country": "United States",
+    "Remittances (US$ million)": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittances (US$ million)": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittances (US$ million)": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittances (US$ million)": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittances (US$ million)": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittances (US$ million)": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittances (US$ million)": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittances (US$ million)": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive two-thirds of remittances",
+   "intro": "Remittances received by country, in millions of U.S. dollars. Third-placed Thailand gets less than a third as much as either leader.",
+   "notes": "Shares are of the total for the 18 countries shown.",
+   "show_value_labels": true,
+   "value_label_format": "0,0",
+   "sort_bars": true,
+   "base_color": "#a9b4bc",
+   "color_column": "Country",
+   "color_category": {
+    "Indonesia": "#15607a",
+    "Philippines": "#15607a"
+   },
+   "show_color_key": false,
+   "aria_description": "Bar chart of remittances received by 18 countries in millions of U.S. dollars. Indonesia (2,152) and the Philippines (1,962) stand far above the rest. Thailand is third with 586, and ten countries receive less than 100 each."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittances (US$ million)": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittances (US$ million)": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittances (US$ million)": 586
+   },
+   {
+    "Country": "China",
+    "Remittances (US$ million)": 335
+   },
+   {
+    "Country": "India",
+    "Remittances (US$ million)": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittances (US$ million)": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittances (US$ million)": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittances (US$ million)": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittances (US$ million)": 67
+   },
+   {
+    "Country": "France",
+    "Remittances (US$ million)": 40
+   },
+   {
+    "Country": "United States",
+    "Remittances (US$ million)": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittances (US$ million)": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittances (US$ million)": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittances (US$ million)": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittances (US$ million)": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittances (US$ million)": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittances (US$ million)": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittances (US$ million)": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive two-thirds of remittances",
+   "intro": "Remittances received by country, in millions of U.S. dollars. Third-placed Thailand gets less than a third as much as either leader.",
+   "notes": "Shares are of the total for the 18 countries shown.",
+   "show_value_labels": true,
+   "value_label_format": "0,0",
+   "sort_bars": true,
+   "base_color": "#a9b4bc",
+   "color_column": "Country",
+   "color_category": {
+    "Indonesia": "#15607a",
+    "Philippines": "#15607a"
+   },
+   "show_color_key": false,
+   "aria_description": "Bar chart of remittances received by 18 countries in millions of U.S. dollars. Indonesia (2,152) and the Philippines (1,962) stand far above the rest. Thailand is third with 586, and ten countries receive less than 100 each."
+  }
+ },
+ "reply": "I made a bar chart of all 18 countries, sorted from highest to lowest, with Indonesia and the Philippines highlighted. It's saved in Datawrapper but not published.\n\n**Check it before you use it:** the preview and the exported image both show a generic three-bar picture, not your chart. The saved data and settings are correct, but I haven't seen the finished chart. You can check it in the [Datawrapper editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**What the data shows**\n- **Highest:** Indonesia receives the most at $2,152 million, followed by the Philippines at $1,962 million.\n- **Outliers:** those two take about 67% of the $6,110 million total. Thailand is third at $586 million, less than a third of either one.\n- **Long tail:** amounts fall steadily after Thailand. Five countries receive between $130 million and $335 million, and the last ten get under $100 million each, about 4% of the total combined.\n- **Regional pattern:** the top nine are all in Southeast, East or South Asia. France is the highest outside Asia, at just $40 million.\n\n**Missing from the data:** it doesn't say where the money was sent from, what year it covers or who published it. These totals look far too low to be each country's remittances from the whole world, so they may be from a single sending country. If so, the title should name it, because \"receive two-thirds of remittances\" could be read as a global claim. Send me those details and I'll update the title and add the source.",
+ "looked_up": true,
+ "seconds": 23.4,
+ "cost_usd": 0.16266724999999999,
+ "input_tokens": 62576,
+ "output_tokens": 2091
+}

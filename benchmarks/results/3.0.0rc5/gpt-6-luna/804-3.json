@@ -1,0 +1,176 @@
+{
+ "task_id": "804",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "dot_plot",
+  "data": [
+   {
+    "Group": "Black",
+    "Difference from total (pp)": 11
+   },
+   {
+    "Group": "Hispanic",
+    "Difference from total (pp)": 11
+   },
+   {
+    "Group": "Male",
+    "Difference from total (pp)": 4
+   },
+   {
+    "Group": "H.S or less",
+    "Difference from total (pp)": 2
+   },
+   {
+    "Group": "65+",
+    "Difference from total (pp)": 1
+   },
+   {
+    "Group": "Ages 18-29",
+    "Difference from total (pp)": 1
+   },
+   {
+    "Group": "50-64",
+    "Difference from total (pp)": 0
+   },
+   {
+    "Group": "30-49",
+    "Difference from total (pp)": 0
+   },
+   {
+    "Group": "Total (baseline)",
+    "Difference from total (pp)": 0
+   },
+   {
+    "Group": "College",
+    "Difference from total (pp)": -1
+   },
+   {
+    "Group": "Some college",
+    "Difference from total (pp)": -1
+   },
+   {
+    "Group": "Female",
+    "Difference from total (pp)": -3
+   },
+   {
+    "Group": "White",
+    "Difference from total (pp)": -5
+   }
+  ],
+  "chart_config": {
+   "title": "Black and Hispanic respondents are 11 points above the total",
+   "intro": "Both groups say they like the amount of news at 43%, compared with 32% for the total population. Values show percentage point differences from the total.",
+   "notes": "Difference = group's “Like the amount of news” percentage minus the total (32%). Black and Hispanic tie for the largest positive difference.",
+   "source_name": "User-provided data",
+   "label_column": "Group",
+   "sort_bars": false,
+   "reverse_order": false,
+   "base_color": "#2A7F9E",
+   "show_value_labels": true,
+   "value_label_visibility": "always",
+   "axis_label_format": "+0",
+   "range_extent": "custom",
+   "custom_range": [
+    -6,
+    12
+   ],
+   "custom_grid_lines": [
+    -5,
+    0,
+    5,
+    10
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "dot_plot",
+  "data": [
+   {
+    "Group": "Black",
+    "Difference from total (pp)": 11
+   },
+   {
+    "Group": "Hispanic",
+    "Difference from total (pp)": 11
+   },
+   {
+    "Group": "Male",
+    "Difference from total (pp)": 4
+   },
+   {
+    "Group": "H.S or less",
+    "Difference from total (pp)": 2
+   },
+   {
+    "Group": "65+",
+    "Difference from total (pp)": 1
+   },
+   {
+    "Group": "Ages 18-29",
+    "Difference from total (pp)": 1
+   },
+   {
+    "Group": "50-64",
+    "Difference from total (pp)": 0
+   },
+   {
+    "Group": "30-49",
+    "Difference from total (pp)": 0
+   },
+   {
+    "Group": "Total (baseline)",
+    "Difference from total (pp)": 0
+   },
+   {
+    "Group": "College",
+    "Difference from total (pp)": -1
+   },
+   {
+    "Group": "Some college",
+    "Difference from total (pp)": -1
+   },
+   {
+    "Group": "Female",
+    "Difference from total (pp)": -3
+   },
+   {
+    "Group": "White",
+    "Difference from total (pp)": -5
+   }
+  ],
+  "chart_config": {
+   "title": "Black and Hispanic respondents are 11 points above the total",
+   "intro": "Both groups say they like the amount of news at 43%, compared with 32% for the total population. Values show percentage point differences from the total.",
+   "notes": "Difference = group's “Like the amount of news” percentage minus the total (32%). Black and Hispanic tie for the largest positive difference.",
+   "source_name": "User-provided data",
+   "label_column": "Group",
+   "sort_bars": false,
+   "reverse_order": false,
+   "base_color": "#2A7F9E",
+   "show_value_labels": true,
+   "value_label_visibility": "always",
+   "axis_label_format": "+0",
+   "range_extent": "custom",
+   "custom_range": [
+    -6,
+    12
+   ],
+   "custom_grid_lines": [
+    -5,
+    0,
+    5,
+    10
+   ]
+  }
+ },
+ "reply": "Created the Datawrapper dot plot: [Open the chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nBlack and Hispanic respondents tie for the largest positive difference: **11 percentage points** each (43% versus 32% for the total population).",
+ "looked_up": true,
+ "seconds": 27.2,
+ "cost_usd": null,
+ "input_tokens": 66030,
+ "output_tokens": 1441
+}

@@ -1,0 +1,94 @@
+{
+ "task_id": "1300",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "May 2008",
+    "Democratic Party": 55
+   },
+   {
+    "Date": "April 2009",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "April 2010",
+    "Democratic Party": 50
+   },
+   {
+    "Date": "March 2011",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "March 2012",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic support fell, then held near 50%",
+   "intro": "Support dropped from 55% in May 2008 to 49% in March 2012, a net decline of 6 percentage points. After the initial fall, it stayed between 48% and 50%.",
+   "source_name": "Data provided in prompt",
+   "aria_description": "Line chart showing Democratic Party support at 55% in May 2008, 48% in April 2009, 50% in April 2010, 48% in March 2011, and 49% in March 2012. Overall support fell by six percentage points, then remained near 50%.",
+   "y_grid": "lines",
+   "y_grid_labels": "outside",
+   "custom_range_y": [
+    0,
+    60
+   ],
+   "y_grid_format": "0'%'",
+   "interpolation": "linear",
+   "base_color": "#1D4ED8"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "May 2008",
+    "Democratic Party": 55
+   },
+   {
+    "Date": "April 2009",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "April 2010",
+    "Democratic Party": 50
+   },
+   {
+    "Date": "March 2011",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "March 2012",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic support fell, then held near 50%",
+   "intro": "Support dropped from 55% in May 2008 to 49% in March 2012, a net decline of 6 percentage points. After the initial fall, it stayed between 48% and 50%.",
+   "source_name": "Data provided in prompt",
+   "aria_description": "Line chart showing Democratic Party support at 55% in May 2008, 48% in April 2009, 50% in April 2010, 48% in March 2011, and 49% in March 2012. Overall support fell by six percentage points, then remained near 50%.",
+   "y_grid": "lines",
+   "y_grid_labels": "outside",
+   "custom_range_y": [
+    0,
+    60
+   ],
+   "y_grid_format": "0'%'",
+   "interpolation": "linear",
+   "base_color": "#1D4ED8"
+  }
+ },
+ "reply": "Created the [Datawrapper line chart](https://app.datawrapper.de/edit/fake1/visualize#refine). Democratic support fell 6 percentage points overall, from 55% in May 2008 to 49% in March 2012, then stayed near 50%.\n\nThe chart focuses on Democratic support; it omits the Republican series, including the reported 0 for March 2011.",
+ "looked_up": true,
+ "seconds": 31.1,
+ "cost_usd": null,
+ "input_tokens": 42226,
+ "output_tokens": 1257
+}

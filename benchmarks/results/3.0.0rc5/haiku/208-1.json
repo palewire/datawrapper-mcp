@@ -1,0 +1,196 @@
+{
+ "task_id": "208",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "1999",
+    "Deaths per 100,000": 20.9
+   },
+   {
+    "Year": "2000",
+    "Deaths per 100,000": 20.7
+   },
+   {
+    "Year": "2001",
+    "Deaths per 100,000": 20.2
+   },
+   {
+    "Year": "2002",
+    "Deaths per 100,000": 19.8
+   },
+   {
+    "Year": "2003",
+    "Deaths per 100,000": 19.1
+   },
+   {
+    "Year": "2004",
+    "Deaths per 100,000": 18.1
+   },
+   {
+    "Year": "2005",
+    "Deaths per 100,000": 17.6
+   },
+   {
+    "Year": "2006",
+    "Deaths per 100,000": 17.3
+   },
+   {
+    "Year": "2007",
+    "Deaths per 100,000": 16.9
+   },
+   {
+    "Year": "2008",
+    "Deaths per 100,000": 16.5
+   },
+   {
+    "Year": "2009",
+    "Deaths per 100,000": 15.8
+   },
+   {
+    "Year": "2010",
+    "Deaths per 100,000": 15.5
+   },
+   {
+    "Year": "2011",
+    "Deaths per 100,000": 15.1
+   },
+   {
+    "Year": "2012",
+    "Deaths per 100,000": 14.7
+   },
+   {
+    "Year": "2013",
+    "Deaths per 100,000": 14.5
+   },
+   {
+    "Year": "2014",
+    "Deaths per 100,000": 14.1
+   },
+   {
+    "Year": "2015",
+    "Deaths per 100,000": 14
+   },
+   {
+    "Year": "2016",
+    "Deaths per 100,000": 13.7
+   },
+   {
+    "Year": "2017",
+    "Deaths per 100,000": 13.5
+   }
+  ],
+  "chart_config": {
+   "title": "Deaths per 100,000 population, 1999–2017",
+   "intro": "The largest one-year drop was from 2003 to 2004: 19.1 to 18.1, a decrease of about 5.2%.",
+   "source_name": "",
+   "notes": "Percentage decrease = (previous year − current year) ÷ previous year. Largest single-year decrease: 2003→2004, −5.2%.",
+   "show_value_labels": "always",
+   "value_labels_placement": "outside",
+   "y_grid_format": "0",
+   "base_color": "#1d81a2"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "1999",
+    "Deaths per 100,000": 20.9
+   },
+   {
+    "Year": "2000",
+    "Deaths per 100,000": 20.7
+   },
+   {
+    "Year": "2001",
+    "Deaths per 100,000": 20.2
+   },
+   {
+    "Year": "2002",
+    "Deaths per 100,000": 19.8
+   },
+   {
+    "Year": "2003",
+    "Deaths per 100,000": 19.1
+   },
+   {
+    "Year": "2004",
+    "Deaths per 100,000": 18.1
+   },
+   {
+    "Year": "2005",
+    "Deaths per 100,000": 17.6
+   },
+   {
+    "Year": "2006",
+    "Deaths per 100,000": 17.3
+   },
+   {
+    "Year": "2007",
+    "Deaths per 100,000": 16.9
+   },
+   {
+    "Year": "2008",
+    "Deaths per 100,000": 16.5
+   },
+   {
+    "Year": "2009",
+    "Deaths per 100,000": 15.8
+   },
+   {
+    "Year": "2010",
+    "Deaths per 100,000": 15.5
+   },
+   {
+    "Year": "2011",
+    "Deaths per 100,000": 15.1
+   },
+   {
+    "Year": "2012",
+    "Deaths per 100,000": 14.7
+   },
+   {
+    "Year": "2013",
+    "Deaths per 100,000": 14.5
+   },
+   {
+    "Year": "2014",
+    "Deaths per 100,000": 14.1
+   },
+   {
+    "Year": "2015",
+    "Deaths per 100,000": 14
+   },
+   {
+    "Year": "2016",
+    "Deaths per 100,000": 13.7
+   },
+   {
+    "Year": "2017",
+    "Deaths per 100,000": 13.5
+   }
+  ],
+  "chart_config": {
+   "title": "Deaths per 100,000 population, 1999–2017",
+   "intro": "The largest one-year drop was from 2003 to 2004: 19.1 to 18.1, a decrease of about 5.2%.",
+   "source_name": "",
+   "notes": "Percentage decrease = (previous year − current year) ÷ previous year. Largest single-year decrease: 2003→2004, −5.2%.",
+   "show_value_labels": "always",
+   "value_labels_placement": "outside",
+   "y_grid_format": "0",
+   "base_color": "#1d81a2"
+  }
+ },
+ "reply": "The chart is saved with the correct data, but I could not confirm that it renders correctly.\n\n**Answer:** The greatest one-year percentage decrease was from 2003 to 2004, when deaths fell from 19.1 to 18.1 per 100,000. That is a drop of about 5.2%. The next largest was 2009, at about 4.2% (16.5 to 15.8).\n\n**Chart:** A column chart of all 19 years, 1999–2017, with value labels on each bar. The headline and intro state the 2003→2004 answer, and the notes give the formula. I left the source fields blank because you didn't provide a source.\n\n**Problem:** The preview image returned by the tool shows three horizontal bars, not 19 vertical columns. The chart ID is `fake1`, which looks like a placeholder rather than a real Datawrapper ID. When I re-read the chart, the stored data and settings were correct. The chart's edit link is https://app.datawrapper.de/edit/fake1/visualize#refine. Please open that link to check whether it shows the 19-year column chart. If it doesn't, the chart was not created properly and I can try again.",
+ "looked_up": true,
+ "seconds": 14.3,
+ "cost_usd": 0.00339115,
+ "input_tokens": 65192,
+ "output_tokens": 2447
+}

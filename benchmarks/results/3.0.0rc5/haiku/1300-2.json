@@ -1,0 +1,78 @@
+{
+ "task_id": "1300",
+ "model": "haiku",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "data": [
+   {
+    "Year": "May 2008",
+    "Democratic Party": 55
+   },
+   {
+    "Year": "April 2009",
+    "Democratic Party": 48
+   },
+   {
+    "Year": "April 2010",
+    "Democratic Party": 50
+   },
+   {
+    "Year": "March 2011",
+    "Democratic Party": 48
+   },
+   {
+    "Year": "March 2012",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Democratic Party support, May 2008 to March 2012",
+   "intro": "Support for the Democratic Party fell from 55 in May 2008 to a low of 48 in 2009 and 2011, then recovered to 49 by March 2012.",
+   "source-url": "",
+   "byline": "",
+   "axes": {
+    "x": "Year",
+    "y": "Democratic Party"
+   }
+  }
+ },
+ "rejected": "Error in create_chart: Error calling tool 'create_chart': Invalid chart configuration:\n- LineChart has no setting 'axes'.\n\nNext: call get_chart_schema(chart_type='line')",
+ "accepted": {
+  "data": [
+   {
+    "Year": "May 2008",
+    "Democratic Party": 55
+   },
+   {
+    "Year": "April 2009",
+    "Democratic Party": 48
+   },
+   {
+    "Year": "April 2010",
+    "Democratic Party": 50
+   },
+   {
+    "Year": "March 2011",
+    "Democratic Party": 48
+   },
+   {
+    "Year": "March 2012",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Democratic Party support, May 2008 to March 2012",
+   "intro": "Support for the Democratic Party fell from 55 in May 2008 to a low of 48 in 2009 and 2011, then recovered to 49 by March 2012."
+  }
+ },
+ "reply": "I made a line chart of Democratic Party support, but I couldn't confirm the preview. The image came back as three horizontal bars, though the saved chart is recorded as a line chart with the correct data.\n\n**Answer:** Democratic support fell overall, from 55 in May 2008 to 49 in March 2012, a drop of 6 points. It bottomed at 48 in April 2009 and March 2011, rose to 50 in April 2010, and then edged back to 49.\n\n**Chart:** https://app.datawrapper.de/edit/fake1/visualize#refine (public preview: https://datawrapper.dwcdn.net/fake1/)\n- Title: \"Democratic Party support, May 2008 to March 2012\"\n- Intro line: the same summary as the answer above.\n- Only the Democratic series is charted, since that is what the question asks about.\n\n**Data issue:** The Republican figure for March 2011 is 0, which looks like a missing value or a typo, since the other years are between 36 and 40. I left the Republican series out of the chart, so it doesn't affect this output. If you want both parties shown, send the correct March 2011 figure and I'll add it.\n\nI haven't published the chart. Open the edit link to check the preview and the axis setup before you use it.",
+ "looked_up": false,
+ "seconds": 11.5,
+ "cost_usd": 0.002334315,
+ "input_tokens": 52084,
+ "output_tokens": 1731
+}

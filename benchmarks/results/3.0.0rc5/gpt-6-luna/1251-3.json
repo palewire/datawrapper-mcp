@@ -1,0 +1,66 @@
+{
+ "task_id": "1251",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "India",
+    "Growth, 2003–2009 (%)": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth, 2003–2009 (%)": 215.6
+   }
+  ],
+  "chart_config": {
+   "title": "India had the higher percentage growth, 2003–2009",
+   "intro": "Values increased by about 414% in India, compared with 216% in Greece.",
+   "label_column": "Country",
+   "bar_column": "Growth, 2003–2009 (%)",
+   "show_value_labels": true,
+   "value_label_alignment": "right",
+   "axis_label_format": "0'%'",
+   "value_label_format": "0.0'%'",
+   "sort_bars": true,
+   "notes": "Growth is calculated as (2009 value − 2003 value) ÷ 2003 value × 100. India: 414.1%; Greece: 215.6%.",
+   "aria_description": "Horizontal bar chart comparing percentage growth from 2003 to 2009: India grew 414.1%, Greece grew 215.6%. India had the higher growth."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "India",
+    "Growth, 2003–2009 (%)": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth, 2003–2009 (%)": 215.6
+   }
+  ],
+  "chart_config": {
+   "title": "India had the higher percentage growth, 2003–2009",
+   "intro": "Values increased by about 414% in India, compared with 216% in Greece.",
+   "label_column": "Country",
+   "bar_column": "Growth, 2003–2009 (%)",
+   "show_value_labels": true,
+   "value_label_alignment": "right",
+   "axis_label_format": "0'%'",
+   "value_label_format": "0.0'%'",
+   "sort_bars": true,
+   "notes": "Growth is calculated as (2009 value − 2003 value) ÷ 2003 value × 100. India: 414.1%; Greece: 215.6%.",
+   "aria_description": "Horizontal bar chart comparing percentage growth from 2003 to 2009: India grew 414.1%, Greece grew 215.6%. India had the higher growth."
+  }
+ },
+ "reply": "Created a Datawrapper bar chart comparing 2003–2009 percentage growth. India grew **414.1%**, compared with **215.6%** for Greece.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 16.7,
+ "cost_usd": null,
+ "input_tokens": 28483,
+ "output_tokens": 849
+}

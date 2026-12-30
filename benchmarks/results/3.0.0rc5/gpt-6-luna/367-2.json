@@ -1,0 +1,110 @@
+{
+ "task_id": "367",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2013",
+    "June ad expenditure (million U.S. dollars)": 750.2
+   },
+   {
+    "Year": "2014",
+    "June ad expenditure (million U.S. dollars)": 733.2
+   },
+   {
+    "Year": "2015",
+    "June ad expenditure (million U.S. dollars)": 717.85
+   },
+   {
+    "Year": "2016",
+    "June ad expenditure (million U.S. dollars)": 634.9
+   },
+   {
+    "Year": "2017",
+    "June ad expenditure (million U.S. dollars)": 642.3
+   },
+   {
+    "Year": "2018",
+    "June ad expenditure (million U.S. dollars)": 524.3
+   },
+   {
+    "Year": "2019",
+    "June ad expenditure (million U.S. dollars)": 551.5
+   },
+   {
+    "Year": "2020",
+    "June ad expenditure (million U.S. dollars)": 516.8
+   }
+  ],
+  "chart_config": {
+   "title": "June ad expenditure averaged $633.9 million, 2013–2020",
+   "intro": "In June 2020, spending was $516.8 million, down 6.3% from $551.5 million in June 2019.",
+   "notes": "Average across the eight years: $633.9 million. Change from 2019 to 2020: −6.3%.",
+   "source_name": "Provided data",
+   "aria_description": "Column chart showing June ad expenditure from 2013 to 2020, in millions of U.S. dollars. The eight-year average is $633.9 million. Spending declined 6.3% from $551.5 million in 2019 to $516.8 million in 2020.",
+   "y_grid": "on",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0",
+   "base_color": "#3478a8"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2013",
+    "June ad expenditure (million U.S. dollars)": 750.2
+   },
+   {
+    "Year": "2014",
+    "June ad expenditure (million U.S. dollars)": 733.2
+   },
+   {
+    "Year": "2015",
+    "June ad expenditure (million U.S. dollars)": 717.85
+   },
+   {
+    "Year": "2016",
+    "June ad expenditure (million U.S. dollars)": 634.9
+   },
+   {
+    "Year": "2017",
+    "June ad expenditure (million U.S. dollars)": 642.3
+   },
+   {
+    "Year": "2018",
+    "June ad expenditure (million U.S. dollars)": 524.3
+   },
+   {
+    "Year": "2019",
+    "June ad expenditure (million U.S. dollars)": 551.5
+   },
+   {
+    "Year": "2020",
+    "June ad expenditure (million U.S. dollars)": 516.8
+   }
+  ],
+  "chart_config": {
+   "title": "June ad expenditure averaged $633.9 million, 2013–2020",
+   "intro": "In June 2020, spending was $516.8 million, down 6.3% from $551.5 million in June 2019.",
+   "notes": "Average across the eight years: $633.9 million. Change from 2019 to 2020: −6.3%.",
+   "source_name": "Provided data",
+   "aria_description": "Column chart showing June ad expenditure from 2013 to 2020, in millions of U.S. dollars. The eight-year average is $633.9 million. Spending declined 6.3% from $551.5 million in 2019 to $516.8 million in 2020.",
+   "y_grid": "on",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0",
+   "base_color": "#3478a8"
+  }
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nAcross 2013–2020, average June ad expenditure was **$633.9 million**. From 2019 to 2020, it **decreased by 6.3%** (from $551.5 million to $516.8 million).",
+ "looked_up": true,
+ "seconds": 18.5,
+ "cost_usd": null,
+ "input_tokens": 29141,
+ "output_tokens": 1256
+}

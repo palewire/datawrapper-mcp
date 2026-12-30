@@ -60,6 +60,7 @@ repos:
           (?x)^(
             tests/cassettes/.*|
             tests/.*|
+            benchmarks/results/.*|
             uv.lock|
             package-lock.json|
             \.github/workflows/.*\.yaml
@@ -73,6 +74,8 @@ repos:
         exclude: >
           (?x)^(
             tests/cassettes/.*|
+            benchmarks/results/.*|
+            benchmarks/tasks\.json|
             uv.lock|
             .*package-lock\.json
           )$

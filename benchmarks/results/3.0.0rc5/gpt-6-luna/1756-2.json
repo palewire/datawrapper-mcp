@@ -1,0 +1,200 @@
+{
+ "task_id": "1756",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittances": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittances": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittances": 586
+   },
+   {
+    "Country": "China",
+    "Remittances": 335
+   },
+   {
+    "Country": "India",
+    "Remittances": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittances": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittances": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittances": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittances": 67
+   },
+   {
+    "Country": "France",
+    "Remittances": 40
+   },
+   {
+    "Country": "United States",
+    "Remittances": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittances": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittances": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittances": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittances": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittances": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittances": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittances": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive the most remittances",
+   "intro": "Indonesia ($2,152 million) and the Philippines ($1,962 million) stand far above the rest. Thailand ranks third at $586 million; every other country is below $400 million.",
+   "notes": "Remittances in million U.S. dollars. Values are shown as provided; ties include Japan and Nigeria (27) and Australia and Sri Lanka (14).",
+   "source_name": "User-provided data",
+   "aria_description": "Horizontal bar chart ranking remittances for 18 countries. Indonesia leads at 2,152 million U.S. dollars, followed by the Philippines at 1,962 million. Thailand is third at 586 million; all remaining countries are below 400 million. The smallest value is Guatemala at 8 million.",
+   "label_column": "Country",
+   "bar_column": "Remittances",
+   "show_value_labels": true,
+   "value_label_format": "0,0",
+   "sort_bars": true,
+   "reverse_order": false,
+   "base_color": "#2378AB",
+   "thick_bars": false
+  },
+  "folder": null
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittances": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittances": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittances": 586
+   },
+   {
+    "Country": "China",
+    "Remittances": 335
+   },
+   {
+    "Country": "India",
+    "Remittances": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittances": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittances": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittances": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittances": 67
+   },
+   {
+    "Country": "France",
+    "Remittances": 40
+   },
+   {
+    "Country": "United States",
+    "Remittances": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittances": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittances": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittances": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittances": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittances": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittances": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittances": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive the most remittances",
+   "intro": "Indonesia ($2,152 million) and the Philippines ($1,962 million) stand far above the rest. Thailand ranks third at $586 million; every other country is below $400 million.",
+   "notes": "Remittances in million U.S. dollars. Values are shown as provided; ties include Japan and Nigeria (27) and Australia and Sri Lanka (14).",
+   "source_name": "User-provided data",
+   "aria_description": "Horizontal bar chart ranking remittances for 18 countries. Indonesia leads at 2,152 million U.S. dollars, followed by the Philippines at 1,962 million. Thailand is third at 586 million; all remaining countries are below 400 million. The smallest value is Guatemala at 8 million.",
+   "label_column": "Country",
+   "bar_column": "Remittances",
+   "show_value_labels": true,
+   "value_label_format": "0,0",
+   "sort_bars": true,
+   "reverse_order": false,
+   "base_color": "#2378AB",
+   "thick_bars": false
+  },
+  "folder": null
+ },
+ "reply": "Created the Datawrapper ranking chart: [Open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt shows Indonesia and the Philippines well ahead, with a steep drop to Thailand in third place. The chart is saved as a draft and has not been published.",
+ "looked_up": true,
+ "seconds": 18.9,
+ "cost_usd": null,
+ "input_tokens": 65444,
+ "output_tokens": 1146
+}

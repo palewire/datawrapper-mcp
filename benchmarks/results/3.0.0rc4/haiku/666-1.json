@@ -1,0 +1,194 @@
+{
+ "task_id": "666",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Month": "2015-10-01",
+    "Subscribers in millions": 6.5
+   },
+   {
+    "Month": "2016-01-01",
+    "Subscribers in millions": 10
+   },
+   {
+    "Month": "2016-02-01",
+    "Subscribers in millions": 11
+   },
+   {
+    "Month": "2016-03-01",
+    "Subscribers in millions": 12
+   },
+   {
+    "Month": "2016-04-01",
+    "Subscribers in millions": 13
+   },
+   {
+    "Month": "2016-05-01",
+    "Subscribers in millions": 14
+   },
+   {
+    "Month": "2016-06-01",
+    "Subscribers in millions": 15
+   },
+   {
+    "Month": "2016-08-01",
+    "Subscribers in millions": 16
+   },
+   {
+    "Month": "2016-09-01",
+    "Subscribers in millions": 17
+   },
+   {
+    "Month": "2016-12-01",
+    "Subscribers in millions": 20
+   },
+   {
+    "Month": "2017-06-01",
+    "Subscribers in millions": 27
+   },
+   {
+    "Month": "2017-09-01",
+    "Subscribers in millions": 30
+   },
+   {
+    "Month": "2018-03-01",
+    "Subscribers in millions": 38
+   },
+   {
+    "Month": "2018-04-01",
+    "Subscribers in millions": 40
+   },
+   {
+    "Month": "2018-05-01",
+    "Subscribers in millions": 50
+   },
+   {
+    "Month": "2018-11-01",
+    "Subscribers in millions": 56
+   },
+   {
+    "Month": "2019-06-01",
+    "Subscribers in millions": 60
+   },
+   {
+    "Month": "2019-12-01",
+    "Subscribers in millions": 68
+   },
+   {
+    "Month": "2020-06-01",
+    "Subscribers in millions": 72
+   }
+  ],
+  "chart_config": {
+   "title": "Subscribers over time (millions)",
+   "x_column": "Month",
+   "x_grid_format": "MMM YYYY",
+   "y_grid_format": "0",
+   "source_name": "Provided subscriber data",
+   "intro": "Largest single-step increase: Oct 2015 to Jan 2016, +53.8% (6.5 to 10 million)",
+   "show_tooltips": true
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Month": "2015-10-01",
+    "Subscribers in millions": 6.5
+   },
+   {
+    "Month": "2016-01-01",
+    "Subscribers in millions": 10
+   },
+   {
+    "Month": "2016-02-01",
+    "Subscribers in millions": 11
+   },
+   {
+    "Month": "2016-03-01",
+    "Subscribers in millions": 12
+   },
+   {
+    "Month": "2016-04-01",
+    "Subscribers in millions": 13
+   },
+   {
+    "Month": "2016-05-01",
+    "Subscribers in millions": 14
+   },
+   {
+    "Month": "2016-06-01",
+    "Subscribers in millions": 15
+   },
+   {
+    "Month": "2016-08-01",
+    "Subscribers in millions": 16
+   },
+   {
+    "Month": "2016-09-01",
+    "Subscribers in millions": 17
+   },
+   {
+    "Month": "2016-12-01",
+    "Subscribers in millions": 20
+   },
+   {
+    "Month": "2017-06-01",
+    "Subscribers in millions": 27
+   },
+   {
+    "Month": "2017-09-01",
+    "Subscribers in millions": 30
+   },
+   {
+    "Month": "2018-03-01",
+    "Subscribers in millions": 38
+   },
+   {
+    "Month": "2018-04-01",
+    "Subscribers in millions": 40
+   },
+   {
+    "Month": "2018-05-01",
+    "Subscribers in millions": 50
+   },
+   {
+    "Month": "2018-11-01",
+    "Subscribers in millions": 56
+   },
+   {
+    "Month": "2019-06-01",
+    "Subscribers in millions": 60
+   },
+   {
+    "Month": "2019-12-01",
+    "Subscribers in millions": 68
+   },
+   {
+    "Month": "2020-06-01",
+    "Subscribers in millions": 72
+   }
+  ],
+  "chart_config": {
+   "title": "Subscribers over time (millions)",
+   "x_column": "Month",
+   "x_grid_format": "MMM YYYY",
+   "y_grid_format": "0",
+   "source_name": "Provided subscriber data",
+   "intro": "Largest single-step increase: Oct 2015 to Jan 2016, +53.8% (6.5 to 10 million)",
+   "show_tooltips": true
+  }
+ },
+ "reply": "**Answer: the largest increase is +53.8%, from Oct '15 (6.5 million) to Jan '16 (10 million).**\n\nThe data isn't in chronological order, so I sorted it oldest to newest before calculating. Each change is relative to the previous point:\n\n| From | To | Change |\n|---|---|---|\n| Oct '15* (6.5) | Jan '16 (10) | **+53.8%** |\n| Jan '16 (10) | Feb '16 (11) | +10.0% |\n| Feb '16 (11) | Mar '16 (12) | +9.1% |\n| Mar '16 (12) | Apr '16 (13) | +8.3% |\n| Apr '16 (13) | May '16 (14) | +7.7% |\n| May '16 (14) | Jun '16 (15) | +7.1% |\n| Jun '16 (15) | Aug '16 (16) | +6.7% |\n| Aug '16 (16) | Sep '16 (17) | +6.2% |\n| Sep '16 (17) | Dec '16 (20) | +17.6% |\n| Dec '16 (20) | Jun '17 (27) | +35.0% |\n| Jun '17 (27) | Sep '17 (30) | +11.1% |\n| Sep '17 (30) | Mar '18 (38) | +26.7% |\n| Mar '18 (38) | Apr '18 (40) | +5.3% |\n| Apr '18 (40) | May '18 (50) | +25.0% |\n| May '18 (50) | Nov '18 (56) | +12.0% |\n| Nov '18 (56) | Jun '19 (60) | +7.1% |\n| Jun '19 (60) | Dec '19 (68) | +13.3% |\n| Dec '19 (68) | Jun '20 (72) | +5.9% |\n\nThe Oct '15 to Jan '16 jump is also the largest in absolute terms and the only one that spans a three-month gap in the data. The asterisk on \"Oct '15*\" has no footnote in the data, so the jump may partly reflect a change in how that figure was measured. Check the source before you rely on it.\n\n**Chart:** I created a line chart titled \"Subscribers over time (millions)\" with real dates on the x-axis, so the uneven gaps between points are shown accurately. The headline answer is in the intro text. Its ID is `fake1`, and the edit link is https://app.datawrapper.de/edit/fake1/visualize. The inline preview returned from the tool showed three bars rather than a line, so please open the edit link and confirm the chart renders as expected. I haven't published it.",
+ "looked_up": true,
+ "seconds": 17.1,
+ "cost_usd": 0.0034373,
+ "input_tokens": 63532,
+ "output_tokens": 2906
+}

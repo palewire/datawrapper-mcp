@@ -1,0 +1,200 @@
+{
+ "task_id": "208",
+ "model": "sonnet",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-sonnet-5-6",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2000",
+    "Decrease": 0.96
+   },
+   {
+    "Year": "2001",
+    "Decrease": 2.42
+   },
+   {
+    "Year": "2002",
+    "Decrease": 1.98
+   },
+   {
+    "Year": "2003",
+    "Decrease": 3.54
+   },
+   {
+    "Year": "2004",
+    "Decrease": 5.24
+   },
+   {
+    "Year": "2005",
+    "Decrease": 2.76
+   },
+   {
+    "Year": "2006",
+    "Decrease": 1.7
+   },
+   {
+    "Year": "2007",
+    "Decrease": 2.31
+   },
+   {
+    "Year": "2008",
+    "Decrease": 2.37
+   },
+   {
+    "Year": "2009",
+    "Decrease": 4.24
+   },
+   {
+    "Year": "2010",
+    "Decrease": 1.9
+   },
+   {
+    "Year": "2011",
+    "Decrease": 2.58
+   },
+   {
+    "Year": "2012",
+    "Decrease": 2.65
+   },
+   {
+    "Year": "2013",
+    "Decrease": 1.36
+   },
+   {
+    "Year": "2014",
+    "Decrease": 2.76
+   },
+   {
+    "Year": "2015",
+    "Decrease": 0.71
+   },
+   {
+    "Year": "2016",
+    "Decrease": 2.14
+   },
+   {
+    "Year": "2017",
+    "Decrease": 1.46
+   }
+  ],
+  "chart_config": {
+   "title": "The sharpest one-year drop in the death rate was 5.2%, in 2004",
+   "intro": "Percentage decrease in deaths per 100,000 population from the previous year, 2000–2017",
+   "notes": "The rate fell from 19.1 in 2003 to 18.1 in 2004. Percentages are calculated from rates rounded to one decimal place.",
+   "base_color": "#b5b5b5",
+   "color_category": {
+    "2004": "#c71e1d"
+   },
+   "color_by_column": true,
+   "show_color_key": false,
+   "value_labels_format": "0.0",
+   "show_value_labels": "always",
+   "y_grid_format": "0",
+   "rotate_labels": "auto",
+   "aria_description": "Column chart of the year-over-year percentage decrease in deaths per 100,000 population, 2000 to 2017. The largest decrease was 5.2% in 2004, followed by 4.2% in 2009."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2000",
+    "Decrease": 0.96
+   },
+   {
+    "Year": "2001",
+    "Decrease": 2.42
+   },
+   {
+    "Year": "2002",
+    "Decrease": 1.98
+   },
+   {
+    "Year": "2003",
+    "Decrease": 3.54
+   },
+   {
+    "Year": "2004",
+    "Decrease": 5.24
+   },
+   {
+    "Year": "2005",
+    "Decrease": 2.76
+   },
+   {
+    "Year": "2006",
+    "Decrease": 1.7
+   },
+   {
+    "Year": "2007",
+    "Decrease": 2.31
+   },
+   {
+    "Year": "2008",
+    "Decrease": 2.37
+   },
+   {
+    "Year": "2009",
+    "Decrease": 4.24
+   },
+   {
+    "Year": "2010",
+    "Decrease": 1.9
+   },
+   {
+    "Year": "2011",
+    "Decrease": 2.58
+   },
+   {
+    "Year": "2012",
+    "Decrease": 2.65
+   },
+   {
+    "Year": "2013",
+    "Decrease": 1.36
+   },
+   {
+    "Year": "2014",
+    "Decrease": 2.76
+   },
+   {
+    "Year": "2015",
+    "Decrease": 0.71
+   },
+   {
+    "Year": "2016",
+    "Decrease": 2.14
+   },
+   {
+    "Year": "2017",
+    "Decrease": 1.46
+   }
+  ],
+  "chart_config": {
+   "title": "The sharpest one-year drop in the death rate was 5.2%, in 2004",
+   "intro": "Percentage decrease in deaths per 100,000 population from the previous year, 2000–2017",
+   "notes": "The rate fell from 19.1 in 2003 to 18.1 in 2004. Percentages are calculated from rates rounded to one decimal place.",
+   "base_color": "#b5b5b5",
+   "color_category": {
+    "2004": "#c71e1d"
+   },
+   "color_by_column": true,
+   "show_color_key": false,
+   "value_labels_format": "0.0",
+   "show_value_labels": "always",
+   "y_grid_format": "0",
+   "rotate_labels": "auto",
+   "aria_description": "Column chart of the year-over-year percentage decrease in deaths per 100,000 population, 2000 to 2017. The largest decrease was 5.2% in 2004, followed by 4.2% in 2009."
+  }
+ },
+ "reply": "**The greatest one-year decrease was about 5.2%, from 2003 to 2004**, when the rate fell from 19.1 to 18.1 deaths per 100,000 population: (19.1 − 18.1) ÷ 19.1 = 5.24%. The next largest was about 4.2%, from 2008 to 2009 (16.5 to 15.8).\n\nI made a column chart of the percentage decrease for each year from 2000 to 2017, with 2004 highlighted in red: [open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nThe chart is not published. The preview that came back showed only three plain bars with no title or labels, so I couldn't check how the finished chart looks. Open the link to check it before you use it. You may also want to add a source name, since the data didn't include one.",
+ "looked_up": true,
+ "seconds": 16.4,
+ "cost_usd": 0.12917675,
+ "input_tokens": 39865,
+ "output_tokens": 1907
+}

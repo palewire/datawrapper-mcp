@@ -1,0 +1,126 @@
+{
+ "task_id": "347",
+ "model": "gpt-6.1-terra",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked at 4.04% in 2018",
+   "intro": "GDP growth compared to the previous year",
+   "notes": "* The supplied data marks 2020–2026 with an asterisk; its meaning was not provided.",
+   "y_grid_format": "0.0'%'",
+   "aria_description": "Technology sector GDP growth peaked at 4.04 percent in 2018. Growth fell to minus 3.5 percent in 2020 and reached 1.58 percent in 2026."
+  },
+  "data": [
+   {
+    "Year": "2016",
+    "GDP growth (%)": 3.78
+   },
+   {
+    "Year": "2017",
+    "GDP growth (%)": 3.5
+   },
+   {
+    "Year": "2018",
+    "GDP growth (%)": 4.04
+   },
+   {
+    "Year": "2019",
+    "GDP growth (%)": 1.44
+   },
+   {
+    "Year": "2020",
+    "GDP growth (%)": -3.5
+   },
+   {
+    "Year": "2021",
+    "GDP growth (%)": 0.6
+   },
+   {
+    "Year": "2022",
+    "GDP growth (%)": 1.05
+   },
+   {
+    "Year": "2023",
+    "GDP growth (%)": 1.39
+   },
+   {
+    "Year": "2024",
+    "GDP growth (%)": 1.56
+   },
+   {
+    "Year": "2025",
+    "GDP growth (%)": 1.57
+   },
+   {
+    "Year": "2026",
+    "GDP growth (%)": 1.58
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked at 4.04% in 2018",
+   "intro": "GDP growth compared to the previous year",
+   "notes": "* The supplied data marks 2020–2026 with an asterisk; its meaning was not provided.",
+   "y_grid_format": "0.0'%'",
+   "aria_description": "Technology sector GDP growth peaked at 4.04 percent in 2018. Growth fell to minus 3.5 percent in 2020 and reached 1.58 percent in 2026."
+  },
+  "data": [
+   {
+    "Year": "2016",
+    "GDP growth (%)": 3.78
+   },
+   {
+    "Year": "2017",
+    "GDP growth (%)": 3.5
+   },
+   {
+    "Year": "2018",
+    "GDP growth (%)": 4.04
+   },
+   {
+    "Year": "2019",
+    "GDP growth (%)": 1.44
+   },
+   {
+    "Year": "2020",
+    "GDP growth (%)": -3.5
+   },
+   {
+    "Year": "2021",
+    "GDP growth (%)": 0.6
+   },
+   {
+    "Year": "2022",
+    "GDP growth (%)": 1.05
+   },
+   {
+    "Year": "2023",
+    "GDP growth (%)": 1.39
+   },
+   {
+    "Year": "2024",
+    "GDP growth (%)": 1.56
+   },
+   {
+    "Year": "2025",
+    "GDP growth (%)": 1.57
+   },
+   {
+    "Year": "2026",
+    "GDP growth (%)": 1.58
+   }
+  ]
+ },
+ "reply": "The peak was **4.04% in 2018**.\n\n[Edit the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 11.5,
+ "cost_usd": null,
+ "input_tokens": 29854,
+ "output_tokens": 398
+}

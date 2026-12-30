@@ -1,0 +1,136 @@
+{
+ "task_id": "635",
+ "model": "gpt-6-luna",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Year-over-year period": "2007–08",
+    "Change in net income (US$ millions)": -2921.9,
+    "Highlight": "Largest change"
+   },
+   {
+    "Year-over-year period": "2008–09",
+    "Change in net income (US$ millions)": 1774.6,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2009–10",
+    "Change in net income (US$ millions)": -1031.3,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2010–11",
+    "Change in net income (US$ millions)": 795.6,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2011–12",
+    "Change in net income (US$ millions)": 1035.3,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2012–13",
+    "Change in net income (US$ millions)": -956.0,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2013–14",
+    "Change in net income (US$ millions)": 33.2,
+    "Highlight": "Other changes"
+   }
+  ],
+  "chart_config": {
+   "title": "Net income’s largest year-over-year change: −$2,921.9 million",
+   "intro": "The largest absolute change was a decline from $1,396.1 million in 2007 to −$1,525.8 million in 2008. Bars show each year’s change from the prior year.",
+   "notes": "Year-over-year change = later-year net income minus prior-year net income. Values are in millions of U.S. dollars.",
+   "source_name": "User-provided data",
+   "label_column": "Year-over-year period",
+   "bar_column": "Change in net income (US$ millions)",
+   "color_column": "Highlight",
+   "color_category": {
+    "Largest change": "#c43c39",
+    "Other changes": "#9aa6b2"
+   },
+   "show_value_labels": true,
+   "value_label_format": "0,0.0",
+   "axis_label_format": "0,0.0",
+   "sort_bars": false,
+   "reverse_order": false,
+   "thick_bars": true,
+   "show_color_key": false,
+   "aria_description": "Horizontal bar chart of annual changes in net income from 2007–08 through 2013–14. The largest absolute change was a $2,921.9 million decrease in 2007–08."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Year-over-year period": "2007–08",
+    "Change in net income (US$ millions)": -2921.9,
+    "Highlight": "Largest change"
+   },
+   {
+    "Year-over-year period": "2008–09",
+    "Change in net income (US$ millions)": 1774.6,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2009–10",
+    "Change in net income (US$ millions)": -1031.3,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2010–11",
+    "Change in net income (US$ millions)": 795.6,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2011–12",
+    "Change in net income (US$ millions)": 1035.3,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2012–13",
+    "Change in net income (US$ millions)": -956.0,
+    "Highlight": "Other changes"
+   },
+   {
+    "Year-over-year period": "2013–14",
+    "Change in net income (US$ millions)": 33.2,
+    "Highlight": "Other changes"
+   }
+  ],
+  "chart_config": {
+   "title": "Net income’s largest year-over-year change: −$2,921.9 million",
+   "intro": "The largest absolute change was a decline from $1,396.1 million in 2007 to −$1,525.8 million in 2008. Bars show each year’s change from the prior year.",
+   "notes": "Year-over-year change = later-year net income minus prior-year net income. Values are in millions of U.S. dollars.",
+   "source_name": "User-provided data",
+   "label_column": "Year-over-year period",
+   "bar_column": "Change in net income (US$ millions)",
+   "color_column": "Highlight",
+   "color_category": {
+    "Largest change": "#c43c39",
+    "Other changes": "#9aa6b2"
+   },
+   "show_value_labels": true,
+   "value_label_format": "0,0.0",
+   "axis_label_format": "0,0.0",
+   "sort_bars": false,
+   "reverse_order": false,
+   "thick_bars": true,
+   "show_color_key": false,
+   "aria_description": "Horizontal bar chart of annual changes in net income from 2007–08 through 2013–14. The largest absolute change was a $2,921.9 million decrease in 2007–08."
+  }
+ },
+ "reply": "Created a Datawrapper bar chart showing each year-over-year change. The largest change by absolute size was a **$2,921.9 million decrease from 2007 to 2008**.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 25.9,
+ "cost_usd": null,
+ "input_tokens": 88470,
+ "output_tokens": 1704
+}

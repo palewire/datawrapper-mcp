@@ -1,0 +1,202 @@
+{
+ "task_id": "666",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Interval": "Oct '15* → Jan '16",
+    "Change (%)": 53.8462
+   },
+   {
+    "Interval": "Jan '16 → Feb '16",
+    "Change (%)": 10.0
+   },
+   {
+    "Interval": "Feb '16 → Mar '16",
+    "Change (%)": 9.0909
+   },
+   {
+    "Interval": "Mar '16 → Apr '16",
+    "Change (%)": 8.3333
+   },
+   {
+    "Interval": "Apr '16 → May '16",
+    "Change (%)": 7.6923
+   },
+   {
+    "Interval": "May '16 → Jun '16",
+    "Change (%)": 7.1429
+   },
+   {
+    "Interval": "Jun '16 → Aug '16",
+    "Change (%)": 6.6667
+   },
+   {
+    "Interval": "Aug '16 → Sep '16",
+    "Change (%)": 6.25
+   },
+   {
+    "Interval": "Sep '16 → Dec '16",
+    "Change (%)": 17.6471
+   },
+   {
+    "Interval": "Dec '16 → Jun '17",
+    "Change (%)": 35.0
+   },
+   {
+    "Interval": "Jun '17 → Sep '17",
+    "Change (%)": 11.1111
+   },
+   {
+    "Interval": "Sep '17 → Mar '18",
+    "Change (%)": 26.6667
+   },
+   {
+    "Interval": "Mar '18 → Apr '18",
+    "Change (%)": 5.2632
+   },
+   {
+    "Interval": "Apr '18 → May '18",
+    "Change (%)": 25.0
+   },
+   {
+    "Interval": "May '18 → Nov '18",
+    "Change (%)": 12.0
+   },
+   {
+    "Interval": "Nov '18 → Jun '19",
+    "Change (%)": 7.1429
+   },
+   {
+    "Interval": "Jun '19 → Dec '19",
+    "Change (%)": 13.3333
+   },
+   {
+    "Interval": "Dec '19 → Jun '20",
+    "Change (%)": 5.8824
+   }
+  ],
+  "chart_config": {
+   "title": "Subscriber growth peaked at 53.8% between Oct 2015 and Jan 2016",
+   "intro": "Percentage change in subscribers from each data point to the next, ordered chronologically. The largest increase was from 6.5 million to 10 million.",
+   "notes": "Change = (later subscriber count − earlier subscriber count) ÷ earlier subscriber count × 100. Percentages are rounded to one decimal place in the chart. The Oct 2015 date includes an asterisk in the supplied data.",
+   "source_name": "Provided subscriber data",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "base_color": "#3B82F6",
+   "custom_range_y": [
+    0,
+    60
+   ],
+   "rotate_labels": "on",
+   "bar_padding": 30,
+   "y_grid": "on"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Interval": "Oct '15* → Jan '16",
+    "Change (%)": 53.8462
+   },
+   {
+    "Interval": "Jan '16 → Feb '16",
+    "Change (%)": 10.0
+   },
+   {
+    "Interval": "Feb '16 → Mar '16",
+    "Change (%)": 9.0909
+   },
+   {
+    "Interval": "Mar '16 → Apr '16",
+    "Change (%)": 8.3333
+   },
+   {
+    "Interval": "Apr '16 → May '16",
+    "Change (%)": 7.6923
+   },
+   {
+    "Interval": "May '16 → Jun '16",
+    "Change (%)": 7.1429
+   },
+   {
+    "Interval": "Jun '16 → Aug '16",
+    "Change (%)": 6.6667
+   },
+   {
+    "Interval": "Aug '16 → Sep '16",
+    "Change (%)": 6.25
+   },
+   {
+    "Interval": "Sep '16 → Dec '16",
+    "Change (%)": 17.6471
+   },
+   {
+    "Interval": "Dec '16 → Jun '17",
+    "Change (%)": 35.0
+   },
+   {
+    "Interval": "Jun '17 → Sep '17",
+    "Change (%)": 11.1111
+   },
+   {
+    "Interval": "Sep '17 → Mar '18",
+    "Change (%)": 26.6667
+   },
+   {
+    "Interval": "Mar '18 → Apr '18",
+    "Change (%)": 5.2632
+   },
+   {
+    "Interval": "Apr '18 → May '18",
+    "Change (%)": 25.0
+   },
+   {
+    "Interval": "May '18 → Nov '18",
+    "Change (%)": 12.0
+   },
+   {
+    "Interval": "Nov '18 → Jun '19",
+    "Change (%)": 7.1429
+   },
+   {
+    "Interval": "Jun '19 → Dec '19",
+    "Change (%)": 13.3333
+   },
+   {
+    "Interval": "Dec '19 → Jun '20",
+    "Change (%)": 5.8824
+   }
+  ],
+  "chart_config": {
+   "title": "Subscriber growth peaked at 53.8% between Oct 2015 and Jan 2016",
+   "intro": "Percentage change in subscribers from each data point to the next, ordered chronologically. The largest increase was from 6.5 million to 10 million.",
+   "notes": "Change = (later subscriber count − earlier subscriber count) ÷ earlier subscriber count × 100. Percentages are rounded to one decimal place in the chart. The Oct 2015 date includes an asterisk in the supplied data.",
+   "source_name": "Provided subscriber data",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "base_color": "#3B82F6",
+   "custom_range_y": [
+    0,
+    60
+   ],
+   "rotate_labels": "on",
+   "bar_padding": 30,
+   "y_grid": "on"
+  }
+ },
+ "reply": "The maximum increase was **53.8%**, from **6.5 million in Oct 2015 to 10 million in Jan 2016**. The chart shows the percentage change for every consecutive pair in chronological order.\n\nThe Datawrapper chart is ready to review in the preview above. It remains unpublished.",
+ "looked_up": true,
+ "seconds": 36.3,
+ "cost_usd": null,
+ "input_tokens": 69501,
+ "output_tokens": 2757
+}

@@ -1,0 +1,108 @@
+{
+ "task_id": "1408",
+ "model": "gpt-6.1-terra",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "The highest value between 2002 and 2010 was 43.",
+   "notes": "Year labels “107” and “109” were interpreted as 2007 and 2009. Values are shown as supplied.",
+   "show_value_labels": "always"
+  },
+  "data": [
+   {
+    "Year": "2002",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2003",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2004",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2005",
+    "Cable news networks": 43
+   },
+   {
+    "Year": "2006",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2007",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2008",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2009",
+    "Cable news networks": 39
+   },
+   {
+    "Year": "2010",
+    "Cable news networks": 36
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "The highest value between 2002 and 2010 was 43.",
+   "notes": "Year labels “107” and “109” were interpreted as 2007 and 2009. Values are shown as supplied.",
+   "show_value_labels": "always"
+  },
+  "data": [
+   {
+    "Year": "2002",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2003",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2004",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2005",
+    "Cable news networks": 43
+   },
+   {
+    "Year": "2006",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2007",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2008",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2009",
+    "Cable news networks": 39
+   },
+   {
+    "Year": "2010",
+    "Cable news networks": 36
+   }
+  ]
+ },
+ "reply": "Cable news networks peaked in **2005**, at **43**.\n\n[View the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 10.7,
+ "cost_usd": null,
+ "input_tokens": 30159,
+ "output_tokens": 345
+}

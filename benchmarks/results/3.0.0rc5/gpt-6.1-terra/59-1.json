@@ -1,0 +1,56 @@
+{
+ "task_id": "59",
+ "model": "gpt-6.1-terra",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Qatar’s migrant share was 24.4 times the comparison-group mean",
+   "intro": "Share of migrants in the population, 2005",
+   "notes": "The comparison is the unweighted mean of OECD members, Sub-Saharan Africa (excluding high income), Chile and Mexico: 3.1625%. Qatar: 77.19%.",
+   "show_value_labels": true,
+   "label_column": "Group",
+   "bar_column": "Share (%)"
+  },
+  "data": [
+   {
+    "Group": "Qatar",
+    "Share (%)": 77.19
+   },
+   {
+    "Group": "Mean of four other countries/groups",
+    "Share (%)": 3.1625
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Qatar’s migrant share was 24.4 times the comparison-group mean",
+   "intro": "Share of migrants in the population, 2005",
+   "notes": "The comparison is the unweighted mean of OECD members, Sub-Saharan Africa (excluding high income), Chile and Mexico: 3.1625%. Qatar: 77.19%.",
+   "show_value_labels": true,
+   "label_column": "Group",
+   "bar_column": "Share (%)"
+  },
+  "data": [
+   {
+    "Group": "Qatar",
+    "Share (%)": 77.19
+   },
+   {
+    "Group": "Mean of four other countries/groups",
+    "Share (%)": 3.1625
+   }
+  ]
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). Qatar’s share was **24.4 times** the unweighted mean of the other four entries.",
+ "looked_up": true,
+ "seconds": 9.2,
+ "cost_usd": null,
+ "input_tokens": 29602,
+ "output_tokens": 279
+}

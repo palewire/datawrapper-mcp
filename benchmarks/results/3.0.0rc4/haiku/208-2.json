@@ -1,0 +1,186 @@
+{
+ "task_id": "208",
+ "model": "haiku",
+ "try_number": 2,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "1999",
+    "Deaths per 100,000 population": 20.9
+   },
+   {
+    "Year": "2000",
+    "Deaths per 100,000 population": 20.7
+   },
+   {
+    "Year": "2001",
+    "Deaths per 100,000 population": 20.2
+   },
+   {
+    "Year": "2002",
+    "Deaths per 100,000 population": 19.8
+   },
+   {
+    "Year": "2003",
+    "Deaths per 100,000 population": 19.1
+   },
+   {
+    "Year": "2004",
+    "Deaths per 100,000 population": 18.1
+   },
+   {
+    "Year": "2005",
+    "Deaths per 100,000 population": 17.6
+   },
+   {
+    "Year": "2006",
+    "Deaths per 100,000 population": 17.3
+   },
+   {
+    "Year": "2007",
+    "Deaths per 100,000 population": 16.9
+   },
+   {
+    "Year": "2008",
+    "Deaths per 100,000 population": 16.5
+   },
+   {
+    "Year": "2009",
+    "Deaths per 100,000 population": 15.8
+   },
+   {
+    "Year": "2010",
+    "Deaths per 100,000 population": 15.5
+   },
+   {
+    "Year": "2011",
+    "Deaths per 100,000 population": 15.1
+   },
+   {
+    "Year": "2012",
+    "Deaths per 100,000 population": 14.7
+   },
+   {
+    "Year": "2013",
+    "Deaths per 100,000 population": 14.5
+   },
+   {
+    "Year": "2014",
+    "Deaths per 100,000 population": 14.1
+   },
+   {
+    "Year": "2015",
+    "Deaths per 100,000 population": 14
+   },
+   {
+    "Year": "2016",
+    "Deaths per 100,000 population": 13.7
+   },
+   {
+    "Year": "2017",
+    "Deaths per 100,000 population": 13.5
+   }
+  ],
+  "chart_config": {
+   "title": "Deaths per 100,000 population, 1999–2017",
+   "source-name": "",
+   "intro": "The largest one-year drop was from 2003 to 2004 (19.1 to 18.1, a 5.2% decrease)."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "1999",
+    "Deaths per 100,000 population": 20.9
+   },
+   {
+    "Year": "2000",
+    "Deaths per 100,000 population": 20.7
+   },
+   {
+    "Year": "2001",
+    "Deaths per 100,000 population": 20.2
+   },
+   {
+    "Year": "2002",
+    "Deaths per 100,000 population": 19.8
+   },
+   {
+    "Year": "2003",
+    "Deaths per 100,000 population": 19.1
+   },
+   {
+    "Year": "2004",
+    "Deaths per 100,000 population": 18.1
+   },
+   {
+    "Year": "2005",
+    "Deaths per 100,000 population": 17.6
+   },
+   {
+    "Year": "2006",
+    "Deaths per 100,000 population": 17.3
+   },
+   {
+    "Year": "2007",
+    "Deaths per 100,000 population": 16.9
+   },
+   {
+    "Year": "2008",
+    "Deaths per 100,000 population": 16.5
+   },
+   {
+    "Year": "2009",
+    "Deaths per 100,000 population": 15.8
+   },
+   {
+    "Year": "2010",
+    "Deaths per 100,000 population": 15.5
+   },
+   {
+    "Year": "2011",
+    "Deaths per 100,000 population": 15.1
+   },
+   {
+    "Year": "2012",
+    "Deaths per 100,000 population": 14.7
+   },
+   {
+    "Year": "2013",
+    "Deaths per 100,000 population": 14.5
+   },
+   {
+    "Year": "2014",
+    "Deaths per 100,000 population": 14.1
+   },
+   {
+    "Year": "2015",
+    "Deaths per 100,000 population": 14
+   },
+   {
+    "Year": "2016",
+    "Deaths per 100,000 population": 13.7
+   },
+   {
+    "Year": "2017",
+    "Deaths per 100,000 population": 13.5
+   }
+  ],
+  "chart_config": {
+   "title": "Deaths per 100,000 population, 1999–2017",
+   "source-name": "",
+   "intro": "The largest one-year drop was from 2003 to 2004 (19.1 to 18.1, a 5.2% decrease)."
+  }
+ },
+ "reply": "I created the chart: https://app.datawrapper.de/edit/fake1/visualize#refine (public preview: https://datawrapper.dwcdn.net/fake1/)\n\n**Answer:** The greatest one-year percentage decrease was from 2003 to 2004, when deaths fell from 19.1 to 18.1 per 100,000, a drop of about 5.2%. The next-largest drops were 2009 (4.2%) and 2003 (3.5%) in the other direction of the series, so 2004 stands out clearly.\n\nI put this answer in the chart's intro text. The chart is a column chart of all 19 years (1999–2017) with the title \"Deaths per 100,000 population, 1999–2017.\" I checked the stored data and it matches your table.\n\nOne issue: the preview image that came back showed three horizontal bars instead of 19 columns, so the render may not be right. The stored data is correct, but I haven't confirmed how the chart looks. Open the edit link to check it. If it looks wrong, I can rebuild it as a line chart, which may suit a time series better.",
+ "looked_up": false,
+ "seconds": 17.9,
+ "cost_usd": 0.002763725,
+ "input_tokens": 44050,
+ "output_tokens": 2548
+}

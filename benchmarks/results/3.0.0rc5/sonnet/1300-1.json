@@ -1,0 +1,120 @@
+{
+ "task_id": "1300",
+ "model": "sonnet",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-sonnet-5-6",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "2008-05",
+    "Democratic Party": 55
+   },
+   {
+    "Date": "2009-04",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "2010-04",
+    "Democratic Party": 50
+   },
+   {
+    "Date": "2011-03",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "2012-03",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic support fell after 2008, then held near 50%",
+   "intro": "Support for the Democratic Party (%), May 2008 to March 2012. It dropped 7 points by April 2009 and stayed between 48% and 50% afterward, ending 6 points below where it began.",
+   "custom_range_y": [
+    0,
+    60
+   ],
+   "y_grid_format": "0",
+   "x_grid_format": "YYYY",
+   "tooltip_x_format": "MMM 'YY",
+   "tooltip_number_format": "0",
+   "lines": [
+    {
+     "column": "Democratic Party",
+     "color": "#1f6fb4",
+     "width": "style1",
+     "symbols": {
+      "on": "every",
+      "size": 6
+     },
+     "value_labels": {
+      "first": true,
+      "last": true,
+      "max_inner_labels": 3
+     }
+    }
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "2008-05",
+    "Democratic Party": 55
+   },
+   {
+    "Date": "2009-04",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "2010-04",
+    "Democratic Party": 50
+   },
+   {
+    "Date": "2011-03",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "2012-03",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic support fell after 2008, then held near 50%",
+   "intro": "Support for the Democratic Party (%), May 2008 to March 2012. It dropped 7 points by April 2009 and stayed between 48% and 50% afterward, ending 6 points below where it began.",
+   "custom_range_y": [
+    0,
+    60
+   ],
+   "y_grid_format": "0",
+   "x_grid_format": "YYYY",
+   "tooltip_x_format": "MMM 'YY",
+   "tooltip_number_format": "0",
+   "lines": [
+    {
+     "column": "Democratic Party",
+     "color": "#1f6fb4",
+     "width": "style1",
+     "symbols": {
+      "on": "every",
+      "size": 6
+     },
+     "value_labels": {
+      "first": true,
+      "last": true,
+      "max_inner_labels": 3
+     }
+    }
+   ]
+  }
+ },
+ "reply": "**Overall, Democratic support declined, with nearly all of the drop in the first year and little change after that.** It fell from 55 in May 2008 to 48 in April 2009, then stayed between 48 and 50, ending at 49 in March 2012.\n\nI created a line chart titled **\"Democratic support fell after 2008, then held near 50%\"**: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine). It isn't published.\n\n- **Check the look:** the preview I got back showed three horizontal bars, not a line. The saved chart is set as a line chart with the right data, but I haven't confirmed how it renders, so look at it in the editor before using it.\n- **Republicans:** I left them off because your question is about Democratic support.\n- **Possible data error:** the Republican figure for March 2011 is 0, while the other years are 36–40. It's probably a missing value or a typo, so check it against your source before charting both parties. A real gap should be left blank rather than entered as 0.\n- **Units and scale:** I assumed the figures are percentages. The vertical axis runs from 0 to 60, so the changes don't look bigger than they are.\n- **Source:** none was given, so the chart doesn't show one. Send me the source name and I can add it.",
+ "looked_up": true,
+ "seconds": 19.7,
+ "cost_usd": 0.2658955,
+ "input_tokens": 117943,
+ "output_tokens": 1952
+}

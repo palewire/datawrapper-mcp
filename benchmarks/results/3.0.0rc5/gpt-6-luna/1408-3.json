@@ -1,0 +1,120 @@
+{
+ "task_id": "1408",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2002",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2003",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2004",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2005",
+    "Cable news networks": 43
+   },
+   {
+    "Year": "2006",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2007",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2008",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2009",
+    "Cable news networks": 39
+   },
+   {
+    "Year": "2010",
+    "Cable news networks": 36
+   }
+  ],
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "The series reached its highest listed value, 43, in 2005.",
+   "source_name": "",
+   "base_color": "#2F6B9A",
+   "show_value_labels": "always",
+   "value_labels_placement": "outside",
+   "y_grid": "on",
+   "y_grid_labels": "on",
+   "disable_tabs": true,
+   "aria_description": "Column chart of Cable news networks values from 2002 through 2010. The highest value is 43 in 2005."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2002",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2003",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2004",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2005",
+    "Cable news networks": 43
+   },
+   {
+    "Year": "2006",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2007",
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2008",
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2009",
+    "Cable news networks": 39
+   },
+   {
+    "Year": "2010",
+    "Cable news networks": 36
+   }
+  ],
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "The series reached its highest listed value, 43, in 2005.",
+   "source_name": "",
+   "base_color": "#2F6B9A",
+   "show_value_labels": "always",
+   "value_labels_placement": "outside",
+   "y_grid": "on",
+   "y_grid_labels": "on",
+   "disable_tabs": true,
+   "aria_description": "Column chart of Cable news networks values from 2002 through 2010. The highest value is 43 in 2005."
+  }
+ },
+ "reply": "Created the Datawrapper column chart: [Open the chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nCable news networks peaked in **2005**, at 43.",
+ "looked_up": true,
+ "seconds": 18.9,
+ "cost_usd": null,
+ "input_tokens": 29119,
+ "output_tokens": 975
+}

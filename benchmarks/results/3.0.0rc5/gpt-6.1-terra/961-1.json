@@ -1,0 +1,86 @@
+{
+ "task_id": "961",
+ "model": "gpt-6.1-terra",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "94% of respondents expressed a positive sentiment",
+   "intro": "72% were extremely positive and 22% were somewhat positive.",
+   "notes": "Shares for somewhat negative and extremely negative were not provided (shown as dashes in the source data).",
+   "value_label_format": "0%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "sort_bars": false
+  },
+  "data": [
+   {
+    "Sentiment": "Extremely positive",
+    "Share of respondents": 72
+   },
+   {
+    "Sentiment": "Somewhat positive",
+    "Share of respondents": 22
+   },
+   {
+    "Sentiment": "Neutral",
+    "Share of respondents": 5
+   },
+   {
+    "Sentiment": "Somewhat negative",
+    "Share of respondents": null
+   },
+   {
+    "Sentiment": "Extremely negative",
+    "Share of respondents": null
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "94% of respondents expressed a positive sentiment",
+   "intro": "72% were extremely positive and 22% were somewhat positive.",
+   "notes": "Shares for somewhat negative and extremely negative were not provided (shown as dashes in the source data).",
+   "value_label_format": "0%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "sort_bars": false
+  },
+  "data": [
+   {
+    "Sentiment": "Extremely positive",
+    "Share of respondents": 72
+   },
+   {
+    "Sentiment": "Somewhat positive",
+    "Share of respondents": 22
+   },
+   {
+    "Sentiment": "Neutral",
+    "Share of respondents": 5
+   },
+   {
+    "Sentiment": "Somewhat negative",
+    "Share of respondents": null
+   },
+   {
+    "Sentiment": "Extremely negative",
+    "Share of respondents": null
+   }
+  ]
+ },
+ "reply": "**94%** of respondents expressed positive sentiment: 72% extremely positive and 22% somewhat positive.\n\n[View the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). The two negative shares were not provided.",
+ "looked_up": true,
+ "seconds": 10.9,
+ "cost_usd": null,
+ "input_tokens": 47769,
+ "output_tokens": 349
+}

@@ -1,0 +1,82 @@
+{
+ "task_id": "1212",
+ "model": "gpt-6.1-terra",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Remain in EU first surpassed Leave EU in 2014",
+   "intro": "In the supplied data, Remain reached 50 in 2014 while Leave was 0.",
+   "notes": "Values are shown as supplied, including zeros.",
+   "custom_ticks_x": [
+    2013,
+    2014,
+    2015
+   ],
+   "custom_range_y": [
+    0,
+    60
+   ]
+  },
+  "data": [
+   {
+    "Year": 2013,
+    "Leave EU": 46,
+    "Remain in EU": 0
+   },
+   {
+    "Year": 2014,
+    "Leave EU": 0,
+    "Remain in EU": 50
+   },
+   {
+    "Year": 2015,
+    "Leave EU": 36,
+    "Remain in EU": 55
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Remain in EU first surpassed Leave EU in 2014",
+   "intro": "In the supplied data, Remain reached 50 in 2014 while Leave was 0.",
+   "notes": "Values are shown as supplied, including zeros.",
+   "custom_ticks_x": [
+    2013,
+    2014,
+    2015
+   ],
+   "custom_range_y": [
+    0,
+    60
+   ]
+  },
+  "data": [
+   {
+    "Year": 2013,
+    "Leave EU": 46,
+    "Remain in EU": 0
+   },
+   {
+    "Year": 2014,
+    "Leave EU": 0,
+    "Remain in EU": 50
+   },
+   {
+    "Year": 2015,
+    "Leave EU": 36,
+    "Remain in EU": 55
+   }
+  ]
+ },
+ "reply": "[View the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nAccording to the supplied data, Remain first surpassed Leave in **2014**.",
+ "looked_up": true,
+ "seconds": 9.8,
+ "cost_usd": null,
+ "input_tokens": 29549,
+ "output_tokens": 275
+}

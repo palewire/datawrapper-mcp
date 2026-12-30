@@ -1,0 +1,60 @@
+{
+ "task_id": "1212",
+ "model": "gpt-6.1-terra",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "grouped_column",
+  "data": [
+   {
+    "Preference": "Leave EU",
+    "2013": 46,
+    "2014": 0,
+    "2015": 36
+   },
+   {
+    "Preference": "Remain in EU",
+    "2013": 0,
+    "2014": 50,
+    "2015": 55
+   }
+  ],
+  "chart_config": {
+   "title": "Remain in EU first surpassed Leave EU in 2014",
+   "intro": "In 2014, Remain stood at 50 and Leave at 0 in the supplied data.",
+   "notes": "Values are shown as provided, including zeros.",
+   "show_value_labels": "always"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "grouped_column",
+  "data": [
+   {
+    "Preference": "Leave EU",
+    "2013": 46,
+    "2014": 0,
+    "2015": 36
+   },
+   {
+    "Preference": "Remain in EU",
+    "2013": 0,
+    "2014": 50,
+    "2015": 55
+   }
+  ],
+  "chart_config": {
+   "title": "Remain in EU first surpassed Leave EU in 2014",
+   "intro": "In 2014, Remain stood at 50 and Leave at 0 in the supplied data.",
+   "notes": "Values are shown as provided, including zeros.",
+   "show_value_labels": "always"
+  }
+ },
+ "reply": "**2014**: Remain was 50, compared with 0 for Leave, using the supplied values.\n\n[Edit the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 9.9,
+ "cost_usd": null,
+ "input_tokens": 29471,
+ "output_tokens": 262
+}

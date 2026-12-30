@@ -1,0 +1,138 @@
+{
+ "task_id": "287",
+ "model": "gpt-6.2-sol",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Cumulative marriages first exceeded 250,000 in 2013",
+   "intro": "The running total rose from 229,988 in 2012 to 257,491 in 2013.",
+   "x_grid_format": "YYYY",
+   "show_tooltips": true
+  },
+  "data": {
+   "Year": [
+    "2006-01-01",
+    "2007-01-01",
+    "2008-01-01",
+    "2009-01-01",
+    "2010-01-01",
+    "2011-01-01",
+    "2012-01-01",
+    "2013-01-01",
+    "2014-01-01",
+    "2015-01-01",
+    "2016-01-01",
+    "2017-01-01",
+    "2018-01-01",
+    "2019-01-01",
+    "2020-01-01"
+   ],
+   "Cumulative marriages since 2006": [
+    36452,
+    73028,
+    110404,
+    143338,
+    174287,
+    201485,
+    229988,
+    257491,
+    285822,
+    314675,
+    345442,
+    377219,
+    409744,
+    440379,
+    468918
+   ],
+   "250,000 threshold": [
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Cumulative marriages first exceeded 250,000 in 2013",
+   "intro": "The running total rose from 229,988 in 2012 to 257,491 in 2013.",
+   "x_grid_format": "YYYY",
+   "show_tooltips": true
+  },
+  "data": {
+   "Year": [
+    "2006-01-01",
+    "2007-01-01",
+    "2008-01-01",
+    "2009-01-01",
+    "2010-01-01",
+    "2011-01-01",
+    "2012-01-01",
+    "2013-01-01",
+    "2014-01-01",
+    "2015-01-01",
+    "2016-01-01",
+    "2017-01-01",
+    "2018-01-01",
+    "2019-01-01",
+    "2020-01-01"
+   ],
+   "Cumulative marriages since 2006": [
+    36452,
+    73028,
+    110404,
+    143338,
+    174287,
+    201485,
+    229988,
+    257491,
+    285822,
+    314675,
+    345442,
+    377219,
+    409744,
+    440379,
+    468918
+   ],
+   "250,000 threshold": [
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000,
+    250000
+   ]
+  }
+ },
+ "reply": "The cumulative number of marriages first exceeded 250,000 in **2013**, rising from 229,988 in 2012 to 257,491 in 2013.\n\nThe Datawrapper line chart shows the running total from 2006 through 2020 and a horizontal reference line at 250,000. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 12.7,
+ "cost_usd": null,
+ "input_tokens": 32902,
+ "output_tokens": 489
+}

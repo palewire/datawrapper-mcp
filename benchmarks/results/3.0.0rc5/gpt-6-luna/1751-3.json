@@ -1,0 +1,92 @@
+{
+ "task_id": "1751",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Business unit (share of total)": "Search platform (52.8%)",
+    "Revenue (billion South Korean won)": 2803.1
+   },
+   {
+    "Business unit (share of total)": "Commerce (20.5%)",
+    "Revenue (billion South Korean won)": 1089.7
+   },
+   {
+    "Business unit (share of total)": "Fintech (12.8%)",
+    "Revenue (billion South Korean won)": 677.5
+   },
+   {
+    "Business unit (share of total)": "Contents (8.7%)",
+    "Revenue (billion South Korean won)": 460.2
+   },
+   {
+    "Business unit (share of total)": "Cloud (5.2%)",
+    "Revenue (billion South Korean won)": 273.7
+   }
+  ],
+  "chart_config": {
+   "title": "Search platform contributes more than half of revenue",
+   "intro": "Revenue by business unit; labels show each unit’s share of total revenue (5,304.2 billion South Korean won).",
+   "notes": "Shares are calculated from the provided figures and rounded to one decimal place.",
+   "label_column": "Business unit (share of total)",
+   "bar_column": "Revenue (billion South Korean won)",
+   "show_value_labels": true,
+   "value_label_format": "0,0.[00]",
+   "axis_label_format": "0,0",
+   "sort_bars": true,
+   "base_color": "#2C6E9B",
+   "thick_bars": true,
+   "aria_description": "Horizontal bars compare revenue by business unit, in billion South Korean won, with each unit’s share of the 5,304.2 billion total included in its label. Search platform leads at 2,803.1 billion won (52.8%), followed by Commerce at 1,089.7 (20.5%), Fintech at 677.5 (12.8%), Contents at 460.2 (8.7%), and Cloud at 273.7 (5.2%)."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Business unit (share of total)": "Search platform (52.8%)",
+    "Revenue (billion South Korean won)": 2803.1
+   },
+   {
+    "Business unit (share of total)": "Commerce (20.5%)",
+    "Revenue (billion South Korean won)": 1089.7
+   },
+   {
+    "Business unit (share of total)": "Fintech (12.8%)",
+    "Revenue (billion South Korean won)": 677.5
+   },
+   {
+    "Business unit (share of total)": "Contents (8.7%)",
+    "Revenue (billion South Korean won)": 460.2
+   },
+   {
+    "Business unit (share of total)": "Cloud (5.2%)",
+    "Revenue (billion South Korean won)": 273.7
+   }
+  ],
+  "chart_config": {
+   "title": "Search platform contributes more than half of revenue",
+   "intro": "Revenue by business unit; labels show each unit’s share of total revenue (5,304.2 billion South Korean won).",
+   "notes": "Shares are calculated from the provided figures and rounded to one decimal place.",
+   "label_column": "Business unit (share of total)",
+   "bar_column": "Revenue (billion South Korean won)",
+   "show_value_labels": true,
+   "value_label_format": "0,0.[00]",
+   "axis_label_format": "0,0",
+   "sort_bars": true,
+   "base_color": "#2C6E9B",
+   "thick_bars": true,
+   "aria_description": "Horizontal bars compare revenue by business unit, in billion South Korean won, with each unit’s share of the 5,304.2 billion total included in its label. Search platform leads at 2,803.1 billion won (52.8%), followed by Commerce at 1,089.7 (20.5%), Fintech at 677.5 (12.8%), Contents at 460.2 (8.7%), and Cloud at 273.7 (5.2%)."
+  }
+ },
+ "reply": "Created the Datawrapper bar chart with revenue values and each business unit’s share of total revenue in its label.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine) — it’s saved as a draft.",
+ "looked_up": true,
+ "seconds": 23.7,
+ "cost_usd": null,
+ "input_tokens": 65059,
+ "output_tokens": 1105
+}

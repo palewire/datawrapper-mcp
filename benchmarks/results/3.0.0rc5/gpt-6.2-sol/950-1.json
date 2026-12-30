@@ -1,0 +1,60 @@
+{
+ "task_id": "950",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Age group": "70 years and older",
+    "Share of cases": 0.8312
+   },
+   {
+    "Age group": "Under 70 years",
+    "Share of cases": 0.1689
+   }
+  ],
+  "chart_config": {
+   "title": "The share of cases among people 70 and older was 4.92 times as high",
+   "intro": "Compared with people under 70, using the combined shares of the reported age groups.",
+   "show_value_labels": true,
+   "value_label_format": "0.00%",
+   "custom_range": [
+    0,
+    1
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Age group": "70 years and older",
+    "Share of cases": 0.8312
+   },
+   {
+    "Age group": "Under 70 years",
+    "Share of cases": 0.1689
+   }
+  ],
+  "chart_config": {
+   "title": "The share of cases among people 70 and older was 4.92 times as high",
+   "intro": "Compared with people under 70, using the combined shares of the reported age groups.",
+   "show_value_labels": true,
+   "value_label_format": "0.00%",
+   "custom_range": [
+    0,
+    1
+   ]
+  }
+ },
+ "reply": "The combined share of cases among people aged 70 and older was **4.92 times** the share among people under 70 (83.12% ÷ 16.89%).\n\n[Open the Datawrapper bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 9.4,
+ "cost_usd": null,
+ "input_tokens": 32582,
+ "output_tokens": 242
+}

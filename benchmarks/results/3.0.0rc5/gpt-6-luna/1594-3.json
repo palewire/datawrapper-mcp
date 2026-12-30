@@ -1,0 +1,142 @@
+{
+ "task_id": "1594",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "grouped_bar",
+  "data": [
+   {
+    "Characteristic": "Beer from a small brewer",
+    "Drinkers": 58,
+    "Publicans": 58
+   },
+   {
+    "Characteristic": "A small batch of beer or limited edition beer",
+    "Drinkers": 53,
+    "Publicans": 59
+   },
+   {
+    "Characteristic": "A beer you don't find in many places",
+    "Drinkers": 49,
+    "Publicans": 49
+   },
+   {
+    "Characteristic": "A beer made with a certain type of hops",
+    "Drinkers": 29,
+    "Publicans": 33
+   },
+   {
+    "Characteristic": "Quirky looking keg beers with unusual names",
+    "Drinkers": 30,
+    "Publicans": 29
+   },
+   {
+    "Characteristic": "Very hoppy, American style, ales",
+    "Drinkers": 19,
+    "Publicans": 32
+   },
+   {
+    "Characteristic": "Any cask ale",
+    "Drinkers": 5,
+    "Publicans": 8
+   }
+  ],
+  "chart_config": {
+   "title": "What beer characteristics do drinkers and publicans prefer?",
+   "intro": "Both groups favor beer from small brewers (58%) and beers that are hard to find (49%). Publicans are much more likely to favor very hoppy American-style ales (32% vs. 19%).",
+   "notes": "Share selecting each characteristic. The largest gap is for very hoppy American-style ales (+13 percentage points for publicans); the groups are tied on small-brewer beer and hard-to-find beer.",
+   "source_name": "User-provided data",
+   "category_order": [
+    "Drinkers",
+    "Publicans"
+   ],
+   "color_category": {
+    "Drinkers": "#2B6CB0",
+    "Publicans": "#E07A3F"
+   },
+   "custom_range": [
+    0,
+    70
+   ],
+   "axis_label_format": "0'%'",
+   "show_value_labels": true,
+   "value_label_format": "0'%'",
+   "thick_bars": true,
+   "reverse_order": false,
+   "show_color_key": true
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "grouped_bar",
+  "data": [
+   {
+    "Characteristic": "Beer from a small brewer",
+    "Drinkers": 58,
+    "Publicans": 58
+   },
+   {
+    "Characteristic": "A small batch of beer or limited edition beer",
+    "Drinkers": 53,
+    "Publicans": 59
+   },
+   {
+    "Characteristic": "A beer you don't find in many places",
+    "Drinkers": 49,
+    "Publicans": 49
+   },
+   {
+    "Characteristic": "A beer made with a certain type of hops",
+    "Drinkers": 29,
+    "Publicans": 33
+   },
+   {
+    "Characteristic": "Quirky looking keg beers with unusual names",
+    "Drinkers": 30,
+    "Publicans": 29
+   },
+   {
+    "Characteristic": "Very hoppy, American style, ales",
+    "Drinkers": 19,
+    "Publicans": 32
+   },
+   {
+    "Characteristic": "Any cask ale",
+    "Drinkers": 5,
+    "Publicans": 8
+   }
+  ],
+  "chart_config": {
+   "title": "What beer characteristics do drinkers and publicans prefer?",
+   "intro": "Both groups favor beer from small brewers (58%) and beers that are hard to find (49%). Publicans are much more likely to favor very hoppy American-style ales (32% vs. 19%).",
+   "notes": "Share selecting each characteristic. The largest gap is for very hoppy American-style ales (+13 percentage points for publicans); the groups are tied on small-brewer beer and hard-to-find beer.",
+   "source_name": "User-provided data",
+   "category_order": [
+    "Drinkers",
+    "Publicans"
+   ],
+   "color_category": {
+    "Drinkers": "#2B6CB0",
+    "Publicans": "#E07A3F"
+   },
+   "custom_range": [
+    0,
+    70
+   ],
+   "axis_label_format": "0'%'",
+   "show_value_labels": true,
+   "value_label_format": "0'%'",
+   "thick_bars": true,
+   "reverse_order": false,
+   "show_color_key": true
+  }
+ },
+ "reply": "Created a grouped bar chart comparing Drinkers and Publicans. The largest gap is for very hoppy American-style ales: 32% of Publicans versus 19% of Drinkers. Preferences for small-brewer beer and hard-to-find beer are tied; any cask ale is lowest for both groups.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 20.5,
+ "cost_usd": null,
+ "input_tokens": 65024,
+ "output_tokens": 1177
+}

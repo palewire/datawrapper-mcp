@@ -1,0 +1,112 @@
+{
+ "task_id": "1602",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "multiple_line",
+  "data": [
+   {
+    "Year": 2006,
+    "Chad": 1.21,
+    "Cape Verde": 0.49,
+    "Northern Africa and Western Asia": 0.059
+   },
+   {
+    "Year": 2008,
+    "Chad": 0.99,
+    "Cape Verde": 0.38,
+    "Northern Africa and Western Asia": 0.061
+   },
+   {
+    "Year": 2010,
+    "Chad": 0.85,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.064
+   },
+   {
+    "Year": 2012,
+    "Chad": 0.77,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.067
+   },
+   {
+    "Year": 2014,
+    "Chad": 0.74,
+    "Cape Verde": 0.35,
+    "Northern Africa and Western Asia": 0.071
+   },
+   {
+    "Year": 2015,
+    "Chad": 0.69,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.073
+   }
+  ],
+  "chart_config": {
+   "title": "Chad fell steadily from 2006 to 2015, while Northern Africa and Western Asia rose slightly",
+   "intro": "Values for Chad, Cape Verde, and Northern Africa and Western Asia, 2006–2015",
+   "dataset_type": "wide",
+   "x_column": "Year",
+   "show_tooltips": true,
+   "y_grid_format": "0.00"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "multiple_line",
+  "data": [
+   {
+    "Year": 2006,
+    "Chad": 1.21,
+    "Cape Verde": 0.49,
+    "Northern Africa and Western Asia": 0.059
+   },
+   {
+    "Year": 2008,
+    "Chad": 0.99,
+    "Cape Verde": 0.38,
+    "Northern Africa and Western Asia": 0.061
+   },
+   {
+    "Year": 2010,
+    "Chad": 0.85,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.064
+   },
+   {
+    "Year": 2012,
+    "Chad": 0.77,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.067
+   },
+   {
+    "Year": 2014,
+    "Chad": 0.74,
+    "Cape Verde": 0.35,
+    "Northern Africa and Western Asia": 0.071
+   },
+   {
+    "Year": 2015,
+    "Chad": 0.69,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.073
+   }
+  ],
+  "chart_config": {
+   "title": "Chad fell steadily from 2006 to 2015, while Northern Africa and Western Asia rose slightly",
+   "intro": "Values for Chad, Cape Verde, and Northern Africa and Western Asia, 2006–2015",
+   "dataset_type": "wide",
+   "x_column": "Year",
+   "show_tooltips": true,
+   "y_grid_format": "0.00"
+  }
+ },
+ "reply": "I made the chart as a multi-line chart with year on the x-axis and one line per entity. Its edit link is https://app.datawrapper.de/edit/fake2/visualize. It's not published.\n\n**How the values changed, 2006 to 2015:**\n\n- **Chad** fell every period, from 1.21 to 0.69, a drop of 0.52 (about 43%). Most of the fall came early: 0.22 between 2006 and 2008. The decline then slowed, to 0.14, 0.08, 0.03, and 0.05 per step.\n- **Cape Verde** dropped from 0.49 to 0.36, a fall of 0.13 (about 27%). Like Chad, the sharpest drop was early (0.49 to 0.38 by 2008). From 2010 it stayed almost flat, between 0.35 and 0.36, with a slight uptick in 2015.\n- **Northern Africa and Western Asia** rose steadily in every period, from 0.059 to 0.073, an increase of 0.014 (about 24%).\n\n**Patterns:** Chad and Cape Verde both fell fastest at the start and then levelled off. The regional figure moved in the opposite direction, with a slow, steady climb.\n\n**Scale caveat:** Chad's values are roughly 10 to 20 times the regional values. On a shared axis, the regional line sits close to the bottom and its rise looks small. Its trend is real, but the chart doesn't show its size well. A log scale or a separate panel for the regional series would fix that if you need it.\n\n**Two things to check:**\n\n- The preview image returned by the tool showed a horizontal bar chart, not lines. `get_chart` confirms the chart is type `line` with the correct data, so the preview is probably wrong. Please open the edit link and confirm it looks right.\n- An earlier attempt (chart ID `fake1`) used a small-multiples layout that was wrong for this data. I tried to delete it, but the delete call failed, so it still exists in your account. Please remove it manually.",
+ "looked_up": true,
+ "seconds": 27.4,
+ "cost_usd": 0.0072500049999999995,
+ "input_tokens": 194494,
+ "output_tokens": 4748
+}

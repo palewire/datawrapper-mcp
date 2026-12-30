@@ -1,0 +1,118 @@
+{
+ "task_id": "1706",
+ "model": "gpt-6.1-terra",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Resident growth peaked in 2016, then slowed",
+   "intro": "Annual percentage change in the number of residents, 2011–2020",
+   "notes": "Growth is calculated relative to the previous year. The 2010 growth rate cannot be calculated because 2009 data was not provided. Values are rounded to two decimal places.",
+   "source_name": "User-provided data",
+   "aria_description": "Annual growth rose from 0.90% in 2011 to a peak of 2.22% in 2016, fell to 1.31% in 2019, then edged up to 1.37% in 2020."
+  },
+  "data": [
+   {
+    "Year": "2011",
+    "Growth (%)": 0.9
+   },
+   {
+    "Year": "2012",
+    "Growth (%)": 1.09
+   },
+   {
+    "Year": "2013",
+    "Growth (%)": 1.31
+   },
+   {
+    "Year": "2014",
+    "Growth (%)": 1.64
+   },
+   {
+    "Year": "2015",
+    "Growth (%)": 1.94
+   },
+   {
+    "Year": "2016",
+    "Growth (%)": 2.22
+   },
+   {
+    "Year": "2017",
+    "Growth (%)": 1.92
+   },
+   {
+    "Year": "2018",
+    "Growth (%)": 1.56
+   },
+   {
+    "Year": "2019",
+    "Growth (%)": 1.31
+   },
+   {
+    "Year": "2020",
+    "Growth (%)": 1.37
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Resident growth peaked in 2016, then slowed",
+   "intro": "Annual percentage change in the number of residents, 2011–2020",
+   "notes": "Growth is calculated relative to the previous year. The 2010 growth rate cannot be calculated because 2009 data was not provided. Values are rounded to two decimal places.",
+   "source_name": "User-provided data",
+   "aria_description": "Annual growth rose from 0.90% in 2011 to a peak of 2.22% in 2016, fell to 1.31% in 2019, then edged up to 1.37% in 2020."
+  },
+  "data": [
+   {
+    "Year": "2011",
+    "Growth (%)": 0.9
+   },
+   {
+    "Year": "2012",
+    "Growth (%)": 1.09
+   },
+   {
+    "Year": "2013",
+    "Growth (%)": 1.31
+   },
+   {
+    "Year": "2014",
+    "Growth (%)": 1.64
+   },
+   {
+    "Year": "2015",
+    "Growth (%)": 1.94
+   },
+   {
+    "Year": "2016",
+    "Growth (%)": 2.22
+   },
+   {
+    "Year": "2017",
+    "Growth (%)": 1.92
+   },
+   {
+    "Year": "2018",
+    "Growth (%)": 1.56
+   },
+   {
+    "Year": "2019",
+    "Growth (%)": 1.31
+   },
+   {
+    "Year": "2020",
+    "Growth (%)": 1.37
+   }
+  ]
+ },
+ "reply": "[View the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nAnnual growth rose from **0.90% in 2011** to **2.22% in 2016**, then slowed before edging up to **1.37% in 2020**. The 2010 growth rate requires 2009 data, which wasn’t provided.",
+ "looked_up": true,
+ "seconds": 10.9,
+ "cost_usd": null,
+ "input_tokens": 30195,
+ "output_tokens": 656
+}

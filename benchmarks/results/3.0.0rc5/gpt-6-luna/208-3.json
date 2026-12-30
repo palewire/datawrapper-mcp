@@ -1,0 +1,250 @@
+{
+ "task_id": "208",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Year-to-year period": "1999–2000",
+    "Decrease (%)": 0.9569,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2000–01",
+    "Decrease (%)": 2.4155,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2001–02",
+    "Decrease (%)": 1.9802,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2002–03",
+    "Decrease (%)": 3.5354,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2003–04",
+    "Decrease (%)": 5.236,
+    "Highlight": "Greatest decrease"
+   },
+   {
+    "Year-to-year period": "2004–05",
+    "Decrease (%)": 2.7624,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2005–06",
+    "Decrease (%)": 1.7045,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2006–07",
+    "Decrease (%)": 2.3121,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2007–08",
+    "Decrease (%)": 2.3669,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2008–09",
+    "Decrease (%)": 4.2424,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2009–10",
+    "Decrease (%)": 1.8987,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2010–11",
+    "Decrease (%)": 1.9355,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2011–12",
+    "Decrease (%)": 2.649,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2012–13",
+    "Decrease (%)": 1.3605,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2013–14",
+    "Decrease (%)": 2.7586,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2014–15",
+    "Decrease (%)": 0.7092,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2015–16",
+    "Decrease (%)": 2.1429,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2016–17",
+    "Decrease (%)": 1.4599,
+    "Highlight": "Other years"
+   }
+  ],
+  "chart_config": {
+   "title": "The greatest annual decrease was 5.2% in 2003–04",
+   "intro": "Deaths per 100,000 population, percentage decrease from the prior year. Calculated using the previous year’s rate as the denominator.",
+   "notes": "Calculated from the supplied rates, which are rounded to one decimal place.",
+   "source_name": "Supplied data",
+   "aria_description": "Horizontal bars compare the percentage decrease in deaths per 100,000 population for each year from 1999–2000 through 2016–17. The greatest decrease was 5.2 percent, from 2003 to 2004.",
+   "label_column": "Year-to-year period",
+   "bar_column": "Decrease (%)",
+   "color_column": "Highlight",
+   "color_category": {
+    "Other years": "#b8c2cc",
+    "Greatest decrease": "#c23b23"
+   },
+   "show_value_labels": true,
+   "value_label_format": "0.0%",
+   "base_color": "#b8c2cc",
+   "thick_bars": true,
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    6
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Year-to-year period": "1999–2000",
+    "Decrease (%)": 0.9569,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2000–01",
+    "Decrease (%)": 2.4155,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2001–02",
+    "Decrease (%)": 1.9802,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2002–03",
+    "Decrease (%)": 3.5354,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2003–04",
+    "Decrease (%)": 5.236,
+    "Highlight": "Greatest decrease"
+   },
+   {
+    "Year-to-year period": "2004–05",
+    "Decrease (%)": 2.7624,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2005–06",
+    "Decrease (%)": 1.7045,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2006–07",
+    "Decrease (%)": 2.3121,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2007–08",
+    "Decrease (%)": 2.3669,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2008–09",
+    "Decrease (%)": 4.2424,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2009–10",
+    "Decrease (%)": 1.8987,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2010–11",
+    "Decrease (%)": 1.9355,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2011–12",
+    "Decrease (%)": 2.649,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2012–13",
+    "Decrease (%)": 1.3605,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2013–14",
+    "Decrease (%)": 2.7586,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2014–15",
+    "Decrease (%)": 0.7092,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2015–16",
+    "Decrease (%)": 2.1429,
+    "Highlight": "Other years"
+   },
+   {
+    "Year-to-year period": "2016–17",
+    "Decrease (%)": 1.4599,
+    "Highlight": "Other years"
+   }
+  ],
+  "chart_config": {
+   "title": "The greatest annual decrease was 5.2% in 2003–04",
+   "intro": "Deaths per 100,000 population, percentage decrease from the prior year. Calculated using the previous year’s rate as the denominator.",
+   "notes": "Calculated from the supplied rates, which are rounded to one decimal place.",
+   "source_name": "Supplied data",
+   "aria_description": "Horizontal bars compare the percentage decrease in deaths per 100,000 population for each year from 1999–2000 through 2016–17. The greatest decrease was 5.2 percent, from 2003 to 2004.",
+   "label_column": "Year-to-year period",
+   "bar_column": "Decrease (%)",
+   "color_column": "Highlight",
+   "color_category": {
+    "Other years": "#b8c2cc",
+    "Greatest decrease": "#c23b23"
+   },
+   "show_value_labels": true,
+   "value_label_format": "0.0%",
+   "base_color": "#b8c2cc",
+   "thick_bars": true,
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    6
+   ]
+  }
+ },
+ "reply": "The greatest decrease was **5.2% from 2003 to 2004**, calculated from the supplied rates. The Datawrapper chart highlights that year.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 31.4,
+ "cost_usd": null,
+ "input_tokens": 66600,
+ "output_tokens": 1854
+}

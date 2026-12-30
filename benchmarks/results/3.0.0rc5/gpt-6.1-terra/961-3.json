@@ -1,0 +1,90 @@
+{
+ "task_id": "961",
+ "model": "gpt-6.1-terra",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "94% of respondents expressed positive sentiment",
+   "intro": "72% were extremely positive and 22% were somewhat positive.",
+   "notes": "Dashes indicate that no share was reported for the negative categories.",
+   "label_column": "Characteristic",
+   "bar_column": "Share of respondents",
+   "value_label_format": "0'%'",
+   "custom_range": [
+    0,
+    100
+   ],
+   "sort_bars": false
+  },
+  "data": [
+   {
+    "Characteristic": "Extremely positive",
+    "Share of respondents": 72
+   },
+   {
+    "Characteristic": "Somewhat positive",
+    "Share of respondents": 22
+   },
+   {
+    "Characteristic": "Neutral",
+    "Share of respondents": 5
+   },
+   {
+    "Characteristic": "Somewhat negative",
+    "Share of respondents": null
+   },
+   {
+    "Characteristic": "Extremely negative",
+    "Share of respondents": null
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "94% of respondents expressed positive sentiment",
+   "intro": "72% were extremely positive and 22% were somewhat positive.",
+   "notes": "Dashes indicate that no share was reported for the negative categories.",
+   "label_column": "Characteristic",
+   "bar_column": "Share of respondents",
+   "value_label_format": "0'%'",
+   "custom_range": [
+    0,
+    100
+   ],
+   "sort_bars": false
+  },
+  "data": [
+   {
+    "Characteristic": "Extremely positive",
+    "Share of respondents": 72
+   },
+   {
+    "Characteristic": "Somewhat positive",
+    "Share of respondents": 22
+   },
+   {
+    "Characteristic": "Neutral",
+    "Share of respondents": 5
+   },
+   {
+    "Characteristic": "Somewhat negative",
+    "Share of respondents": null
+   },
+   {
+    "Characteristic": "Extremely negative",
+    "Share of respondents": null
+   }
+  ]
+ },
+ "reply": "The combined positive share is **94%** (72% + 22%).\n\n[Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 9.9,
+ "cost_usd": null,
+ "input_tokens": 29555,
+ "output_tokens": 270
+}

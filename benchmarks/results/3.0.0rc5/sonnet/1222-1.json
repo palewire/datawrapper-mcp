@@ -1,0 +1,138 @@
+{
+ "task_id": "1222",
+ "model": "sonnet",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-sonnet-5-6",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "1989",
+    "24 hours": 95.9
+   },
+   {
+    "Year": "1995",
+    "24 hours": 89.3
+   },
+   {
+    "Year": "2000",
+    "24 hours": 74.1
+   },
+   {
+    "Year": "2005",
+    "24 hours": 59.7
+   },
+   {
+    "Year": "2010",
+    "24 hours": 52.9
+   },
+   {
+    "Year": "2015",
+    "24 hours": 41.1
+   },
+   {
+    "Year": "2017",
+    "24 hours": 32
+   }
+  ],
+  "chart_config": {
+   "title": "24-hour forecast errors fell by two-thirds from 1989 to 2017",
+   "intro": "Error in 24-hour forecasts. The error declined in every period shown, from 95.9 to 32.0.",
+   "custom_range_y": [
+    0,
+    100
+   ],
+   "x_grid_format": "YYYY",
+   "y_grid_format": "0",
+   "tooltip_number_format": "0.0",
+   "value_labels_format": "0.0",
+   "lines": [
+    {
+     "column": "24 hours",
+     "width": "style2",
+     "symbols": {
+      "on": "every",
+      "shape": "circle",
+      "size": 7
+     },
+     "value_labels": {
+      "first": true,
+      "last": true,
+      "max_inner_labels": 10
+     }
+    }
+   ],
+   "aria_description": "Line chart of 24-hour forecast errors, falling steadily: 95.9 in 1989, 89.3 in 1995, 74.1 in 2000, 59.7 in 2005, 52.9 in 2010, 41.1 in 2015 and 32.0 in 2017."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "1989",
+    "24 hours": 95.9
+   },
+   {
+    "Year": "1995",
+    "24 hours": 89.3
+   },
+   {
+    "Year": "2000",
+    "24 hours": 74.1
+   },
+   {
+    "Year": "2005",
+    "24 hours": 59.7
+   },
+   {
+    "Year": "2010",
+    "24 hours": 52.9
+   },
+   {
+    "Year": "2015",
+    "24 hours": 41.1
+   },
+   {
+    "Year": "2017",
+    "24 hours": 32
+   }
+  ],
+  "chart_config": {
+   "title": "24-hour forecast errors fell by two-thirds from 1989 to 2017",
+   "intro": "Error in 24-hour forecasts. The error declined in every period shown, from 95.9 to 32.0.",
+   "custom_range_y": [
+    0,
+    100
+   ],
+   "x_grid_format": "YYYY",
+   "y_grid_format": "0",
+   "tooltip_number_format": "0.0",
+   "value_labels_format": "0.0",
+   "lines": [
+    {
+     "column": "24 hours",
+     "width": "style2",
+     "symbols": {
+      "on": "every",
+      "shape": "circle",
+      "size": 7
+     },
+     "value_labels": {
+      "first": true,
+      "last": true,
+      "max_inner_labels": 10
+     }
+    }
+   ],
+   "aria_description": "Line chart of 24-hour forecast errors, falling steadily: 95.9 in 1989, 89.3 in 1995, 74.1 in 2000, 59.7 in 2005, 52.9 in 2010, 41.1 in 2015 and 32.0 in 2017."
+  }
+ },
+ "reply": "**The 24-hour forecast error fell steadily, from 95.9 in 1989 to 32.0 in 2017, a drop of about two-thirds.** It declined in every period in your data.\n\nI made a line chart titled \"24-hour forecast errors fell by two-thirds from 1989 to 2017\": [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine). It shows only the 24-hour series, labels all seven values and starts the y-axis at zero. It isn't published.\n\n**Check the chart visually before using it.** The preview returned at creation showed three horizontal bars, not a line chart. The saved type, data and settings are correct for a line chart, but I haven't seen it rendered correctly.\n\n**Units and source:** your data gives neither, so the chart doesn't state them. If these are hurricane track errors, they may be in nautical miles, but please confirm that. Send me the unit and source and I'll add them.\n\nThe longer forecast horizons also ended lower than they started. The 96-hour and 120-hour errors, which begin in 2005, didn't fall as steadily: both rose between 2010 and 2015.",
+ "looked_up": true,
+ "seconds": 21.1,
+ "cost_usd": 0.245415,
+ "input_tokens": 107283,
+ "output_tokens": 2145
+}

@@ -1,0 +1,124 @@
+{
+ "task_id": "347",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2016",
+    "GDP growth (%)": 3.78
+   },
+   {
+    "Year": "2017",
+    "GDP growth (%)": 3.5
+   },
+   {
+    "Year": "2018",
+    "GDP growth (%)": 4.04
+   },
+   {
+    "Year": "2019",
+    "GDP growth (%)": 1.44
+   },
+   {
+    "Year": "2020*",
+    "GDP growth (%)": -3.5
+   },
+   {
+    "Year": "2021*",
+    "GDP growth (%)": 0.6
+   },
+   {
+    "Year": "2022*",
+    "GDP growth (%)": 1.05
+   },
+   {
+    "Year": "2023*",
+    "GDP growth (%)": 1.39
+   },
+   {
+    "Year": "2024*",
+    "GDP growth (%)": 1.56
+   },
+   {
+    "Year": "2025*",
+    "GDP growth (%)": 1.57
+   },
+   {
+    "Year": "2026*",
+    "GDP growth (%)": 1.58
+   }
+  ],
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked in 2018 at 4.04%",
+   "intro": "GDP growth compared to previous year, technology sector. * = projected.",
+   "x_grid": "off",
+   "y_grid": "on"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2016",
+    "GDP growth (%)": 3.78
+   },
+   {
+    "Year": "2017",
+    "GDP growth (%)": 3.5
+   },
+   {
+    "Year": "2018",
+    "GDP growth (%)": 4.04
+   },
+   {
+    "Year": "2019",
+    "GDP growth (%)": 1.44
+   },
+   {
+    "Year": "2020*",
+    "GDP growth (%)": -3.5
+   },
+   {
+    "Year": "2021*",
+    "GDP growth (%)": 0.6
+   },
+   {
+    "Year": "2022*",
+    "GDP growth (%)": 1.05
+   },
+   {
+    "Year": "2023*",
+    "GDP growth (%)": 1.39
+   },
+   {
+    "Year": "2024*",
+    "GDP growth (%)": 1.56
+   },
+   {
+    "Year": "2025*",
+    "GDP growth (%)": 1.57
+   },
+   {
+    "Year": "2026*",
+    "GDP growth (%)": 1.58
+   }
+  ],
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked in 2018 at 4.04%",
+   "intro": "GDP growth compared to previous year, technology sector. * = projected.",
+   "x_grid": "off",
+   "y_grid": "on"
+  }
+ },
+ "reply": "The peak was in **2018, at 4.04%**, the highest value in the data. The chart is saved, but its preview image doesn't match the data, so please check it before you use it.\n\n- **Chart:** column chart titled \"Technology sector GDP growth peaked in 2018 at 4.04%\", with years 2016 to 2026 in order. The saved data and settings match your table.\n- **Preview problem:** the image returned shows three bars in a horizontal layout, not eleven columns. The chart ID is also \"fake1\", which looks like a placeholder. I could not confirm that the chart renders correctly, so open the edit link and check it.\n- **Asterisks:** I labeled 2020 to 2026 with * and wrote \"* = projected\" in the subtitle. Your data didn't define the asterisk, so change that note if it means something else.\n- **Not published:** the chart is private. Edit link: https://app.datawrapper.de/edit/fake1/visualize",
+ "looked_up": false,
+ "seconds": 13.9,
+ "cost_usd": 0.002391275,
+ "input_tokens": 42821,
+ "output_tokens": 1962
+}

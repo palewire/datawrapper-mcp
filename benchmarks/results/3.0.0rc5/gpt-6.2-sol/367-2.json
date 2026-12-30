@@ -1,0 +1,76 @@
+{
+ "task_id": "367",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "June ad expenditure, 2013–2020",
+   "intro": "June ad expenditure averaged $633.88 million over the eight years. Spending fell 6.29% from $551.5 million in June 2019 to $516.8 million in June 2020.",
+   "source_name": "Data provided by the user",
+   "show_tooltips": true
+  },
+  "data": {
+   "Year": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "June ad expenditure (million U.S. dollars)": [
+    750.2,
+    733.2,
+    717.85,
+    634.9,
+    642.3,
+    524.3,
+    551.5,
+    516.8
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "June ad expenditure, 2013–2020",
+   "intro": "June ad expenditure averaged $633.88 million over the eight years. Spending fell 6.29% from $551.5 million in June 2019 to $516.8 million in June 2020.",
+   "source_name": "Data provided by the user",
+   "show_tooltips": true
+  },
+  "data": {
+   "Year": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "June ad expenditure (million U.S. dollars)": [
+    750.2,
+    733.2,
+    717.85,
+    634.9,
+    642.3,
+    524.3,
+    551.5,
+    516.8
+   ]
+  }
+ },
+ "reply": "Created a Datawrapper line chart showing June ad expenditure from 2013 to 2020. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\n- **Average June ad expenditure (2013–2020)** was **$633.88 million**.\n- **June ad expenditure fell 6.29% from 2019 to 2020**, from $551.5 million to $516.8 million.",
+ "looked_up": true,
+ "seconds": 10.2,
+ "cost_usd": null,
+ "input_tokens": 32797,
+ "output_tokens": 422
+}

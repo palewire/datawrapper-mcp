@@ -1,0 +1,122 @@
+{
+ "task_id": "666",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Subscriber growth peaked at 53.85%",
+   "intro": "Percentage change between consecutive observations. The largest increase was from 6.5 million in October 2015 to 10 million in January 2016.",
+   "show_value_labels": true,
+   "value_label_format": "0.00%",
+   "sort_bars": false,
+   "source_name": "User-provided subscriber data",
+   "notes": "Change is calculated relative to the earlier observation in each pair. The asterisk is retained from the source data."
+  },
+  "data": {
+   "Interval": [
+    "Oct ’15* → Jan ’16",
+    "Jan ’16 → Feb ’16",
+    "Feb ’16 → Mar ’16",
+    "Mar ’16 → Apr ’16",
+    "Apr ’16 → May ’16",
+    "May ’16 → Jun ’16",
+    "Jun ’16 → Aug ’16",
+    "Aug ’16 → Sep ’16",
+    "Sep ’16 → Dec ’16",
+    "Dec ’16 → Jun ’17",
+    "Jun ’17 → Sep ’17",
+    "Sep ’17 → Mar ’18",
+    "Mar ’18 → Apr ’18",
+    "Apr ’18 → May ’18",
+    "May ’18 → Nov ’18",
+    "Nov ’18 → Jun ’19",
+    "Jun ’19 → Dec ’19",
+    "Dec ’19 → Jun ’20"
+   ],
+   "Percentage change": [
+    53.85,
+    10,
+    9.09,
+    8.33,
+    7.69,
+    7.14,
+    6.67,
+    6.25,
+    17.65,
+    35,
+    11.11,
+    26.67,
+    5.26,
+    25,
+    12,
+    7.14,
+    13.33,
+    5.88
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Subscriber growth peaked at 53.85%",
+   "intro": "Percentage change between consecutive observations. The largest increase was from 6.5 million in October 2015 to 10 million in January 2016.",
+   "show_value_labels": true,
+   "value_label_format": "0.00%",
+   "sort_bars": false,
+   "source_name": "User-provided subscriber data",
+   "notes": "Change is calculated relative to the earlier observation in each pair. The asterisk is retained from the source data."
+  },
+  "data": {
+   "Interval": [
+    "Oct ’15* → Jan ’16",
+    "Jan ’16 → Feb ’16",
+    "Feb ’16 → Mar ’16",
+    "Mar ’16 → Apr ’16",
+    "Apr ’16 → May ’16",
+    "May ’16 → Jun ’16",
+    "Jun ’16 → Aug ’16",
+    "Aug ’16 → Sep ’16",
+    "Sep ’16 → Dec ’16",
+    "Dec ’16 → Jun ’17",
+    "Jun ’17 → Sep ’17",
+    "Sep ’17 → Mar ’18",
+    "Mar ’18 → Apr ’18",
+    "Apr ’18 → May ’18",
+    "May ’18 → Nov ’18",
+    "Nov ’18 → Jun ’19",
+    "Jun ’19 → Dec ’19",
+    "Dec ’19 → Jun ’20"
+   ],
+   "Percentage change": [
+    53.85,
+    10,
+    9.09,
+    8.33,
+    7.69,
+    7.14,
+    6.67,
+    6.25,
+    17.65,
+    35,
+    11.11,
+    26.67,
+    5.26,
+    25,
+    12,
+    7.14,
+    13.33,
+    5.88
+   ]
+  }
+ },
+ "reply": "The maximum increase was **53.85%**, from **6.5 million subscribers in October 2015** to **10 million in January 2016**.\n\nThe bar chart shows all 18 consecutive changes in chronological order, using the earlier subscriber count as the baseline for each pair. [Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 11.7,
+ "cost_usd": null,
+ "input_tokens": 52146,
+ "output_tokens": 513
+}

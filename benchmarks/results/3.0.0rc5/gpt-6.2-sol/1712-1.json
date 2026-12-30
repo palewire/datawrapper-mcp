@@ -1,0 +1,76 @@
+{
+ "task_id": "1712",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Unique visitors peaked in January before the sharpest monthly drop",
+   "intro": "Monthly unique visitors in millions, July 2020 to March 2021. Counts rose for four straight months after the September low, fell by 206 million in February, then partially recovered in March."
+  },
+  "data": {
+   "Month": [
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03"
+   ],
+   "Unique visitors (millions)": [
+    1611,
+    1648,
+    1557,
+    1617,
+    1627,
+    1735,
+    1797,
+    1591,
+    1687
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Unique visitors peaked in January before the sharpest monthly drop",
+   "intro": "Monthly unique visitors in millions, July 2020 to March 2021. Counts rose for four straight months after the September low, fell by 206 million in February, then partially recovered in March."
+  },
+  "data": {
+   "Month": [
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03"
+   ],
+   "Unique visitors (millions)": [
+    1611,
+    1648,
+    1557,
+    1617,
+    1627,
+    1735,
+    1797,
+    1591,
+    1687
+   ]
+  }
+ },
+ "reply": "Created a [Datawrapper line chart](https://app.datawrapper.de/edit/fake1/visualize#refine) of monthly unique visitors from July 2020 through March 2021.\n\n- **September was the low point** at 1,557 million. Visitor counts then rose four months in a row, peaking at 1,797 million in January.\n- **February had the sharpest monthly change**, falling by 206 million (11.5%) to 1,591 million.\n- **March partially recovered** to 1,687 million, ending 4.7% above July.",
+ "looked_up": true,
+ "seconds": 9.9,
+ "cost_usd": null,
+ "input_tokens": 32674,
+ "output_tokens": 347
+}

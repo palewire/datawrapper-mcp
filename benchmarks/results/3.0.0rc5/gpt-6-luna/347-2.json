@@ -1,0 +1,142 @@
+{
+ "task_id": "347",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2016",
+    "GDP growth (%)": 3.78
+   },
+   {
+    "Year": "2017",
+    "GDP growth (%)": 3.5
+   },
+   {
+    "Year": "2018",
+    "GDP growth (%)": 4.04
+   },
+   {
+    "Year": "2019",
+    "GDP growth (%)": 1.44
+   },
+   {
+    "Year": "2020*",
+    "GDP growth (%)": -3.5
+   },
+   {
+    "Year": "2021*",
+    "GDP growth (%)": 0.6
+   },
+   {
+    "Year": "2022*",
+    "GDP growth (%)": 1.05
+   },
+   {
+    "Year": "2023*",
+    "GDP growth (%)": 1.39
+   },
+   {
+    "Year": "2024*",
+    "GDP growth (%)": 1.56
+   },
+   {
+    "Year": "2025*",
+    "GDP growth (%)": 1.57
+   },
+   {
+    "Year": "2026*",
+    "GDP growth (%)": 1.58
+   }
+  ],
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked at 4.04% in 2018",
+   "intro": "Annual GDP growth compared with the previous year. 2018 recorded the highest rate in the data.",
+   "source_name": "Provided data",
+   "aria_description": "Column chart of technology sector GDP growth rates from 2016 through 2026. The highest value is 4.04 percent in 2018; 2020 is negative 3.5 percent. Values for 2020 to 2026 are marked with an asterisk.",
+   "base_color": "#4C78A8",
+   "negative_color": "#D9534F",
+   "show_value_labels": "always",
+   "value_labels_format": "0.00'%'",
+   "y_grid": "on",
+   "y_grid_labels": "outside",
+   "sort_values": false,
+   "reverse_order": false,
+   "disable_tabs": true
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2016",
+    "GDP growth (%)": 3.78
+   },
+   {
+    "Year": "2017",
+    "GDP growth (%)": 3.5
+   },
+   {
+    "Year": "2018",
+    "GDP growth (%)": 4.04
+   },
+   {
+    "Year": "2019",
+    "GDP growth (%)": 1.44
+   },
+   {
+    "Year": "2020*",
+    "GDP growth (%)": -3.5
+   },
+   {
+    "Year": "2021*",
+    "GDP growth (%)": 0.6
+   },
+   {
+    "Year": "2022*",
+    "GDP growth (%)": 1.05
+   },
+   {
+    "Year": "2023*",
+    "GDP growth (%)": 1.39
+   },
+   {
+    "Year": "2024*",
+    "GDP growth (%)": 1.56
+   },
+   {
+    "Year": "2025*",
+    "GDP growth (%)": 1.57
+   },
+   {
+    "Year": "2026*",
+    "GDP growth (%)": 1.58
+   }
+  ],
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked at 4.04% in 2018",
+   "intro": "Annual GDP growth compared with the previous year. 2018 recorded the highest rate in the data.",
+   "source_name": "Provided data",
+   "aria_description": "Column chart of technology sector GDP growth rates from 2016 through 2026. The highest value is 4.04 percent in 2018; 2020 is negative 3.5 percent. Values for 2020 to 2026 are marked with an asterisk.",
+   "base_color": "#4C78A8",
+   "negative_color": "#D9534F",
+   "show_value_labels": "always",
+   "value_labels_format": "0.00'%'",
+   "y_grid": "on",
+   "y_grid_labels": "outside",
+   "sort_values": false,
+   "reverse_order": false,
+   "disable_tabs": true
+  }
+ },
+ "reply": "Created the Datawrapper column chart. The peak was **4.04% in 2018**.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 15.2,
+ "cost_usd": null,
+ "input_tokens": 28495,
+ "output_tokens": 809
+}

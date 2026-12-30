@@ -1,0 +1,202 @@
+{
+ "task_id": "1756",
+ "model": "sonnet",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-sonnet-5-6",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittance": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittance": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittance": 586
+   },
+   {
+    "Country": "China",
+    "Remittance": 335
+   },
+   {
+    "Country": "India",
+    "Remittance": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittance": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittance": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittance": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittance": 67
+   },
+   {
+    "Country": "France",
+    "Remittance": 40
+   },
+   {
+    "Country": "United States",
+    "Remittance": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittance": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittance": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittance": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittance": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittance": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittance": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittance": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive two-thirds of remittances",
+   "intro": "Remittances to 18 countries, in million U.S. dollars. Indonesia alone received more than the 16 countries below the top two combined. Shares refer to the total for the listed countries (US$6.1 billion).",
+   "label_column": "Country",
+   "bar_column": "Remittance",
+   "color_column": "Country",
+   "color_by_column": true,
+   "base_color": "#b8b8b8",
+   "color_category": {
+    "Indonesia": "#1d6996",
+    "Philippines": "#1d6996"
+   },
+   "show_color_key": false,
+   "sort_bars": true,
+   "value_label_format": "0,0",
+   "aria_description": "Bar chart of remittances to 18 countries in million U.S. dollars. Indonesia (2,152) and the Philippines (1,962) are far ahead of Thailand (586), China (335) and India (287). The other 13 countries each received 208 million or less."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittance": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittance": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittance": 586
+   },
+   {
+    "Country": "China",
+    "Remittance": 335
+   },
+   {
+    "Country": "India",
+    "Remittance": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittance": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittance": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittance": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittance": 67
+   },
+   {
+    "Country": "France",
+    "Remittance": 40
+   },
+   {
+    "Country": "United States",
+    "Remittance": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittance": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittance": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittance": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittance": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittance": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittance": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittance": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive two-thirds of remittances",
+   "intro": "Remittances to 18 countries, in million U.S. dollars. Indonesia alone received more than the 16 countries below the top two combined. Shares refer to the total for the listed countries (US$6.1 billion).",
+   "label_column": "Country",
+   "bar_column": "Remittance",
+   "color_column": "Country",
+   "color_by_column": true,
+   "base_color": "#b8b8b8",
+   "color_category": {
+    "Indonesia": "#1d6996",
+    "Philippines": "#1d6996"
+   },
+   "show_color_key": false,
+   "sort_bars": true,
+   "value_label_format": "0,0",
+   "aria_description": "Bar chart of remittances to 18 countries in million U.S. dollars. Indonesia (2,152) and the Philippines (1,962) are far ahead of Thailand (586), China (335) and India (287). The other 13 countries each received 208 million or less."
+  }
+ },
+ "reply": "I made a sorted bar chart titled **\"Indonesia and the Philippines receive two-thirds of the remittances shown\"**. It's saved but not published: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Check the look in the editor.** The preview showed only three unlabelled bars, though the saved chart has all 18 countries. I set Indonesia and the Philippines to blue and the rest to grey, but the column that drives the colours read back empty, so the highlighting may not show.\n\n**Highest recipients (million US$)**\n\n| Rank | Country | Amount | Share of the listed total (6,110) |\n|---|---|---|---|\n| 1 | Indonesia | 2,152 | 35% |\n| 2 | Philippines | 1,962 | 32% |\n| 3 | Thailand | 586 | 10% |\n| 4 | China | 335 | 5% |\n| 5 | India | 287 | 5% |\n\n**Outliers and patterns**\n- **Two clear outliers:** Indonesia and the Philippines each get more than three times as much as third-placed Thailand. By the usual 1.5 × interquartile range test, they are the only two outliers.\n- **Very uneven spread:** the median is only 53.5 million. Indonesia alone gets more than the 16 countries below the top two combined (1,996 million).\n- **Mostly Asia:** Asian countries account for about 98% of the total. France, the United States, Nigeria, Australia and Guatemala each get 40 million or less.\n\n**Before you use it:** these can't be each country's total remittance receipts. India's, for example, run above US$100 billion a year, against 287 million here. The figures are probably money sent from one particular country or through one provider. \n\nPlease check the original source for who sent the money and in which year, as your data gives neither. With those, I can fix the title and description and add a source line.",
+ "looked_up": true,
+ "seconds": 36.1,
+ "cost_usd": 0.39730350000000003,
+ "input_tokens": 207221,
+ "output_tokens": 4084
+}

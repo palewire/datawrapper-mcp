@@ -1,0 +1,160 @@
+{
+ "task_id": "287",
+ "model": "haiku",
+ "try_number": 2,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "data": [
+   {
+    "Year": "2006",
+    "Number of marriages": 36452
+   },
+   {
+    "Year": "2007",
+    "Number of marriages": 36576
+   },
+   {
+    "Year": "2008",
+    "Number of marriages": 37376
+   },
+   {
+    "Year": "2009",
+    "Number of marriages": 32934
+   },
+   {
+    "Year": "2010",
+    "Number of marriages": 30949
+   },
+   {
+    "Year": "2011",
+    "Number of marriages": 27198
+   },
+   {
+    "Year": "2012",
+    "Number of marriages": 28503
+   },
+   {
+    "Year": "2013",
+    "Number of marriages": 27503
+   },
+   {
+    "Year": "2014",
+    "Number of marriages": 28331
+   },
+   {
+    "Year": "2015",
+    "Number of marriages": 28853
+   },
+   {
+    "Year": "2016",
+    "Number of marriages": 30767
+   },
+   {
+    "Year": "2017",
+    "Number of marriages": 31777
+   },
+   {
+    "Year": "2018",
+    "Number of marriages": 32525
+   },
+   {
+    "Year": "2019",
+    "Number of marriages": 30635
+   },
+   {
+    "Year": "2020",
+    "Number of marriages": 28539
+   }
+  ],
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Number of marriages, 2006–2020",
+   "intro": "Annual marriages fell from a 2008 peak of 37,376 to a low of 27,198 in 2011, then rose again before easing to 28,539 in 2020.",
+   "source-name": "Source data provided",
+   "axes": {
+    "x": "Year",
+    "y": "Number of marriages"
+   }
+  }
+ },
+ "rejected": "Error in create_chart: Error calling tool 'create_chart': Invalid chart configuration:\n- LineChart has no setting 'axes'.\n\nNext: call get_chart_schema(chart_type='line')",
+ "accepted": {
+  "data": [
+   {
+    "Year": "2006",
+    "Number of marriages": 36452
+   },
+   {
+    "Year": "2007",
+    "Number of marriages": 36576
+   },
+   {
+    "Year": "2008",
+    "Number of marriages": 37376
+   },
+   {
+    "Year": "2009",
+    "Number of marriages": 32934
+   },
+   {
+    "Year": "2010",
+    "Number of marriages": 30949
+   },
+   {
+    "Year": "2011",
+    "Number of marriages": 27198
+   },
+   {
+    "Year": "2012",
+    "Number of marriages": 28503
+   },
+   {
+    "Year": "2013",
+    "Number of marriages": 27503
+   },
+   {
+    "Year": "2014",
+    "Number of marriages": 28331
+   },
+   {
+    "Year": "2015",
+    "Number of marriages": 28853
+   },
+   {
+    "Year": "2016",
+    "Number of marriages": 30767
+   },
+   {
+    "Year": "2017",
+    "Number of marriages": 31777
+   },
+   {
+    "Year": "2018",
+    "Number of marriages": 32525
+   },
+   {
+    "Year": "2019",
+    "Number of marriages": 30635
+   },
+   {
+    "Year": "2020",
+    "Number of marriages": 28539
+   }
+  ],
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Number of marriages, 2006–2020",
+   "intro": "Annual marriages peaked at 37,376 in 2008, fell to a low of 27,198 in 2011, then rose again before easing to 28,539 in 2020.",
+   "source_name": "Source data provided",
+   "x_column": "Year",
+   "y_grid_format": "0,0"
+  }
+ },
+ "reply": "The answer is **2013**. Cumulative marriages from 2006 reach 257,491 in 2013, after 229,988 through 2012.\n\n| Year | Marriages | Cumulative |\n|---|---|---|\n| 2006 | 36,452 | 36,452 |\n| 2007 | 36,576 | 73,028 |\n| 2008 | 37,376 | 110,404 |\n| 2009 | 32,934 | 143,338 |\n| 2010 | 30,949 | 174,287 |\n| 2011 | 27,198 | 201,485 |\n| 2012 | 28,503 | 229,988 |\n| **2013** | **27,503** | **257,491** |\n\nI created a line chart of the 2006–2020 marriage counts, titled \"Number of marriages, 2006–2020\". Its chart ID is `fake1`, and the stored data and settings match your table. The chart does not show the cumulative total, so the 2013 answer is not visible in it.\n\nThere is a problem with the chart itself. The preview image returned by the tool shows three horizontal bars, not a line. The chart record reports type `line`, so the preview may be wrong, or the ID may be a placeholder rather than a real Datawrapper chart. Please open the edit link before you use it: https://app.datawrapper.de/edit/fake1/visualize\n\nI have not published the chart. Tell me if you want the cumulative total added as a second series, or if you want me to recreate the chart.",
+ "looked_up": false,
+ "seconds": 17.8,
+ "cost_usd": 0.0032934,
+ "input_tokens": 74289,
+ "output_tokens": 2313
+}

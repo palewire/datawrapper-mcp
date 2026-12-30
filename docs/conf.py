@@ -3,15 +3,18 @@
 from __future__ import annotations
 
 import re
+import sys
 from datetime import UTC, datetime
 from importlib.metadata import metadata
 from importlib.metadata import version as distribution_version
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     from sphinx.application import Sphinx
+
+# The Benchmarks pages are written by the benchmarks package in the top folder.
+sys.path.insert(0, str(Path(__file__).parents[1]))
 
 distribution = metadata("datawrapper-mcp")
 project = distribution["Name"]
@@ -23,7 +26,8 @@ copyright = f"{year}, Ben Welsh"
 
 language = "en"
 templates_path = []
-html_static_path = []
+html_static_path = ["_static"]
+html_css_files = ["benchmarks.css"]
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "proposals"]
 pygments_style = "sphinx"
 
@@ -157,6 +161,25 @@ def show_tool_docstrings_as_written(
         lines[:] = [".. code-block:: text", "", *[f"   {line}" for line in lines], ""]
 
 
+def write_benchmark_pages(app: Sphinx) -> None:
+    """Write the Benchmarks pages from the saved runs.
+
+    Args:
+        app: The Sphinx application.
+
+    Returns:
+        None.
+
+    Examples:
+        Sphinx calls this before it reads the pages::
+
+            write_benchmark_pages(app)
+    """
+    from benchmarks.site import SiteBuilder
+
+    SiteBuilder().build()
+
+
 def setup(app: Sphinx) -> None:
     """Connect our small fixes to Sphinx.
 
@@ -171,6 +194,7 @@ def setup(app: Sphinx) -> None:
 
             setup(app)
     """
+    app.connect("builder-inited", write_benchmark_pages)
     app.connect("include-read", adapt_included_markdown)
     # Run before the step that reads Google-style docstrings.
     app.connect(

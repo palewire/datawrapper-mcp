@@ -1,0 +1,102 @@
+{
+ "task_id": "961",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Sentiment": "Extremely positive",
+    "Share": 72
+   },
+   {
+    "Sentiment": "Somewhat positive",
+    "Share": 22
+   },
+   {
+    "Sentiment": "Neutral",
+    "Share": 5
+   },
+   {
+    "Sentiment": "Somewhat negative (—)",
+    "Share": null
+   },
+   {
+    "Sentiment": "Extremely negative (—)",
+    "Share": null
+   }
+  ],
+  "chart_config": {
+   "title": "94% gave a positive sentiment",
+   "intro": "Combined share: 72% extremely positive + 22% somewhat positive.",
+   "notes": "Source: supplied respondent shares. The source lists “—” for both negative categories; no bar is shown for those entries.",
+   "source_name": "Supplied data",
+   "label_column": "Sentiment",
+   "bar_column": "Share",
+   "show_value_labels": true,
+   "value_label_format": "0%",
+   "axis_label_format": "0%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "base_color": "#2878B5",
+   "thick_bars": true,
+   "sort_bars": false,
+   "reverse_order": false
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Sentiment": "Extremely positive",
+    "Share": 72
+   },
+   {
+    "Sentiment": "Somewhat positive",
+    "Share": 22
+   },
+   {
+    "Sentiment": "Neutral",
+    "Share": 5
+   },
+   {
+    "Sentiment": "Somewhat negative (—)",
+    "Share": null
+   },
+   {
+    "Sentiment": "Extremely negative (—)",
+    "Share": null
+   }
+  ],
+  "chart_config": {
+   "title": "94% gave a positive sentiment",
+   "intro": "Combined share: 72% extremely positive + 22% somewhat positive.",
+   "notes": "Source: supplied respondent shares. The source lists “—” for both negative categories; no bar is shown for those entries.",
+   "source_name": "Supplied data",
+   "label_column": "Sentiment",
+   "bar_column": "Share",
+   "show_value_labels": true,
+   "value_label_format": "0%",
+   "axis_label_format": "0%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "base_color": "#2878B5",
+   "thick_bars": true,
+   "sort_bars": false,
+   "reverse_order": false
+  }
+ },
+ "reply": "Created the bar chart with all five sentiment categories. The combined positive share is **94%** (72% + 22%). The two negative categories are included, with no bars because the source reports “—”.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine) — it’s currently unpublished.",
+ "looked_up": true,
+ "seconds": 29.5,
+ "cost_usd": null,
+ "input_tokens": 72285,
+ "output_tokens": 1638
+}

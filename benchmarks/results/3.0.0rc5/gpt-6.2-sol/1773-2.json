@@ -1,0 +1,82 @@
+{
+ "task_id": "1773",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017*"
+   ],
+   "Growth in market value": [
+    6,
+    3.6,
+    2,
+    -9,
+    1,
+    3.5
+   ]
+  },
+  "chart_config": {
+   "title": "Market value growth rebounded after a 9% drop in 2015",
+   "intro": "Growth slowed from 6% in 2012 to 2% in 2014. It then fell 11 percentage points to −9% in 2015, the only year of contraction. Growth returned to 1% in 2016 and reached 3.5% in 2017*, still below the 2012 rate.",
+   "notes": "The asterisk on 2017 appears in the supplied data without an explanation.",
+   "source_name": "User-provided data",
+   "sort_values": false,
+   "show_value_labels": "always",
+   "value_labels_format": "0.[0]%",
+   "y_grid_format": "0%",
+   "negative_color": "#B73E36",
+   "base_color": "#287586",
+   "x_grid_alignment": "bottom"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2012",
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017*"
+   ],
+   "Growth in market value": [
+    6,
+    3.6,
+    2,
+    -9,
+    1,
+    3.5
+   ]
+  },
+  "chart_config": {
+   "title": "Market value growth rebounded after a 9% drop in 2015",
+   "intro": "Growth slowed from 6% in 2012 to 2% in 2014. It then fell 11 percentage points to −9% in 2015, the only year of contraction. Growth returned to 1% in 2016 and reached 3.5% in 2017*, still below the 2012 rate.",
+   "notes": "The asterisk on 2017 appears in the supplied data without an explanation.",
+   "source_name": "User-provided data",
+   "sort_values": false,
+   "show_value_labels": "always",
+   "value_labels_format": "0.[0]%",
+   "y_grid_format": "0%",
+   "negative_color": "#B73E36",
+   "base_color": "#287586",
+   "x_grid_alignment": "bottom"
+  }
+ },
+ "reply": "I created a [Datawrapper column chart](https://app.datawrapper.de/edit/fake1/visualize#refine) with the 2015 contraction highlighted in red.\n\nMarket value growth slowed from **6% in 2012** to **2% in 2014**, then fell **11 percentage points to −9% in 2015**, the only year of contraction. Growth turned positive again in 2016 at **1%** and reached **3.5% in 2017\\***, still **2.5 percentage points below** the 2012 rate.\n\nThe chart retains the asterisk on 2017 as supplied. Its meaning was unspecified.",
+ "looked_up": true,
+ "seconds": 12.6,
+ "cost_usd": null,
+ "input_tokens": 53130,
+ "output_tokens": 495
+}

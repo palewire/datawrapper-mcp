@@ -1,0 +1,62 @@
+{
+ "task_id": "1251",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "India",
+    "Growth from 2003 to 2009 (%)": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth from 2003 to 2009 (%)": 215.6
+   }
+  ],
+  "chart_config": {
+   "title": "India's values grew faster than Greece's from 2003 to 2009",
+   "intro": "Percentage growth in values, 2003 to 2009. India rose from 2.125 to 10.925 (+414.1%). Greece rose from 0.371 to 1.171 (+215.6%).",
+   "label_column": "Country",
+   "bar_column": "Growth from 2003 to 2009 (%)",
+   "show_value_labels": true,
+   "sort_bars": true,
+   "value_label_format": "0.0",
+   "source_name": "Provided data",
+   "base_color": "#1d81a2"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "India",
+    "Growth from 2003 to 2009 (%)": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth from 2003 to 2009 (%)": 215.6
+   }
+  ],
+  "chart_config": {
+   "title": "India's values grew faster than Greece's from 2003 to 2009",
+   "intro": "Percentage growth in values, 2003 to 2009. India rose from 2.125 to 10.925 (+414.1%). Greece rose from 0.371 to 1.171 (+215.6%).",
+   "label_column": "Country",
+   "bar_column": "Growth from 2003 to 2009 (%)",
+   "show_value_labels": true,
+   "sort_bars": true,
+   "value_label_format": "0.0",
+   "source_name": "Provided data",
+   "base_color": "#1d81a2"
+  }
+ },
+ "reply": "**Answer: India.** Its values grew about 414%, against about 216% for Greece.\n\n- **India:** (10.925 − 2.125) / 2.125 = **+414.1%**\n- **Greece:** (1.171 − 0.371) / 0.371 = **+215.6%**\n\nI made a bar chart titled \"India's values grew faster than Greece's from 2003 to 2009\" with the two growth percentages as bars, sorted highest first. The intro line shows the start and end values for each country. I left Jordan out because the question only compares India and Greece.\n\nThe chart is saved as a draft and not published. Edit it here: https://app.datawrapper.de/edit/fake1/visualize#refine\n\nThe chart's saved settings look correct, but the image preview I got back showed bars without the title or value labels. Please check the edit page to confirm they display. The value labels show the numbers without a \"%\" sign, so the title and intro are where the percentage is stated.",
+ "looked_up": true,
+ "seconds": 14.2,
+ "cost_usd": 0.002785105,
+ "input_tokens": 61736,
+ "output_tokens": 1681
+}

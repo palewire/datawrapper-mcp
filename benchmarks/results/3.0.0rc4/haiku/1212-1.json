@@ -1,0 +1,66 @@
+{
+ "task_id": "1212",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2013",
+    "Leave EU": 46,
+    "Remain in EU": 0
+   },
+   {
+    "Year": "2014",
+    "Leave EU": 0,
+    "Remain in EU": 50
+   },
+   {
+    "Year": "2015",
+    "Leave EU": 36,
+    "Remain in EU": 55
+   }
+  ],
+  "chart_config": {
+   "title": "'Remain in EU' overtakes 'Leave EU' in 2014",
+   "intro": "Support for remaining in the EU vs. leaving, by year",
+   "source_name": "User-provided data",
+   "notes": "Leave EU is recorded as 0 in 2014; if that value is missing rather than zero, 2015 is the first year both options can be compared, and Remain leads there (55 vs. 36)."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2013",
+    "Leave EU": 46,
+    "Remain in EU": 0
+   },
+   {
+    "Year": "2014",
+    "Leave EU": 0,
+    "Remain in EU": 50
+   },
+   {
+    "Year": "2015",
+    "Leave EU": 36,
+    "Remain in EU": 55
+   }
+  ],
+  "chart_config": {
+   "title": "'Remain in EU' overtakes 'Leave EU' in 2014",
+   "intro": "Support for remaining in the EU vs. leaving, by year",
+   "source_name": "User-provided data",
+   "notes": "Leave EU is recorded as 0 in 2014; if that value is missing rather than zero, 2015 is the first year both options can be compared, and Remain leads there (55 vs. 36)."
+  }
+ },
+ "reply": "The chart is created: a line chart with two series, Leave EU and Remain in EU, for 2013 to 2015.\n\n**Answer: 2014.** In 2013, Leave EU was 46 and Remain was 0. In 2014, Remain jumped to 50 and Leave EU was 0, so Remain is ahead for the first time. By 2015 Remain (55) leads Leave EU (36).\n\nThe 0 for Leave EU in 2014 may be a missing value rather than a true zero. If so, 2015 is the first year both options can be compared, and Remain leads that year. The chart's notes say this.\n\n- **Chart:** https://datawrapper.dwcdn.net/fake1/ (edit link: https://app.datawrapper.de/edit/fake1/visualize#refine)\n- **Title:** \"'Remain in EU' overtakes 'Leave EU' in 2014\"\n- **Naming:** Your data header said \"Remain in ELU\". I used \"Remain in EU\" to match your question. Tell me if you want the other spelling.\n- **Not published:** I haven't published it. Ask if you want it public.\n\nThe inline preview I got back showed three horizontal bars, not lines. The saved chart's settings are a line chart with the correct data, so I trust the saved settings over the preview. Open the edit link to confirm how it looks.",
+ "looked_up": true,
+ "seconds": 13.9,
+ "cost_usd": 0.002939195,
+ "input_tokens": 64000,
+ "output_tokens": 1776
+}

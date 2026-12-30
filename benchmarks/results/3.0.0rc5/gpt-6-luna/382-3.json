@@ -1,0 +1,94 @@
+{
+ "task_id": "382",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": 2015,
+    "Year-over-year increase (%)": 13.94
+   },
+   {
+    "Year": 2016,
+    "Year-over-year increase (%)": 17.41
+   },
+   {
+    "Year": 2017,
+    "Year-over-year increase (%)": 7.62
+   },
+   {
+    "Year": 2018,
+    "Year-over-year increase (%)": 7.26
+   },
+   {
+    "Year": 2019,
+    "Year-over-year increase (%)": 7.64
+   },
+   {
+    "Year": 2020,
+    "Year-over-year increase (%)": 5.81
+   }
+  ],
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "The number of stores increased 17.4% from 2015 to 2016, the largest year-over-year gain from 2015 to 2020.",
+   "notes": "Year-over-year percentage change, calculated as (current year's stores − previous year's stores) ÷ previous year's stores. Percentages are rounded to one decimal place. Counts supplied in the prompt.",
+   "source_name": "Provided data",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid": "on",
+   "y_grid_labels": "on",
+   "base_color": "#5475A5"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": 2015,
+    "Year-over-year increase (%)": 13.94
+   },
+   {
+    "Year": 2016,
+    "Year-over-year increase (%)": 17.41
+   },
+   {
+    "Year": 2017,
+    "Year-over-year increase (%)": 7.62
+   },
+   {
+    "Year": 2018,
+    "Year-over-year increase (%)": 7.26
+   },
+   {
+    "Year": 2019,
+    "Year-over-year increase (%)": 7.64
+   },
+   {
+    "Year": 2020,
+    "Year-over-year increase (%)": 5.81
+   }
+  ],
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "The number of stores increased 17.4% from 2015 to 2016, the largest year-over-year gain from 2015 to 2020.",
+   "notes": "Year-over-year percentage change, calculated as (current year's stores − previous year's stores) ÷ previous year's stores. Percentages are rounded to one decimal place. Counts supplied in the prompt.",
+   "source_name": "Provided data",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid": "on",
+   "y_grid_labels": "on",
+   "base_color": "#5475A5"
+  }
+ },
+ "reply": "Created the Datawrapper chart: [Open the chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nThe largest increase was in **2016**, when the store count rose from 425 to 499, a **17.4%** increase.",
+ "looked_up": true,
+ "seconds": 19.6,
+ "cost_usd": null,
+ "input_tokens": 51252,
+ "output_tokens": 1046
+}

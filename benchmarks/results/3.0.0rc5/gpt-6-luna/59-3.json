@@ -1,0 +1,142 @@
+{
+ "task_id": "59",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country / group": "Qatar",
+    "Share of population (%)": 77.19,
+    "Category": "Qatar"
+   },
+   {
+    "Country / group": "Mean of other listed groups",
+    "Share of population (%)": 3.1625,
+    "Category": "Mean"
+   },
+   {
+    "Country / group": "OECD members",
+    "Share of population (%)": 8.5,
+    "Category": "Other listed groups"
+   },
+   {
+    "Country / group": "Sub-Saharan Africa (excluding high income)",
+    "Share of population (%)": 1.8,
+    "Category": "Other listed groups"
+   },
+   {
+    "Country / group": "Chile",
+    "Share of population (%)": 1.7,
+    "Category": "Other listed groups"
+   },
+   {
+    "Country / group": "Mexico",
+    "Share of population (%)": 0.65,
+    "Category": "Other listed groups"
+   }
+  ],
+  "chart_config": {
+   "title": "Qatar’s migrant share was 24.4 times the mean of the other listed groups",
+   "intro": "In 2005, migrants made up 77.19% of Qatar’s population. The other four groups averaged 3.16%.",
+   "notes": "Mean of the other groups = (8.5 + 1.8 + 1.7 + 0.65) ÷ 4 = 3.1625%. Factor = 77.19 ÷ 3.1625 = 24.4.",
+   "source_name": "Data provided in prompt",
+   "aria_description": "Horizontal bars show migrants as a share of the population in 2005. Qatar is 77.19%; the four other listed groups average 3.16%, making Qatar's share 24.4 times as high.",
+   "label_column": "Country / group",
+   "bar_column": "Share of population (%)",
+   "show_value_labels": true,
+   "value_label_format": "0.[00]",
+   "color_column": "Category",
+   "color_category": {
+    "Qatar": "#c43c39",
+    "Mean": "#2b6cb0",
+    "Other listed groups": "#9e9e9e"
+   },
+   "category_order": [
+    "Qatar",
+    "Mean",
+    "Other listed groups"
+   ],
+   "show_color_key": false,
+   "thick_bars": true,
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    80
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country / group": "Qatar",
+    "Share of population (%)": 77.19,
+    "Category": "Qatar"
+   },
+   {
+    "Country / group": "Mean of other listed groups",
+    "Share of population (%)": 3.1625,
+    "Category": "Mean"
+   },
+   {
+    "Country / group": "OECD members",
+    "Share of population (%)": 8.5,
+    "Category": "Other listed groups"
+   },
+   {
+    "Country / group": "Sub-Saharan Africa (excluding high income)",
+    "Share of population (%)": 1.8,
+    "Category": "Other listed groups"
+   },
+   {
+    "Country / group": "Chile",
+    "Share of population (%)": 1.7,
+    "Category": "Other listed groups"
+   },
+   {
+    "Country / group": "Mexico",
+    "Share of population (%)": 0.65,
+    "Category": "Other listed groups"
+   }
+  ],
+  "chart_config": {
+   "title": "Qatar’s migrant share was 24.4 times the mean of the other listed groups",
+   "intro": "In 2005, migrants made up 77.19% of Qatar’s population. The other four groups averaged 3.16%.",
+   "notes": "Mean of the other groups = (8.5 + 1.8 + 1.7 + 0.65) ÷ 4 = 3.1625%. Factor = 77.19 ÷ 3.1625 = 24.4.",
+   "source_name": "Data provided in prompt",
+   "aria_description": "Horizontal bars show migrants as a share of the population in 2005. Qatar is 77.19%; the four other listed groups average 3.16%, making Qatar's share 24.4 times as high.",
+   "label_column": "Country / group",
+   "bar_column": "Share of population (%)",
+   "show_value_labels": true,
+   "value_label_format": "0.[00]",
+   "color_column": "Category",
+   "color_category": {
+    "Qatar": "#c43c39",
+    "Mean": "#2b6cb0",
+    "Other listed groups": "#9e9e9e"
+   },
+   "category_order": [
+    "Qatar",
+    "Mean",
+    "Other listed groups"
+   ],
+   "show_color_key": false,
+   "thick_bars": true,
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    80
+   ]
+  }
+ },
+ "reply": "Created the Datawrapper chart: [Open the chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nThe other four groups average **3.1625%**; Qatar’s **77.19%** share is **24.4 times** that mean.",
+ "looked_up": true,
+ "seconds": 23.4,
+ "cost_usd": null,
+ "input_tokens": 73001,
+ "output_tokens": 1657
+}

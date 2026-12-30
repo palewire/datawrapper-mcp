@@ -1,0 +1,56 @@
+{
+ "task_id": "457",
+ "model": "gpt-6.1-terra",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "donut",
+  "data": [
+   {
+    "Response": "Heard of it, never subscribed",
+    "Share": 48
+   },
+   {
+    "Response": "Other respondents aware of it",
+    "Share": 15
+   }
+  ],
+  "chart_config": {
+   "title": "76% of respondents aware of the service have never subscribed",
+   "intro": "Among respondents who have heard of the service",
+   "notes": "48% of all respondents have heard of the service but never subscribed; 63% have heard of it. Calculation: 48 ÷ 63 = 76.2%. The remaining aware respondents currently subscribe, share a password, or subscribed in the past.",
+   "show_percent": true,
+   "label_text_slices": true,
+   "label_values_slices": true
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "donut",
+  "data": [
+   {
+    "Response": "Heard of it, never subscribed",
+    "Share": 48
+   },
+   {
+    "Response": "Other respondents aware of it",
+    "Share": 15
+   }
+  ],
+  "chart_config": {
+   "title": "76% of respondents aware of the service have never subscribed",
+   "intro": "Among respondents who have heard of the service",
+   "notes": "48% of all respondents have heard of the service but never subscribed; 63% have heard of it. Calculation: 48 ÷ 63 = 76.2%. The remaining aware respondents currently subscribe, share a password, or subscribed in the past.",
+   "show_percent": true,
+   "label_text_slices": true,
+   "label_values_slices": true
+  }
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). Among respondents aware of the service, **76.2%** have never subscribed.",
+ "looked_up": true,
+ "seconds": 13.4,
+ "cost_usd": null,
+ "input_tokens": 29059,
+ "output_tokens": 304
+}
