@@ -82,7 +82,7 @@ def test_example_works(chart_type, config):
 
     for note in settings.get("text_annotations", []):
         place = "row_index" if chart_type in PLACES_NOTES_BY_ROW else "y"
-        assert set(note) == {"x", place, "text"}
+        assert set(note) == {"x", place, "text", "align"}
 
     with warnings.catch_warnings():
         warnings.simplefilter("error", UserWarning)
