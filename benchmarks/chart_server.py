@@ -258,6 +258,37 @@ class DraftsOnly(Middleware):
         return result
 
 
+class TextAndPicture(Middleware):
+    """Send models the reply's words and picture, not the app preview.
+
+    Claude Code and Codex hand a model a reply's structured content in place of
+    its text and picture. This server puts its app preview there, so without
+    this the model gets the picture only as a long run of characters.
+    """
+
+    async def on_call_tool(
+        self, context: MiddlewareContext, call_next: CallNext
+    ) -> ToolResult:
+        """Drop the app preview from a reply that has other content.
+
+        Args:
+            context: The call.
+            call_next: What runs the tool.
+
+        Returns:
+            The reply's content.
+
+        Examples:
+            The server calls this on its own::
+
+                await middleware.on_call_tool(context, call_next)
+        """
+        result = cast("ToolResult", await call_next(context))
+        if context.message.name not in ("create_chart", "update_chart"):
+            return result
+        return ToolResult(content=result.content)
+
+
 def main(checkout: Path, data: Path, out: Path, drafts: Path | None = None) -> None:
     """Serve the checkout's tools, faking Datawrapper unless drafts are listed.
 
@@ -282,6 +313,7 @@ def main(checkout: Path, data: Path, out: Path, drafts: Path | None = None) -> N
     from datawrapper_mcp.server import mcp
 
     sandbox = Sandbox(data.resolve(), out.resolve())
+    mcp.add_middleware(TextAndPicture())
     mcp.add_middleware(KeepFilesInside(sandbox))
     if drafts is not None:
         mcp.add_middleware(DraftsOnly(drafts))
