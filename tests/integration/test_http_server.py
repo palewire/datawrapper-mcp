@@ -2,9 +2,9 @@
 
 These start the real `deployment.app` module as a subprocess and talk to it
 over a real TCP socket, unlike tests/test_deployment.py which drives the ASGI
-app in-process. They don't need a real Datawrapper API token: the routes
-under test (health check, discovery) never call the Datawrapper API, so a
-placeholder token is enough to let the server start.
+app in-process. They don't need a Datawrapper API token: the server starts
+without one, and the routes under test (health check, discovery) never call the
+Datawrapper API.
 """
 
 import os
@@ -28,7 +28,8 @@ def http_server():
     env = os.environ.copy()
     env["MCP_SERVER_HOST"] = "127.0.0.1"
     env["MCP_SERVER_PORT"] = str(port)
-    env.setdefault("DATAWRAPPER_ACCESS_TOKEN", "placeholder-token-not-used")
+    # A hosted server must start with no token of its own.
+    env.pop("DATAWRAPPER_ACCESS_TOKEN", None)
 
     process = Popen(
         ["python", "-m", "deployment.app"],

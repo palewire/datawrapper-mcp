@@ -131,21 +131,21 @@ All tools accept an optional `access_token` parameter. When provided, the tool
 uses that token to authenticate with the Datawrapper API, meaning all charts are
 created and owned by the token holder's account.
 
-When omitted, the server falls back to its `DATAWRAPPER_ACCESS_TOKEN` environment
-variable (the server operator's account).
+**Over stdio** (the server runs on your own computer): when omitted, the server
+uses its `DATAWRAPPER_ACCESS_TOKEN` environment variable.
 
-**Recommended for hosted deployments**: pass your own token so you can view and
-edit charts directly in Datawrapper after creation.
-
-**HTTP deployments**: You can also pass your token via the HTTP `Authorization`
-header instead of including it in every tool call:
+**Over HTTP**: every tool that touches Datawrapper needs the caller's own token,
+and the server never uses its own `DATAWRAPPER_ACCESS_TOKEN`. Pass the token via
+the HTTP `Authorization` header, or as the argument:
 
 ```
 Authorization: Bearer <your-datawrapper-token>
 ```
 
 The server automatically injects the bearer token into tool arguments. An explicit
-`access_token` tool argument always takes precedence over the header.
+`access_token` tool argument that is not blank takes precedence over the header.
+A new tool with an `access_token` parameter must be added to
+`BearerTokenMiddleware`'s `inject_for` list in `server.py`; a test checks this.
 
 Note: over SSE/HTTP the transport should use TLS to protect tokens in transit.
 
@@ -193,7 +193,8 @@ Note: over SSE/HTTP the transport should use TLS to protect tokens in transit.
 # JSON string representation of above formats
 ```
 
-**For extremely large datasets only**: Pass file paths to CSV or JSON files.
+**For extremely large datasets only**: Pass file paths to CSV or JSON files. This
+works only over stdio. Over HTTP the server never reads files from its disk.
 
 Do NOT pass:
 - Raw CSV strings (e.g., `"col1,col2\nval1,val2"`)
@@ -249,7 +250,8 @@ dw.get_chart()
 
 - All tools accept an optional `access_token` parameter for per-request authentication
 - When `access_token` is provided, it is passed directly to the library's API methods
-- When omitted, the library falls back to the `DATAWRAPPER_ACCESS_TOKEN` environment variable
+- Over stdio, when omitted, the library falls back to the `DATAWRAPPER_ACCESS_TOKEN` environment variable
+- Over HTTP (`utils.is_hosted()`), the middleware refuses calls with no token, so that fallback is never reached
 - Never log or include tokens in error messages
 
 ### Type Annotations
