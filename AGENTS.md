@@ -91,6 +91,8 @@ datawrapper_mcp/
 ├── config.py            # ChartType and the CHART_TYPES registry
 ├── samples.py           # SAMPLES: a tiny working table for each chart type
 ├── chart_data.py        # ChartData: reads rows and puts them on a chart
+├── label_fixes.py       # Keeps number labels and years from being drawn wrong
+├── label_checks.py      # Warns about percent formats on shares
 ├── errors.py            # ConfigError: plain-language config problems
 ├── setting_hints.py     # What to suggest for commonly mistaken setting names
 ├── folders.py           # Folders: find a folder by its path

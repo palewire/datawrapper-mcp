@@ -9,6 +9,8 @@ from datawrapper_mcp.chart_data import ChartData
 from datawrapper_mcp.config import CHART_TYPES
 from datawrapper_mcp.errors import ConfigError
 from datawrapper_mcp.folders import Folders
+from datawrapper_mcp.label_checks import LabelChecker
+from datawrapper_mcp.label_fixes import LabelFixer
 from datawrapper_mcp.types import CreateChartArgs
 
 from .preview import try_export_preview
@@ -50,9 +52,13 @@ async def create_chart(
     # Set data on chart instance
     data.apply_to(chart)
 
+    # Stop number labels and years being drawn as something else.
+    LabelFixer(chart).fix()
+
     # Look for likely mistakes. This never blocks the save: some charts do these
     # things on purpose, so the assistant sees the list and decides.
     warnings = [str(problem) for problem in chart.check()]
+    warnings += LabelChecker(chart).warnings(warnings)
 
     # Find the folder before creating anything, so a bad path fails first.
     where: dict[str, int] = {}
