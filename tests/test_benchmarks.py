@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 from typing import Any
 
+import pytest
 from click.testing import CliRunner
 
 from benchmarks import cli
-from benchmarks.chart_server import Sandbox
+from benchmarks.chart_server import DraftsOnly, Sandbox
 from benchmarks.harnesses import Call, CodexHarness, NotRunError, Server, Transcript
 from benchmarks.models import MODELS
 from benchmarks.render import Renderer, build_chart
@@ -55,6 +56,32 @@ def test_the_sealed_container_has_no_network_and_read_only_data() -> None:
 
     assert "--network=none" in command
     assert "--volume=/d:/d:ro" in command
+
+
+def test_a_real_account_is_limited_to_the_runs_own_drafts() -> None:
+    """A model cannot publish, delete or touch a chart it did not make."""
+    guard = DraftsOnly(Path("unused"))
+    guard.made.add("mine1")
+
+    for tool in ("publish_chart", "delete_chart", "export_chart", "search_charts"):
+        assert guard.refusal(tool, {})
+    assert guard.refusal("update_chart", {"chart_id": "other"})
+    assert guard.refusal("create_chart", {"folder": "Team"})
+    assert not guard.refusal("update_chart", {"chart_id": "mine1"})
+
+
+def test_the_token_goes_only_to_a_server_that_draws(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Without real previews the token is not passed on."""
+    monkeypatch.setenv("DATAWRAPPER_ACCESS_TOKEN", "made-up")
+    real = Server(Path("d"), Path("o"), drafts=Path("f"))
+
+    assert Server(Path("d"), Path("o")).secrets == {}
+    assert real.secrets == {"DATAWRAPPER_ACCESS_TOKEN": "made-up"}
+    settings = CodexHarness(Path("nowhere")).settings("m", real)
+    assert settings["features"]["view_image"] is False
+    assert "made-up" not in str(settings)
 
 
 def test_a_saved_chart_holds_its_rows_and_later_changes(tmp_path: Path) -> None:

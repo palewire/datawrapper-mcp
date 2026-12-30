@@ -21,6 +21,13 @@ INSTRUCTION = (
 """What every request starts with, with the week's name filled in."""
 
 
+REVIEW = (
+    "Look at the preview of your graphic, fix any problems you see, and check your "
+    "figures against the data."
+)
+"""Added when the model can see its chart."""
+
+
 class Task(BaseModel):
     """One week of TidyTuesday.
 
@@ -66,12 +73,13 @@ class Task(BaseModel):
         """
         return INSTRUCTION.format(title=self.title)
 
-    def request(self, data: Path, out: Path) -> str:
+    def request(self, data: Path, out: Path, review: bool = False) -> str:
         r"""Write what is sent to the model.
 
         Args:
             data: The folder holding the week's files.
             out: The folder the model may save files in.
+            review: Whether to ask for a second look.
 
         Returns:
             The opening, the week's text and where the files are.
@@ -88,7 +96,7 @@ class Task(BaseModel):
             f"The week's files are in {data}: {', '.join(self.files)}. readme.md has "
             "the data dictionary. Use the run_python tool to work with them. You can "
             f"save files, such as a CSV to chart, in {out}."
-        )
+        ) + (f"\n\n{REVIEW}" if review else "")
 
     def fetch(self, root: Path = DATA) -> Path:
         """Download any of the week's files that are missing.

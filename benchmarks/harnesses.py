@@ -22,6 +22,7 @@ SERVER = "datawrapper"
 PREFIX = f"mcp__{SERVER}__"
 SECONDS_ALLOWED = 1500
 # Only these reach the commands from your shell, so no stray token or setting does.
+DATAWRAPPER_VARIABLE = "DATAWRAPPER_ACCESS_TOKEN"
 KEPT = ("HOME", "PATH", "USER", "LOGNAME", "SHELL", "TMPDIR", "LANG", "LC_ALL", "TERM")
 
 
@@ -80,12 +81,16 @@ class Server:
         out: The folder the model may write to.
         checkout: The copy of this project whose server the model gets.
         python: The Python that runs it.
+        drafts: When set, the server draws with the REAL Datawrapper, so the
+            model sees its chart, and lists the drafts it makes in this file.
+            When None, Datawrapper is faked.
     """
 
     data: Path
     out: Path
     checkout: Path = ROOT
     python: Path = ROOT / ".venv/bin/python"
+    drafts: Path | None = None
 
     @property
     def command(self) -> dict[str, Any]:
@@ -100,7 +105,30 @@ class Server:
         """
         script = Path(__file__).with_name("chart_server.py")
         args = [str(script), str(self.checkout), str(self.data), str(self.out)]
+        if self.drafts:
+            args.append(str(self.drafts))
         return {"command": str(self.python), "args": args}
+
+    @property
+    def secrets(self) -> dict[str, str]:
+        """Say what the server needs from your environment.
+
+        Returns:
+            The Datawrapper token when drawing for real, otherwise nothing.
+
+        Raises:
+            NotRunError: Drawing for real with no token set.
+
+        Examples:
+            >>> Server(Path("d"), Path("o")).secrets
+            {}
+        """
+        if not self.drafts:
+            return {}
+        token = os.environ.get(DATAWRAPPER_VARIABLE)
+        if not token:
+            raise NotRunError("no Datawrapper token is set")
+        return {DATAWRAPPER_VARIABLE: token}
 
 
 def shell_environment() -> dict[str, str]:
@@ -368,7 +396,7 @@ class ClaudeHarness(Harness):
             "--disable-slash-commands",
             "--no-session-persistence",
         ]
-        return command, self.environment(model, home)
+        return command, self.environment(model, home) | server.secrets
 
     def read(self, events: list[dict[str, Any]]) -> Transcript:
         """Read ``claude``'s stream of events.
@@ -477,6 +505,7 @@ CODEX_OFF = (
     "workspace_dependencies",
     "skill_mcp_dependency_install",
     "sleep_tool",
+    "view_image",
 )
 
 
@@ -487,7 +516,8 @@ CODEX_NO_TOOLS: dict[str, Any] = {
     "apply_patch_tool_type": None,
     "multi_agent_version": "disabled",
     "experimental_supported_tools": [],
-    "input_modalities": ["text"],
+    # Images let a model see its chart. The tool that opens files is off above.
+    "input_modalities": ["text", "image"],
     "supports_search_tool": False,
 }
 
@@ -586,6 +616,9 @@ class CodexHarness(Harness):
                 }
             },
         }
+        if server.drafts:
+            # Codex passes the server only the variables named here.
+            settings["mcp_servers"][SERVER]["env_vars"] = [DATAWRAPPER_VARIABLE]
         provider = self.provider()
         if provider:
             name, values = provider
@@ -621,7 +654,7 @@ class CodexHarness(Harness):
             path.write_text(json.dumps(catalog), encoding="utf-8")
             settings["model_catalog_json"] = str(path)
         (home / "config.toml").write_text(toml(settings), encoding="utf-8")
-        environment = shell_environment() | {"CODEX_HOME": str(home)}
+        environment = shell_environment() | {"CODEX_HOME": str(home)} | server.secrets
         # The provider's sign-in script may read a token from your shell.
         if self.provider():
             for name, value in os.environ.items():
