@@ -93,9 +93,11 @@ def test_a_saved_chart_holds_its_rows_and_later_changes(tmp_path: Path) -> None:
         Call(
             "create_chart",
             {"data": str(out / "a.csv"), "access_token": "secret"},
+            made="one",
         ),
-        Call("update_chart", {"chart_config": {"title": "New"}}),
-        Call("update_chart", {"chart_config": {"title": "Bad"}}, error="no"),
+        Call("update_chart", {"chart_id": "one", "chart_config": {"title": "New"}}),
+        Call("update_chart", {"chart_id": "one", "chart_config": {}}, error="no"),
+        Call("update_chart", {"chart_id": "else", "chart_config": {"title": "No"}}),
         Call("run_python", {"code": f"open('{out}/a.csv')"}),
     ]
 

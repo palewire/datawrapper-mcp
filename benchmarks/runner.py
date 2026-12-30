@@ -13,7 +13,15 @@ from typing import Any
 import pandas as pd
 from datawrapper import get_chart
 
-from .harnesses import HARNESSES, ROOT, Harness, NotRunError, Server, Transcript
+from .harnesses import (
+    HARNESSES,
+    ROOT,
+    Call,
+    Harness,
+    NotRunError,
+    Server,
+    Transcript,
+)
 from .models import Model
 from .render import DATAWRAPPER_ERRORS
 from .results import ResultStore, RunResult
@@ -65,6 +73,44 @@ def inline(arguments: dict[str, Any], folders: tuple[Path, ...]) -> dict[str, An
     return arguments | {"data": rows}
 
 
+def final_chart(calls: list[Call], folders: tuple[Path, ...]) -> dict[str, Any] | None:
+    """Work out the chart a model ended on.
+
+    A model may make more than one. The one it last created or changed counts,
+    with only its own changes folded in.
+
+    Args:
+        calls: The tool calls, in order.
+        folders: The only folders a data file may be read from.
+
+    Returns:
+        The arguments that draw that chart, or None if it made none.
+
+    Examples:
+        >>> first = Call("create_chart", {"chart_type": "bar"}, made="a")
+        >>> second = Call("create_chart", {"chart_type": "line"}, made="b")
+        >>> final_chart([first, second], ())["chart_type"]
+        'line'
+    """
+    charts: dict[str, dict[str, Any]] = {}
+    last = None
+    for call in calls:
+        if call.error is not None:
+            continue
+        if call.name == "create_chart" and call.made:
+            last = call.made
+            charts[last] = inline(call.arguments, folders)
+        elif call.name == "update_chart" and call.arguments.get("chart_id") in charts:
+            last = call.arguments["chart_id"]
+            chart = charts[last]
+            change = inline(call.arguments, folders)
+            config = chart.get("chart_config") or {}
+            chart["chart_config"] = config | (change.get("chart_config") or {})
+            if change.get("data"):
+                chart["data"] = change["data"]
+    return charts[last] if last else None
+
+
 def to_result(
     task: Task, model: Model, transcript: Transcript, data: Path, out: Path
 ) -> RunResult:
@@ -103,18 +149,7 @@ def to_result(
             text = text.replace(str(folder), name)
         return text
 
-    chart: dict[str, Any] | None = None
-    for call in transcript.calls:
-        if call.error is not None:
-            continue
-        if call.name == "create_chart" and chart is None:
-            chart = inline(call.arguments, (data, out))
-        elif call.name == "update_chart" and chart is not None:
-            change = inline(call.arguments, (data, out))
-            config = chart.get("chart_config") or {}
-            chart["chart_config"] = config | (change.get("chart_config") or {})
-            if change.get("data"):
-                chart["data"] = change["data"]
+    chart = final_chart(transcript.calls, (data, out))
     return RunResult(
         task_id=task.id,
         model=model.key,

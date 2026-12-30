@@ -11,7 +11,6 @@ Run as: python chart_server.py CHECKOUT DATA OUT [DRAFTS]
 """
 
 import os
-import re
 import sys
 import uuid
 from dataclasses import dataclass
@@ -36,7 +35,6 @@ DRAFT_TOOLS = frozenset(
         "get_chart",
     }
 )
-CREATED = re.compile(r"created \(ID: (\w+)\)")
 
 
 @dataclass(frozen=True)
@@ -250,7 +248,10 @@ class DraftsOnly(Middleware):
             raise ToolError(reason)
         result = cast("ToolResult", await call_next(context))
         if context.message.name == "create_chart":
-            for chart_id in CREATED.findall(str(result.content)):
+            # Imported here because the server runs this file as a script.
+            from benchmarks.harnesses import created_id
+
+            if chart_id := created_id(result.content):
                 self.made.add(chart_id)
                 with self.drafts.open("a", encoding="utf-8") as listed:
                     listed.write(f"{chart_id}\n")

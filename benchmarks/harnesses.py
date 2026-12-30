@@ -21,6 +21,7 @@ ROOT = Path(__file__).parents[1]
 SERVER = "datawrapper"
 PREFIX = f"mcp__{SERVER}__"
 SECONDS_ALLOWED = 1500
+CREATED = re.compile(r"created \(ID: (\w+)\)")
 # Only these reach the commands from your shell, so no stray token or setting does.
 DATAWRAPPER_VARIABLE = "DATAWRAPPER_ACCESS_TOKEN"
 KEPT = ("HOME", "PATH", "USER", "LOGNAME", "SHELL", "TMPDIR", "LANG", "LC_ALL", "TERM")
@@ -38,11 +39,30 @@ class Call:
         name: The tool.
         arguments: What the model sent.
         error: The error that came back, or None.
+        made: The ID of the chart the call created, or None.
     """
 
     name: str
     arguments: dict[str, Any]
     error: str | None = None
+    made: str | None = None
+
+
+def created_id(answer: object) -> str | None:
+    """Find the ID in create_chart's reply.
+
+    Args:
+        answer: The reply, in whatever shape the command printed it.
+
+    Returns:
+        The ID, or None if the reply does not announce a new chart.
+
+    Examples:
+        >>> created_id("Chart 'x' created (ID: ab1CD). Edit: ...")
+        'ab1CD'
+    """
+    found = CREATED.search(str(answer))
+    return str(found.group(1)) if found else None
 
 
 @dataclass
@@ -432,7 +452,9 @@ class ClaudeHarness(Harness):
             if part.get("type") != "tool_use" or answer is None:
                 continue
             error = str(answer["content"])[:500] if answer.get("is_error") else None
-            calls.append(Call(part["name"].removeprefix(PREFIX), part["input"], error))
+            name = part["name"].removeprefix(PREFIX)
+            made = created_id(answer["content"]) if name == "create_chart" else None
+            calls.append(Call(name, part["input"], error, made))
         usage = end.get("usage", {})
         read = sum(
             usage.get(k, 0)
@@ -724,7 +746,9 @@ class CodexHarness(Harness):
         arguments = item.get("arguments") or {}
         if isinstance(arguments, str):
             arguments = json.loads(arguments)
-        return Call(item.get("tool", ""), arguments, message)
+        tool = item.get("tool", "")
+        made = created_id(result) if tool == "create_chart" else None
+        return Call(tool, arguments, message, made)
 
     def _hide(self, text: str) -> str:
         """Take the provider's address and name out of an error message.
