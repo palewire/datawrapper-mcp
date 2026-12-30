@@ -1,6 +1,7 @@
 """The data an agent sends for a chart."""
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,11 @@ class ChartData:
     Leave ``data`` out when there is no new data. Putting that on a fetched
     chart then keeps the chart's data as Datawrapper has it.
 
+    JavaScript apps, Claude's among them, move columns named with whole numbers,
+    such as years, ahead of the others before we see them. So when a list or
+    dict arrives that way, the other columns go back to the front. Files and
+    JSON text arrive untouched, so they keep their order.
+
     Attributes:
         table: The data as a table, or None when no data was sent.
 
@@ -23,6 +29,8 @@ class ChartData:
         (1, 2)
         >>> ChartData().table is None
         True
+        >>> list(ChartData([{"2020": 36, "Country": "Norway"}]).table)
+        ['Country', '2020']
     """
 
     def __init__(self, data: str | list[Any] | dict[str, Any] | None = None) -> None:
@@ -41,6 +49,37 @@ class ChartData:
         records or a dict of arrays.
         """
         self.table: pd.DataFrame | None = None if data is None else self._read(data)
+        if self.table is not None and isinstance(data, list | dict):
+            self.table = self._put_labels_first(self.table)
+
+    @staticmethod
+    def _put_labels_first(table: pd.DataFrame) -> pd.DataFrame:
+        """Move columns not named with a whole number back to the front.
+
+        Only a table that starts with a whole-number column is changed. The
+        order within each group of columns stays the same. JavaScript only moves
+        names written like "2020", not "007" or "1.5".
+
+        Args:
+            table: The data, in the order it arrived.
+
+        Returns:
+            The table with its label columns first.
+
+        Examples:
+            >>> table = pd.DataFrame(
+            ...     {"2015": [30], "2020": [36], "Country": ["Norway"]}
+            ... )
+            >>> list(ChartData._put_labels_first(table))
+            ['Country', '2015', '2020']
+        """
+        names = list(table.columns)
+        is_number = [bool(re.fullmatch(r"0|[1-9][0-9]*", str(n))) for n in names]
+        if not any(is_number[:1]):
+            return table
+        numbers = [n for n, number in zip(names, is_number, strict=True) if number]
+        others = [n for n, number in zip(names, is_number, strict=True) if not number]
+        return table.reindex(columns=others + numbers)
 
     @staticmethod
     def _read(data: str | list[Any] | dict[str, Any]) -> pd.DataFrame:
@@ -96,6 +135,9 @@ class ChartData:
                     '  2. JSON string: \'[{"year": 2020, "value": 100}, ...]\'\n'
                     '  3. JSON string: \'{"year": [2020, 2021], "value": [100, 150]}\''
                 ) from e
+            # Some assistants turn the data into JSON text twice.
+            if isinstance(data, str):
+                return ChartData._read(data)
 
         if isinstance(data, list):
             if not data:
