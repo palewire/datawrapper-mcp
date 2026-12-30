@@ -114,14 +114,10 @@ class SiteBuilder:
         toctree = "\n".join(f"week-{task.id}" for task in self.tasks)
         parts = [
             "# Benchmarks",
-            f"[TidyTuesday]({TIDYTUESDAY}) is a weekly social data project that "
-            "shares real-world datasets so people can learn to work with data. We "
-            "gave a set of AI models the same challenge, to see what charts they "
-            "make with this MCP server.",
-            "We picked one week at random from each month of 2026. Each model got "
-            "TidyTuesday's instructions, that week's text and the untouched data "
-            "files, which it could explore with Python, and was asked for a "
-            "Datawrapper graphic. Each had one try.",
+            f"[TidyTuesday]({TIDYTUESDAY}) is a weekly social media challenge where "
+            "data analysts are given a real-world dataset to analyze and visualize.",
+            "We picked one week at random from each month of 2026 and asked a set of "
+            "AI models to complete the same challenge using this MCP server.",
             "## Challenges",
             '<div class="bm-grid bm-gallery">\n' + "\n".join(cards) + "\n</div>",
             f"```{{toctree}}\n:hidden:\n\n{toctree}\n```",
