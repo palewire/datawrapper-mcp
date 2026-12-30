@@ -99,17 +99,17 @@ def adapt_included_markdown(
 
     Examples:
         >>> from pathlib import Path
-        >>> text = ["See [the guide](INSTALLATION.md)."]
-        >>> adapt_included_markdown(None, Path("../README.md"), "index", text)
+        >>> text = ["See [the plugin](openclaw-plugin/)."]
+        >>> adapt_included_markdown(
+        ...     None, Path("../INSTALLATION.md"), "installation", text
+        ... )
         >>> text
-        ['See [the guide](installation.md).']
+        ['See [the plugin](https://github.com/palewire/datawrapper-mcp/tree/main/openclaw-plugin/).']
     """
-    text = content[0].replace("](INSTALLATION.md", "](installation.md")
     # Links to folders only work on GitHub.
-    text = re.sub(
-        r"\]\((\.claude-plugin/|openclaw-plugin/)\)", rf"]({GITHUB_TREE}\1)", text
+    content[0] = re.sub(
+        r"\]\((\.claude-plugin/|openclaw-plugin/)\)", rf"]({GITHUB_TREE}\1)", content[0]
     )
-    content[0] = text
 
 
 def show_tool_docstrings_as_written(
