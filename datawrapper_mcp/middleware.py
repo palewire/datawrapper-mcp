@@ -80,7 +80,7 @@ class BearerTokenMiddleware(Middleware):
             The tool's result.
 
         Raises:
-            ToolError: If an HTTP call to a tool that uses Datawrapper carries
+            fastmcp.exceptions.ToolError: If an HTTP call to a tool that uses Datawrapper carries
                 no token.
 
         Examples:

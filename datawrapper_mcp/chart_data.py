@@ -48,6 +48,7 @@ class ChartData:
 
         Args:
             data: One of:
+
                 - File path to CSV or JSON file (e.g., "/path/to/data.csv"),
                   only when the server runs on the caller's own computer
                 - List of records: [{"col1": val1, "col2": val2}, ...]
