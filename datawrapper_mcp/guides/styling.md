@@ -13,6 +13,11 @@ of it. For anything else, look the name up with get_chart_schema instead of
 guessing. Settings you send to update_chart are merged into the chart's existing
 ones.
 
+## Percent formats
+
+Formats such as "0%" or "0.0%" add a percent sign but do not multiply by 100:
+0.574 is drawn as "0.6%". Send percentages as 57.4, not as 0.574.
+
 ## Example settings, by chart type
 
 - every type: {"title": "Monthly Sales", "intro": "Sales data for Q1 2024"}
