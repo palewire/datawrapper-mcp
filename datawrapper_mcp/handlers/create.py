@@ -26,7 +26,8 @@ async def create_chart(
             the choices.
 
     Returns:
-        A tuple of (metadata_dict, preview_images).
+        A tuple of (metadata_dict, preview_images). The metadata has a
+        "warnings" list when `chart.check()` finds likely mistakes.
 
     Raises:
         ConfigError: If the chart configuration is invalid.
@@ -49,6 +50,10 @@ async def create_chart(
     # Set data on chart instance
     data.apply_to(chart)
 
+    # Look for likely mistakes. This never blocks the save: some charts do these
+    # things on purpose, so the assistant sees the list and decides.
+    warnings = [str(problem) for problem in chart.check()]
+
     # Find the folder before creating anything, so a bad path fails first.
     where: dict[str, int] = {}
     if arguments.get("folder"):
@@ -65,6 +70,8 @@ async def create_chart(
         "title": chart.title,
         "edit_url": chart.get_editor_url(),
     }
+    if warnings:
+        metadata["warnings"] = warnings
 
     images: list[ImageContent] = []
     # When Datawrapper picks the height of a locator map, it forgets the zoom and
