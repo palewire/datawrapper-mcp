@@ -747,7 +747,7 @@ async def export_chart(
 )
 async def download_chart(
     chart_id: str,
-    format: Literal["svg", "pdf"],
+    format: Literal["png", "svg", "pdf"],
     access_token: str | None = None,
 ) -> dict[str, str]:
     """Used by the download buttons in the chart preview. Do not call this tool.
@@ -755,7 +755,7 @@ async def download_chart(
 
     Args:
         chart_id: ID of the chart to download
-        format: File type, "svg" or "pdf"
+        format: File type, "png", "svg" or "pdf"
         access_token: Optional Datawrapper API token. When provided, uses the
                       caller's account. When omitted, falls back to the server's
                       DATAWRAPPER_ACCESS_TOKEN env var.

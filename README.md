@@ -66,7 +66,7 @@ Here's a more complete example showing how to create, publish, update, and displ
 | `create_folder`    | Create a folder, optionally inside another folder (by path) |
 | `move_chart`       | Move a chart into a folder (by path)                        |
 
-In apps that can show previews and save files from them, the preview of a new, updated or published chart has buttons to download it as an SVG or PDF.
+In apps that can show previews and save files from them, the preview of a new, updated or published chart has buttons to download it as a PNG, SVG or PDF.
 
 ## Chart Types
 

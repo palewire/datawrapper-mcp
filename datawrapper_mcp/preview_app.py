@@ -41,7 +41,7 @@ def _check_for_downloads() -> DownloadFile:
     )
 
 
-def _download_button(chart_id: str, file_format: Literal["svg", "pdf"]) -> None:
+def _download_button(chart_id: str, file_format: Literal["png", "svg", "pdf"]) -> None:
     """Add a button that exports the chart and offers it as a file.
 
     Args:
@@ -137,6 +137,7 @@ def chart_preview_app(
             Text(no_image_text)
         if downloads:
             with If("can_download"), Row(gap=2):
+                _download_button(chart_id, "png")
                 _download_button(chart_id, "svg")
                 _download_button(chart_id, "pdf")
 

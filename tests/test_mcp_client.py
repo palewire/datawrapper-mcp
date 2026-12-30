@@ -765,7 +765,7 @@ class TestDownloadButtons:
 
     @pytest.mark.parametrize(
         ("file_format", "mime_type"),
-        [("svg", "image/svg+xml"), ("pdf", "application/pdf")],
+        [("png", "image/png"), ("svg", "image/svg+xml"), ("pdf", "application/pdf")],
     )
     async def test_tool_returns_the_file(
         self, client, mock_api_token, mock_existing_chart_flow, file_format, mime_type
