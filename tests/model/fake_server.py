@@ -9,6 +9,17 @@ import sys
 from pathlib import Path
 
 
+def fake_datawrapper() -> None:
+    """Answer Datawrapper's API calls here, so nothing reaches Datawrapper."""
+    import requests
+
+    from tests.browser.fake_datawrapper_server import fake_request
+
+    # Replace any real token before the library that reads it is imported.
+    os.environ["DATAWRAPPER_ACCESS_TOKEN"] = "fake-token-for-model-check"
+    requests.sessions.Session.request = fake_request
+
+
 def main() -> None:
     """Serve the MCP server of one copy of this project, with Datawrapper faked.
 
@@ -23,13 +34,7 @@ def main() -> None:
     checkout = Path(sys.argv[1]).resolve()
     sys.path[:0] = [str(checkout), str(Path(__file__).parents[2])]
 
-    import requests
-
-    from tests.browser.fake_datawrapper_server import fake_request
-
-    # Replace any real token before the library that reads it is imported.
-    os.environ["DATAWRAPPER_ACCESS_TOKEN"] = "fake-token-for-model-check"
-    requests.sessions.Session.request = fake_request
+    fake_datawrapper()
 
     import datawrapper_mcp
     from datawrapper_mcp.server import mcp

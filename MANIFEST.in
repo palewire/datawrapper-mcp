@@ -29,7 +29,7 @@ recursive-include docs *.md *.py
 prune docs/_build
 prune docs/benchmarks
 recursive-include docs/_static *.css *.png
-recursive-include benchmarks *.py *.json
+recursive-include benchmarks *.py *.json Dockerfile
 recursive-include scripts *.py *.json *.sh
 recursive-include .claude-plugin *
 recursive-include openclaw-plugin *

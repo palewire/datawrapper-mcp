@@ -1,0 +1,52 @@
+{
+ "task_id": "2026-04-14",
+ "model": "gpt-6.1-terra",
+ "chart": {
+  "chart_type": "table",
+  "data": [
+   {
+    "Logbook age code": "AD → adult",
+    "Entries": 6543,
+    "Matching age": 6541,
+    "Different age": 2
+   },
+   {
+    "Logbook age code": "SUBAD → subadult",
+    "Entries": 2364,
+    "Matching age": 2364,
+    "Different age": 0
+   },
+   {
+    "Logbook age code": "JUV → juvenile",
+    "Entries": 1046,
+    "Matching age": 1046,
+    "Different age": 0
+   },
+   {
+    "Logbook age code": "IMM → immature",
+    "Entries": 224,
+    "Matching age": 224,
+    "Different age": 0
+   }
+  ],
+  "chart_config": {
+   "title": "Two adult-coded seabird entries are classified as juvenile",
+   "intro": "A check of explicit age codes in the original logbook text against the standardized age field, 1969–1990.",
+   "notes": "Counts are observation records, not individual birds. Both mismatches are “Subantarctic skua AD” records (IDs 25238 and 28499), with age recorded as juvenile. Codes were matched as whole words; entries without these explicit codes are excluded. This is a targeted age check, not a full audit of scientific names, sex or plumage.",
+   "source_name": "Te Papa Tongarewa / TidyTuesday",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
+   "striped": true,
+   "aria_description": "Of 6,543 logbook entries with the age code AD, 6,541 are classified adult and two are classified juvenile. All 2,364 SUBAD, 1,046 JUV and 224 IMM entries match their respective standardized age classes."
+  }
+ },
+ "code": [
+  "import pandas as pd, os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read()[:18000])\ndf=pd.read_csv(p+'/birds.csv',low_memory=False)\nprint('shape',df.shape)\nprint(df.columns.tolist())\nprint(df.head(5).to_string())",
+  "import pandas as pd\np='{data}/birds.csv'\nd=pd.read_csv(p,low_memory=False)\ncols=['species_common_name','species_scientific_name','age','wan_plumage_phase','plumage_phase','sex']\nprint('rows',len(d)); print(d[cols].notna().sum().to_string())\nfor c in cols[2:]:\n print('\\n',c, d[c].value_counts().to_dict()); print(d.loc[d[c].notna(),cols].value_counts(dropna=False).head(20).to_string())\nprint('\\n common',d.species_common_name.value_counts().head(35).to_string())",
+  "import pandas as pd\np='{data}/birds.csv'; d=pd.read_csv(p,low_memory=False)\ns=d.species_common_name.fillna('')\nfor code,col,val in [('AD','age','adult'),('SUBAD','age','subadult'),('JUV','age','juvenile'),('IMM','age','immature'),('PL1','wan_plumage_phase','all brown'),('PL2','wan_plumage_phase','brown plumage breaking'),('PL3','wan_plumage_phase','white patch on wing'),('PL4','wan_plumage_phase','wing patch breaking'),('PL5','wan_plumage_phase','white'),('DRK','plumage_phase','dark'),('LGHT','plumage_phase','light'),('INT','plumage_phase','intermediate'),('WHITE','plumage_phase','white')]:\n m=s.str.contains(r'\\b'+code+r'\\b',case=False,regex=True); bad=m & (d[col]!=val)\n print(code,'total',m.sum(),'different',bad.sum());\n if bad.sum(): print(d.loc[bad,['bird_observation_id','species_common_name',col]].to_string(index=False,max_rows=10))\nprint('missing sci named',d.loc[s.ne('') & d.species_scientific_name.isna(),'species_common_name'].value_counts().head(25).to_string())\nprint('PL6',d.loc[s.str.contains(r'\\bPL6\\b'),['bird_observation_id','species_common_name','wan_plumage_phase']].to_string(index=False))"
+ ],
+ "reply": "Created the [Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nTwo entries marked “AD” in the logbook are classified as juvenile. The graphic checks explicit age codes; it is not a full audit of the other fields.",
+ "seconds": 28.9,
+ "cost_usd": null,
+ "input_tokens": 82526,
+ "output_tokens": 1364
+}

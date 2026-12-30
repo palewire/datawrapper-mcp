@@ -1,0 +1,70 @@
+{
+ "task_id": "2026-10-06",
+ "model": "gpt-6.1-terra",
+ "chart": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Category": "Avocado · salad dressing (12/12)",
+    "Failed (%)": 100,
+    "Oil": "Avocado"
+   },
+   {
+    "Category": "Avocado · chips (26/28)",
+    "Failed (%)": 92.9,
+    "Oil": "Avocado"
+   },
+   {
+    "Category": "Avocado · mayonnaise (10/14)",
+    "Failed (%)": 71.4,
+    "Oil": "Avocado"
+   },
+   {
+    "Category": "Olive · salad dressing (0/6)",
+    "Failed (%)": 0,
+    "Oil": "Olive"
+   },
+   {
+    "Category": "Olive · chips (1/10)",
+    "Failed (%)": 10,
+    "Oil": "Olive"
+   },
+   {
+    "Category": "Olive · mayonnaise (0/4)",
+    "Failed (%)": 0,
+    "Oil": "Olive"
+   }
+  ],
+  "chart_config": {
+   "title": "Most avocado-oil food samples failed authenticity testing",
+   "intro": "Share of lots with chemical profiles inconsistent with the declared oil, by product category. Counts show failed lots / tested lots.",
+   "notes": "Two lots were tested per product; lots from the same product are not independent. Samples are small and may not represent the broader market. An inconsistent profile does not establish why a sample failed. Percentages rounded to one decimal.",
+   "source_name": "UC Davis researchers via TidyTuesday, 2026",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-06",
+   "label_column": "Category",
+   "bar_column": "Failed (%)",
+   "color_column": "Oil",
+   "color_category": {
+    "Avocado": "#688d32",
+    "Olive": "#bb9c54"
+   },
+   "custom_range": [
+    0,
+    100
+   ],
+   "value_label_format": "0.[0]%",
+   "show_value_labels": true,
+   "sort_bars": false,
+   "aria_description": "In avocado-oil foods, 12 of 12 salad dressing lots, 26 of 28 chip lots and 10 of 14 mayonnaise lots failed. In olive-oil foods, zero of six dressing lots, one of ten chip lots and zero of four mayonnaise lots failed."
+  }
+ },
+ "code": [
+  "import os\np='{data}'\nprint(os.listdir(p))\nprint(open(p+'/readme.md').read())",
+  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'avocado_oil_processed_foods.csv')\nprint(d.shape)\nprint(d.groupby(['oil_type','category','authentic'],dropna=False).size().to_string())\nprint(d.groupby(['oil_type','category']).agg(lots=('authentic','size'), products=('product_id','nunique'), failed=('authentic',lambda x:(x==False).sum())).to_string())\nprint('missing',d.authentic.isna().sum())\nb=pd.read_csv(p+'avocado_oil_bottles.csv'); print('bottles', b.shape, b.purity_result.value_counts().to_dict())"
+ ],
+ "reply": "[Open the Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine). It compares authenticity test failures by oil and product category, with sample counts and limitations.",
+ "seconds": 19.5,
+ "cost_usd": null,
+ "input_tokens": 88770,
+ "output_tokens": 921
+}

@@ -1,0 +1,75 @@
+{
+ "task_id": "2026-01-13",
+ "model": "gpt-6.1-terra",
+ "chart": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Language": "Arabic",
+    "Countries": 12
+   },
+   {
+    "Language": "Fulani",
+    "Countries": 10
+   },
+   {
+    "Language": "Mooré",
+    "Countries": 8
+   },
+   {
+    "Language": "Soninke",
+    "Countries": 8
+   },
+   {
+    "Language": "Gourmanché",
+    "Countries": 6
+   },
+   {
+    "Language": "Lozi",
+    "Countries": 6
+   },
+   {
+    "Language": "Bariba",
+    "Countries": 5
+   },
+   {
+    "Language": "Khwe",
+    "Countries": 5
+   },
+   {
+    "Language": "Mampruli",
+    "Countries": 5
+   },
+   {
+    "Language": "Portuguese",
+    "Countries": 5
+   },
+   {
+    "Language": "Swahili",
+    "Countries": 5
+   }
+  ],
+  "chart_config": {
+   "title": "Arabic and Fulani span the most listed countries",
+   "intro": "Number of distinct country names associated with each language in the dataset; all languages listed in at least five countries.",
+   "notes": "Selected languages only. Country names were extracted from Wikipedia's official-status descriptions, not from a complete survey of where languages are spoken. Duplicate language–country pairs are counted once. Name matching can misidentify countries (for example, Guinea within Guinea-Bissau), so counts are approximate.",
+   "source_name": "TidyTuesday / Wikipedia, Languages of Africa",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-01-13",
+   "label_column": "Language",
+   "bar_column": "Countries",
+   "show_value_labels": true,
+   "base_color": "#287b78",
+   "sort_bars": false,
+   "aria_description": "Arabic is associated with 12 distinct country names and Fulani with 10. Mooré and Soninke have 8 each; Gourmanché and Lozi have 6; five other languages have 5 each. These are approximate counts from extracted official-status descriptions."
+  }
+ },
+ "code": [
+  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read())\ndf=pd.read_csv(p+'africa.csv')\nprint('\\nSHAPE',df.shape,'\\nCOLUMNS',df.columns.tolist())\nprint(df.head(12).to_string())\nprint(df.info())",
+  "import pandas as pd\nx=pd.read_csv('{data}/africa.csv')\ny=x.drop_duplicates(['language','country'])\nprint('languages',x.language.nunique(),'pairs',len(y),'duplicates',len(x)-len(y))\nprint('\\nCOUNTRIES\\n',y.groupby('country').language.nunique().sort_values(ascending=False).head(25).to_string())\nprint('\\nLANGUAGES\\n',y.groupby('language').country.nunique().sort_values(ascending=False).head(25).to_string())\nfor l in y.groupby('language').country.nunique().sort_values(ascending=False).head(12).index:\n print(l,':',', '.join(y.loc[y.language==l,'country'].sort_values()))\nprint('\\nCountry names',sorted(y.country.unique()))"
+ ],
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It compares languages by the number of country names listed in the dataset, with notes on its limitations.",
+ "seconds": 19.9,
+ "cost_usd": null,
+ "input_tokens": 59829,
+ "output_tokens": 965
+}

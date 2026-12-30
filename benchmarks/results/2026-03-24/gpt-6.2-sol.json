@@ -1,0 +1,73 @@
+{
+ "task_id": "2026-03-24",
+ "model": "gpt-6.2-sol",
+ "chart": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Every digit of π comes within 0.05 percentage points of 10%",
+   "intro": "In the first million decimal places, 5 appears most often and 6 least often. Bars show how many more or fewer times each digit appears than the 100,000 expected under an even split.",
+   "notes": "The analysis starts after the decimal point. Each percentage point represents 10,000 digits.",
+   "source_name": "TidyTuesday · One Million Digits of Pi",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-03-24",
+   "label_column": "Digit",
+   "bar_column": "Difference from 100,000",
+   "show_value_labels": true,
+   "value_label_alignment": "diverging",
+   "custom_range": [
+    -550,
+    550
+   ],
+   "sort_bars": false,
+   "base_color": "#007F86",
+   "thick_bars": true,
+   "aria_description": "Diverging bar chart of digit counts relative to 100,000. Digit 6 has the largest shortfall at 452 fewer occurrences, and digit 5 has the largest surplus at 359 more."
+  },
+  "data": {
+   "Digit": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "Difference from 100,000": [
+    -41,
+    -242,
+    26,
+    229,
+    230,
+    359,
+    -452,
+    -200,
+    -15,
+    106
+   ],
+   "Observed count": [
+    99959,
+    99758,
+    100026,
+    100229,
+    100230,
+    100359,
+    99548,
+    99800,
+    99985,
+    100106
+   ]
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()[-5000:]); print((p/'pi_digits.csv').open().read(250))",
+  "import pandas as pd,numpy as np\np=pd.read_csv('{data}/pi_digits.csv'); a=p.digit.to_numpy()[1:]; assert np.array_equal(p.digit_position,np.arange(1,len(p)+1)); print(len(a),np.bincount(a)); b=np.r_[0,np.flatnonzero(a[1:]!=a[:-1])+1,len(a)]; d=np.diff(b); print(np.bincount(d)); print([(int(b[i]+1),int(a[b[i]]),int(d[i])) for i in np.flatnonzero(d>=7)])"
+ ],
+ "reply": "Created a [Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine) showing how far each digit’s count falls above or below 100,000, the count under an even split.\n\nIn the first million digits after the decimal point, **5 was the most frequent** at 100,359 and **6 was the least frequent** at 99,548. All ten digits came within 0.05 percentage points of 10%.\n\nThe longest repeated run was seven consecutive 3s, starting at decimal place 710,100.",
+ "seconds": 17.7,
+ "cost_usd": null,
+ "input_tokens": 59921,
+ "output_tokens": 770
+}

@@ -1,0 +1,91 @@
+{
+ "task_id": "2026-08-18",
+ "model": "gpt-6.2-sol",
+ "chart": {
+  "chart_type": "grouped_bar",
+  "data": [
+   {
+    "Period": "2022–23",
+    "Test": "Academic",
+    "Writing": 33,
+    "Reading": 6,
+    "Listening": 0,
+    "Speaking": 7
+   },
+   {
+    "Period": "2023–24",
+    "Test": "Academic",
+    "Writing": 29,
+    "Reading": 7,
+    "Listening": 0,
+    "Speaking": 4
+   },
+   {
+    "Period": "2024–25",
+    "Test": "Academic",
+    "Writing": 33,
+    "Reading": 0,
+    "Listening": 3,
+    "Speaking": 4
+   },
+   {
+    "Period": "2022–23",
+    "Test": "General Training",
+    "Writing": 20,
+    "Reading": 27,
+    "Listening": 0,
+    "Speaking": 4
+   },
+   {
+    "Period": "2023–24",
+    "Test": "General Training",
+    "Writing": 9,
+    "Reading": 28,
+    "Listening": 0,
+    "Speaking": 3
+   },
+   {
+    "Period": "2024–25",
+    "Test": "General Training",
+    "Writing": 11,
+    "Reading": 0,
+    "Listening": 25,
+    "Speaking": 4
+   }
+  ],
+  "chart_config": {
+   "title": "Writing most often had the lowest mean score on IELTS Academic",
+   "intro": "In General Training, Reading led the count in the first two periods and Listening led in 2024–25. Bars count how many of 40 first-language groups had their lowest mean band score in each section.",
+   "notes": "Each first-language group counts equally. If sections tied for the lowest mean, each tied section received a count, so totals can exceed 40.",
+   "source_name": "IELTS test statistics via TidyTuesday",
+   "source_url": "https://ielts.org/researchers/our-research/test-statistics",
+   "groups_column": "Test",
+   "group_by_column": true,
+   "show_group_labels": true,
+   "show_color_key": true,
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    40
+   ],
+   "show_value_labels": true,
+   "color_category": {
+    "Writing": "#963C22",
+    "Reading": "#275888",
+    "Listening": "#08786F",
+    "Speaking": "#777680"
+   },
+   "aria_description": "Grouped bars count first-language groups in which each section had the lowest or joint-lowest mean score. Academic Writing leads in all three periods with 33, 29 and 33 groups. General Training Reading leads in the first two periods with 27 and 28 groups. Listening leads in 2024–25 with 25 groups."
+  }
+ },
+ "code": [
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print(list(p.glob('*')))\nfor f in p.glob('*.csv'):\n d=pd.read_csv(f);print(f.name,d.shape,d.head(2).to_string(index=False))",
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}');print((p/'readme.md').read_text()[:6500]);d=pd.read_csv(p/'performance_by_first_language.csv'); w=d.pivot(index=['type','year','language'],columns='part',values='score'); s=w[['listening','reading','speaking','writing']];print(s.idxmin(axis=1).groupby(level=[0,1]).value_counts());print(w.xs('English',level='language'));print((s.drop(columns='writing').min(axis=1)-s.writing).groupby(level=[0,1]).agg(['min','median','max']))",
+  "import pandas as pd\np='{data}/performance_by_first_language.csv';d=pd.read_csv(p);w=d[d.part!='overall'].pivot(index=['type','year','language'],columns='part',values='score'); print(w.isna().sum()); print(w.eq(w.min(axis=1),axis=0).groupby(level=[0,1]).sum());print(w.eq(w.min(axis=1),axis=0).sum(axis=1).value_counts())"
+ ],
+ "reply": "[Open the Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nWriting had the lowest or joint-lowest mean score in 29 to 33 of the 40 first-language groups on IELTS Academic in each period. On General Training, Reading had the lowest mean in the most groups in 2022–23 and 2023–24, and Listening did in 2024–25.\n\nThe chart gives each first-language group equal weight and counts every section tied for the lowest mean.",
+ "seconds": 29.2,
+ "cost_usd": null,
+ "input_tokens": 112834,
+ "output_tokens": 1177
+}

@@ -1,0 +1,57 @@
+{
+ "task_id": "2026-09-01",
+ "model": "gpt-6.2-sol",
+ "chart": {
+  "chart_type": "range_plot",
+  "data": [
+   {
+    "Landmark type": "Palaces",
+    "25th percentile": 1553.5,
+    "75th percentile": 1823.75
+   },
+   {
+    "Landmark type": "Fortresses",
+    "25th percentile": 1544,
+    "75th percentile": 1828
+   }
+  ],
+  "chart_config": {
+   "title": "Palaces have a later median founding year, but the ranges overlap",
+   "intro": "In Castlemap, the median founding year is 1716 for palaces and 1667 for fortresses. Each bar spans the middle 50% of founding years for its landmark type.",
+   "notes": "Includes 718 of 934 palaces and 735 of 1,180 fortresses with a recorded founding year, including estimates. The endpoints are the 25th and 75th percentiles.",
+   "source_name": "Castlemap via TidyTuesday",
+   "source_url": "https://thecastlemap.com/data/",
+   "label_column": "Landmark type",
+   "start_column": "25th percentile",
+   "end_column": "75th percentile",
+   "show_range_ends": true,
+   "show_value_labels": true,
+   "range_value_labels": "both",
+   "value_label_format": "0",
+   "axis_label_format": "0",
+   "sort_ranges": false,
+   "range_extent": "custom",
+   "custom_range": [
+    1450,
+    1900
+   ],
+   "custom_grid_lines": [
+    1500,
+    1600,
+    1700,
+    1800,
+    1900
+   ],
+   "aria_description": "The middle half of founding years spans roughly 1554 to 1824 for palaces and 1544 to 1828 for fortresses. The palace median is 1716 and the fortress median is 1667."
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}'); print(p.exists());print(list(Path.cwd().iterdir())); print((p/'readme.md').read_text() if p.exists() else '')",
+  "import pandas as pd\nx=pd.read_csv('{data}/world_castles.csv');print(x.shape,x.qid.nunique());print(x[x.category=='castle'].country.value_counts().head(12));print(x.groupby('category').year.agg(['size','count','min','median','max'])); print(x[x.sitelinks>=30].nsmallest(5,'pageviews')[['name','sitelinks','pageviews']]);print(x[x.category.isin(['palace','fortress'])].groupby('category').year.quantile([.25,.5,.75])); print(x[x.category.isin(['palace','fortress'])].groupby('category').year_approx.value_counts())"
+ ],
+ "reply": "I created a [Datawrapper range plot comparing palace and fortress founding years](https://app.datawrapper.de/edit/fake1/visualize#refine). Among landmarks with a recorded founding year, the median for palaces was 1716, 49 years later than the fortress median of 1667. The middle 50% of both groups spans nearly the same period. The chart includes estimated dates and excludes landmarks with missing dates.\n\n- **Castle counts:** Japan led the Castlemap records classified as castles with 169, followed by Spain with 166 and Germany with 164.\n- **Wikipedia coverage and readership:** Using 30 language editions as the cutoff, Konopiště Castle had the fewest recorded pageviews over 365 days, with 825 views and articles in 35 editions. Melilla la Vieja followed with 2,090 views and articles in 53 editions.",
+ "seconds": 18.6,
+ "cost_usd": null,
+ "input_tokens": 60553,
+ "output_tokens": 842
+}

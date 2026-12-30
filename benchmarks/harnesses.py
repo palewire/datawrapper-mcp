@@ -1,4 +1,4 @@
-"""Ask a model for a chart, giving it only this server's tools.
+"""Ask a model for a chart, giving it only the chart server's tools.
 
 Two ways in: the ``claude`` command and the ``codex`` command. Neither loads
 your own instructions, plugins or other tools, and Datawrapper is faked.
@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).parents[1]
 SERVER = "datawrapper"
 PREFIX = f"mcp__{SERVER}__"
-SECONDS_ALLOWED = 420
+SECONDS_ALLOWED = 1500
 # Only these reach the commands from your shell, so no stray token or setting does.
 KEPT = ("HOME", "PATH", "USER", "LOGNAME", "SHELL", "TMPDIR", "LANG", "LC_ALL", "TERM")
 
@@ -73,15 +73,19 @@ class Transcript:
 
 @dataclass(frozen=True)
 class Server:
-    """The copy of this project whose server the models get.
+    """The chart server for one run, with its data and output folders.
 
     Attributes:
-        checkout: The copy of the project.
-        python: The Python that runs it, which decides the library versions.
+        data: The week's data files, which the model may only read.
+        out: The folder the model may write to.
+        checkout: The copy of this project whose server the model gets.
+        python: The Python that runs it.
     """
 
-    checkout: Path
-    python: Path
+    data: Path
+    out: Path
+    checkout: Path = ROOT
+    python: Path = ROOT / ".venv/bin/python"
 
     @property
     def command(self) -> dict[str, Any]:
@@ -91,31 +95,12 @@ class Server:
             The command and its arguments.
 
         Examples:
-            >>> Server(Path("/a"), Path("/a/python")).command["command"]
-            '/a/python'
+            >>> Server(Path("d"), Path("o"), python=Path("/a/py")).command["command"]
+            '/a/py'
         """
-        fake = ROOT / "tests/model/fake_server.py"
-        return {"command": str(self.python), "args": [str(fake), str(self.checkout)]}
-
-    def library_version(self) -> str:
-        """Ask the server's Python which datawrapper library it has.
-
-        Returns:
-            The version.
-
-        Raises:
-            NotRunError: That Python could not say.
-
-        Examples:
-            >>> import sys
-            >>> Server(ROOT, Path(sys.executable)).library_version()  # doctest: +SKIP
-            '3.0.0rc5'
-        """
-        code = "from importlib.metadata import version; print(version('datawrapper'))"
-        done = run_program([str(self.python), "-c", code])
-        if done.returncode:
-            raise NotRunError(done.stderr.strip()[-300:])
-        return done.stdout.strip()
+        script = Path(__file__).with_name("chart_server.py")
+        args = [str(script), str(self.checkout), str(self.data), str(self.out)]
+        return {"command": str(self.python), "args": args}
 
 
 def shell_environment() -> dict[str, str]:
@@ -363,7 +348,7 @@ class ClaudeHarness(Harness):
             The command and its environment.
 
         Examples:
-            >>> server = Server(Path("a"), Path("p"))
+            >>> server = Server(Path("d"), Path("o"))
             >>> command, _ = ClaudeHarness(Path("x")).command("m", server, Path("h"))
             >>> command[0]
             'claude'
@@ -580,7 +565,7 @@ class CodexHarness(Harness):
             The settings: the provider, the chart server, and nothing personal.
 
         Examples:
-            >>> server = Server(Path("a"), Path("p"))
+            >>> server = Server(Path("d"), Path("o"))
             >>> CodexHarness(Path("x")).settings("m", server)["web_search"]
             'disabled'
         """
@@ -623,7 +608,7 @@ class CodexHarness(Harness):
 
         Examples:
             >>> import tempfile
-            >>> server = Server(Path("a"), Path("p"))
+            >>> server = Server(Path("d"), Path("o"))
             >>> with tempfile.TemporaryDirectory() as folder:
             ...     _, env = CodexHarness(Path("x")).command(
             ...         "m", server, Path(folder)

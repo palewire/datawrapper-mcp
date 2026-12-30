@@ -1,0 +1,92 @@
+{
+ "task_id": "2026-11-24",
+ "model": "gpt-6.2-sol",
+ "chart": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Specific filming spots make up 57% of UK records and 7% of Canada’s",
+   "intro": "Share of Wikidata production–location links that name a specific spot, among the 12 countries with the most recorded links.",
+   "notes": "Specific spots include buildings, streets, parks and studios. Other links name a city, town or district. Each link pairs one production with one place. Shares describe Wikidata coverage.",
+   "source_name": "Movie Scene Map / Wikidata (P915), via TidyTuesday",
+   "source_url": "https://moviescenemap.com/data/",
+   "label_column": "Country",
+   "bar_column": "Specific spot share",
+   "show_value_labels": true,
+   "value_label_format": "0.0%",
+   "sort_bars": true,
+   "custom_range": [
+    0,
+    1
+   ],
+   "base_color": "#276D78",
+   "aria_description": "Horizontal bar chart comparing the share of filming location links that name a specific spot. The United Kingdom ranks highest at 57.4%, followed by the Czech Republic at 50.9%. Canada ranks lowest at 6.9% among the 12 countries shown."
+  },
+  "data": {
+   "Country": [
+    "United Kingdom",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Sweden",
+    "Finland",
+    "Australia",
+    "Russia",
+    "Italy",
+    "United States",
+    "Spain",
+    "Canada"
+   ],
+   "Specific spot share": [
+    0.57372,
+    0.50909,
+    0.35439,
+    0.30493,
+    0.26276,
+    0.22573,
+    0.22559,
+    0.20433,
+    0.20348,
+    0.14514,
+    0.13699,
+    0.06943
+   ],
+   "Specific spot links": [
+    1109,
+    252,
+    836,
+    229,
+    103,
+    93,
+    67,
+    85,
+    152,
+    845,
+    160,
+    104
+   ],
+   "Total links": [
+    1933,
+    495,
+    2359,
+    751,
+    392,
+    412,
+    297,
+    416,
+    747,
+    5822,
+    1168,
+    1498
+   ]
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()[-8500:])",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); a,b,c=[pd.read_csv(p/f'{x}.csv') for x in ['productions','production_locations','locations']]; d=b.merge(c,on='location_id',validate='many_to_one'); print(a.groupby('kind').n_locations.agg(['size','mean','median'])); print(c[c.resolution=='town'].nlargest(5,'n_productions')[['name','n_productions']]); g=d.dropna(subset=['country']).groupby('country').resolution.agg(total='size',exact=lambda x:x.eq('exact').sum()).nlargest(12,'total'); print(g.assign(pct=(100*g.exact/g.total).round(1)))"
+ ],
+ "reply": "I created a [Datawrapper bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine) comparing the 12 countries with the most recorded Wikidata filming-location links.\n\nSpecific spots accounted for **57.4%** of links in the United Kingdom, **50.9%** in the Czech Republic, and **6.9%** in Canada. Each link pairs one production with one place. The percentages describe how precisely Wikidata records filming locations.",
+ "seconds": 18.3,
+ "cost_usd": null,
+ "input_tokens": 63289,
+ "output_tokens": 828
+}

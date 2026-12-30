@@ -1,0 +1,98 @@
+{
+ "task_id": "2026-01-13",
+ "model": "gpt-6-luna",
+ "chart": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Cameroon",
+    "Distinct languages listed": 95
+   },
+   {
+    "Country": "Congo",
+    "Distinct languages listed": 79
+   },
+   {
+    "Country": "Nigeria",
+    "Distinct languages listed": 73
+   },
+   {
+    "Country": "Sudan",
+    "Distinct languages listed": 40
+   },
+   {
+    "Country": "Burkina Faso",
+    "Distinct languages listed": 36
+   },
+   {
+    "Country": "Ghana",
+    "Distinct languages listed": 34
+   },
+   {
+    "Country": "Namibia",
+    "Distinct languages listed": 24
+   },
+   {
+    "Country": "Chad",
+    "Distinct languages listed": 24
+   },
+   {
+    "Country": "South Sudan",
+    "Distinct languages listed": 23
+   },
+   {
+    "Country": "Mali",
+    "Distinct languages listed": 22
+   },
+   {
+    "Country": "Angola",
+    "Distinct languages listed": 22
+   },
+   {
+    "Country": "Zambia",
+    "Distinct languages listed": 21
+   },
+   {
+    "Country": "South Africa",
+    "Distinct languages listed": 21
+   },
+   {
+    "Country": "Ivory Coast",
+    "Distinct languages listed": 18
+   },
+   {
+    "Country": "Niger",
+    "Distinct languages listed": 17
+   }
+  ],
+  "chart_config": {
+   "title": "Cameroon tops this list with 95 languages",
+   "intro": "Among the popular African languages in this dataset, Cameroon has the most distinct language names listed. Congo (79) and Nigeria (73) follow.",
+   "notes": "Counts are distinct language names listed per country; a language listed in multiple countries is counted once in each. This curated list is not a complete inventory of languages spoken in each country.",
+   "source_name": "TidyTuesday; Wikipedia, “Languages of Africa”",
+   "source_url": "https://en.wikipedia.org/wiki/Languages_of_Africa",
+   "aria_description": "Horizontal ranking of the 15 countries with the most distinct language names in the dataset. Cameroon leads with 95, followed by Congo with 79 and Nigeria with 73.",
+   "label_column": "Country",
+   "bar_column": "Distinct languages listed",
+   "show_value_labels": true,
+   "sort_bars": false,
+   "reverse_order": true,
+   "custom_range": [
+    0,
+    100
+   ],
+   "base_color": "#286F6C",
+   "thick_bars": true
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}')\nprint('DATA FILES')\nfor f in sorted(p.iterdir()):\n print(f.name, f.stat().st_size)\nprint('\\nREADME')\nprint((p/'readme.md').read_text())\n",
+  "import pandas as pd\np='{data}/africa.csv'\ndf=pd.read_csv(p)\nprint(df.shape)\nprint(df.dtypes)\nprint(df.head(12).to_string(index=False))\nprint('\\nmissing',df.isna().sum().to_dict())\nprint('\\nfamilies languages rows/speakers')\nprint(df.groupby('family').agg(rows=('language','size'),languages=('language','nunique'),speakers=('native_speakers','sum')).sort_values('speakers',ascending=False).to_string())\nprint('\\ncountry aggregation raw rows vs unique languages, sum native speakers')\ng=df.groupby('country').agg(rows=('language','size'),languages=('language','nunique'),speakers=('native_speakers','sum')).sort_values('languages',ascending=False)\nprint(g.head(25).to_string())\nprint('\\nlanguage occurrence examples')\nprint(df.groupby('language').agg(countries=('country','nunique'),speakers=('native_speakers','max'),family=('family','first')).sort_values('countries',ascending=False).head(20).to_string())\n",
+  "import pandas as pd\np='{data}/africa.csv'\ndf=pd.read_csv(p)\nprint('duplicate full rows',df.duplicated().sum())\nprint('dup country-language pairs',df.duplicated(['country','language']).sum())\nprint('country count',df.country.nunique())\nprint('records by country-language dedup')\nprint(df.drop_duplicates(['country','language']).groupby('country').language.nunique().sort_values(ascending=False).head(20).to_string())\nprint('\\nquestionable records')\nprint(df[df.language.str.lower().eq('language') | df.family.str.lower().eq('language')].to_string(index=False))\nprint('\\nall country totals')\nprint(df.drop_duplicates(['country','language']).groupby('country').language.nunique().sort_values(ascending=False).to_string())"
+ ],
+ "reply": "Created a Datawrapper bar chart ranking the 15 countries with the most distinct language names in the dataset.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nCameroon leads with 95, followed by Congo (79) and Nigeria (73). Each language is counted once per country; the chart notes that this curated list is not a complete inventory of languages spoken. The chart is saved as a draft.",
+ "seconds": 34.8,
+ "cost_usd": null,
+ "input_tokens": 107405,
+ "output_tokens": 2751
+}
