@@ -300,14 +300,11 @@ mock_get_chart.side_effect = FailedRequestError(mock_response)
 3. Use high-level Pydantic fields only (never `metadata` or `visualize`)
 4. Apply config via `create_chart` or `update_chart`
 
-Common styling patterns:
-```python
-color_category = {"column_name": "#hex_color"}
-lines = [{"column": "name", "width": "style1", "interpolation": "monotone-x"}]
-custom_range_y = [min, max]
-y_grid_format = "0"
-tooltip_number_format = "00.00"
-```
+Setting names differ by chart type. For example, number labels are
+`value_label_format` on a bar chart but `value_labels_format` on a column chart,
+and bar and column charts have no `tooltip_number_format`. The `create_chart`
+description in `server.py` has examples labelled with the chart types they work
+for, and `tests/test_docstring_examples.py` checks those labels.
 
 ## Common Issues
 
