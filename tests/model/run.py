@@ -25,7 +25,8 @@ ROOT = Path(__file__).parents[2]
 SERVER = "datawrapper"
 PREFIX = f"mcp__{SERVER}__"
 AT_ONCE = 4
-SECONDS_ALLOWED = 240
+SECONDS_ALLOWED = 420
+"""Long enough for Claude to retry when its connection keeps dropping."""
 
 
 @dataclass(frozen=True)
@@ -36,11 +37,13 @@ class Attempt:
         problem: What was wrong with its first chart, or None if it was right.
         looked_up: Whether it called get_chart_schema before its first chart.
         cost: The price of the run in dollars, as Claude reports it.
+        sent: What it sent to create_chart the first time.
     """
 
     problem: str | None
     looked_up: bool = False
     cost: float = 0
+    sent: dict[str, Any] | None = None
 
 
 class NotRunError(Exception):
@@ -88,14 +91,16 @@ def read_attempt(case: Case, events: list[dict[str, Any]]) -> Attempt:
     if answer is None:
         raise NotRunError("Claude stopped before the chart was made")
     if answer.get("is_error"):
-        return Attempt(f"error: {str(answer['content'])[:160]}", looked_up, cost)
+        return Attempt(
+            f"error: {str(answer['content'])[:160]}", looked_up, cost, call["input"]
+        )
 
     arguments = dict(call["input"])
     config = arguments.get("chart_config")
     arguments["chart_config"] = (
         json.loads(config) if isinstance(config, str) else config or {}
     )
-    return Attempt(case.problem(arguments), looked_up, cost)
+    return Attempt(case.problem(arguments), looked_up, cost, arguments)
 
 
 def claude_environment(environment: dict[str, str]) -> dict[str, str]:
@@ -139,7 +144,7 @@ def ask(case: Case, model: str, checkout: Path, my_settings: bool) -> Attempt:
     """
     server = {
         "command": str(checkout / ".venv/bin/python"),
-        "args": [str(ROOT / "tests/model/fake_server.py")],
+        "args": [str(ROOT / "tests/model/fake_server.py"), str(checkout)],
     }
     command = [
         "claude",
@@ -165,9 +170,7 @@ def ask(case: Case, model: str, checkout: Path, my_settings: bool) -> Attempt:
                 text=True,
                 timeout=SECONDS_ALLOWED,
                 check=False,
-                env=claude_environment(dict(os.environ))
-                # Give up in seconds, not minutes, when Claude can't be reached.
-                | {"CLAUDE_CODE_MAX_RETRIES": "3"},
+                env=claude_environment(dict(os.environ)),
             )
         except subprocess.TimeoutExpired as error:
             raise NotRunError("Claude ran out of time") from error
@@ -187,6 +190,7 @@ def ask(case: Case, model: str, checkout: Path, my_settings: bool) -> Attempt:
     default=ROOT,
     help="Another copy of this project to check, to compare the two.",
 )
+@click.option("--show", is_flag=True, help="Print what was sent for each wrong chart.")
 @click.option(
     "--my-settings",
     is_flag=True,
@@ -194,7 +198,12 @@ def ask(case: Case, model: str, checkout: Path, my_settings: bool) -> Attempt:
     "Your personal instructions may then reach the model too.",
 )
 def main(
-    model: str, tries: int, only: str | None, checkout: Path, my_settings: bool
+    model: str,
+    tries: int,
+    only: str | None,
+    checkout: Path,
+    show: bool,
+    my_settings: bool,
 ) -> None:
     """Ask a real model for charts, and count how often its first try is right."""
     if shutil.which("claude") is None:
@@ -229,6 +238,8 @@ def main(
         click.echo(f"{name:<16}{right}/{len(tried)}   looked up the type: {looked}")
         for problem, count in Counter(o.problem for o in tried if o.problem).items():
             click.echo(f"    {count}x {problem}")
+        for wrong in [o.sent for o in tried if show and o.problem and o.sent]:
+            click.echo(f"      sent {json.dumps(wrong, ensure_ascii=False)}")
         for problem, count in Counter(str(o) for o in broken).items():
             click.echo(f"    {count}x not counted, {problem}")
     right = sum(o.problem is None for o in everything)

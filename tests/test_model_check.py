@@ -1,6 +1,7 @@
 """Tests for how the model check scores a chart. No model is asked."""
 
 import json
+import shutil
 import subprocess
 import sys
 
@@ -119,8 +120,8 @@ def test_a_run_that_never_reached_the_model_is_not_a_failure():
         read_attempt(CASE["waterfall"], down)
 
 
-def test_the_fake_server_starts():
-    """The server the model gets answers an MCP client over standard input."""
+def start_server(checkout):
+    """Start the server the model gets, and say hello as an MCP client would."""
     hello = {
         "jsonrpc": "2.0",
         "id": 1,
@@ -131,12 +132,30 @@ def test_the_fake_server_starts():
             "clientInfo": {"name": "test", "version": "1"},
         },
     }
-    done = subprocess.run(
-        [sys.executable, str(ROOT / "tests/model/fake_server.py")],
+    return subprocess.run(
+        [sys.executable, str(ROOT / "tests/model/fake_server.py"), str(checkout)],
         input=json.dumps(hello) + "\n",
         capture_output=True,
         text=True,
         timeout=30,
         check=False,
     )
+
+
+def test_the_fake_server_starts():
+    done = start_server(ROOT)
+    assert '"serverInfo"' in done.stdout, done.stderr
+
+
+def test_the_fake_server_refuses_to_serve_another_copy(tmp_path):
+    """Comparing two versions means nothing if both load the same code."""
+    done = start_server(tmp_path)
+    assert done.returncode != 0
+    assert "not " + str(tmp_path.resolve()) in done.stderr
+
+
+def test_checking_another_copy_loads_that_copy(tmp_path):
+    copy = tmp_path / "copy"
+    shutil.copytree(ROOT / "datawrapper_mcp", copy / "datawrapper_mcp")
+    done = start_server(copy)
     assert '"serverInfo"' in done.stdout, done.stderr
