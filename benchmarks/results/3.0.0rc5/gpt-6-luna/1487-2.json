@@ -1,0 +1,128 @@
+{
+ "task_id": "1487",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "scatter",
+  "data": [
+   {
+    "Measure": "Increase deportations of immigrants in country illegally",
+    "Label": "Deportations",
+    "Very important (%)": 17,
+    "Total importance (%)": 41
+   },
+   {
+    "Measure": "Increase security along U.S.-Mexico border",
+    "Label": "U.S.-Mexico border security",
+    "Very important (%)": 34,
+    "Total importance (%)": 66
+   },
+   {
+    "Measure": "Improve security of country's borders",
+    "Label": "Border security",
+    "Very important (%)": 42,
+    "Total importance (%)": 76
+   },
+   {
+    "Measure": "Take in civilian refugees fleeing violence and war",
+    "Label": "Refugees",
+    "Very important (%)": 42,
+    "Total importance (%)": 79
+   },
+   {
+    "Measure": "Establish a way for most immigrants in the U.S. illegally to stay legally",
+    "Label": "Legal status",
+    "Very important (%)": 54,
+    "Total importance (%)": 83
+   }
+  ],
+  "chart_config": {
+   "title": "Higher “very important” ratings go with higher total importance",
+   "intro": "Yes. Across five complete policy measures, the relationship is strongly positive (Pearson r = 0.97). Each point is one measure; values are percentages.",
+   "notes": "Total importance uses the last numeric column supplied. Two zero-valued rows with fragmentary labels were excluded.",
+   "x_column": "Very important (%)",
+   "y_column": "Total importance (%)",
+   "x_range": [
+    0,
+    60
+   ],
+   "y_range": [
+    0,
+    90
+   ],
+   "regression": true,
+   "regression_method": "linear",
+   "label_column": "Label",
+   "auto_labels": true,
+   "tooltip_enabled": true,
+   "aria_description": "Scatter plot of five policy measures. Total importance rises with very important ratings; Pearson correlation is 0.97.",
+   "source_name": "User-provided data"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "scatter",
+  "data": [
+   {
+    "Measure": "Increase deportations of immigrants in country illegally",
+    "Label": "Deportations",
+    "Very important (%)": 17,
+    "Total importance (%)": 41
+   },
+   {
+    "Measure": "Increase security along U.S.-Mexico border",
+    "Label": "U.S.-Mexico border security",
+    "Very important (%)": 34,
+    "Total importance (%)": 66
+   },
+   {
+    "Measure": "Improve security of country's borders",
+    "Label": "Border security",
+    "Very important (%)": 42,
+    "Total importance (%)": 76
+   },
+   {
+    "Measure": "Take in civilian refugees fleeing violence and war",
+    "Label": "Refugees",
+    "Very important (%)": 42,
+    "Total importance (%)": 79
+   },
+   {
+    "Measure": "Establish a way for most immigrants in the U.S. illegally to stay legally",
+    "Label": "Legal status",
+    "Very important (%)": 54,
+    "Total importance (%)": 83
+   }
+  ],
+  "chart_config": {
+   "title": "Higher “very important” ratings go with higher total importance",
+   "intro": "Yes. Across five complete policy measures, the relationship is strongly positive (Pearson r = 0.97). Each point is one measure; values are percentages.",
+   "notes": "Total importance uses the last numeric column supplied. Two zero-valued rows with fragmentary labels were excluded.",
+   "x_column": "Very important (%)",
+   "y_column": "Total importance (%)",
+   "x_range": [
+    0,
+    60
+   ],
+   "y_range": [
+    0,
+    90
+   ],
+   "regression": true,
+   "regression_method": "linear",
+   "label_column": "Label",
+   "auto_labels": true,
+   "tooltip_enabled": true,
+   "aria_description": "Scatter plot of five policy measures. Total importance rises with very important ratings; Pearson correlation is 0.97.",
+   "source_name": "User-provided data"
+  }
+ },
+ "reply": "Created the unpublished [Datawrapper scatter chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt shows a strong positive correlation: Pearson **r = 0.97** across five complete policy measures. I excluded the two zero-valued rows because their labels appear fragmentary.",
+ "looked_up": true,
+ "seconds": 56.0,
+ "cost_usd": null,
+ "input_tokens": 74118,
+ "output_tokens": 4590
+}

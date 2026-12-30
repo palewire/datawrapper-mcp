@@ -74,6 +74,9 @@ instance/
 
 # Sphinx documentation
 docs/_build/
+# Written from benchmarks/results when the docs are built
+docs/benchmarks/
+.venv-rc4/
 
 # PyBuilder
 target/

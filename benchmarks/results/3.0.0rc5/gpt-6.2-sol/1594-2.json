@@ -1,0 +1,94 @@
+{
+ "task_id": "1594",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "grouped_bar",
+  "chart_config": {
+   "title": "Drinkers and publicans differ most on very hoppy American-style ales",
+   "intro": "Publicans were 13 percentage points more likely to favor very hoppy American-style ales (32% vs. 19%). Both groups favored beer from a small brewer equally (58%).",
+   "show_value_labels": true,
+   "value_label_format": "0%",
+   "show_color_key": true,
+   "block_labels": true
+  },
+  "data": {
+   "Characteristic": [
+    "Beer from a small brewer",
+    "A small batch of beer or limited edition beer",
+    "A beer you don't find in many places",
+    "A beer made with a certain type of hops",
+    "Quirky looking keg beers with unusual names",
+    "Very hoppy, American style, ales",
+    "Any cask ale"
+   ],
+   "Drinkers": [
+    0.58,
+    0.53,
+    0.49,
+    0.29,
+    0.3,
+    0.19,
+    0.05
+   ],
+   "Publicans": [
+    0.58,
+    0.59,
+    0.49,
+    0.33,
+    0.29,
+    0.32,
+    0.08
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "grouped_bar",
+  "chart_config": {
+   "title": "Drinkers and publicans differ most on very hoppy American-style ales",
+   "intro": "Publicans were 13 percentage points more likely to favor very hoppy American-style ales (32% vs. 19%). Both groups favored beer from a small brewer equally (58%).",
+   "show_value_labels": true,
+   "value_label_format": "0%",
+   "show_color_key": true,
+   "block_labels": true
+  },
+  "data": {
+   "Characteristic": [
+    "Beer from a small brewer",
+    "A small batch of beer or limited edition beer",
+    "A beer you don't find in many places",
+    "A beer made with a certain type of hops",
+    "Quirky looking keg beers with unusual names",
+    "Very hoppy, American style, ales",
+    "Any cask ale"
+   ],
+   "Drinkers": [
+    0.58,
+    0.53,
+    0.49,
+    0.29,
+    0.3,
+    0.19,
+    0.05
+   ],
+   "Publicans": [
+    0.58,
+    0.59,
+    0.49,
+    0.33,
+    0.29,
+    0.32,
+    0.08
+   ]
+  }
+ },
+ "reply": "Created a grouped bar chart comparing drinkers and publicans across all seven beer characteristics. [Open the Datawrapper draft](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\n- **Very hoppy American-style ales had the largest gap.** Publicans favored them at 32%, compared with 19% of drinkers, a difference of 13 percentage points. Every other gap was 6 points or less.\n- **Both groups agreed on the broad pattern.** Beer from a small brewer (58% each), small-batch or limited-edition beer (53% of drinkers and 59% of publicans), and hard-to-find beer (49% each) were the top three for both groups. Cask ale ranked last for both (5% and 8%).\n- **Quirky keg beers were the only characteristic drinkers favored more than publicans**, by a single point (30% vs. 29%).",
+ "looked_up": true,
+ "seconds": 10.4,
+ "cost_usd": null,
+ "input_tokens": 32830,
+ "output_tokens": 486
+}

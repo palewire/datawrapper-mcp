@@ -1,0 +1,190 @@
+{
+ "task_id": "1756",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittances": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittances": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittances": 586
+   },
+   {
+    "Country": "China",
+    "Remittances": 335
+   },
+   {
+    "Country": "India",
+    "Remittances": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittances": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittances": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittances": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittances": 67
+   },
+   {
+    "Country": "France",
+    "Remittances": 40
+   },
+   {
+    "Country": "United States",
+    "Remittances": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittances": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittances": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittances": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittances": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittances": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittances": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittances": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive far more remittances than any other country",
+   "intro": "Remittances received by country, in million U.S. dollars. Indonesia and the Philippines together account for about 67% of the total across these 18 countries.",
+   "label_column": "Country",
+   "bar_column": "Remittances",
+   "sort_bars": true,
+   "show_value_labels": true,
+   "value_label_format": "#,##0",
+   "source_name": "",
+   "notes": "Total across the 18 countries: 6,110 million U.S. dollars."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittances": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittances": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittances": 586
+   },
+   {
+    "Country": "China",
+    "Remittances": 335
+   },
+   {
+    "Country": "India",
+    "Remittances": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittances": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittances": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittances": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittances": 67
+   },
+   {
+    "Country": "France",
+    "Remittances": 40
+   },
+   {
+    "Country": "United States",
+    "Remittances": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittances": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittances": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittances": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittances": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittances": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittances": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittances": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive far more remittances than any other country",
+   "intro": "Remittances received by country, in million U.S. dollars. Indonesia and the Philippines together account for about 67% of the total across these 18 countries.",
+   "label_column": "Country",
+   "bar_column": "Remittances",
+   "sort_bars": true,
+   "show_value_labels": true,
+   "value_label_format": "#,##0",
+   "source_name": "",
+   "notes": "Total across the 18 countries: 6,110 million U.S. dollars."
+  }
+ },
+ "reply": "I made a sorted horizontal bar chart of the 18 countries. It's saved as a draft in your Datawrapper account, not published: https://app.datawrapper.de/edit/fake1/visualize\n\n**Chart:** \"Indonesia and the Philippines receive far more remittances than any other country\"\n\n**What the data shows:**\n- **Top two:** Indonesia (2,152 million USD) and the Philippines (1,962 million USD) together make up about 67% of the 6,110 million USD total across the 18 countries.\n- **Clear outliers:** Those two are far above everyone else. Thailand is third at 586 million, under a third of the Philippines' figure.\n- **Steep drop-off:** After Thailand, the values fall off quickly: China 335, India 287, Bangladesh 208, Nepal 190, Vietnam 130.\n- **Long tail:** The median is about 54 million. Ten of the 18 countries received under 70 million.\n- **Regional pattern:** The largest recipients are mostly in Southeast and South Asia. The higher-income countries in the list (France, United States, Japan, Australia, South Korea) receive small amounts.\n\n**Choices I made:**\n- Used a sorted bar chart with value labels, since the question is about ranking and comparing sizes.\n- Left the source and year blank because you didn't give them. Add them before publishing.\n- Kept the data as given, including the United States, France and Japan as recipients.\n\n**Things to check:** The preview image showed only three bars, but the chart data contains all 18 rows. Ask me to export it if you want to see the full rendering. I have not published the chart.",
+ "looked_up": true,
+ "seconds": 17.8,
+ "cost_usd": 0.00559262,
+ "input_tokens": 116810,
+ "output_tokens": 2893
+}

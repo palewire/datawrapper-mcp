@@ -1,0 +1,120 @@
+{
+ "task_id": "1487",
+ "model": "gpt-6.1-terra",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "scatter",
+  "data": [
+   {
+    "Policy measure": "Increase deportations of immigrants in country illegally",
+    "Very important (%)": 17,
+    "Total importance (%)": 41
+   },
+   {
+    "Policy measure": "reduce illegal crossings",
+    "Very important (%)": 0,
+    "Total importance (%)": 0
+   },
+   {
+    "Policy measure": "Increase security along U.S-Mexico border to",
+    "Very important (%)": 34,
+    "Total importance (%)": 66
+   },
+   {
+    "Policy measure": "Improve security of country's borders",
+    "Very important (%)": 42,
+    "Total importance (%)": 76
+   },
+   {
+    "Policy measure": "to escape violence and war",
+    "Very important (%)": 0,
+    "Total importance (%)": 0
+   },
+   {
+    "Policy measure": "Take in civilian refugees from trying countries where people are violence and to escape war",
+    "Very important (%)": 42,
+    "Total importance (%)": 79
+   },
+   {
+    "Policy measure": "Establish way for most immigrants in U.S illegally to stay legally",
+    "Very important (%)": 54,
+    "Total importance (%)": 83
+   }
+  ],
+  "chart_config": {
+   "title": "Higher “very important” ratings accompany higher total importance",
+   "intro": "Policy measures, percent of respondents",
+   "x_column": "Very important (%)",
+   "y_column": "Total importance (%)",
+   "label_column": "Policy measure",
+   "tooltip_enabled": true,
+   "tooltip_title": "{{ policy_measure }}",
+   "tooltip_body": "Very important: {{ very_important }}%<br>Total importance: {{ total_importance }}%",
+   "regression": true,
+   "regression_method": "linear",
+   "notes": "Total importance uses the supplied third percentage column and includes “Very important,” so the measures are not independent. Two supplied zero-value rows overlap at the origin and may be incomplete. For deportations, the supplied total is 41%, while the component figures sum to 42%."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "scatter",
+  "data": [
+   {
+    "Policy measure": "Increase deportations of immigrants in country illegally",
+    "Very important (%)": 17,
+    "Total importance (%)": 41
+   },
+   {
+    "Policy measure": "reduce illegal crossings",
+    "Very important (%)": 0,
+    "Total importance (%)": 0
+   },
+   {
+    "Policy measure": "Increase security along U.S-Mexico border to",
+    "Very important (%)": 34,
+    "Total importance (%)": 66
+   },
+   {
+    "Policy measure": "Improve security of country's borders",
+    "Very important (%)": 42,
+    "Total importance (%)": 76
+   },
+   {
+    "Policy measure": "to escape violence and war",
+    "Very important (%)": 0,
+    "Total importance (%)": 0
+   },
+   {
+    "Policy measure": "Take in civilian refugees from trying countries where people are violence and to escape war",
+    "Very important (%)": 42,
+    "Total importance (%)": 79
+   },
+   {
+    "Policy measure": "Establish way for most immigrants in U.S illegally to stay legally",
+    "Very important (%)": 54,
+    "Total importance (%)": 83
+   }
+  ],
+  "chart_config": {
+   "title": "Higher “very important” ratings accompany higher total importance",
+   "intro": "Policy measures, percent of respondents",
+   "x_column": "Very important (%)",
+   "y_column": "Total importance (%)",
+   "label_column": "Policy measure",
+   "tooltip_enabled": true,
+   "tooltip_title": "{{ policy_measure }}",
+   "tooltip_body": "Very important: {{ very_important }}%<br>Total importance: {{ total_importance }}%",
+   "regression": true,
+   "regression_method": "linear",
+   "notes": "Total importance uses the supplied third percentage column and includes “Very important,” so the measures are not independent. Two supplied zero-value rows overlap at the origin and may be incomplete. For deportations, the supplied total is 41%, while the component figures sum to 42%."
+  }
+ },
+ "reply": "[View the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nYes, the supplied values show a positive relationship. Total importance includes “Very important,” so the two measures are not independent.",
+ "looked_up": true,
+ "seconds": 11.3,
+ "cost_usd": null,
+ "input_tokens": 32455,
+ "output_tokens": 506
+}

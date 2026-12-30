@@ -1,0 +1,154 @@
+{
+ "task_id": "1222",
+ "model": "haiku",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": 1989,
+    "24 hours": 95.9,
+    "48 hours": 195.9,
+    "72 hours": 293.1,
+    "96 hours": null,
+    "120 hours": null
+   },
+   {
+    "Year": 1995,
+    "24 hours": 89.3,
+    "48 hours": 166.2,
+    "72 hours": 244.4,
+    "96 hours": null,
+    "120 hours": null
+   },
+   {
+    "Year": 2000,
+    "24 hours": 74.1,
+    "48 hours": 137.5,
+    "72 hours": 229.1,
+    "96 hours": null,
+    "120 hours": null
+   },
+   {
+    "Year": 2005,
+    "24 hours": 59.7,
+    "48 hours": 106.4,
+    "72 hours": 156.2,
+    "96 hours": 219.8,
+    "120 hours": 285.6
+   },
+   {
+    "Year": 2010,
+    "24 hours": 52.9,
+    "48 hours": 88.1,
+    "72 hours": 129.4,
+    "96 hours": 166,
+    "120 hours": 186.7
+   },
+   {
+    "Year": 2015,
+    "24 hours": 41.1,
+    "48 hours": 77.4,
+    "72 hours": 125.2,
+    "96 hours": 188,
+    "120 hours": 241.4
+   },
+   {
+    "Year": 2017,
+    "24 hours": 32,
+    "48 hours": 56.4,
+    "72 hours": 87.7,
+    "96 hours": 113.5,
+    "120 hours": 155.7
+   }
+  ],
+  "chart_config": {
+   "title": "Forecast errors have fallen at every lead time since 1989",
+   "intro": "24-hour forecast error fell from 95.9 in 1989 to 32.0 in 2017, and longer-range forecasts show the same drop",
+   "x_column": "Year",
+   "scale_y": "linear",
+   "show_tooltips": true,
+   "source_name": "Source data provided by user",
+   "y_grid_label_align": "left"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": 1989,
+    "24 hours": 95.9,
+    "48 hours": 195.9,
+    "72 hours": 293.1,
+    "96 hours": null,
+    "120 hours": null
+   },
+   {
+    "Year": 1995,
+    "24 hours": 89.3,
+    "48 hours": 166.2,
+    "72 hours": 244.4,
+    "96 hours": null,
+    "120 hours": null
+   },
+   {
+    "Year": 2000,
+    "24 hours": 74.1,
+    "48 hours": 137.5,
+    "72 hours": 229.1,
+    "96 hours": null,
+    "120 hours": null
+   },
+   {
+    "Year": 2005,
+    "24 hours": 59.7,
+    "48 hours": 106.4,
+    "72 hours": 156.2,
+    "96 hours": 219.8,
+    "120 hours": 285.6
+   },
+   {
+    "Year": 2010,
+    "24 hours": 52.9,
+    "48 hours": 88.1,
+    "72 hours": 129.4,
+    "96 hours": 166,
+    "120 hours": 186.7
+   },
+   {
+    "Year": 2015,
+    "24 hours": 41.1,
+    "48 hours": 77.4,
+    "72 hours": 125.2,
+    "96 hours": 188,
+    "120 hours": 241.4
+   },
+   {
+    "Year": 2017,
+    "24 hours": 32,
+    "48 hours": 56.4,
+    "72 hours": 87.7,
+    "96 hours": 113.5,
+    "120 hours": 155.7
+   }
+  ],
+  "chart_config": {
+   "title": "Forecast errors have fallen at every lead time since 1989",
+   "intro": "24-hour forecast error fell from 95.9 in 1989 to 32.0 in 2017, and longer-range forecasts show the same drop",
+   "x_column": "Year",
+   "scale_y": "linear",
+   "show_tooltips": true,
+   "source_name": "Source data provided by user",
+   "y_grid_label_align": "left"
+  }
+ },
+ "reply": "I created a line chart with the data you gave: https://app.datawrapper.de/edit/fake1/visualize (chart ID `fake1`). It is not published.\n\n**Answer to the question:** The 24-hour forecast error fell steadily from 95.9 in 1989 to 32.0 in 2017, about a two-thirds drop. The 48-, 72-, 96- and 120-hour errors fell over the same period, with small bumps (for example, the 96- and 120-hour errors rise between 2010 and 2015). The title and intro say this.\n\n**Choices I made:**\n- The years are the x-axis, and each lead time is a line. The five lines are kept on one chart, not split into small panels.\n- The blank cells are empty values, not \"nan\", so the 96- and 120-hour lines start in 2005.\n- The title is \"Forecast errors have fallen at every lead time since 1989\". The intro states the 24-hour figures.\n- The source line reads \"Source data provided by user\" because I don't know the real source. Send me the source and I'll add it.\n\n**Things to check:**\n- The chart's saved settings show a line chart with the correct data. However, the preview image returned by the tool looked like a bar chart. I didn't re-export the image to confirm, so please look at the chart in Datawrapper before you use it.\n- I don't know the unit of the errors (the usual unit for storm track errors is nautical miles or kilometres), so the axis has no unit label. Tell me the unit and I'll add it.",
+ "looked_up": true,
+ "seconds": 15.6,
+ "cost_usd": 0.0035090599999999996,
+ "input_tokens": 66150,
+ "output_tokens": 2585
+}

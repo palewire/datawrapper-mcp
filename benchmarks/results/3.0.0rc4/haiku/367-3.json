@@ -1,0 +1,108 @@
+{
+ "task_id": "367",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2013",
+    "Ad expenditure (million USD)": 750.2
+   },
+   {
+    "Year": "2014",
+    "Ad expenditure (million USD)": 733.2
+   },
+   {
+    "Year": "2015",
+    "Ad expenditure (million USD)": 717.85
+   },
+   {
+    "Year": "2016",
+    "Ad expenditure (million USD)": 634.9
+   },
+   {
+    "Year": "2017",
+    "Ad expenditure (million USD)": 642.3
+   },
+   {
+    "Year": "2018",
+    "Ad expenditure (million USD)": 524.3
+   },
+   {
+    "Year": "2019",
+    "Ad expenditure (million USD)": 551.5
+   },
+   {
+    "Year": "2020",
+    "Ad expenditure (million USD)": 516.8
+   }
+  ],
+  "chart_config": {
+   "title": "Ad expenditure fell from $750.2M in 2013 to $516.8M in 2020",
+   "intro": "Annual ad expenditure in million U.S. dollars, 2013 to 2020. Average across the eight years: $633.9M. Change from 2019 to 2020: -6.3%.",
+   "source_name": "Provided data",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0",
+   "y_grid_format": "0",
+   "y_grid_labels": "on",
+   "value_labels_placement": "outside"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2013",
+    "Ad expenditure (million USD)": 750.2
+   },
+   {
+    "Year": "2014",
+    "Ad expenditure (million USD)": 733.2
+   },
+   {
+    "Year": "2015",
+    "Ad expenditure (million USD)": 717.85
+   },
+   {
+    "Year": "2016",
+    "Ad expenditure (million USD)": 634.9
+   },
+   {
+    "Year": "2017",
+    "Ad expenditure (million USD)": 642.3
+   },
+   {
+    "Year": "2018",
+    "Ad expenditure (million USD)": 524.3
+   },
+   {
+    "Year": "2019",
+    "Ad expenditure (million USD)": 551.5
+   },
+   {
+    "Year": "2020",
+    "Ad expenditure (million USD)": 516.8
+   }
+  ],
+  "chart_config": {
+   "title": "Ad expenditure fell from $750.2M in 2013 to $516.8M in 2020",
+   "intro": "Annual ad expenditure in million U.S. dollars, 2013 to 2020. Average across the eight years: $633.9M. Change from 2019 to 2020: -6.3%.",
+   "source_name": "Provided data",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0",
+   "y_grid_format": "0",
+   "y_grid_labels": "on",
+   "value_labels_placement": "outside"
+  }
+ },
+ "reply": "I created the chart, but the answer needs a correction first: the data has no June figures. It gives one total per year, so I can't calculate a June-specific average. I used the annual totals instead.\n\n**Results (based on annual totals):**\n- **Average across 2013–2020:** $633.9M ($5,071.05M ÷ 8).\n- **Average monthly figure:** about $52.8M if the annual total is spread evenly over 12 months. This is a rough estimate, not a June value.\n- **Change from 2019 to 2020:** −6.3% ($551.5M to $516.8M). This is a decrease, not an increase.\n\n**Chart:** https://datawrapper.dwcdn.net/fake1/ (edit: https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nIt's a column chart of the eight annual values, with the title \"Ad expenditure fell from $750.2M in 2013 to $516.8M in 2020\" and the averages and 2019–2020 change in the intro text. I checked the saved chart and all eight rows are there. However, the preview image came back showing three bars with no labels, which doesn't match the saved data. I didn't re-export to confirm how it renders, so please check the chart link before you use it.\n\nIf you have monthly data with June values, send it and I'll redo the June average and the 2019–2020 change.",
+ "looked_up": true,
+ "seconds": 14.2,
+ "cost_usd": 0.0030410850000000002,
+ "input_tokens": 63183,
+ "output_tokens": 2078
+}

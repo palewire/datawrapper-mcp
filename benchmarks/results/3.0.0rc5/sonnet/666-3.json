@@ -1,0 +1,204 @@
+{
+ "task_id": "666",
+ "model": "sonnet",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": "claude-sonnet-5-6",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Period": "Oct '15–Jan '16",
+    "Change (%)": 53.8
+   },
+   {
+    "Period": "Jan–Feb '16",
+    "Change (%)": 10
+   },
+   {
+    "Period": "Feb–Mar '16",
+    "Change (%)": 9.1
+   },
+   {
+    "Period": "Mar–Apr '16",
+    "Change (%)": 8.3
+   },
+   {
+    "Period": "Apr–May '16",
+    "Change (%)": 7.7
+   },
+   {
+    "Period": "May–Jun '16",
+    "Change (%)": 7.1
+   },
+   {
+    "Period": "Jun–Aug '16",
+    "Change (%)": 6.7
+   },
+   {
+    "Period": "Aug–Sep '16",
+    "Change (%)": 6.3
+   },
+   {
+    "Period": "Sep–Dec '16",
+    "Change (%)": 17.6
+   },
+   {
+    "Period": "Dec '16–Jun '17",
+    "Change (%)": 35
+   },
+   {
+    "Period": "Jun–Sep '17",
+    "Change (%)": 11.1
+   },
+   {
+    "Period": "Sep '17–Mar '18",
+    "Change (%)": 26.7
+   },
+   {
+    "Period": "Mar–Apr '18",
+    "Change (%)": 5.3
+   },
+   {
+    "Period": "Apr–May '18",
+    "Change (%)": 25
+   },
+   {
+    "Period": "May–Nov '18",
+    "Change (%)": 12
+   },
+   {
+    "Period": "Nov '18–Jun '19",
+    "Change (%)": 7.1
+   },
+   {
+    "Period": "Jun–Dec '19",
+    "Change (%)": 13.3
+   },
+   {
+    "Period": "Dec '19–Jun '20",
+    "Change (%)": 5.9
+   }
+  ],
+  "chart_config": {
+   "title": "Subscribers rose most between October 2015 and January 2016: up 53.8%",
+   "intro": "Percentage change in subscribers from one data point to the next. The gaps between data points range from one to seven months.",
+   "notes": "Subscribers rose from 6.5 million to 10 million in the highlighted period. The October 2015 figure is marked with an asterisk in the source data; no explanation was provided.",
+   "base_color": "#b0b0b0",
+   "color_by_column": true,
+   "color_category": {
+    "Oct '15–Jan '16": "#1d81a2"
+   },
+   "show_color_key": false,
+   "show_value_labels": "always",
+   "value_labels_format": "0.0",
+   "rotate_labels": "on",
+   "y_grid_format": "0",
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 350,
+   "aria_description": "Column chart of percentage change in subscribers between consecutive data points from October 2015 to June 2020. All changes are increases. The largest is 53.8% from October 2015 to January 2016, followed by 35.0% from December 2016 to June 2017."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Period": "Oct '15–Jan '16",
+    "Change (%)": 53.8
+   },
+   {
+    "Period": "Jan–Feb '16",
+    "Change (%)": 10
+   },
+   {
+    "Period": "Feb–Mar '16",
+    "Change (%)": 9.1
+   },
+   {
+    "Period": "Mar–Apr '16",
+    "Change (%)": 8.3
+   },
+   {
+    "Period": "Apr–May '16",
+    "Change (%)": 7.7
+   },
+   {
+    "Period": "May–Jun '16",
+    "Change (%)": 7.1
+   },
+   {
+    "Period": "Jun–Aug '16",
+    "Change (%)": 6.7
+   },
+   {
+    "Period": "Aug–Sep '16",
+    "Change (%)": 6.3
+   },
+   {
+    "Period": "Sep–Dec '16",
+    "Change (%)": 17.6
+   },
+   {
+    "Period": "Dec '16–Jun '17",
+    "Change (%)": 35
+   },
+   {
+    "Period": "Jun–Sep '17",
+    "Change (%)": 11.1
+   },
+   {
+    "Period": "Sep '17–Mar '18",
+    "Change (%)": 26.7
+   },
+   {
+    "Period": "Mar–Apr '18",
+    "Change (%)": 5.3
+   },
+   {
+    "Period": "Apr–May '18",
+    "Change (%)": 25
+   },
+   {
+    "Period": "May–Nov '18",
+    "Change (%)": 12
+   },
+   {
+    "Period": "Nov '18–Jun '19",
+    "Change (%)": 7.1
+   },
+   {
+    "Period": "Jun–Dec '19",
+    "Change (%)": 13.3
+   },
+   {
+    "Period": "Dec '19–Jun '20",
+    "Change (%)": 5.9
+   }
+  ],
+  "chart_config": {
+   "title": "Subscribers rose most between October 2015 and January 2016: up 53.8%",
+   "intro": "Percentage change in subscribers from one data point to the next. The gaps between data points range from one to seven months.",
+   "notes": "Subscribers rose from 6.5 million to 10 million in the highlighted period. The October 2015 figure is marked with an asterisk in the source data; no explanation was provided.",
+   "base_color": "#b0b0b0",
+   "color_by_column": true,
+   "color_category": {
+    "Oct '15–Jan '16": "#1d81a2"
+   },
+   "show_color_key": false,
+   "show_value_labels": "always",
+   "value_labels_format": "0.0",
+   "rotate_labels": "on",
+   "y_grid_format": "0",
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 350,
+   "aria_description": "Column chart of percentage change in subscribers between consecutive data points from October 2015 to June 2020. All changes are increases. The largest is 53.8% from October 2015 to January 2016, followed by 35.0% from December 2016 to June 2017."
+  }
+ },
+ "reply": "**The largest increase between consecutive data points is about 53.8%**, from October 2015 (6.5 million) to January 2016 (10 million):\n\n(10 − 6.5) / 6.5 × 100 = 53.85%\n\nThe next largest increases are:\n\n| Period | Subscribers (millions) | Change |\n|---|---|---|\n| Dec '16 to Jun '17 | 20 to 27 | 35.0% |\n| Sep '17 to Mar '18 | 30 to 38 | 26.7% |\n| Apr '18 to May '18 | 40 to 50 | 25.0% |\n\nI created a column chart of all 18 changes, with the largest highlighted: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine). It isn't published.\n\nThe preview that came back showed only three unlabeled bars, not the 18 columns I sent. Please check the chart in the editor before using it.\n\nTwo things affect how to read the result:\n- **Uneven intervals:** the gaps between data points range from one to seven months, so these aren't like-for-like growth rates. The 53.8% covers three months, while the 25.0% from April to May 2018 happened in just one.\n- **Asterisk on Oct '15:** your data marks this figure but doesn't include the footnote. Check what it says, because the maximum depends on that 6.5 million. I mentioned the asterisk in the chart's notes.",
+ "looked_up": true,
+ "seconds": 19.7,
+ "cost_usd": 0.1434605,
+ "input_tokens": 40289,
+ "output_tokens": 2362
+}

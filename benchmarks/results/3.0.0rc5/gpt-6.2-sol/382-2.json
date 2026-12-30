@@ -1,0 +1,74 @@
+{
+ "task_id": "382",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "Year-over-year change": [
+    0.13941019,
+    0.17411765,
+    0.0761523,
+    0.0726257,
+    0.07638889,
+    0.05806452
+   ]
+  },
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "The number of stores rose 17.4% in 2016, from 425 to 499.",
+   "notes": "Each column shows the percentage change from the previous year. The 2014 count of 373 stores is the baseline for 2015.",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "sort_values": false
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "Year-over-year change": [
+    0.13941019,
+    0.17411765,
+    0.0761523,
+    0.0726257,
+    0.07638889,
+    0.05806452
+   ]
+  },
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "The number of stores rose 17.4% in 2016, from 425 to 499.",
+   "notes": "Each column shows the percentage change from the previous year. The 2014 count of 373 stores is the baseline for 2015.",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "sort_values": false
+  }
+ },
+ "reply": "**2016 had the largest year-over-year increase.** The store count rose from 425 to 499, an increase of 74 stores, or **17.4%**.\n\n[Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 10.2,
+ "cost_usd": null,
+ "input_tokens": 32775,
+ "output_tokens": 294
+}

@@ -18,7 +18,7 @@ RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run $(if $(wildcard $(ENV_
 # Also installs the documentation tools.
 RUN_DOCS = $(RUN) --group docs
 
-.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test model-check install install-all install-dev install-test install-test-extras install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
+.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test model-check benchmark install install-all install-dev install-test install-test-extras install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -37,6 +37,9 @@ run-with-secrets: ## Run a command with your 1Password token, for example: make 
 
 live-test: ## Create and delete one chart of every type in your real Datawrapper account
 	@UV="$(UV)" scripts/run-with-secrets.sh pytest -m live tests/live
+
+benchmark: ## Compare the charts AI models make, for example: make benchmark ARGS="run --model sonnet" (uses your accounts)
+	$(RUN) python -m benchmarks $(ARGS)
 
 model-check: ## Count how often a real Claude model builds charts correctly (uses your Claude account)
 	$(RUN) python -m tests.model.run $(ARGS)

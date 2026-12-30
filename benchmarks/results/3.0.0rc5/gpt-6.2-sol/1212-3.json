@@ -1,0 +1,68 @@
+{
+ "task_id": "1212",
+ "model": "gpt-6.2-sol",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "grouped_column",
+  "data": {
+   "Preference": [
+    "Leave EU",
+    "Remain in EU"
+   ],
+   "2013": [
+    46,
+    0
+   ],
+   "2014": [
+    0,
+    50
+   ],
+   "2015": [
+    36,
+    55
+   ]
+  },
+  "chart_config": {
+   "title": "Remain in EU first overtook Leave EU in 2014",
+   "intro": "In 2014, Remain in EU reached 50 while Leave EU fell to 0.",
+   "show_color_key": true,
+   "show_value_labels": "always"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "grouped_column",
+  "data": {
+   "Preference": [
+    "Leave EU",
+    "Remain in EU"
+   ],
+   "2013": [
+    46,
+    0
+   ],
+   "2014": [
+    0,
+    50
+   ],
+   "2015": [
+    36,
+    55
+   ]
+  },
+  "chart_config": {
+   "title": "Remain in EU first overtook Leave EU in 2014",
+   "intro": "In 2014, Remain in EU reached 50 while Leave EU fell to 0.",
+   "show_color_key": true,
+   "show_value_labels": "always"
+  }
+ },
+ "reply": "**2014** was the first year Remain in EU surpassed Leave EU, with values of **50** and **0**, respectively.\n\nI created a grouped column chart covering 2013–2015 and corrected “Remain in ELU” to “Remain in EU.” [Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 11.8,
+ "cost_usd": null,
+ "input_tokens": 32316,
+ "output_tokens": 241
+}

@@ -1,0 +1,132 @@
+{
+ "task_id": "1487",
+ "model": "gpt-6.1-terra",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "scatter",
+  "chart_config": {
+   "title": "Policy measures with higher “very important” ratings also have higher total importance",
+   "intro": "Each point represents a supplied row; the line shows the linear trend.",
+   "x_column": "Very important (%)",
+   "y_column": "Total importance (%)",
+   "label_column": "Entity",
+   "regression": true,
+   "regression_method": "linear",
+   "tooltip_title": "{{ entity }}",
+   "tooltip_body": "Very important: {{ very_important }}%<br>Total importance: {{ total_importance }}%",
+   "notes": "Total importance uses the supplied third numeric column. Two rows overlap at 0%, 0%; their labels appear to be incomplete. For deportations, the supplied total is 41%, while 17% plus 25% equals 42%. Total includes the “very important” share, so the two measures are inherently related."
+  },
+  "data": [
+   {
+    "Entity": "Increase deportations of immigrants in country illegally",
+    "Very important (%)": 17,
+    "Total importance (%)": 41,
+    "Somewhat important (%)": 25
+   },
+   {
+    "Entity": "reduce illegal crossings",
+    "Very important (%)": 0,
+    "Total importance (%)": 0,
+    "Somewhat important (%)": 0
+   },
+   {
+    "Entity": "Increase security along U.S-Mexico border to",
+    "Very important (%)": 34,
+    "Total importance (%)": 66,
+    "Somewhat important (%)": 32
+   },
+   {
+    "Entity": "Improve security of country's borders",
+    "Very important (%)": 42,
+    "Total importance (%)": 76,
+    "Somewhat important (%)": 34
+   },
+   {
+    "Entity": "to escape violence and war",
+    "Very important (%)": 0,
+    "Total importance (%)": 0,
+    "Somewhat important (%)": 0
+   },
+   {
+    "Entity": "Take in civilian refugees from trying countries where people are violence and to escape war",
+    "Very important (%)": 42,
+    "Total importance (%)": 79,
+    "Somewhat important (%)": 37
+   },
+   {
+    "Entity": "Establish way for most immigrants in U.S illegally to stay legally",
+    "Very important (%)": 54,
+    "Total importance (%)": 83,
+    "Somewhat important (%)": 29
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "scatter",
+  "chart_config": {
+   "title": "Policy measures with higher “very important” ratings also have higher total importance",
+   "intro": "Each point represents a supplied row; the line shows the linear trend.",
+   "x_column": "Very important (%)",
+   "y_column": "Total importance (%)",
+   "label_column": "Entity",
+   "regression": true,
+   "regression_method": "linear",
+   "tooltip_title": "{{ entity }}",
+   "tooltip_body": "Very important: {{ very_important }}%<br>Total importance: {{ total_importance }}%",
+   "notes": "Total importance uses the supplied third numeric column. Two rows overlap at 0%, 0%; their labels appear to be incomplete. For deportations, the supplied total is 41%, while 17% plus 25% equals 42%. Total includes the “very important” share, so the two measures are inherently related."
+  },
+  "data": [
+   {
+    "Entity": "Increase deportations of immigrants in country illegally",
+    "Very important (%)": 17,
+    "Total importance (%)": 41,
+    "Somewhat important (%)": 25
+   },
+   {
+    "Entity": "reduce illegal crossings",
+    "Very important (%)": 0,
+    "Total importance (%)": 0,
+    "Somewhat important (%)": 0
+   },
+   {
+    "Entity": "Increase security along U.S-Mexico border to",
+    "Very important (%)": 34,
+    "Total importance (%)": 66,
+    "Somewhat important (%)": 32
+   },
+   {
+    "Entity": "Improve security of country's borders",
+    "Very important (%)": 42,
+    "Total importance (%)": 76,
+    "Somewhat important (%)": 34
+   },
+   {
+    "Entity": "to escape violence and war",
+    "Very important (%)": 0,
+    "Total importance (%)": 0,
+    "Somewhat important (%)": 0
+   },
+   {
+    "Entity": "Take in civilian refugees from trying countries where people are violence and to escape war",
+    "Very important (%)": 42,
+    "Total importance (%)": 79,
+    "Somewhat important (%)": 37
+   },
+   {
+    "Entity": "Establish way for most immigrants in U.S illegally to stay legally",
+    "Very important (%)": 54,
+    "Total importance (%)": 83,
+    "Somewhat important (%)": 29
+   }
+  ]
+ },
+ "reply": "The [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine) shows a positive relationship. Total importance includes the “very important” share, so the measures are inherently related.",
+ "looked_up": true,
+ "seconds": 16.4,
+ "cost_usd": null,
+ "input_tokens": 44628,
+ "output_tokens": 603
+}

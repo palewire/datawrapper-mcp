@@ -1,0 +1,74 @@
+{
+ "task_id": "382",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "Year-over-year increase": [
+    0.1394,
+    0.1741,
+    0.0762,
+    0.0726,
+    0.0764,
+    0.0581
+   ]
+  },
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "Year-over-year percentage increase in the number of stores",
+   "notes": "Store count rose from 425 in 2015 to 499 in 2016. The first comparison uses 2014 as its baseline.",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "sort_values": false
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "Year-over-year increase": [
+    0.1394,
+    0.1741,
+    0.0762,
+    0.0726,
+    0.0764,
+    0.0581
+   ]
+  },
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "Year-over-year percentage increase in the number of stores",
+   "notes": "Store count rose from 425 in 2015 to 499 in 2016. The first comparison uses 2014 as its baseline.",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "sort_values": false
+  }
+ },
+ "reply": "**2016 had the largest year-over-year increase, at 17.4%.** The store count rose by 74, from 425 in 2015 to 499 in 2016.\n\nThe Datawrapper column chart compares all six year-over-year increases, using 2014 as the baseline for 2015. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 20.0,
+ "cost_usd": null,
+ "input_tokens": 32831,
+ "output_tokens": 368
+}

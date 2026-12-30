@@ -187,7 +187,7 @@ preview = false
 docstring-code-format = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "scripts"]
+testpaths = ["tests", "scripts", "benchmarks"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
@@ -230,7 +230,7 @@ exclude_also = [
 python-version = "3.11"
 
 [tool.ty.src]
-include = ["datawrapper_mcp"]
+include = ["datawrapper_mcp", "benchmarks"]
 exclude = [
     "tests/**",
     "build/**",

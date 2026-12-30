@@ -1,0 +1,54 @@
+{
+ "task_id": "59",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country or group": "Qatar",
+    "Migrant share": 0.7719
+   },
+   {
+    "Country or group": "Mean of the other four entries",
+    "Migrant share": 0.031625
+   }
+  ],
+  "chart_config": {
+   "title": "Qatar’s migrant share was 24.4 times the comparison mean",
+   "intro": "In 2005, migrants made up 77.19% of Qatar’s population, compared with an average of 3.16% across the other four entries.",
+   "notes": "The mean gives equal weight to OECD members, Sub-Saharan Africa (excluding high income), Chile and Mexico.",
+   "show_value_labels": true,
+   "value_label_format": "0.00%"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country or group": "Qatar",
+    "Migrant share": 0.7719
+   },
+   {
+    "Country or group": "Mean of the other four entries",
+    "Migrant share": 0.031625
+   }
+  ],
+  "chart_config": {
+   "title": "Qatar’s migrant share was 24.4 times the comparison mean",
+   "intro": "In 2005, migrants made up 77.19% of Qatar’s population, compared with an average of 3.16% across the other four entries.",
+   "notes": "The mean gives equal weight to OECD members, Sub-Saharan Africa (excluding high income), Chile and Mexico.",
+   "show_value_labels": true,
+   "value_label_format": "0.00%"
+  }
+ },
+ "reply": "In 2005, Qatar’s migrant share was **24.4 times** the mean of the other four entries. Qatar’s share was 77.19%, and the equally weighted mean was 3.1625%.\n\n[Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 9.5,
+ "cost_usd": null,
+ "input_tokens": 32532,
+ "output_tokens": 304
+}

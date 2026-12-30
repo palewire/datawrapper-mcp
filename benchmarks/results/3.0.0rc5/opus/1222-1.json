@@ -1,0 +1,166 @@
+{
+ "task_id": "1222",
+ "model": "opus",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-opus-5-6",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "1989",
+    "24 hours": 95.9
+   },
+   {
+    "Year": "1995",
+    "24 hours": 89.3
+   },
+   {
+    "Year": "2000",
+    "24 hours": 74.1
+   },
+   {
+    "Year": "2005",
+    "24 hours": 59.7
+   },
+   {
+    "Year": "2010",
+    "24 hours": 52.9
+   },
+   {
+    "Year": "2015",
+    "24 hours": 41.1
+   },
+   {
+    "Year": "2017",
+    "24 hours": 32
+   }
+  ],
+  "chart_config": {
+   "title": "24-hour forecast errors fell by two-thirds from 1989 to 2017",
+   "intro": "Average error of forecasts made 24 hours ahead, in selected years",
+   "notes": "Dots mark years with data; the lines between them do not show year-to-year changes. The unit of measurement was not given in the source data.",
+   "aria_description": "Line chart of 24-hour forecast errors, falling at every measured point: 95.9 in 1989, 89.3 in 1995, 74.1 in 2000, 59.7 in 2005, 52.9 in 2010, 41.1 in 2015 and 32.0 in 2017.",
+   "custom_range_y": [
+    0,
+    100
+   ],
+   "custom_ticks_x": [
+    "1989",
+    "1995",
+    "2000",
+    "2005",
+    "2010",
+    "2015",
+    "2017"
+   ],
+   "x_grid_format": "YYYY",
+   "tooltip_x_format": "YYYY",
+   "tooltip_number_format": "0.0",
+   "value_labels_format": "0.0",
+   "y_grid_format": "0",
+   "lines": [
+    {
+     "column": "24 hours",
+     "color": "#1d81a2",
+     "width": "style1",
+     "interpolation": "linear",
+     "symbols": {
+      "shape": "circle",
+      "style": "fill",
+      "on": "every",
+      "size": 5
+     },
+     "value_labels": {
+      "first": true,
+      "last": true,
+      "max_inner_labels": 5
+     }
+    }
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "1989",
+    "24 hours": 95.9
+   },
+   {
+    "Year": "1995",
+    "24 hours": 89.3
+   },
+   {
+    "Year": "2000",
+    "24 hours": 74.1
+   },
+   {
+    "Year": "2005",
+    "24 hours": 59.7
+   },
+   {
+    "Year": "2010",
+    "24 hours": 52.9
+   },
+   {
+    "Year": "2015",
+    "24 hours": 41.1
+   },
+   {
+    "Year": "2017",
+    "24 hours": 32
+   }
+  ],
+  "chart_config": {
+   "title": "24-hour forecast errors fell by two-thirds from 1989 to 2017",
+   "intro": "Average error of forecasts made 24 hours ahead, in selected years",
+   "notes": "Dots mark years with data; the lines between them do not show year-to-year changes. The unit of measurement was not given in the source data.",
+   "aria_description": "Line chart of 24-hour forecast errors, falling at every measured point: 95.9 in 1989, 89.3 in 1995, 74.1 in 2000, 59.7 in 2005, 52.9 in 2010, 41.1 in 2015 and 32.0 in 2017.",
+   "custom_range_y": [
+    0,
+    100
+   ],
+   "custom_ticks_x": [
+    "1989",
+    "1995",
+    "2000",
+    "2005",
+    "2010",
+    "2015",
+    "2017"
+   ],
+   "x_grid_format": "YYYY",
+   "tooltip_x_format": "YYYY",
+   "tooltip_number_format": "0.0",
+   "value_labels_format": "0.0",
+   "y_grid_format": "0",
+   "lines": [
+    {
+     "column": "24 hours",
+     "color": "#1d81a2",
+     "width": "style1",
+     "interpolation": "linear",
+     "symbols": {
+      "shape": "circle",
+      "style": "fill",
+      "on": "every",
+      "size": 5
+     },
+     "value_labels": {
+      "first": true,
+      "last": true,
+      "max_inner_labels": 5
+     }
+    }
+   ]
+  }
+ },
+ "reply": "**24-hour forecast errors fell steadily, from 95.9 in 1989 to 32.0 in 2017, a drop of about two-thirds (67%).** Each year in your data is lower than the one before it.\n\nI made a line chart titled \"24-hour forecast errors fell by two-thirds from 1989 to 2017\". It isn't published yet: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Check how it looks before you use it.** The preview and the exported image both showed three generic bars instead of this chart, so I haven't seen it drawn. The saved chart type, data and settings are correct.\n\n- **What it shows:** only the 24-hour line, since that's what the question asks about. The axis starts at zero, and the years are spaced by their actual gaps. Every data point has a dot, and the chart is set to label the values.\n- **Missing details:** your data didn't give a unit or a source. A note on the chart says the unit wasn't given, and the source is blank. If you send me both, I'll add them.",
+ "looked_up": true,
+ "seconds": 25.3,
+ "cost_usd": 0.327535,
+ "input_tokens": 165248,
+ "output_tokens": 1828
+}

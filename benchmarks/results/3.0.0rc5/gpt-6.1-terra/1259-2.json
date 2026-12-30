@@ -1,0 +1,54 @@
+{
+ "task_id": "1259",
+ "model": "gpt-6.1-terra",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Men’s total market work decreased by 18.6% from 1965 to 1985",
+   "intro": "Total market work fell from 51.42 to 41.88.",
+   "notes": "Percentage decrease: (51.42 − 41.88) / 51.42 × 100.",
+   "show_value_labels": true,
+   "sort_bars": false
+  },
+  "data": [
+   {
+    "Year": "1965",
+    "Total market work": 51.42
+   },
+   {
+    "Year": "1985",
+    "Total market work": 41.88
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Men’s total market work decreased by 18.6% from 1965 to 1985",
+   "intro": "Total market work fell from 51.42 to 41.88.",
+   "notes": "Percentage decrease: (51.42 − 41.88) / 51.42 × 100.",
+   "show_value_labels": true,
+   "sort_bars": false
+  },
+  "data": [
+   {
+    "Year": "1965",
+    "Total market work": 51.42
+   },
+   {
+    "Year": "1985",
+    "Total market work": 41.88
+   }
+  ]
+ },
+ "reply": "Men’s total market work decreased by **18.6%** from 1965 to 1985.\n\n[Edit the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 11.5,
+ "cost_usd": null,
+ "input_tokens": 29794,
+ "output_tokens": 267
+}

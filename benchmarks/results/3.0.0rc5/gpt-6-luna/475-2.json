@@ -1,0 +1,146 @@
+{
+ "task_id": "475",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "waterfall",
+  "data": [
+   {
+    "Year": "2008",
+    "Change": 39713.1
+   },
+   {
+    "Year": "2009",
+    "Change": -32.8
+   },
+   {
+    "Year": "2010*",
+    "Change": 2909.6
+   },
+   {
+    "Year": "2011",
+    "Change": -1576.5
+   },
+   {
+    "Year": "2012",
+    "Change": 2017.7
+   },
+   {
+    "Year": "2013",
+    "Change": -399.4
+   },
+   {
+    "Year": "2014",
+    "Change": 958.0
+   },
+   {
+    "Year": "2015",
+    "Change": 2288.3
+   },
+   {
+    "Year": "2016",
+    "Change": 1588.7
+   },
+   {
+    "Year": "2017",
+    "Change": -1555.3
+   },
+   {
+    "Year": "2018",
+    "Change": 1547.1
+   }
+  ],
+  "chart_config": {
+   "title": "Turnover rose by €7,745.4 million from 2008 to 2018",
+   "intro": "Annual changes in turnover, in million euros. Net increase: €7,745.4 million.",
+   "notes": "* As marked in the supplied data. The 2008 value is the starting total; the 2018 column shows the ending total.",
+   "source_name": "Provided data",
+   "data_format": "differences",
+   "start_column_enabled": true,
+   "start_column_type": "total",
+   "start_column_label": "2008",
+   "end_column_enabled": true,
+   "end_column_label": "2018 total",
+   "difference_labels_enabled": true,
+   "difference_labels_format": "0,0.[0]",
+   "value_labels_enabled": true,
+   "value_labels_format": "0,0.[0]",
+   "y_grid_format": "0,0"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "waterfall",
+  "data": [
+   {
+    "Year": "2008",
+    "Change": 39713.1
+   },
+   {
+    "Year": "2009",
+    "Change": -32.8
+   },
+   {
+    "Year": "2010*",
+    "Change": 2909.6
+   },
+   {
+    "Year": "2011",
+    "Change": -1576.5
+   },
+   {
+    "Year": "2012",
+    "Change": 2017.7
+   },
+   {
+    "Year": "2013",
+    "Change": -399.4
+   },
+   {
+    "Year": "2014",
+    "Change": 958.0
+   },
+   {
+    "Year": "2015",
+    "Change": 2288.3
+   },
+   {
+    "Year": "2016",
+    "Change": 1588.7
+   },
+   {
+    "Year": "2017",
+    "Change": -1555.3
+   },
+   {
+    "Year": "2018",
+    "Change": 1547.1
+   }
+  ],
+  "chart_config": {
+   "title": "Turnover rose by €7,745.4 million from 2008 to 2018",
+   "intro": "Annual changes in turnover, in million euros. Net increase: €7,745.4 million.",
+   "notes": "* As marked in the supplied data. The 2008 value is the starting total; the 2018 column shows the ending total.",
+   "source_name": "Provided data",
+   "data_format": "differences",
+   "start_column_enabled": true,
+   "start_column_type": "total",
+   "start_column_label": "2008",
+   "end_column_enabled": true,
+   "end_column_label": "2018 total",
+   "difference_labels_enabled": true,
+   "difference_labels_format": "0,0.[0]",
+   "value_labels_enabled": true,
+   "value_labels_format": "0,0.[0]",
+   "y_grid_format": "0,0"
+  }
+ },
+ "reply": "Created the [Datawrapper waterfall chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nTurnover increased by **€7,745.4 million** from 2008 to 2018, rising from €39,713.1 million to €47,458.5 million.",
+ "looked_up": true,
+ "seconds": 23.4,
+ "cost_usd": null,
+ "input_tokens": 81264,
+ "output_tokens": 1771
+}

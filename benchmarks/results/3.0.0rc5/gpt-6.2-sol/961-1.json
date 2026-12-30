@@ -1,0 +1,65 @@
+{
+ "task_id": "961",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": "Characteristic,Share of respondents\nExtremely positive,0.72\nSomewhat positive,0.22\nNeutral,0.05\nSomewhat negative,\nExtremely Negative,",
+  "chart_config": {
+   "title": "94% of respondents gave a positive sentiment",
+   "intro": "72% were extremely positive and 22% were somewhat positive.",
+   "notes": "Shares were not reported for Somewhat negative or Extremely Negative. Those categories are shown without bars.",
+   "label_column": "Characteristic",
+   "bar_column": "Share of respondents",
+   "value_label_format": "0%",
+   "show_value_labels": true,
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    1
+   ]
+  }
+ },
+ "rejected": "[{'type': 'text', 'text': 'Error in create_chart: Error calling tool \\'create_chart\\': CSV strings are not supported. Please save to a file first.\\n\\nOptions:\\n  1. Save CSV to a file and pass the file path\\n  2. Parse CSV to list of dicts: [{\"col\": val}, ...]\\n  3. Parse CSV to dict of arrays: {\"col\": [vals]}\\n\\nExample:\\n  data = [{\"year\": 2020, \"value\": 100}, {\"year\": 2021, \"value\": 150}]'}]",
+ "accepted": {
+  "chart_type": "bar",
+  "data": {
+   "Characteristic": [
+    "Extremely positive",
+    "Somewhat positive",
+    "Neutral",
+    "Somewhat negative",
+    "Extremely Negative"
+   ],
+   "Share of respondents": [
+    0.72,
+    0.22,
+    0.05,
+    null,
+    null
+   ]
+  },
+  "chart_config": {
+   "title": "94% of respondents gave a positive sentiment",
+   "intro": "72% were extremely positive and 22% were somewhat positive.",
+   "notes": "Shares were not reported for Somewhat negative or Extremely Negative.",
+   "label_column": "Characteristic",
+   "bar_column": "Share of respondents",
+   "value_label_format": "0%",
+   "show_value_labels": true,
+   "sort_bars": false,
+   "custom_range": [
+    0,
+    1
+   ]
+  }
+ },
+ "reply": "**94% of respondents gave a positive response** (72% extremely positive + 22% somewhat positive).\n\nThe bar chart includes all five sentiment categories. The two negative categories have missing values because the source shows dashes for both. [Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 13.5,
+ "cost_usd": null,
+ "input_tokens": 43442,
+ "output_tokens": 427
+}

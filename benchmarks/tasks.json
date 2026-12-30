@@ -1,0 +1,212 @@
+[
+ {
+  "id": "1408",
+  "title": "Cable news at its peak",
+  "question": "In which year did \"Cable news networks\" reach its peak value between 2002 and 2010?",
+  "table": "Year, Local news programming, 30 Broadcast network news, Cable news networks\n2002, 0, 30, 0\n'03, 0, 0, 0\n'04, 0, 29, 40\n05, 16, 0, 43\n06, 13, 27, 0\n107, 18, 27, 0\n08, 0, 24, 40\n109, 16, 24, 39\n2010, 16, 22, 36",
+  "unanswerable": null
+ },
+ {
+  "id": "1259",
+  "title": "Men's market work, 1965 to 1985",
+  "question": "By what percentage did Total Market Work for Men decrease from 1965 to 1985?",
+  "table": "Entity, 1965, 1970, 1975, 1980, 1985\nTotal Market Work (Men), 51.42, nan, 45.36, nan, 41.88\nTotal Non Market Work (Women), 34.8, nan, 29.0, nan, 26.26\nTotal Market Work (Women), 20.14, nan, 20.13, nan, 24.28\nTotal Non Market Work (Men), 9.77, nan, 10.71, nan, 13.67",
+  "unanswerable": null
+ },
+ {
+  "id": "1222",
+  "title": "24-hour forecast errors",
+  "question": "What is the overall trend in the 24-hour forecast errors from 1989 to 2017?",
+  "table": "Entity, 1989, 1995, 2000, 2005, 2010, 2015, 2017\n24 hours, 95.9, 89.3, 74.1, 59.7, 52.9, 41.1, 32.0\n48 hours, 195.9, 166.2, 137.5, 106.4, 88.1, 77.4, 56.4\n72 hours, 293.1, 244.4, 229.1, 156.2, 129.4, 125.2, 87.7\n96 hours, nan, nan, nan, 219.8, 166.0, 188.0, 113.5\n120 hours, nan, nan, nan, 285.6, 186.7, 241.4, 155.7",
+  "unanswerable": null
+ },
+ {
+  "id": "1602",
+  "title": "Chad, Cape Verde and their region",
+  "question": "How have the values for Chad, Cape Verde, and Northern Africa and Western Asia changed from 2006 to 2015, and what patterns or trends can be observed over time for these entities?",
+  "table": "Entity, 2006, 2008, 2010, 2012, 2014, 2015\nChad, 1.21, 0.99, 0.85, 0.77, 0.74, 0.69\nCape Verde, 0.49, 0.38, 0.36, 0.36, 0.35, 0.36\nNorthern Africa and Western Asia, 0.059, 0.061, 0.064, 0.067, 0.071, 0.073",
+  "unanswerable": null
+ },
+ {
+  "id": "1212",
+  "title": "When Remain overtook Leave",
+  "question": "In which year did the 'Remain in EU' preference surpass the 'Leave EU' preference?",
+  "table": "Year, Leave EU, Remain in ELU\n2013, 46, 0\n2014, 0, 50\n2015, 36, 55",
+  "unanswerable": null
+ },
+ {
+  "id": "1300",
+  "title": "Support for the Democratic Party",
+  "question": "What is the overall trend in the Democratic Party's support from May 2008 to March 2012?",
+  "table": "Year, Democratic Party, Republican Party\nMay 2008, 55, 39\nApril 2009, 48, 40\nApril 2010, 50, 37\nMarch 2011, 48, 0\nMarch 2012, 49, 36",
+  "unanswerable": null
+ },
+ {
+  "id": "1712",
+  "title": "Monthly unique visitors",
+  "question": "What trends and patterns can be observed in the number of unique visitors from July 2020 to March 2021? Are there any notable fluctuations or anomalies in the data over this period?",
+  "table": "Characteristic, Number of unique visitors in millions\nMar 2021, 1687\nFeb 2021, 1591\nJan 2021, 1797\nDec 2020, 1735\nNov 2020, 1627\nOct 2020, 1617\nSep 2020, 1557\nAug 2020, 1648\nJul 2020, 1611",
+  "unanswerable": null
+ },
+ {
+  "id": "1706",
+  "title": "Growth in the number of residents",
+  "question": "How has the annual percentage growth rate of the number of residents changed from 2010 to 2020, and what trends or patterns can be identified from these changes?",
+  "table": "Characteristic, Number of residents\n2010, 2788433\n2011, 2813619\n2012, 2844256\n2013, 2881451\n2014, 2928605\n2015, 2985475\n2016, 3051607\n2017, 3110278\n2018, 3158674\n2019, 3200120\n2020, 3243963",
+  "unanswerable": null
+ },
+ {
+  "id": "1773",
+  "title": "Growth in market value",
+  "question": "What trends and anomalies can be observed in the growth in market value from 2012 to 2017*, and how did the significant decline in 2015 impact the overall growth pattern over these years?",
+  "table": "Characteristic, Growth in market value\n2017*, 3.5%\n2016, 1%\n2015, -9%\n2014, 2%\n2013, 3.6%\n2012, 6%",
+  "unanswerable": null
+ },
+ {
+  "id": "1756",
+  "title": "Countries receiving remittances",
+  "question": "Which countries receive the highest remittances, and are there any outliers or patterns in the remittance amounts across these countries?",
+  "table": "Characteristic, Remittance in million U.S. dollars\nIndonesia, 2152\nPhilippines, 1962\nThailand, 586\nChina, 335\nIndia, 287\nBangladesh, 208\nNepal, 190\nVietnam, 130\nPakistan, 67\nFrance, 40\nUnited States, 32\nJapan, 27\nNigeria, 27\nMyanmar, 19\nAustralia, 14\nSri Lanka, 14\nSouth Korea, 12\nGuatemala, 8",
+  "unanswerable": null
+ },
+ {
+  "id": "1594",
+  "title": "What drinkers and publicans like in beer",
+  "question": "How do the preferences for different beer characteristics compare between Drinkers and Publicans, and what patterns or anomalies can be observed from their responses?",
+  "table": "Characteristic, Drinkers, Publicans\nBeer from a small brewer, 58%, 58%\nA small batch of beer or limited edition beer, 53%, 59%\nA beer you don't find in many places, 49%, 49%\nA beer made with a certain type of hops, 29%, 33%\nQuirky looking keg beers with unusual names, 30%, 29%\nVery hoppy, American style, ales, 19%, 32%\nAny cask ale, 5%, 8%",
+  "unanswerable": null
+ },
+ {
+  "id": "961",
+  "title": "Positive and negative sentiment",
+  "question": "What is the combined share of respondents who gave a positive sentiment (Extremely positive + Somewhat positive)? Include a bar chart of all sentiment categories.",
+  "table": "Characteristic, Share of respondents\nExtremely positive, 72%\nSomewhat positive, 22%\nNeutral, 5%\nSomewhat negative, -\nExtremely Negative, -",
+  "unanswerable": null
+ },
+ {
+  "id": "1240",
+  "title": "Fastest growth, 1970 to 1981",
+  "question": "Which country had the greatest percentage increase in value from 1970 to 1981?",
+  "table": "Entity, 1961, 1965, 1970, 1975, 1981\nTanzania, 0.6024, 0.6726, 0.5777, 0.6097, 0.6598\nAngola, 0.3333, 0.3333, 0.4333, 0.4667, 0.4\nCote d'Ivoire, 0.05, 0.05, 0.0365, 0.0563, 0.0846",
+  "unanswerable": null
+ },
+ {
+  "id": "59",
+  "title": "Qatar's share of migrants",
+  "question": "By what factor is the share of migrants in Qatar greater than the mean share in the other countries/groups listed?",
+  "table": "Country, Share of migrants among the population, 2005\nQatar, 77.19\nOECD members, 8.5\nSub-Saharan Africa (excluding high income), 1.8\nChile, 1.7\nMexico, 0.65",
+  "unanswerable": null
+ },
+ {
+  "id": "1586",
+  "title": "Rainy days by city",
+  "question": "Compare the average number of rainy days per year among these cities. Are there any unexpected patterns or anomalies in the distribution, especially in terms of cities that are known for their weather?",
+  "table": "Characteristic, Average number of rainy days per year\nRochester, New York, 167\nBuffalo, New York, 167\nPortland, Oregon, 164\nCleveland, Ohio, 155\nPittsburgh, Pennsylvania, 151\nSeattle, Washington, 149\nColumbus, Ohio, 139\nCincinnati, Ohio, 137\nMiami, Florida, 135\nDetroit, Michigan, 135",
+  "unanswerable": null
+ },
+ {
+  "id": "208",
+  "title": "Largest yearly fall in death rate",
+  "question": "What was the greatest percentage decrease in deaths per 100,000 population from one year to the next during the period from 1999 to 2017?",
+  "table": "Characteristic, Deaths per 100,000 population\n2017.0, 13.5\n2016.0, 13.7\n2015.0, 14.0\n2014.0, 14.1\n2013.0, 14.5\n2012.0, 14.7\n2011.0, 15.1\n2010.0, 15.5\n2009.0, 15.8\n2008.0, 16.5\n2007.0, 16.9\n2006.0, 17.3\n2005.0, 17.6\n2004.0, 18.1\n2003.0, 19.1\n2002.0, 19.8\n2001.0, 20.2\n2000.0, 20.7\n1999.0, 20.9",
+  "unanswerable": null
+ },
+ {
+  "id": "287",
+  "title": "Marriages adding up past 250,000",
+  "question": "Considering the trend of the number of marriages from 2006 to 2020, in which year did the cumulative number of marriages since 2006 first exceed 250,000?",
+  "table": "Characteristic, Number of marriages\n2020, 28539\n2019, 30635\n2018, 32525\n2017, 31777\n2016, 30767\n2015, 28853\n2014, 28331\n2013, 27503\n2012, 28503\n2011, 27198\n2010, 30949\n2009, 32934\n2008, 37376\n2007, 36576\n2006, 36452",
+  "unanswerable": null
+ },
+ {
+  "id": "635",
+  "title": "Biggest swing in net income",
+  "question": "Analyzing the net income data from 2007 to 2014, what is the largest year-over-year change in net income (in millions of U.S dollars) between two consecutive years during this period?",
+  "table": "Characteristic, Net income in million U.S. dollars\n2014.0, 125.6\n2013.0, 92.4\n2012.0, 1048.4\n2011.0, 13.1\n2010.0, -782.5\n2009.0, 248.8\n2008.0, -1525.8\n2007.0, 1396.1",
+  "unanswerable": null
+ },
+ {
+  "id": "475",
+  "title": "Change in annual turnover",
+  "question": "Based on the incremental changes in annual turnover from 2008 to 2018, as shown in a waterfall chart, what is the total net increase or decrease in turnover (in million euros) over this period?",
+  "table": "Characteristic, Annual turnover in million euros\n2018, 47458.5\n2017, 45911.4\n2016, 47466.7\n2015, 45878.0\n2014, 43589.7\n2013, 42631.7\n2012, 43031.1\n2011, 41013.4\n2010*, 42589.9\n2009*, 39680.3\n2008*, 39713.1",
+  "unanswerable": null
+ },
+ {
+  "id": "382",
+  "title": "Store growth, year by year",
+  "question": "Analyzing the incremental changes in the number of stores from 2014 to 2020, determine the year in which the largest percentage increase over the previous year's store count occurred.",
+  "table": "Characteristic, Number of stores\n2020, 656\n2019, 620\n2018, 576\n2017, 537\n2016, 499\n2015, 425\n2014, 373",
+  "unanswerable": null
+ },
+ {
+  "id": "666",
+  "title": "Biggest jump in subscribers",
+  "question": "Based on the subscribers data provided, calculate the percentage change in subscribers between each consecutive data point. What is the maximum percentage increase observed between any two consecutive data points?",
+  "table": "Characteristic, Subscribers in millions\nJun '20, 72.0\nDec '19, 68.0\nJun '19, 60.0\nNov '18, 56.0\nMay '18, 50.0\nApr' 18, 40.0\nMar '18, 38.0\nSep '17, 30.0\nJun '17, 27.0\nDec '16, 20.0\nSep '16, 17.0\nAug '16, 16.0\nJun '16, 15.0\nMay '16, 14.0\nApr '16, 13.0\nMar '16, 12.0\nFeb '16, 11.0\nJan '16, 10.0\nOct '15*, 6.5",
+  "unanswerable": null
+ },
+ {
+  "id": "1751",
+  "title": "Revenue by business unit",
+  "question": "How do the revenues from different business units compare, and what are the relative contributions of each unit to the total revenue?",
+  "table": "Characteristic, Revenue in billion South Korean won\nSearch platform, 2803.1\nCommerce, 1089.7\nFintech, 677.5\nContents, 460.2\nCloud, 273.7",
+  "unanswerable": null
+ },
+ {
+  "id": "457",
+  "title": "People who never subscribed",
+  "question": "What percentage of respondents who are aware of the service have never subscribed?",
+  "table": "Characteristic, Share of respondents\nI currently subscribe, 8%\nI currently share a password on this account, 2%\nI have subscribed in the past, but not now, 5%\nI have heard of this, but never subscribed, 48%\nI have never heard of this, 37%",
+  "unanswerable": null
+ },
+ {
+  "id": "950",
+  "title": "Cases among people 70 and older",
+  "question": "By what factor does the combined share of cases in the age groups 70 years and older exceed the combined share of cases in all age groups under 70 years old?",
+  "table": "Characteristic, Share of cases\n80 years or older, 54.68%\n70-79 years, 28.44%\n60-69 years, 11.95%\n50-59 years, 3.64%\n40-49 years, 0.75%\n30-39 years, 0.4%\n20-29 years, 0.15%",
+  "unanswerable": null
+ },
+ {
+  "id": "804",
+  "title": "Who likes the amount of news",
+  "question": "Which demographic group exhibits the largest positive difference from the total population in their 'Like the amount of news' percentage, and what is that percentage point difference?",
+  "table": "Entity, Like the amount of news, Are the worn out by amount of news\nCollege, 31, 68\nSome college, 31, 68\nH.S or less, 34, 64\n65+, 33, 65\n50-64, 32, 66\n30-49, 32, 67\nAges 18-29, 33, 66\nFemale, 29, 69\nMale, 36, 63\nBlack, 43, 55\nHispanic, 43, 55\nWhite, 27, 72\nTotal, 32, 66",
+  "unanswerable": null
+ },
+ {
+  "id": "1487",
+  "title": "Importance of policy measures",
+  "question": "Is there a positive correlation between 'Very important' percentages and the total importance ratings among the policy measures?",
+  "table": "Entity, Very important, Somewhat important, Somewhat important.1\nIncrease deportations of immigrants in country illegally, 17, 25, 41\nreduce illegal crossings, 0, 0, 0\nIncrease security along U.S-Mexico border to, 34, 32, 66\nImprove security of country's borders, 42, 34, 76\nto escape violence and war, 0, 0, 0\nTake in civilian refugees from trying countries where people are violence and to escape war, 42, 37, 79\nEstablish way for most immigrants in U.S illegally to stay legally, 54, 29, 83",
+  "unanswerable": null
+ },
+ {
+  "id": "1251",
+  "title": "India and Greece compared",
+  "question": "Between India and Greece, which country had a higher percentage growth in values from 2003 to 2009?",
+  "table": "Entity, 2003, 2004, 2005, 2006, 2007, 2008, 2009\nIndia, 2.125, 3.0, 4.4339, 6.315, 7.8445, 10.2425, 10.925\nGreece, 0.371, 0.47, 0.491, 0.749, 0.846, 1.022, 1.171\nJordan, 0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0014, 0.0014",
+  "unanswerable": null
+ },
+ {
+  "id": "347",
+  "title": "Technology sector growth",
+  "question": "Using the provided data, identify the year in which the GDP growth rate for the technology sector peaked, and determine the value of that peak.",
+  "table": "Characteristic, GDP growth compared to previous year\n2026*, 1.58%\n2025*, 1.57%\n2024*, 1.56%\n2023*, 1.39%\n2022*, 1.05%\n2021*, 0.6%\n2020*, -3.5%\n2019, 1.44%\n2018, 4.04%\n2017, 3.5%\n2016, 3.78%",
+  "unanswerable": "The table gives GDP growth but never mentions the technology sector, so the question cannot be answered from it."
+ },
+ {
+  "id": "367",
+  "title": "June ad spending",
+  "question": "Based on the provided data from 2013 to 2020, calculate the average monthly ad expenditure for the month of June across these years, and determine the percentage increase in June ad expenditure from 2019 to 2020.",
+  "table": "Characteristic, Ad expenditure in million U.S. dollars\n2020.0, 516.8\n2019.0, 551.5\n2018.0, 524.3\n2017.0, 642.3\n2016.0, 634.9\n2015.0, 717.85\n2014.0, 733.2\n2013.0, 750.2",
+  "unanswerable": "The table only has yearly figures, so nothing can be said about June."
+ },
+ {
+  "id": "537",
+  "title": "Left- and right-handed batters",
+  "question": "Based on the proportion of games played by each player, determine the percentage of games contributed by left-handed batters, and compare it to the percentage contributed by right-handed batters. Which group has a larger share?",
+  "table": "Characteristic, Number of games played\nEdgar Martinez, 2055\nIchiro Suzuki, 1861\nKen Griffey Jr., 1685\nJay Buhner, 1440\nKyle Seager, 1321\nDan Wilson, 1251\nAlvin Davis, 1166\nHarold Reynolds, 1155\nRaul Ibanez, 1110\nJose Lopez, 873",
+  "unanswerable": "The table lists games played but not which side anyone batted from."
+ }
+]

@@ -1,0 +1,74 @@
+{
+ "task_id": "382",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "Percent increase over previous year": [
+    13.9,
+    17.4,
+    7.6,
+    7.3,
+    7.6,
+    5.8
+   ]
+  },
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "Year-over-year percentage increase in the number of stores, 2015–2020. The largest increase was in 2016 (+17.4%, from 425 to 499 stores).",
+   "source_name": "Store count data provided by user",
+   "show_value_labels": "always",
+   "y_grid_labels": "outside",
+   "sort_values": false,
+   "notes": "Percentage increase = (stores this year − stores previous year) ÷ stores previous year × 100. Store counts: 2014: 373; 2015: 425; 2016: 499; 2017: 537; 2018: 576; 2019: 620; 2020: 656."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020"
+   ],
+   "Percent increase over previous year": [
+    13.9,
+    17.4,
+    7.6,
+    7.3,
+    7.6,
+    5.8
+   ]
+  },
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "Year-over-year percentage increase in the number of stores, 2015–2020. The largest increase was in 2016 (+17.4%, from 425 to 499 stores).",
+   "source_name": "Store count data provided by user",
+   "show_value_labels": "always",
+   "y_grid_labels": "outside",
+   "sort_values": false,
+   "notes": "Percentage increase = (stores this year − stores previous year) ÷ stores previous year × 100. Store counts: 2014: 373; 2015: 425; 2016: 499; 2017: 537; 2018: 576; 2019: 620; 2020: 656."
+  }
+ },
+ "reply": "The chart is created: https://app.datawrapper.de/edit/fake1/visualize#refine (chart ID `fake1`, not published).\n\n**Answer: 2016** had the largest percentage increase over the previous year's store count, at +17.4% (425 to 499 stores).\n\nYear-over-year percentage increases:\n\n| Year | Stores | % increase |\n|------|--------|-----------|\n| 2014 | 373 | – |\n| 2015 | 425 | 13.9% |\n| 2016 | 499 | **17.4%** |\n| 2017 | 537 | 7.6% |\n| 2018 | 576 | 7.3% |\n| 2019 | 620 | 7.6% |\n| 2020 | 656 | 5.8% |\n\nThe chart is a column chart of these six percentage increases (2015–2020), with value labels, the answer in the intro text, and the formula and store counts in the notes.\n\nThe data in the saved chart checks out against the table. The preview image returned by the tool showed three horizontal bars, which doesn't match the six-column chart, so I'd open the edit link to confirm the rendering before using it. I chose the percentage-change chart as the most direct way to show the answer; I can switch to a chart of store counts if you'd prefer.",
+ "looked_up": true,
+ "seconds": 14.6,
+ "cost_usd": 0.002991895,
+ "input_tokens": 62656,
+ "output_tokens": 1992
+}

@@ -1,0 +1,102 @@
+{
+ "task_id": "382",
+ "model": "gpt-6-luna",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2015",
+    "Year-over-year increase": 0.1394101876675603
+   },
+   {
+    "Year": "2016",
+    "Year-over-year increase": 0.17411764705882352
+   },
+   {
+    "Year": "2017",
+    "Year-over-year increase": 0.07615230460921844
+   },
+   {
+    "Year": "2018",
+    "Year-over-year increase": 0.07262569832402235
+   },
+   {
+    "Year": "2019",
+    "Year-over-year increase": 0.0763888888888889
+   },
+   {
+    "Year": "2020",
+    "Year-over-year increase": 0.05806451612903226
+   }
+  ],
+  "chart_config": {
+   "title": "Store growth peaked in 2016",
+   "intro": "Year-over-year increase in store count. The largest rise was 17.4% in 2016.",
+   "source_name": "Store counts provided in prompt",
+   "aria_description": "Column chart showing annual percentage increases in store count from 2015 to 2020. Growth peaked at 17.4 percent in 2016.",
+   "value_column": "Year-over-year increase",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "base_color": "#527DAA",
+   "y_grid": "on",
+   "bar_padding": 35,
+   "sort_values": false
+  },
+  "folder": null
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2015",
+    "Year-over-year increase": 0.1394101876675603
+   },
+   {
+    "Year": "2016",
+    "Year-over-year increase": 0.17411764705882352
+   },
+   {
+    "Year": "2017",
+    "Year-over-year increase": 0.07615230460921844
+   },
+   {
+    "Year": "2018",
+    "Year-over-year increase": 0.07262569832402235
+   },
+   {
+    "Year": "2019",
+    "Year-over-year increase": 0.0763888888888889
+   },
+   {
+    "Year": "2020",
+    "Year-over-year increase": 0.05806451612903226
+   }
+  ],
+  "chart_config": {
+   "title": "Store growth peaked in 2016",
+   "intro": "Year-over-year increase in store count. The largest rise was 17.4% in 2016.",
+   "source_name": "Store counts provided in prompt",
+   "aria_description": "Column chart showing annual percentage increases in store count from 2015 to 2020. Growth peaked at 17.4 percent in 2016.",
+   "value_column": "Year-over-year increase",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "y_grid_format": "0%",
+   "base_color": "#527DAA",
+   "y_grid": "on",
+   "bar_padding": 35,
+   "sort_values": false
+  },
+  "folder": null
+ },
+ "reply": "Created a Datawrapper column chart showing the year-over-year percentage increase in store count.\n\n**2016 had the largest increase: 17.4%** (from 425 to 499 stores).\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 20.2,
+ "cost_usd": null,
+ "input_tokens": 71761,
+ "output_tokens": 1160
+}

@@ -1,0 +1,134 @@
+{
+ "task_id": "1602",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "multiple_line",
+  "data": [
+   {
+    "Year": 2006,
+    "Chad": 1.21,
+    "Cape Verde": 0.49,
+    "Northern Africa and Western Asia": 0.059
+   },
+   {
+    "Year": 2008,
+    "Chad": 0.99,
+    "Cape Verde": 0.38,
+    "Northern Africa and Western Asia": 0.061
+   },
+   {
+    "Year": 2010,
+    "Chad": 0.85,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.064
+   },
+   {
+    "Year": 2012,
+    "Chad": 0.77,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.067
+   },
+   {
+    "Year": 2014,
+    "Chad": 0.74,
+    "Cape Verde": 0.35,
+    "Northern Africa and Western Asia": 0.071
+   },
+   {
+    "Year": 2015,
+    "Chad": 0.69,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.073
+   }
+  ],
+  "chart_config": {
+   "title": "Chad and Cape Verde fell as Northern Africa and Western Asia rose",
+   "intro": "From 2006 to 2015, Chad fell from 1.21 to 0.69 (−43%) and Cape Verde from 0.49 to 0.36 (−27%). Northern Africa and Western Asia rose from 0.059 to 0.073 (+24%). Each panel has its own vertical scale.",
+   "x_column": "Year",
+   "independent_y_scales": true,
+   "independent_y_scales_rounded": false,
+   "grid_layout": "fixedCount",
+   "grid_column": 3,
+   "grid_column_mobile": 1,
+   "grid_row_height_mode": "ratio",
+   "grid_row_height_ratio": 0.6,
+   "interpolation": "linear",
+   "show_tooltips": true,
+   "tooltip_number_format": "0.000",
+   "x_grid": "ticks",
+   "y_grid": "on",
+   "source_name": "Source: user-provided data",
+   "aria_description": "Three small line charts show values from 2006 to 2015. Chad declines at every observation from 1.21 to 0.69. Cape Verde drops from 0.49 to 0.38 by 2008, then levels off around 0.36, ending at 0.36. Northern Africa and Western Asia rises steadily from 0.059 to 0.073."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "multiple_line",
+  "data": [
+   {
+    "Year": 2006,
+    "Chad": 1.21,
+    "Cape Verde": 0.49,
+    "Northern Africa and Western Asia": 0.059
+   },
+   {
+    "Year": 2008,
+    "Chad": 0.99,
+    "Cape Verde": 0.38,
+    "Northern Africa and Western Asia": 0.061
+   },
+   {
+    "Year": 2010,
+    "Chad": 0.85,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.064
+   },
+   {
+    "Year": 2012,
+    "Chad": 0.77,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.067
+   },
+   {
+    "Year": 2014,
+    "Chad": 0.74,
+    "Cape Verde": 0.35,
+    "Northern Africa and Western Asia": 0.071
+   },
+   {
+    "Year": 2015,
+    "Chad": 0.69,
+    "Cape Verde": 0.36,
+    "Northern Africa and Western Asia": 0.073
+   }
+  ],
+  "chart_config": {
+   "title": "Chad and Cape Verde fell as Northern Africa and Western Asia rose",
+   "intro": "From 2006 to 2015, Chad fell from 1.21 to 0.69 (−43%) and Cape Verde from 0.49 to 0.36 (−27%). Northern Africa and Western Asia rose from 0.059 to 0.073 (+24%). Each panel has its own vertical scale.",
+   "x_column": "Year",
+   "independent_y_scales": true,
+   "independent_y_scales_rounded": false,
+   "grid_layout": "fixedCount",
+   "grid_column": 3,
+   "grid_column_mobile": 1,
+   "grid_row_height_mode": "ratio",
+   "grid_row_height_ratio": 0.6,
+   "interpolation": "linear",
+   "show_tooltips": true,
+   "tooltip_number_format": "0.000",
+   "x_grid": "ticks",
+   "y_grid": "on",
+   "source_name": "Source: user-provided data",
+   "aria_description": "Three small line charts show values from 2006 to 2015. Chad declines at every observation from 1.21 to 0.69. Cape Verde drops from 0.49 to 0.38 by 2008, then levels off around 0.36, ending at 0.36. Northern Africa and Western Asia rises steadily from 0.059 to 0.073."
+  }
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine) with three line panels, each using its own vertical scale.\n\nFrom 2006 to 2015, Chad fell from 1.21 to 0.69 (43%); Cape Verde fell from 0.49 to 0.36 (27%), with most of its decline by 2008; and Northern Africa and Western Asia rose steadily from 0.059 to 0.073 (24%).",
+ "looked_up": true,
+ "seconds": 27.3,
+ "cost_usd": null,
+ "input_tokens": 75595,
+ "output_tokens": 1814
+}

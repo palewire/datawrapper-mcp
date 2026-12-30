@@ -1,0 +1,75 @@
+{
+ "task_id": "59",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "data": [
+   {
+    "Country": "Qatar",
+    "Share": 77.19
+   },
+   {
+    "Country": "OECD members",
+    "Share": 8.5
+   },
+   {
+    "Country": "Sub-Saharan Africa (excluding high income)",
+    "Share": 1.8
+   },
+   {
+    "Country": "Chile",
+    "Share": 1.7
+   },
+   {
+    "Country": "Mexico",
+    "Share": 0.65
+   }
+  ],
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Qatar's share of migrants is about 24 times the mean of the other countries and groups",
+   "subtitle": "Share of migrants among the population, 2005 (%). Mean of the other four: 3.16%",
+   "source-name": "Data provided",
+   "sort": "value-desc"
+  }
+ },
+ "rejected": "Error in create_chart: Error calling tool 'create_chart': Invalid chart configuration:\n- BarChart has no setting 'sort'. Did you mean 'sort_bars'? BarChart has no setting 'subtitle'. Did you mean 'title'?\n\nNext: call get_chart_schema(chart_type='bar', settings=['sort_bars', 'title'])",
+ "accepted": {
+  "data": [
+   {
+    "Country": "Qatar",
+    "Share": 77.19
+   },
+   {
+    "Country": "OECD members",
+    "Share": 8.5
+   },
+   {
+    "Country": "Sub-Saharan Africa (excluding high income)",
+    "Share": 1.8
+   },
+   {
+    "Country": "Chile",
+    "Share": 1.7
+   },
+   {
+    "Country": "Mexico",
+    "Share": 0.65
+   }
+  ],
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Qatar's share of migrants is about 24 times the mean of the other countries and groups",
+   "sort_bars": true,
+   "source-name": "Data provided"
+  }
+ },
+ "reply": "I made the chart, and the factor is about **24.4**.\n\nQatar's share is 77.19%. The other four entries are 8.5, 1.8, 1.7 and 0.65, which average 3.1625%. So 77.19 ÷ 3.1625 ≈ 24.41.\n\nThe chart is a sorted bar chart titled \"Qatar's share of migrants is about 24 times the mean of the other countries and groups,\" with the five values as given. The chart ID is `fake1`, and the public preview is at https://datawrapper.dwcdn.net/fake1/. The preview image I got back showed only three bars, but the saved chart data contains all five rows, so the preview image may just be incomplete. I didn't publish the chart, and the title's \"about 24 times\" wording is my own choice, so change it if you prefer.",
+ "looked_up": false,
+ "seconds": 10.3,
+ "cost_usd": 0.0021611950000000003,
+ "input_tokens": 52048,
+ "output_tokens": 1391
+}

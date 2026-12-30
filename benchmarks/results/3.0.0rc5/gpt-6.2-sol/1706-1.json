@@ -1,0 +1,100 @@
+{
+ "task_id": "1706",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": {
+   "Year": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "Annual growth": [
+    0.00903,
+    0.01089,
+    0.01308,
+    0.01636,
+    0.01942,
+    0.02215,
+    0.01923,
+    0.01556,
+    0.01312,
+    0.0137
+   ]
+  },
+  "chart_config": {
+   "title": "Resident growth peaked in 2016, then slowed",
+   "intro": "Annual growth in the number of residents rose from 0.90% in 2011 to 2.22% in 2016, fell to 1.31% in 2019, and edged up to 1.37% in 2020.",
+   "notes": "Each rate compares the resident count with the previous year. The 2010 count is the baseline because no 2009 count was provided.",
+   "source_name": "Resident counts provided by the user",
+   "y_grid_format": "0.0%",
+   "tooltip_number_format": "0.00%",
+   "x_grid_format": "0",
+   "show_tooltips": true,
+   "custom_range_y": [
+    0,
+    0.025
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": {
+   "Year": [
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "Annual growth": [
+    0.00903,
+    0.01089,
+    0.01308,
+    0.01636,
+    0.01942,
+    0.02215,
+    0.01923,
+    0.01556,
+    0.01312,
+    0.0137
+   ]
+  },
+  "chart_config": {
+   "title": "Resident growth peaked in 2016, then slowed",
+   "intro": "Annual growth in the number of residents rose from 0.90% in 2011 to 2.22% in 2016, fell to 1.31% in 2019, and edged up to 1.37% in 2020.",
+   "notes": "Each rate compares the resident count with the previous year. The 2010 count is the baseline because no 2009 count was provided.",
+   "source_name": "Resident counts provided by the user",
+   "y_grid_format": "0.0%",
+   "tooltip_number_format": "0.00%",
+   "x_grid_format": "0",
+   "show_tooltips": true,
+   "custom_range_y": [
+    0,
+    0.025
+   ]
+  }
+ },
+ "reply": "Created a [Datawrapper line chart of annual resident growth](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nThe resident count increased every year. The annual growth rate rose steadily from **0.90% in 2011** to a peak of **2.22% in 2016**, then fell for three consecutive years to **1.31% in 2019** before ticking up to **1.37% in 2020**.\n\nThe chart uses 2010 as the baseline. The first growth rate is for 2011 because the data starts in 2010.",
+ "looked_up": true,
+ "seconds": 11.0,
+ "cost_usd": null,
+ "input_tokens": 32798,
+ "output_tokens": 490
+}

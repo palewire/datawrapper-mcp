@@ -5,3 +5,4 @@ venv
 uv
 __pycache__
 .pytest_cache
+decreas

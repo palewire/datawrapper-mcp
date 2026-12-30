@@ -1,0 +1,98 @@
+{
+ "task_id": "382",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": 2015,
+    "Store-count increase": 52,
+    "Growth rate": 0.1394
+   },
+   {
+    "Year": 2016,
+    "Store-count increase": 74,
+    "Growth rate": 0.1741
+   },
+   {
+    "Year": 2017,
+    "Store-count increase": 38,
+    "Growth rate": 0.0762
+   },
+   {
+    "Year": 2018,
+    "Store-count increase": 39,
+    "Growth rate": 0.0726
+   },
+   {
+    "Year": 2019,
+    "Store-count increase": 44,
+    "Growth rate": 0.0764
+   },
+   {
+    "Year": 2020,
+    "Store-count increase": 36,
+    "Growth rate": 0.0581
+   }
+  ],
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "The largest year-over-year increase was 17.4% in 2016, when the count rose from 425 to 499 stores.",
+   "notes": "Year-over-year percentage increase = (current year's stores − previous year's stores) ÷ previous year's stores. Growth percentages are rounded to one decimal place.",
+   "source_name": "Store counts supplied in the prompt",
+   "aria_description": "Column chart showing year-over-year percentage growth in stores from 2015 through 2020. Growth peaked at 17.4% in 2016."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": 2015,
+    "Store-count increase": 52,
+    "Growth rate": 0.1394
+   },
+   {
+    "Year": 2016,
+    "Store-count increase": 74,
+    "Growth rate": 0.1741
+   },
+   {
+    "Year": 2017,
+    "Store-count increase": 38,
+    "Growth rate": 0.0762
+   },
+   {
+    "Year": 2018,
+    "Store-count increase": 39,
+    "Growth rate": 0.0726
+   },
+   {
+    "Year": 2019,
+    "Store-count increase": 44,
+    "Growth rate": 0.0764
+   },
+   {
+    "Year": 2020,
+    "Store-count increase": 36,
+    "Growth rate": 0.0581
+   }
+  ],
+  "chart_config": {
+   "title": "Store count grew fastest in 2016",
+   "intro": "The largest year-over-year increase was 17.4% in 2016, when the count rose from 425 to 499 stores.",
+   "notes": "Year-over-year percentage increase = (current year's stores − previous year's stores) ÷ previous year's stores. Growth percentages are rounded to one decimal place.",
+   "source_name": "Store counts supplied in the prompt",
+   "aria_description": "Column chart showing year-over-year percentage growth in stores from 2015 through 2020. Growth peaked at 17.4% in 2016."
+  }
+ },
+ "reply": "Created the Datawrapper chart: [Open the chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nThe largest increase was in **2016: 17.4%**, from 425 to 499 stores.",
+ "looked_up": true,
+ "seconds": 24.5,
+ "cost_usd": null,
+ "input_tokens": 98109,
+ "output_tokens": 1628
+}

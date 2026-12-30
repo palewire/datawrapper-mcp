@@ -1,0 +1,116 @@
+{
+ "task_id": "961",
+ "model": "opus",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-opus-5-6",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Sentiment": "Extremely positive",
+    "Share of respondents": 72
+   },
+   {
+    "Sentiment": "Somewhat positive",
+    "Share of respondents": 22
+   },
+   {
+    "Sentiment": "Neutral",
+    "Share of respondents": 5
+   },
+   {
+    "Sentiment": "Somewhat negative",
+    "Share of respondents": null
+   },
+   {
+    "Sentiment": "Extremely negative",
+    "Share of respondents": null
+   }
+  ],
+  "chart_config": {
+   "title": "94% of respondents gave a positive sentiment",
+   "intro": "Share of respondents by sentiment. <b style=\"color:#15607a\">Extremely positive</b> (72%) and <b style=\"color:#15607a\">somewhat positive</b> (22%) add up to 94%.",
+   "notes": "The source data gives no figure for the two negative categories. The reported shares add up to 99%.",
+   "aria_description": "Bar chart of respondents by sentiment: extremely positive 72%, somewhat positive 22%, neutral 5%. No figures were reported for somewhat negative or extremely negative. The two positive categories total 94%.",
+   "label_column": "Sentiment",
+   "bar_column": "Share of respondents",
+   "show_value_labels": true,
+   "value_label_format": "0%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "thick_bars": true,
+   "sort_bars": false,
+   "base_color": "#b3b3b3",
+   "color_column": "Sentiment",
+   "color_category": {
+    "Extremely positive": "#15607a",
+    "Somewhat positive": "#15607a",
+    "Neutral": "#b3b3b3",
+    "Somewhat negative": "#b3b3b3",
+    "Extremely negative": "#b3b3b3"
+   },
+   "show_color_key": false
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Sentiment": "Extremely positive",
+    "Share of respondents": 72
+   },
+   {
+    "Sentiment": "Somewhat positive",
+    "Share of respondents": 22
+   },
+   {
+    "Sentiment": "Neutral",
+    "Share of respondents": 5
+   },
+   {
+    "Sentiment": "Somewhat negative",
+    "Share of respondents": null
+   },
+   {
+    "Sentiment": "Extremely negative",
+    "Share of respondents": null
+   }
+  ],
+  "chart_config": {
+   "title": "94% of respondents gave a positive sentiment",
+   "intro": "Share of respondents by sentiment. <b style=\"color:#15607a\">Extremely positive</b> (72%) and <b style=\"color:#15607a\">somewhat positive</b> (22%) add up to 94%.",
+   "notes": "The source data gives no figure for the two negative categories. The reported shares add up to 99%.",
+   "aria_description": "Bar chart of respondents by sentiment: extremely positive 72%, somewhat positive 22%, neutral 5%. No figures were reported for somewhat negative or extremely negative. The two positive categories total 94%.",
+   "label_column": "Sentiment",
+   "bar_column": "Share of respondents",
+   "show_value_labels": true,
+   "value_label_format": "0%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "thick_bars": true,
+   "sort_bars": false,
+   "base_color": "#b3b3b3",
+   "color_column": "Sentiment",
+   "color_category": {
+    "Extremely positive": "#15607a",
+    "Somewhat positive": "#15607a",
+    "Neutral": "#b3b3b3",
+    "Somewhat negative": "#b3b3b3",
+    "Extremely negative": "#b3b3b3"
+   },
+   "show_color_key": false
+  }
+ },
+ "reply": "**94% of respondents gave a positive sentiment:** 72% extremely positive plus 22% somewhat positive.\n\nI made a bar chart with that answer as its title. It's an unpublished draft: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n- **Categories:** all five are included, in their original order from extremely positive to extremely negative. The two positive bars are set to dark teal and the rest to gray.\n- **Missing values:** your data has \"-\" for both negative categories, so I left them blank instead of plotting 0%. A note on the chart says no figure was given, and that the reported shares add up to 99%.\n- **Check before publishing:** I couldn't confirm how the chart looks. The preview and the exported image both showed the same generic three-bar picture, with no text and the wrong proportions. The saved data and settings are correct, but open the link to check the colors, labels and blank rows.\n\nI didn't add a source line because you didn't mention one. If you send me the survey name or a link, I can add it.",
+ "looked_up": true,
+ "seconds": 20.7,
+ "cost_usd": 0.20855,
+ "input_tokens": 97176,
+ "output_tokens": 1632
+}

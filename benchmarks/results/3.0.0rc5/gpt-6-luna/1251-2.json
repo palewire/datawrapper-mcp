@@ -1,0 +1,114 @@
+{
+ "task_id": "1251",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": 2003,
+    "India": 2.125,
+    "Greece": 0.371
+   },
+   {
+    "Year": 2004,
+    "India": 3.0,
+    "Greece": 0.47
+   },
+   {
+    "Year": 2005,
+    "India": 4.4339,
+    "Greece": 0.491
+   },
+   {
+    "Year": 2006,
+    "India": 6.315,
+    "Greece": 0.749
+   },
+   {
+    "Year": 2007,
+    "India": 7.8445,
+    "Greece": 0.846
+   },
+   {
+    "Year": 2008,
+    "India": 10.2425,
+    "Greece": 1.022
+   },
+   {
+    "Year": 2009,
+    "India": 10.925,
+    "Greece": 1.171
+   }
+  ],
+  "chart_config": {
+   "title": "India had the higher percentage growth, 2003–2009",
+   "intro": "India’s value rose 414% (2.125 to 10.925), compared with 216% for Greece (0.371 to 1.171).",
+   "source_name": "User-provided data",
+   "x_column": "Year",
+   "y_grid": "on",
+   "scale_y": "linear",
+   "show_tooltips": true,
+   "aria_description": "Line chart comparing values for India and Greece from 2003 to 2009. India's value increased from 2.125 to 10.925, a 414 percent rise. Greece's increased from 0.371 to 1.171, a 216 percent rise."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": 2003,
+    "India": 2.125,
+    "Greece": 0.371
+   },
+   {
+    "Year": 2004,
+    "India": 3.0,
+    "Greece": 0.47
+   },
+   {
+    "Year": 2005,
+    "India": 4.4339,
+    "Greece": 0.491
+   },
+   {
+    "Year": 2006,
+    "India": 6.315,
+    "Greece": 0.749
+   },
+   {
+    "Year": 2007,
+    "India": 7.8445,
+    "Greece": 0.846
+   },
+   {
+    "Year": 2008,
+    "India": 10.2425,
+    "Greece": 1.022
+   },
+   {
+    "Year": 2009,
+    "India": 10.925,
+    "Greece": 1.171
+   }
+  ],
+  "chart_config": {
+   "title": "India had the higher percentage growth, 2003–2009",
+   "intro": "India’s value rose 414% (2.125 to 10.925), compared with 216% for Greece (0.371 to 1.171).",
+   "source_name": "User-provided data",
+   "x_column": "Year",
+   "y_grid": "on",
+   "scale_y": "linear",
+   "show_tooltips": true,
+   "aria_description": "Line chart comparing values for India and Greece from 2003 to 2009. India's value increased from 2.125 to 10.925, a 414 percent rise. Greece's increased from 0.371 to 1.171, a 216 percent rise."
+  }
+ },
+ "reply": "Created the Datawrapper line chart: [Open the chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIndia had the higher percentage growth from 2003 to 2009: **414%**, compared with **216%** for Greece. The chart is an unpublished draft.",
+ "looked_up": true,
+ "seconds": 11.9,
+ "cost_usd": null,
+ "input_tokens": 28471,
+ "output_tokens": 733
+}

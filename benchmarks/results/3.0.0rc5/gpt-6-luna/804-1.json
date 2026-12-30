@@ -1,0 +1,200 @@
+{
+ "task_id": "804",
+ "model": "gpt-6-luna",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Group": "Black",
+    "Difference (percentage points)": 11,
+    "Highlight": "Largest difference"
+   },
+   {
+    "Group": "Hispanic",
+    "Difference (percentage points)": 11,
+    "Highlight": "Largest difference"
+   },
+   {
+    "Group": "Male",
+    "Difference (percentage points)": 4,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "H.S. or less",
+    "Difference (percentage points)": 2,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "65+",
+    "Difference (percentage points)": 1,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "Ages 18–29",
+    "Difference (percentage points)": 1,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "30–49",
+    "Difference (percentage points)": 0,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "50–64",
+    "Difference (percentage points)": 0,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "College",
+    "Difference (percentage points)": -1,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "Some college",
+    "Difference (percentage points)": -1,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "Female",
+    "Difference (percentage points)": -3,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "White",
+    "Difference (percentage points)": -5,
+    "Highlight": "Other groups"
+   }
+  ],
+  "chart_config": {
+   "title": "Black and Hispanic respondents: largest increase at 11 percentage points",
+   "intro": "Difference in “Like the amount of news” versus the total population (32%).",
+   "notes": "Positive values mean a higher share than the total; negative values mean a lower share. Based on the data provided.",
+   "label_column": "Group",
+   "bar_column": "Difference (percentage points)",
+   "show_value_labels": true,
+   "value_label_format": "+0",
+   "custom_range": [
+    -6,
+    12
+   ],
+   "custom_grid_lines": [
+    -5,
+    0,
+    5,
+    10
+   ],
+   "color_column": "Highlight",
+   "color_category": {
+    "Largest difference": "#D65F00",
+    "Other groups": "#B8C5CC"
+   },
+   "color_by_column": true,
+   "sort_bars": false,
+   "reverse_order": false,
+   "aria_description": "Horizontal bar chart showing each group’s difference from the total population’s 32% who like the amount of news. Black and Hispanic respondents tie for the largest positive difference at plus 11 percentage points. Male respondents are plus 4 points; H.S. or less plus 2; ages 18–29 and 65+ plus 1; ages 30–49 and 50–64 equal the total; college and some college minus 1; female minus 3; white minus 5."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Group": "Black",
+    "Difference (percentage points)": 11,
+    "Highlight": "Largest difference"
+   },
+   {
+    "Group": "Hispanic",
+    "Difference (percentage points)": 11,
+    "Highlight": "Largest difference"
+   },
+   {
+    "Group": "Male",
+    "Difference (percentage points)": 4,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "H.S. or less",
+    "Difference (percentage points)": 2,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "65+",
+    "Difference (percentage points)": 1,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "Ages 18–29",
+    "Difference (percentage points)": 1,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "30–49",
+    "Difference (percentage points)": 0,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "50–64",
+    "Difference (percentage points)": 0,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "College",
+    "Difference (percentage points)": -1,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "Some college",
+    "Difference (percentage points)": -1,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "Female",
+    "Difference (percentage points)": -3,
+    "Highlight": "Other groups"
+   },
+   {
+    "Group": "White",
+    "Difference (percentage points)": -5,
+    "Highlight": "Other groups"
+   }
+  ],
+  "chart_config": {
+   "title": "Black and Hispanic respondents: largest increase at 11 percentage points",
+   "intro": "Difference in “Like the amount of news” versus the total population (32%).",
+   "notes": "Positive values mean a higher share than the total; negative values mean a lower share. Based on the data provided.",
+   "label_column": "Group",
+   "bar_column": "Difference (percentage points)",
+   "show_value_labels": true,
+   "value_label_format": "+0",
+   "custom_range": [
+    -6,
+    12
+   ],
+   "custom_grid_lines": [
+    -5,
+    0,
+    5,
+    10
+   ],
+   "color_column": "Highlight",
+   "color_category": {
+    "Largest difference": "#D65F00",
+    "Other groups": "#B8C5CC"
+   },
+   "color_by_column": true,
+   "sort_bars": false,
+   "reverse_order": false,
+   "aria_description": "Horizontal bar chart showing each group’s difference from the total population’s 32% who like the amount of news. Black and Hispanic respondents tie for the largest positive difference at plus 11 percentage points. Male respondents are plus 4 points; H.S. or less plus 2; ages 18–29 and 65+ plus 1; ages 30–49 and 50–64 equal the total; college and some college minus 1; female minus 3; white minus 5."
+  }
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). Black and Hispanic respondents tie for the largest positive difference: **11 percentage points above the total** (43% vs. 32%).",
+ "looked_up": true,
+ "seconds": 36.6,
+ "cost_usd": null,
+ "input_tokens": 52610,
+ "output_tokens": 1844
+}

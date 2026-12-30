@@ -1,0 +1,128 @@
+{
+ "task_id": "287",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Cumulative marriages first exceeded 250,000 in 2013",
+   "intro": "The running total since 2006 rose from 229,988 in 2012 to 257,491 in 2013.",
+   "show_tooltips": true,
+   "x_grid_format": "0",
+   "y_grid_format": "#,##0",
+   "custom_ticks_y": [
+    0,
+    125000,
+    250000,
+    375000,
+    500000
+   ],
+   "custom_range_y": [
+    0,
+    500000
+   ]
+  },
+  "data": {
+   "Year": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "Cumulative marriages": [
+    36452,
+    73028,
+    110404,
+    143338,
+    174287,
+    201485,
+    229988,
+    257491,
+    285822,
+    314675,
+    345442,
+    377219,
+    409744,
+    440379,
+    468918
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Cumulative marriages first exceeded 250,000 in 2013",
+   "intro": "The running total since 2006 rose from 229,988 in 2012 to 257,491 in 2013.",
+   "show_tooltips": true,
+   "x_grid_format": "0",
+   "y_grid_format": "#,##0",
+   "custom_ticks_y": [
+    0,
+    125000,
+    250000,
+    375000,
+    500000
+   ],
+   "custom_range_y": [
+    0,
+    500000
+   ]
+  },
+  "data": {
+   "Year": [
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ],
+   "Cumulative marriages": [
+    36452,
+    73028,
+    110404,
+    143338,
+    174287,
+    201485,
+    229988,
+    257491,
+    285822,
+    314675,
+    345442,
+    377219,
+    409744,
+    440379,
+    468918
+   ]
+  }
+ },
+ "reply": "The cumulative number of marriages since 2006 first exceeded 250,000 in **2013**, rising from 229,988 in 2012 to 257,491 in 2013.\n\n[Open the Datawrapper line chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 9.9,
+ "cost_usd": null,
+ "input_tokens": 32828,
+ "output_tokens": 391
+}

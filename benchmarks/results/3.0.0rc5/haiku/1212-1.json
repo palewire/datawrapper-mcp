@@ -1,0 +1,66 @@
+{
+ "task_id": "1212",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2013",
+    "Leave EU": 46,
+    "Remain in EU": 0
+   },
+   {
+    "Year": "2014",
+    "Leave EU": 0,
+    "Remain in EU": 50
+   },
+   {
+    "Year": "2015",
+    "Leave EU": 36,
+    "Remain in EU": 55
+   }
+  ],
+  "chart_config": {
+   "title": "'Remain in EU' first surpassed 'Leave EU' in 2014",
+   "intro": "Preference share by year, as given in the source data",
+   "notes": "Zero values appear in the source data for 2013 (Remain) and 2014 (Leave); they may represent missing values rather than true zeros.",
+   "x_column": "Year"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "2013",
+    "Leave EU": 46,
+    "Remain in EU": 0
+   },
+   {
+    "Year": "2014",
+    "Leave EU": 0,
+    "Remain in EU": 50
+   },
+   {
+    "Year": "2015",
+    "Leave EU": 36,
+    "Remain in EU": 55
+   }
+  ],
+  "chart_config": {
+   "title": "'Remain in EU' first surpassed 'Leave EU' in 2014",
+   "intro": "Preference share by year, as given in the source data",
+   "notes": "Zero values appear in the source data for 2013 (Remain) and 2014 (Leave); they may represent missing values rather than true zeros.",
+   "x_column": "Year"
+  }
+ },
+ "reply": "The answer is **2014**. In that year \"Remain in EU\" (50) is the first recorded value above \"Leave EU\" (0). By 2015 the gap is 55 to 36.\n\nThe chart is here: https://datawrapper.dwcdn.net/fake1/ (edit at https://app.datawrapper.de/edit/fake1/visualize#refine). It is a line chart with the title \"'Remain in EU' first surpassed 'Leave EU' in 2014\". I did not publish it.\n\nThings to check:\n- **Zeros may be missing data.** The source has 0 for Remain in 2013 and Leave in 2014. If those are gaps rather than true zeros, the answer still holds on the data as given, but the 2014 \"surpass\" depends on Leave being 0 that year. I added a note on the chart about this.\n- **Column name.** I read \"Remain in ELU\" as \"Remain in EU\".\n- **Preview image.** The preview returned by the tool showed horizontal bars, not a line chart. The saved chart's settings are a line chart with the correct data, so I believe the preview is wrong, but I did not export an image to confirm. Open the link to check it before using the chart.",
+ "looked_up": true,
+ "seconds": 10.7,
+ "cost_usd": 0.002859275,
+ "input_tokens": 63524,
+ "output_tokens": 1668
+}

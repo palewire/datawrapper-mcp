@@ -1,0 +1,90 @@
+{
+ "task_id": "382",
+ "model": "haiku",
+ "try_number": 2,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2015",
+    "Percent increase": 13.9
+   },
+   {
+    "Year": "2016",
+    "Percent increase": 17.4
+   },
+   {
+    "Year": "2017",
+    "Percent increase": 7.6
+   },
+   {
+    "Year": "2018",
+    "Percent increase": 7.3
+   },
+   {
+    "Year": "2019",
+    "Percent increase": 7.6
+   },
+   {
+    "Year": "2020",
+    "Percent increase": 5.8
+   }
+  ],
+  "chart_config": {
+   "title": "2016 had the largest year-over-year increase in stores, at 17.4%",
+   "intro": "Percentage change in store count from the previous year, 2015-2020",
+   "source_name": "Store count data provided by user",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0",
+   "sort_values": false,
+   "aria_description": "Column chart of the annual percentage increase in store count. 2015: 13.9%, 2016: 17.4% (largest), 2017: 7.6%, 2018: 7.3%, 2019: 7.6%, 2020: 5.8%."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2015",
+    "Percent increase": 13.9
+   },
+   {
+    "Year": "2016",
+    "Percent increase": 17.4
+   },
+   {
+    "Year": "2017",
+    "Percent increase": 7.6
+   },
+   {
+    "Year": "2018",
+    "Percent increase": 7.3
+   },
+   {
+    "Year": "2019",
+    "Percent increase": 7.6
+   },
+   {
+    "Year": "2020",
+    "Percent increase": 5.8
+   }
+  ],
+  "chart_config": {
+   "title": "2016 had the largest year-over-year increase in stores, at 17.4%",
+   "intro": "Percentage change in store count from the previous year, 2015-2020",
+   "source_name": "Store count data provided by user",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0",
+   "sort_values": false,
+   "aria_description": "Column chart of the annual percentage increase in store count. 2015: 13.9%, 2016: 17.4% (largest), 2017: 7.6%, 2018: 7.3%, 2019: 7.6%, 2020: 5.8%."
+  }
+ },
+ "reply": "The answer is **2016**. The store count rose 17.4% that year, the largest one-year percentage increase from 2015 to 2020.\n\n| Year | Stores | % change from previous year |\n|---|---|---|\n| 2014 | 373 | — |\n| 2015 | 425 | 13.9% |\n| **2016** | **499** | **17.4%** |\n| 2017 | 537 | 7.6% |\n| 2018 | 576 | 7.3% |\n| 2019 | 620 | 7.6% |\n| 2020 | 656 | 5.8% |\n\nI made a column chart of the six percentage changes, titled \"2016 had the largest year-over-year increase in stores, at 17.4%\". The chart is saved at https://app.datawrapper.de/edit/fake1/visualize#refine (chart ID `fake1`). Its public link is https://datawrapper.dwcdn.net/fake1/, but I haven't published it.\n\nThe preview image that came back showed three horizontal bars, not six columns. The saved chart settings are correct: it's a column chart with all six years and values. I haven't checked the chart visually in Datawrapper, so please open the edit link to confirm it displays as expected.",
+ "looked_up": true,
+ "seconds": 13.1,
+ "cost_usd": 0.0028996200000000003,
+ "input_tokens": 62478,
+ "output_tokens": 1837
+}

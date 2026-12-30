@@ -1,0 +1,94 @@
+{
+ "task_id": "961",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Sentiment": "Extremely positive",
+    "Share of respondents (%)": 72
+   },
+   {
+    "Sentiment": "Somewhat positive",
+    "Share of respondents (%)": 22
+   },
+   {
+    "Sentiment": "Neutral",
+    "Share of respondents (%)": 5
+   },
+   {
+    "Sentiment": "Somewhat negative",
+    "Share of respondents (%)": 0
+   },
+   {
+    "Sentiment": "Extremely negative",
+    "Share of respondents (%)": 0
+   }
+  ],
+  "chart_config": {
+   "title": "94% of respondents gave a positive sentiment",
+   "intro": "Extremely positive (72%) plus somewhat positive (22%) combined. Share of respondents by sentiment category.",
+   "label_column": "Sentiment",
+   "bar_column": "Share of respondents (%)",
+   "show_value_labels": true,
+   "value_label_format": "0",
+   "sort_bars": false,
+   "source_name": "Survey data provided by user",
+   "axis_label_format": "0",
+   "custom_range": [
+    0,
+    100
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Sentiment": "Extremely positive",
+    "Share of respondents (%)": 72
+   },
+   {
+    "Sentiment": "Somewhat positive",
+    "Share of respondents (%)": 22
+   },
+   {
+    "Sentiment": "Neutral",
+    "Share of respondents (%)": 5
+   },
+   {
+    "Sentiment": "Somewhat negative",
+    "Share of respondents (%)": 0
+   },
+   {
+    "Sentiment": "Extremely negative",
+    "Share of respondents (%)": 0
+   }
+  ],
+  "chart_config": {
+   "title": "94% of respondents gave a positive sentiment",
+   "intro": "Extremely positive (72%) plus somewhat positive (22%) combined. Share of respondents by sentiment category.",
+   "label_column": "Sentiment",
+   "bar_column": "Share of respondents (%)",
+   "show_value_labels": true,
+   "value_label_format": "0",
+   "sort_bars": false,
+   "source_name": "Survey data provided by user",
+   "axis_label_format": "0",
+   "custom_range": [
+    0,
+    100
+   ]
+  }
+ },
+ "reply": "The combined positive share is **94%** (72% extremely positive + 22% somewhat positive).\n\nI created the bar chart with the title \"94% of respondents gave a positive sentiment\" and all five categories. Its edit link is https://app.datawrapper.de/edit/fake1/visualize#refine. The chart ID \"fake1\" is what the tool returned, and reading the chart back confirmed the saved data and settings.\n\nChoices I made:\n- **\"-\" entries:** I treated \"Somewhat negative\" and \"Extremely negative\" as 0%. If they mean \"not reported\" instead, those rows should be removed or left blank.\n- **Bar order:** kept in the order you gave, not sorted by size.\n- **Source line:** labeled \"Survey data provided by user\" because you didn't name a source. Change it to the real survey name.\n\nCheck before using it: the preview image showed only three bars, with no value labels or title. The two zero-value bars would not be visible, but the labels and title are missing from the preview, which may be a rendering issue. Open the edit link to confirm how it looks. I have not published it.",
+ "looked_up": true,
+ "seconds": 12.5,
+ "cost_usd": 0.0028733649999999997,
+ "input_tokens": 61437,
+ "output_tokens": 1898
+}

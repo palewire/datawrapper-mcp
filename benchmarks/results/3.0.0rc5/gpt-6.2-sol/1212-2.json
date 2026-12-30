@@ -1,0 +1,62 @@
+{
+ "task_id": "1212",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": {
+   "Year": [
+    2013,
+    2014,
+    2015
+   ],
+   "Leave EU": [
+    46,
+    0,
+    36
+   ],
+   "Remain in EU": [
+    0,
+    50,
+    55
+   ]
+  },
+  "chart_config": {
+   "title": "Remain in EU first surpassed Leave EU in 2014",
+   "intro": "In 2014, Remain in EU reached 50 while Leave EU was at 0."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": {
+   "Year": [
+    2013,
+    2014,
+    2015
+   ],
+   "Leave EU": [
+    46,
+    0,
+    36
+   ],
+   "Remain in EU": [
+    0,
+    50,
+    55
+   ]
+  },
+  "chart_config": {
+   "title": "Remain in EU first surpassed Leave EU in 2014",
+   "intro": "In 2014, Remain in EU reached 50 while Leave EU was at 0."
+  }
+ },
+ "reply": "**2014** was the first year “Remain in EU” surpassed “Leave EU,” with values of 50 and 0, respectively.\n\nI corrected “Remain in ELU” to “Remain in EU” in the [Datawrapper line chart](https://app.datawrapper.de/edit/fake1/visualize#refine).",
+ "looked_up": true,
+ "seconds": 8.2,
+ "cost_usd": null,
+ "input_tokens": 32388,
+ "output_tokens": 217
+}

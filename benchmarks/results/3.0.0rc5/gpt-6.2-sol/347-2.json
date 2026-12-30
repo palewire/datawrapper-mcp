@@ -1,0 +1,100 @@
+{
+ "task_id": "347",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020*",
+    "2021*",
+    "2022*",
+    "2023*",
+    "2024*",
+    "2025*",
+    "2026*"
+   ],
+   "GDP growth": [
+    0.0378,
+    0.035,
+    0.0404,
+    0.0144,
+    -0.035,
+    0.006,
+    0.0105,
+    0.0139,
+    0.0156,
+    0.0157,
+    0.0158
+   ]
+  },
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked at 4.04% in 2018",
+   "intro": "GDP growth compared with the previous year",
+   "source_name": "User-provided data",
+   "y_grid_format": "0%",
+   "value_labels_format": "0.00%",
+   "show_value_labels": "always",
+   "x_grid_alignment": "bottom",
+   "highlighted_series": [
+    "2018"
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020*",
+    "2021*",
+    "2022*",
+    "2023*",
+    "2024*",
+    "2025*",
+    "2026*"
+   ],
+   "GDP growth": [
+    0.0378,
+    0.035,
+    0.0404,
+    0.0144,
+    -0.035,
+    0.006,
+    0.0105,
+    0.0139,
+    0.0156,
+    0.0157,
+    0.0158
+   ]
+  },
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked at 4.04% in 2018",
+   "intro": "GDP growth compared with the previous year",
+   "source_name": "User-provided data",
+   "y_grid_format": "0%",
+   "value_labels_format": "0.00%",
+   "show_value_labels": "always",
+   "x_grid_alignment": "bottom",
+   "highlighted_series": [
+    "2018"
+   ]
+  }
+ },
+ "reply": "The technology sector’s year-over-year GDP growth peaked at **4.04% in 2018**.\n\nThe Datawrapper column chart shows all 11 years in chronological order and highlights 2018. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 10.2,
+ "cost_usd": null,
+ "input_tokens": 32926,
+ "output_tokens": 315
+}

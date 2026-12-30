@@ -1,0 +1,156 @@
+{
+ "task_id": "287",
+ "model": "gpt-6.1-terra",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Cumulative marriages first exceeded 250,000 in 2013",
+   "intro": "The running total reached 257,491 in 2013, up from 229,988 in 2012.",
+   "source_name": "Data supplied by user",
+   "notes": "Cumulative totals include marriages from 2006 onward."
+  },
+  "data": [
+   {
+    "Year": 2006,
+    "Cumulative marriages": 36452
+   },
+   {
+    "Year": 2007,
+    "Cumulative marriages": 73028
+   },
+   {
+    "Year": 2008,
+    "Cumulative marriages": 110404
+   },
+   {
+    "Year": 2009,
+    "Cumulative marriages": 143338
+   },
+   {
+    "Year": 2010,
+    "Cumulative marriages": 174287
+   },
+   {
+    "Year": 2011,
+    "Cumulative marriages": 201485
+   },
+   {
+    "Year": 2012,
+    "Cumulative marriages": 229988
+   },
+   {
+    "Year": 2013,
+    "Cumulative marriages": 257491
+   },
+   {
+    "Year": 2014,
+    "Cumulative marriages": 285822
+   },
+   {
+    "Year": 2015,
+    "Cumulative marriages": 314675
+   },
+   {
+    "Year": 2016,
+    "Cumulative marriages": 345442
+   },
+   {
+    "Year": 2017,
+    "Cumulative marriages": 377219
+   },
+   {
+    "Year": 2018,
+    "Cumulative marriages": 409744
+   },
+   {
+    "Year": 2019,
+    "Cumulative marriages": 440379
+   },
+   {
+    "Year": 2020,
+    "Cumulative marriages": 468918
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "chart_config": {
+   "title": "Cumulative marriages first exceeded 250,000 in 2013",
+   "intro": "The running total reached 257,491 in 2013, up from 229,988 in 2012.",
+   "source_name": "Data supplied by user",
+   "notes": "Cumulative totals include marriages from 2006 onward."
+  },
+  "data": [
+   {
+    "Year": 2006,
+    "Cumulative marriages": 36452
+   },
+   {
+    "Year": 2007,
+    "Cumulative marriages": 73028
+   },
+   {
+    "Year": 2008,
+    "Cumulative marriages": 110404
+   },
+   {
+    "Year": 2009,
+    "Cumulative marriages": 143338
+   },
+   {
+    "Year": 2010,
+    "Cumulative marriages": 174287
+   },
+   {
+    "Year": 2011,
+    "Cumulative marriages": 201485
+   },
+   {
+    "Year": 2012,
+    "Cumulative marriages": 229988
+   },
+   {
+    "Year": 2013,
+    "Cumulative marriages": 257491
+   },
+   {
+    "Year": 2014,
+    "Cumulative marriages": 285822
+   },
+   {
+    "Year": 2015,
+    "Cumulative marriages": 314675
+   },
+   {
+    "Year": 2016,
+    "Cumulative marriages": 345442
+   },
+   {
+    "Year": 2017,
+    "Cumulative marriages": 377219
+   },
+   {
+    "Year": 2018,
+    "Cumulative marriages": 409744
+   },
+   {
+    "Year": 2019,
+    "Cumulative marriages": 440379
+   },
+   {
+    "Year": 2020,
+    "Cumulative marriages": 468918
+   }
+  ]
+ },
+ "reply": "**2013** was the first year the cumulative total exceeded 250,000, reaching **257,491**.\n\n[Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 10.4,
+ "cost_usd": null,
+ "input_tokens": 30012,
+ "output_tokens": 492
+}

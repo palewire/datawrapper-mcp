@@ -1,0 +1,62 @@
+{
+ "task_id": "1259",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "1965",
+    "Value": 51.42
+   },
+   {
+    "Year": "1985",
+    "Value": 41.88
+   }
+  ],
+  "chart_config": {
+   "title": "Men’s market work decreased 18.6% from 1965 to 1985",
+   "intro": "Total Market Work (Men) fell from 51.42 in 1965 to 41.88 in 1985.",
+   "aria_description": "Column chart comparing Total Market Work (Men): 51.42 in 1965 and 41.88 in 1985, a decrease of 18.6 percent.",
+   "y_grid": "lines",
+   "show_value_labels": "always",
+   "value_labels_format": "0.00",
+   "y_grid_format": "0.00",
+   "base_color": "#3B6FB6",
+   "source_name": "User-provided data"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "1965",
+    "Value": 51.42
+   },
+   {
+    "Year": "1985",
+    "Value": 41.88
+   }
+  ],
+  "chart_config": {
+   "title": "Men’s market work decreased 18.6% from 1965 to 1985",
+   "intro": "Total Market Work (Men) fell from 51.42 in 1965 to 41.88 in 1985.",
+   "aria_description": "Column chart comparing Total Market Work (Men): 51.42 in 1965 and 41.88 in 1985, a decrease of 18.6 percent.",
+   "y_grid": "lines",
+   "show_value_labels": "always",
+   "value_labels_format": "0.00",
+   "y_grid_format": "0.00",
+   "base_color": "#3B6FB6",
+   "source_name": "User-provided data"
+  }
+ },
+ "reply": "Created the Datawrapper chart: [Open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nTotal Market Work for Men decreased by **18.6%**, from 51.42 in 1965 to 41.88 in 1985.",
+ "looked_up": true,
+ "seconds": 15.4,
+ "cost_usd": null,
+ "input_tokens": 28722,
+ "output_tokens": 947
+}

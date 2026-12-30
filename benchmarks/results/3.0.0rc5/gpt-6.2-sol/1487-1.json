@@ -1,0 +1,100 @@
+{
+ "task_id": "1487",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "scatter",
+  "chart_config": {
+   "title": "Policies rated ‘very important’ more often also had higher total importance ratings",
+   "intro": "Across five immigration policy measures, the two percentages had a strong positive correlation (Pearson r = 0.97). Each dot is one policy. The total includes the ‘Very important’ share.",
+   "notes": "Totals come from the supplied final column. The reported deportation total is 41%, while its displayed components add to 42%. Two all-zero label fragments were excluded as standalone measures.",
+   "x_column": "Very important (%)",
+   "y_column": "Total importance (%)",
+   "label_column": "Policy",
+   "auto_labels": false,
+   "tooltip_enabled": true,
+   "tooltip_title": "{{ policy }}",
+   "regression": true,
+   "regression_method": "linear"
+  },
+  "data": [
+   {
+    "Policy": "Increase deportations of immigrants in the country illegally",
+    "Very important (%)": 17,
+    "Total importance (%)": 41
+   },
+   {
+    "Policy": "Increase security along the U.S.–Mexico border to reduce illegal crossings",
+    "Very important (%)": 34,
+    "Total importance (%)": 66
+   },
+   {
+    "Policy": "Improve security of the country’s borders",
+    "Very important (%)": 42,
+    "Total importance (%)": 76
+   },
+   {
+    "Policy": "Take in civilian refugees fleeing violence and war",
+    "Very important (%)": 42,
+    "Total importance (%)": 79
+   },
+   {
+    "Policy": "Establish a way for most immigrants in the U.S. illegally to stay legally",
+    "Very important (%)": 54,
+    "Total importance (%)": 83
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "scatter",
+  "chart_config": {
+   "title": "Policies rated ‘very important’ more often also had higher total importance ratings",
+   "intro": "Across five immigration policy measures, the two percentages had a strong positive correlation (Pearson r = 0.97). Each dot is one policy. The total includes the ‘Very important’ share.",
+   "notes": "Totals come from the supplied final column. The reported deportation total is 41%, while its displayed components add to 42%. Two all-zero label fragments were excluded as standalone measures.",
+   "x_column": "Very important (%)",
+   "y_column": "Total importance (%)",
+   "label_column": "Policy",
+   "auto_labels": false,
+   "tooltip_enabled": true,
+   "tooltip_title": "{{ policy }}",
+   "regression": true,
+   "regression_method": "linear"
+  },
+  "data": [
+   {
+    "Policy": "Increase deportations of immigrants in the country illegally",
+    "Very important (%)": 17,
+    "Total importance (%)": 41
+   },
+   {
+    "Policy": "Increase security along the U.S.–Mexico border to reduce illegal crossings",
+    "Very important (%)": 34,
+    "Total importance (%)": 66
+   },
+   {
+    "Policy": "Improve security of the country’s borders",
+    "Very important (%)": 42,
+    "Total importance (%)": 76
+   },
+   {
+    "Policy": "Take in civilian refugees fleeing violence and war",
+    "Very important (%)": 42,
+    "Total importance (%)": 79
+   },
+   {
+    "Policy": "Establish a way for most immigrants in the U.S. illegally to stay legally",
+    "Very important (%)": 54,
+    "Total importance (%)": 83
+   }
+  ]
+ },
+ "reply": "Yes. Across the five policy measures, the share rated “Very important” had a strong positive correlation with total importance (Pearson **r = 0.97**). The total includes the “Very important” share. [Open the Datawrapper scatter plot](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nI used the final column as the reported total and excluded two all-zero rows that appear to be label fragments. The chart uses the reported deportation total of 41%, although its displayed components add to 42%.",
+ "looked_up": true,
+ "seconds": 12.2,
+ "cost_usd": null,
+ "input_tokens": 35433,
+ "output_tokens": 611
+}

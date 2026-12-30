@@ -1,0 +1,96 @@
+{
+ "task_id": "1773",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2012",
+    "Growth in market value (%)": 6
+   },
+   {
+    "Year": "2013",
+    "Growth in market value (%)": 3.6
+   },
+   {
+    "Year": "2014",
+    "Growth in market value (%)": 2
+   },
+   {
+    "Year": "2015",
+    "Growth in market value (%)": -9
+   },
+   {
+    "Year": "2016",
+    "Growth in market value (%)": 1
+   },
+   {
+    "Year": "2017*",
+    "Growth in market value (%)": 3.5
+   }
+  ],
+  "chart_config": {
+   "title": "Growth in market value, 2012–2017",
+   "intro": "Growth slowed after 2012, then turned negative in 2015 (-9%) before recovering in 2016 and 2017.",
+   "notes": "*2017 is marked with an asterisk in the source data.",
+   "value_labels_format": "0.0",
+   "show_value_labels": "always",
+   "negative_color": "#c71e1d",
+   "base_color": "#2d6a9f",
+   "y_grid_format": "0",
+   "x_grid_alignment": "baseline",
+   "show_color_key": false
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2012",
+    "Growth in market value (%)": 6
+   },
+   {
+    "Year": "2013",
+    "Growth in market value (%)": 3.6
+   },
+   {
+    "Year": "2014",
+    "Growth in market value (%)": 2
+   },
+   {
+    "Year": "2015",
+    "Growth in market value (%)": -9
+   },
+   {
+    "Year": "2016",
+    "Growth in market value (%)": 1
+   },
+   {
+    "Year": "2017*",
+    "Growth in market value (%)": 3.5
+   }
+  ],
+  "chart_config": {
+   "title": "Growth in market value, 2012–2017",
+   "intro": "Growth slowed after 2012, then turned negative in 2015 (-9%) before recovering in 2016 and 2017.",
+   "notes": "*2017 is marked with an asterisk in the source data.",
+   "value_labels_format": "0.0",
+   "show_value_labels": "always",
+   "negative_color": "#c71e1d",
+   "base_color": "#2d6a9f",
+   "y_grid_format": "0",
+   "x_grid_alignment": "baseline",
+   "show_color_key": false
+  }
+ },
+ "reply": "I created the chart: a column chart of growth in market value by year, 2012 to 2017*, with the 2015 decline shown in red. Edit it here: https://app.datawrapper.de/edit/fake1/visualize#refine\n\nThe chart is not published. I ordered the years oldest to newest, and I kept the asterisk on 2017 with a footnote, since the source doesn't say what it means.\n\n**Trends and anomalies**\n- **Slowing growth:** growth fell from 6% in 2012 to 3.6% in 2013 and 2% in 2014.\n- **2015 anomaly:** the -9% drop is the only negative year and by far the largest swing, about 11 points below 2014.\n- **Recovery:** growth returned to 1% in 2016 and 3.5% in 2017*, but did not get back to the pre-2015 pace.\n\n**Effect of 2015 on the overall pattern**\nThe 2015 decline cancelled most of the gains from the years around it. If you compound the six annual rates, the total growth from 2012 to 2017 is about 6.6%. Without the 2015 decline, the same compounding would give about 17%. The drop roughly erased two-thirds of what the period would otherwise have gained. This assumes the rates are annual and compound, which the source doesn't state.\n\n**Preview issue:** the preview image the tool returned showed three unlabeled bars that don't match the data. The saved chart data and settings are correct: six rows, column type, with the 2015 bar negative. I didn't export a PNG to check the rendering, so please open the edit link to confirm it looks right.",
+ "looked_up": true,
+ "seconds": 15.7,
+ "cost_usd": 0.0032060500000000002,
+ "input_tokens": 62455,
+ "output_tokens": 2408
+}

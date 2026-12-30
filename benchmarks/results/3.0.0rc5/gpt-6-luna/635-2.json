@@ -1,0 +1,114 @@
+{
+ "task_id": "635",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2007",
+    "Net income (million U.S. dollars)": 1396.1
+   },
+   {
+    "Year": "2008",
+    "Net income (million U.S. dollars)": -1525.8
+   },
+   {
+    "Year": "2009",
+    "Net income (million U.S. dollars)": 248.8
+   },
+   {
+    "Year": "2010",
+    "Net income (million U.S. dollars)": -782.5
+   },
+   {
+    "Year": "2011",
+    "Net income (million U.S. dollars)": 13.1
+   },
+   {
+    "Year": "2012",
+    "Net income (million U.S. dollars)": 1048.4
+   },
+   {
+    "Year": "2013",
+    "Net income (million U.S. dollars)": 92.4
+   },
+   {
+    "Year": "2014",
+    "Net income (million U.S. dollars)": 125.6
+   }
+  ],
+  "chart_config": {
+   "title": "Net income’s largest annual change: −$2,921.9 million",
+   "intro": "The largest year-over-year change was a decline from $1,396.1 million in 2007 to −$1,525.8 million in 2008.",
+   "notes": "Year-over-year change is the difference between consecutive years; largest change is measured by absolute size. Values in millions of U.S. dollars.",
+   "source_name": "Data provided in prompt",
+   "aria_description": "Column chart of annual net income from 2007 through 2014. Net income fell from 1,396.1 million dollars in 2007 to negative 1,525.8 million in 2008, a decline of 2,921.9 million, the largest absolute year-over-year change in the period.",
+   "base_color": "#54708c",
+   "negative_color": "#c64b45",
+   "show_value_labels": "always",
+   "value_labels_format": "0,0.0",
+   "y_grid_format": "0,0.0",
+   "y_grid": "on"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year": "2007",
+    "Net income (million U.S. dollars)": 1396.1
+   },
+   {
+    "Year": "2008",
+    "Net income (million U.S. dollars)": -1525.8
+   },
+   {
+    "Year": "2009",
+    "Net income (million U.S. dollars)": 248.8
+   },
+   {
+    "Year": "2010",
+    "Net income (million U.S. dollars)": -782.5
+   },
+   {
+    "Year": "2011",
+    "Net income (million U.S. dollars)": 13.1
+   },
+   {
+    "Year": "2012",
+    "Net income (million U.S. dollars)": 1048.4
+   },
+   {
+    "Year": "2013",
+    "Net income (million U.S. dollars)": 92.4
+   },
+   {
+    "Year": "2014",
+    "Net income (million U.S. dollars)": 125.6
+   }
+  ],
+  "chart_config": {
+   "title": "Net income’s largest annual change: −$2,921.9 million",
+   "intro": "The largest year-over-year change was a decline from $1,396.1 million in 2007 to −$1,525.8 million in 2008.",
+   "notes": "Year-over-year change is the difference between consecutive years; largest change is measured by absolute size. Values in millions of U.S. dollars.",
+   "source_name": "Data provided in prompt",
+   "aria_description": "Column chart of annual net income from 2007 through 2014. Net income fell from 1,396.1 million dollars in 2007 to negative 1,525.8 million in 2008, a decline of 2,921.9 million, the largest absolute year-over-year change in the period.",
+   "base_color": "#54708c",
+   "negative_color": "#c64b45",
+   "show_value_labels": "always",
+   "value_labels_format": "0,0.0",
+   "y_grid_format": "0,0.0",
+   "y_grid": "on"
+  }
+ },
+ "reply": "Created the Datawrapper chart: [open it for editing](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt highlights the largest change by absolute size: net income fell **$2,921.9 million**, from $1,396.1 million in 2007 to −$1,525.8 million in 2008.",
+ "looked_up": true,
+ "seconds": 23.6,
+ "cost_usd": null,
+ "input_tokens": 73890,
+ "output_tokens": 1611
+}

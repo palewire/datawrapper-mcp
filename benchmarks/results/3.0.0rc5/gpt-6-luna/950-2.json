@@ -1,0 +1,90 @@
+{
+ "task_id": "950",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Age group": "70 years and older",
+    "Share of cases": 83.12,
+    "Group": "70+"
+   },
+   {
+    "Age group": "Under 70 years",
+    "Share of cases": 16.89,
+    "Group": "Under 70"
+   }
+  ],
+  "chart_config": {
+   "title": "The case share for ages 70+ is 4.92× the share for people under 70",
+   "intro": "People 70 and older account for 83.12% of cases combined, compared with 16.89% for all age groups under 70.",
+   "notes": "Combined from the supplied age-group shares. The reported percentages sum to 100.01% because of rounding.",
+   "source_name": "User-provided data",
+   "label_column": "Age group",
+   "bar_column": "Share of cases",
+   "show_value_labels": true,
+   "value_label_format": "0.00%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "base_color": "#3B6FB6",
+   "color_column": "Group",
+   "color_category": {
+    "70+": "#3B6FB6",
+    "Under 70": "#A8B8C8"
+   },
+   "thick_bars": true,
+   "sort_bars": false,
+   "aria_description": "Horizontal bars compare the combined share of cases: 83.12 percent for age 70 and older, versus 16.89 percent for people under 70. The older group's share is 4.92 times as large."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Age group": "70 years and older",
+    "Share of cases": 83.12,
+    "Group": "70+"
+   },
+   {
+    "Age group": "Under 70 years",
+    "Share of cases": 16.89,
+    "Group": "Under 70"
+   }
+  ],
+  "chart_config": {
+   "title": "The case share for ages 70+ is 4.92× the share for people under 70",
+   "intro": "People 70 and older account for 83.12% of cases combined, compared with 16.89% for all age groups under 70.",
+   "notes": "Combined from the supplied age-group shares. The reported percentages sum to 100.01% because of rounding.",
+   "source_name": "User-provided data",
+   "label_column": "Age group",
+   "bar_column": "Share of cases",
+   "show_value_labels": true,
+   "value_label_format": "0.00%",
+   "custom_range": [
+    0,
+    100
+   ],
+   "base_color": "#3B6FB6",
+   "color_column": "Group",
+   "color_category": {
+    "70+": "#3B6FB6",
+    "Under 70": "#A8B8C8"
+   },
+   "thick_bars": true,
+   "sort_bars": false,
+   "aria_description": "Horizontal bars compare the combined share of cases: 83.12 percent for age 70 and older, versus 16.89 percent for people under 70. The older group's share is 4.92 times as large."
+  }
+ },
+ "reply": "Created the Datawrapper bar chart: [Open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nThe combined shares are 83.12% for ages 70 and older and 16.89% for under 70, a ratio of **4.92×**.",
+ "looked_up": true,
+ "seconds": 21.6,
+ "cost_usd": null,
+ "input_tokens": 65820,
+ "output_tokens": 1518
+}

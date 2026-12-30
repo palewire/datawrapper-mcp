@@ -1,0 +1,92 @@
+{
+ "task_id": "347",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020*",
+    "2021*",
+    "2022*",
+    "2023*",
+    "2024*",
+    "2025*",
+    "2026*"
+   ],
+   "GDP growth (%)": [
+    3.78,
+    3.5,
+    4.04,
+    1.44,
+    -3.5,
+    0.6,
+    1.05,
+    1.39,
+    1.56,
+    1.57,
+    1.58
+   ]
+  },
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked at 4.04% in 2018",
+   "intro": "Year-over-year GDP growth in the technology sector (%)",
+   "notes": "* Asterisks appear in the supplied data without a definition.",
+   "source_name": "User-provided data",
+   "x_grid_alignment": "bottom",
+   "show_value_labels": "hover"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020*",
+    "2021*",
+    "2022*",
+    "2023*",
+    "2024*",
+    "2025*",
+    "2026*"
+   ],
+   "GDP growth (%)": [
+    3.78,
+    3.5,
+    4.04,
+    1.44,
+    -3.5,
+    0.6,
+    1.05,
+    1.39,
+    1.56,
+    1.57,
+    1.58
+   ]
+  },
+  "chart_config": {
+   "title": "Technology sector GDP growth peaked at 4.04% in 2018",
+   "intro": "Year-over-year GDP growth in the technology sector (%)",
+   "notes": "* Asterisks appear in the supplied data without a definition.",
+   "source_name": "User-provided data",
+   "x_grid_alignment": "bottom",
+   "show_value_labels": "hover"
+  }
+ },
+ "reply": "Technology sector GDP growth peaked in **2018 at 4.04% year over year**.\n\nThe draft column chart shows all 11 years in chronological order and preserves the asterisks from the supplied data. [Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 12.5,
+ "cost_usd": null,
+ "input_tokens": 32936,
+ "output_tokens": 310
+}

@@ -1,0 +1,98 @@
+{
+ "task_id": "1751",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Business unit (share of total)": "Search platform (52.8%)",
+    "Revenue (billion South Korean won)": 2803.1
+   },
+   {
+    "Business unit (share of total)": "Commerce (20.5%)",
+    "Revenue (billion South Korean won)": 1089.7
+   },
+   {
+    "Business unit (share of total)": "Fintech (12.8%)",
+    "Revenue (billion South Korean won)": 677.5
+   },
+   {
+    "Business unit (share of total)": "Contents (8.7%)",
+    "Revenue (billion South Korean won)": 460.2
+   },
+   {
+    "Business unit (share of total)": "Cloud (5.2%)",
+    "Revenue (billion South Korean won)": 273.7
+   }
+  ],
+  "chart_config": {
+   "title": "Search platform generates more than half of total revenue",
+   "intro": "Revenue by business unit; labels show each unit’s share of the combined 5,304.2 billion South Korean won.",
+   "notes": "Revenue figures and unit labels supplied in the prompt. Shares calculated from the combined total and rounded to one decimal place.",
+   "label_column": "Business unit (share of total)",
+   "bar_column": "Revenue (billion South Korean won)",
+   "show_value_labels": true,
+   "value_label_format": "0,0.[0]",
+   "axis_label_format": "0,0",
+   "sort_bars": true,
+   "custom_range": [
+    0,
+    3000
+   ],
+   "thick_bars": true,
+   "aria_description": "Horizontal bar chart of revenue in billion South Korean won by business unit. Search platform: 2,803.1 billion, 52.8 percent; Commerce: 1,089.7 billion, 20.5 percent; Fintech: 677.5 billion, 12.8 percent; Contents: 460.2 billion, 8.7 percent; Cloud: 273.7 billion, 5.2 percent."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Business unit (share of total)": "Search platform (52.8%)",
+    "Revenue (billion South Korean won)": 2803.1
+   },
+   {
+    "Business unit (share of total)": "Commerce (20.5%)",
+    "Revenue (billion South Korean won)": 1089.7
+   },
+   {
+    "Business unit (share of total)": "Fintech (12.8%)",
+    "Revenue (billion South Korean won)": 677.5
+   },
+   {
+    "Business unit (share of total)": "Contents (8.7%)",
+    "Revenue (billion South Korean won)": 460.2
+   },
+   {
+    "Business unit (share of total)": "Cloud (5.2%)",
+    "Revenue (billion South Korean won)": 273.7
+   }
+  ],
+  "chart_config": {
+   "title": "Search platform generates more than half of total revenue",
+   "intro": "Revenue by business unit; labels show each unit’s share of the combined 5,304.2 billion South Korean won.",
+   "notes": "Revenue figures and unit labels supplied in the prompt. Shares calculated from the combined total and rounded to one decimal place.",
+   "label_column": "Business unit (share of total)",
+   "bar_column": "Revenue (billion South Korean won)",
+   "show_value_labels": true,
+   "value_label_format": "0,0.[0]",
+   "axis_label_format": "0,0",
+   "sort_bars": true,
+   "custom_range": [
+    0,
+    3000
+   ],
+   "thick_bars": true,
+   "aria_description": "Horizontal bar chart of revenue in billion South Korean won by business unit. Search platform: 2,803.1 billion, 52.8 percent; Commerce: 1,089.7 billion, 20.5 percent; Fintech: 677.5 billion, 12.8 percent; Contents: 460.2 billion, 8.7 percent; Cloud: 273.7 billion, 5.2 percent."
+  }
+ },
+ "reply": "Created the horizontal bar chart with revenue values and each business unit’s share of the 5,304.2 billion won total.\n\n[Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 16.7,
+ "cost_usd": null,
+ "input_tokens": 47032,
+ "output_tokens": 1196
+}

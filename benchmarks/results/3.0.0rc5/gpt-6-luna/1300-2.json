@@ -1,0 +1,78 @@
+{
+ "task_id": "1300",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "May 2008",
+    "Democratic Party": 55
+   },
+   {
+    "Date": "April 2009",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "April 2010",
+    "Democratic Party": 50
+   },
+   {
+    "Date": "March 2011",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "March 2012",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic support fell from 55% to 49%",
+   "intro": "Support dropped 7 points by April 2009, then stayed near 48–50% through March 2012.",
+   "x_column": "Date",
+   "y_grid_format": "0%",
+   "aria_description": "Democratic Party support was 55% in May 2008, fell to 48% in April 2009, and then fluctuated between 48% and 50%, ending at 49% in March 2012."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "May 2008",
+    "Democratic Party": 55
+   },
+   {
+    "Date": "April 2009",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "April 2010",
+    "Democratic Party": 50
+   },
+   {
+    "Date": "March 2011",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "March 2012",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic support fell from 55% to 49%",
+   "intro": "Support dropped 7 points by April 2009, then stayed near 48–50% through March 2012.",
+   "x_column": "Date",
+   "y_grid_format": "0%",
+   "aria_description": "Democratic Party support was 55% in May 2008, fell to 48% in April 2009, and then fluctuated between 48% and 50%, ending at 49% in March 2012."
+  }
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It shows Democratic support falling from 55% in May 2008 to 49% in March 2012, then holding around 48–50% after April 2009.",
+ "looked_up": true,
+ "seconds": 25.8,
+ "cost_usd": null,
+ "input_tokens": 80955,
+ "output_tokens": 1743
+}

@@ -1,0 +1,96 @@
+{
+ "task_id": "1240",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "1961",
+    "Tanzania": 0.6024,
+    "Angola": 0.3333,
+    "Cote d'Ivoire": 0.05
+   },
+   {
+    "Year": "1965",
+    "Tanzania": 0.6726,
+    "Angola": 0.3333,
+    "Cote d'Ivoire": 0.05
+   },
+   {
+    "Year": "1970",
+    "Tanzania": 0.5777,
+    "Angola": 0.4333,
+    "Cote d'Ivoire": 0.0365
+   },
+   {
+    "Year": "1975",
+    "Tanzania": 0.6097,
+    "Angola": 0.4667,
+    "Cote d'Ivoire": 0.0563
+   },
+   {
+    "Year": "1981",
+    "Tanzania": 0.6598,
+    "Angola": 0.4,
+    "Cote d'Ivoire": 0.0846
+   }
+  ],
+  "chart_config": {
+   "title": "Côte d'Ivoire had the biggest percentage increase from 1970 to 1981",
+   "intro": "Côte d'Ivoire rose from 0.0365 in 1970 to 0.0846 in 1981, a 132% increase. Tanzania rose 14% and Angola fell 8% over the same period.",
+   "source_name": "Provided data",
+   "notes": "Percentage change 1970 to 1981: Côte d'Ivoire +131.8%, Tanzania +14.2%, Angola −7.7%."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Year": "1961",
+    "Tanzania": 0.6024,
+    "Angola": 0.3333,
+    "Cote d'Ivoire": 0.05
+   },
+   {
+    "Year": "1965",
+    "Tanzania": 0.6726,
+    "Angola": 0.3333,
+    "Cote d'Ivoire": 0.05
+   },
+   {
+    "Year": "1970",
+    "Tanzania": 0.5777,
+    "Angola": 0.4333,
+    "Cote d'Ivoire": 0.0365
+   },
+   {
+    "Year": "1975",
+    "Tanzania": 0.6097,
+    "Angola": 0.4667,
+    "Cote d'Ivoire": 0.0563
+   },
+   {
+    "Year": "1981",
+    "Tanzania": 0.6598,
+    "Angola": 0.4,
+    "Cote d'Ivoire": 0.0846
+   }
+  ],
+  "chart_config": {
+   "title": "Côte d'Ivoire had the biggest percentage increase from 1970 to 1981",
+   "intro": "Côte d'Ivoire rose from 0.0365 in 1970 to 0.0846 in 1981, a 132% increase. Tanzania rose 14% and Angola fell 8% over the same period.",
+   "source_name": "Provided data",
+   "notes": "Percentage change 1970 to 1981: Côte d'Ivoire +131.8%, Tanzania +14.2%, Angola −7.7%."
+  }
+ },
+ "reply": "**Answer: Côte d'Ivoire** had the greatest percentage increase from 1970 to 1981, at about **+132%** (0.0365 → 0.0846).\n\nFor comparison:\n- Tanzania: 0.5777 → 0.6598, about **+14.2%**\n- Angola: 0.4333 → 0.4, about **−7.7%** (a decrease)\n\nI created a line chart with the years on the x-axis and one line per country, titled \"Côte d'Ivoire had the biggest percentage increase from 1970 to 1981.\" The intro and notes give the three percentage changes. The chart is unpublished. Its stored settings and data match your table.\n\nThe preview image returned by the tool showed three horizontal bars rather than lines. The saved chart is a line chart, so the preview may be a rendering glitch. Please check the chart in the editor before you use it: https://app.datawrapper.de/edit/fake1/visualize",
+ "looked_up": true,
+ "seconds": 13.3,
+ "cost_usd": 0.00309784,
+ "input_tokens": 64838,
+ "output_tokens": 1936
+}

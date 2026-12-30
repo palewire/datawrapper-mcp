@@ -1,0 +1,86 @@
+{
+ "task_id": "635",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014"
+   ],
+   "Net income (million USD)": [
+    1396.1,
+    -1525.8,
+    248.8,
+    -782.5,
+    13.1,
+    1048.4,
+    92.4,
+    125.6
+   ]
+  },
+  "chart_config": {
+   "title": "Net income fell by $2,921.9 million from 2007 to 2008, the largest year-over-year change from 2007 to 2014",
+   "intro": "Net income in million U.S. dollars, 2007–2014. Year-over-year changes: 2008 −2,921.9; 2009 +1,774.6; 2010 −1,031.3; 2011 +795.6; 2012 +1,035.3; 2013 −956.0; 2014 +33.2.",
+   "source_name": "Provided data",
+   "value_labels_format": "0.0",
+   "show_value_labels": "always",
+   "y_grid_format": "0",
+   "sort_values": false,
+   "negative_color": "#c71e1d",
+   "base_color": "#2a6ebb"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": {
+   "Year": [
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2014"
+   ],
+   "Net income (million USD)": [
+    1396.1,
+    -1525.8,
+    248.8,
+    -782.5,
+    13.1,
+    1048.4,
+    92.4,
+    125.6
+   ]
+  },
+  "chart_config": {
+   "title": "Net income fell by $2,921.9 million from 2007 to 2008, the largest year-over-year change from 2007 to 2014",
+   "intro": "Net income in million U.S. dollars, 2007–2014. Year-over-year changes: 2008 −2,921.9; 2009 +1,774.6; 2010 −1,031.3; 2011 +795.6; 2012 +1,035.3; 2013 −956.0; 2014 +33.2.",
+   "source_name": "Provided data",
+   "value_labels_format": "0.0",
+   "show_value_labels": "always",
+   "y_grid_format": "0",
+   "sort_values": false,
+   "negative_color": "#c71e1d",
+   "base_color": "#2a6ebb"
+  }
+ },
+ "reply": "I created the chart, and the saved data has all eight years. The preview image I received showed only three bars, though, so I can't confirm from it how the chart renders.\n\n**Answer:** The largest year-over-year change is a drop of **2,921.9 million USD**, from 2007 (1,396.1) to 2008 (−1,525.8).\n\nOther year-over-year changes, in million USD:\n\n| Period | Change |\n|---|---|\n| 2007→2008 | −2,921.9 |\n| 2008→2009 | +1,774.6 |\n| 2009→2010 | −1,031.3 |\n| 2010→2011 | +795.6 |\n| 2011→2012 | +1,035.3 |\n| 2012→2013 | −956.0 |\n| 2013→2014 | +33.2 |\n\nIf you meant the largest increase rather than the largest change in either direction, it is 2008→2009, at +1,774.6.\n\n**Chart:** Column chart of net income by year, 2007–2014, with value labels, a red negative color, and a headline stating the answer. The intro lists every year-over-year change. The chart ID is `fake1`, and its public URL is https://datawrapper.dwcdn.net/fake1/. The editor is at https://app.datawrapper.de/edit/fake1/visualize. I haven't published it.\n\nThe chart plots the yearly levels, not the changes, so the answer is in the headline and intro rather than in the bars. The ID `fake1` looks like a placeholder, so please check it in the editor before you rely on the link. I didn't export the image because you didn't ask for one.",
+ "looked_up": true,
+ "seconds": 16.3,
+ "cost_usd": 0.002930095,
+ "input_tokens": 62704,
+ "output_tokens": 1838
+}

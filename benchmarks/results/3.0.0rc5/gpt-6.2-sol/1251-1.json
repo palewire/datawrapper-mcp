@@ -1,0 +1,54 @@
+{
+ "task_id": "1251",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "India",
+    "Growth": 4.141176470588235
+   },
+   {
+    "Country": "Greece",
+    "Growth": 2.15633423180593
+   }
+  ],
+  "chart_config": {
+   "title": "India’s values grew faster than Greece’s from 2003 to 2009",
+   "intro": "Percentage change from 2003 to 2009",
+   "show_value_labels": true,
+   "value_label_format": "0.0%",
+   "notes": "Growth is calculated as (2009 value − 2003 value) ÷ 2003 value."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "India",
+    "Growth": 4.141176470588235
+   },
+   {
+    "Country": "Greece",
+    "Growth": 2.15633423180593
+   }
+  ],
+  "chart_config": {
+   "title": "India’s values grew faster than Greece’s from 2003 to 2009",
+   "intro": "Percentage change from 2003 to 2009",
+   "show_value_labels": true,
+   "value_label_format": "0.0%",
+   "notes": "Growth is calculated as (2009 value − 2003 value) ÷ 2003 value."
+  }
+ },
+ "reply": "**India had higher percentage growth** from 2003 to 2009. Its value increased by **414.1%**, compared with **215.6%** for Greece.\n\n[Open the Datawrapper bar chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 9.8,
+ "cost_usd": null,
+ "input_tokens": 32791,
+ "output_tokens": 252
+}

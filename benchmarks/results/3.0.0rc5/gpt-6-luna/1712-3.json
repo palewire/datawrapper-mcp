@@ -1,0 +1,122 @@
+{
+ "task_id": "1712",
+ "model": "gpt-6-luna",
+ "try_number": 3,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Month": "Jul 2020",
+    "Unique visitors (millions)": 1611
+   },
+   {
+    "Month": "Aug 2020",
+    "Unique visitors (millions)": 1648
+   },
+   {
+    "Month": "Sep 2020",
+    "Unique visitors (millions)": 1557
+   },
+   {
+    "Month": "Oct 2020",
+    "Unique visitors (millions)": 1617
+   },
+   {
+    "Month": "Nov 2020",
+    "Unique visitors (millions)": 1627
+   },
+   {
+    "Month": "Dec 2020",
+    "Unique visitors (millions)": 1735
+   },
+   {
+    "Month": "Jan 2021",
+    "Unique visitors (millions)": 1797
+   },
+   {
+    "Month": "Feb 2021",
+    "Unique visitors (millions)": 1591
+   },
+   {
+    "Month": "Mar 2021",
+    "Unique visitors (millions)": 1687
+   }
+  ],
+  "chart_config": {
+   "title": "Unique visitors peaked in January, then fell in February",
+   "intro": "Monthly visitors stayed within a relatively narrow range from July 2020 to March 2021. September was the low; January was the high.",
+   "aria_description": "Line chart of unique visitors, in millions, each month from July 2020 to March 2021. Values: July 1,611; August 1,648; September 1,557; October 1,617; November 1,627; December 1,735; January 1,797; February 1,591; March 1,687. The series rises overall from July to March, with a dip in September, a steady climb through January, a sharp February drop, and a March rebound.",
+   "notes": "The largest month-to-month drop was from January to February (206 million); visitors then rose by 96 million in March.",
+   "y_grid_format": "0,000",
+   "tooltip_number_format": "0,000",
+   "interpolation": "linear",
+   "base_color": "#3478A8",
+   "y_grid": "on",
+   "x_grid": "off",
+   "show_tooltips": true
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Month": "Jul 2020",
+    "Unique visitors (millions)": 1611
+   },
+   {
+    "Month": "Aug 2020",
+    "Unique visitors (millions)": 1648
+   },
+   {
+    "Month": "Sep 2020",
+    "Unique visitors (millions)": 1557
+   },
+   {
+    "Month": "Oct 2020",
+    "Unique visitors (millions)": 1617
+   },
+   {
+    "Month": "Nov 2020",
+    "Unique visitors (millions)": 1627
+   },
+   {
+    "Month": "Dec 2020",
+    "Unique visitors (millions)": 1735
+   },
+   {
+    "Month": "Jan 2021",
+    "Unique visitors (millions)": 1797
+   },
+   {
+    "Month": "Feb 2021",
+    "Unique visitors (millions)": 1591
+   },
+   {
+    "Month": "Mar 2021",
+    "Unique visitors (millions)": 1687
+   }
+  ],
+  "chart_config": {
+   "title": "Unique visitors peaked in January, then fell in February",
+   "intro": "Monthly visitors stayed within a relatively narrow range from July 2020 to March 2021. September was the low; January was the high.",
+   "aria_description": "Line chart of unique visitors, in millions, each month from July 2020 to March 2021. Values: July 1,611; August 1,648; September 1,557; October 1,617; November 1,627; December 1,735; January 1,797; February 1,591; March 1,687. The series rises overall from July to March, with a dip in September, a steady climb through January, a sharp February drop, and a March rebound.",
+   "notes": "The largest month-to-month drop was from January to February (206 million); visitors then rose by 96 million in March.",
+   "y_grid_format": "0,000",
+   "tooltip_number_format": "0,000",
+   "interpolation": "linear",
+   "base_color": "#3478A8",
+   "y_grid": "on",
+   "x_grid": "off",
+   "show_tooltips": true
+  }
+ },
+ "reply": "Created the line chart in Datawrapper: [Open the chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nVisitors dipped to a low of 1,557 million in September, then climbed to a peak of 1,797 million in January. The sharpest fluctuation was the 206 million drop in February, followed by a 96 million rebound in March. March ended 76 million above July.",
+ "looked_up": true,
+ "seconds": 26.7,
+ "cost_usd": null,
+ "input_tokens": 42162,
+ "output_tokens": 1464
+}

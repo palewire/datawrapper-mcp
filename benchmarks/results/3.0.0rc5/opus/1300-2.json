@@ -1,0 +1,160 @@
+{
+ "task_id": "1300",
+ "model": "opus",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": "claude-opus-5-6",
+ "sent": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "2008-05",
+    "Democratic Party": 55
+   },
+   {
+    "Date": "2009-04",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "2010-04",
+    "Democratic Party": 50
+   },
+   {
+    "Date": "2011-03",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "2012-03",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic Party support fell after 2008, then leveled off",
+   "intro": "Support for the Democratic Party dropped from 55 in May 2008 to 48 in April 2009, then stayed between 48 and 50 through March 2012",
+   "notes": "The vertical axis starts at 40.",
+   "aria_description": "Line chart of Democratic Party support: 55 in May 2008, 48 in April 2009, 50 in April 2010, 48 in March 2011 and 49 in March 2012.",
+   "custom_range_y": [
+    40,
+    60
+   ],
+   "custom_ticks_y": [
+    40,
+    45,
+    50,
+    55,
+    60
+   ],
+   "custom_ticks_x": [
+    "2008-05",
+    "2009-04",
+    "2010-04",
+    "2011-03",
+    "2012-03"
+   ],
+   "x_grid_format": "MMM YYYY",
+   "tooltip_x_format": "MMMM YYYY",
+   "y_grid_format": "0",
+   "value_labels_format": "0",
+   "lines": [
+    {
+     "column": "Democratic Party",
+     "color": "#1d6fb8",
+     "width": "style1",
+     "symbols": {
+      "on": "every",
+      "shape": "circle",
+      "style": "fill",
+      "size": 5
+     },
+     "value_labels": {
+      "first": true,
+      "last": true,
+      "max_inner_labels": 3
+     }
+    }
+   ],
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 300
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": [
+   {
+    "Date": "2008-05",
+    "Democratic Party": 55
+   },
+   {
+    "Date": "2009-04",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "2010-04",
+    "Democratic Party": 50
+   },
+   {
+    "Date": "2011-03",
+    "Democratic Party": 48
+   },
+   {
+    "Date": "2012-03",
+    "Democratic Party": 49
+   }
+  ],
+  "chart_config": {
+   "title": "Democratic Party support fell after 2008, then leveled off",
+   "intro": "Support for the Democratic Party dropped from 55 in May 2008 to 48 in April 2009, then stayed between 48 and 50 through March 2012",
+   "notes": "The vertical axis starts at 40.",
+   "aria_description": "Line chart of Democratic Party support: 55 in May 2008, 48 in April 2009, 50 in April 2010, 48 in March 2011 and 49 in March 2012.",
+   "custom_range_y": [
+    40,
+    60
+   ],
+   "custom_ticks_y": [
+    40,
+    45,
+    50,
+    55,
+    60
+   ],
+   "custom_ticks_x": [
+    "2008-05",
+    "2009-04",
+    "2010-04",
+    "2011-03",
+    "2012-03"
+   ],
+   "x_grid_format": "MMM YYYY",
+   "tooltip_x_format": "MMMM YYYY",
+   "y_grid_format": "0",
+   "value_labels_format": "0",
+   "lines": [
+    {
+     "column": "Democratic Party",
+     "color": "#1d6fb8",
+     "width": "style1",
+     "symbols": {
+      "on": "every",
+      "shape": "circle",
+      "style": "fill",
+      "size": 5
+     },
+     "value_labels": {
+      "first": true,
+      "last": true,
+      "max_inner_labels": 3
+     }
+    }
+   ],
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 300
+  }
+ },
+ "reply": "**The overall trend is down.** Democratic Party support fell 6 points, from 55 in May 2008 to 49 in March 2012. The whole drop came in the first year, when it reached 48 in April 2009. After that it held steady between 48 and 50.\n\nI made this as a line chart titled \"Democratic Party support fell after 2008, then leveled off\". It's saved in Datawrapper but not published: [open it in the editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\n**Check the chart before you use it.** I haven't seen it drawn correctly. Both the preview and the PNG export came back as three generic bars with no text, which looks like a placeholder image. The saved chart is a line chart with your five values and the right settings, but I couldn't check the layout or label placement.\n\n- **Republican figures left out:** your question is only about Democrats. The Republican value of 0 in March 2011 also looks like missing data, since the other readings are 36 to 40. If you add that line, leave that point blank.\n- **Vertical axis:** it runs from 40 to 60 so the changes are easier to see, which also makes the drop look steeper. A note on the chart says it starts at 40.\n- **Units and source:** your data didn't give either, so the chart shows plain numbers and no source. If these are poll percentages, add the % sign and the pollster's name before publishing.",
+ "looked_up": true,
+ "seconds": 21.7,
+ "cost_usd": 0.26117175,
+ "input_tokens": 106947,
+ "output_tokens": 1783
+}

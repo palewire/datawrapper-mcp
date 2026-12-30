@@ -1,0 +1,62 @@
+{
+ "task_id": "1251",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "India",
+    "Growth 2003–2009 (%)": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth 2003–2009 (%)": 215.6
+   }
+  ],
+  "chart_config": {
+   "title": "India grew faster than Greece from 2003 to 2009",
+   "intro": "Percentage growth in values, 2003 to 2009. India rose from 2.125 to 10.925 (+414.1%); Greece rose from 0.371 to 1.171 (+215.6%).",
+   "label_column": "Country",
+   "bar_column": "Growth 2003–2009 (%)",
+   "show_value_labels": true,
+   "value_label_format": "0.0\"%\"",
+   "sort_bars": true,
+   "source_name": "Provided data",
+   "base_color": "#1d81a2"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "India",
+    "Growth 2003–2009 (%)": 414.1
+   },
+   {
+    "Country": "Greece",
+    "Growth 2003–2009 (%)": 215.6
+   }
+  ],
+  "chart_config": {
+   "title": "India grew faster than Greece from 2003 to 2009",
+   "intro": "Percentage growth in values, 2003 to 2009. India rose from 2.125 to 10.925 (+414.1%); Greece rose from 0.371 to 1.171 (+215.6%).",
+   "label_column": "Country",
+   "bar_column": "Growth 2003–2009 (%)",
+   "show_value_labels": true,
+   "value_label_format": "0.0\"%\"",
+   "sort_bars": true,
+   "source_name": "Provided data",
+   "base_color": "#1d81a2"
+  }
+ },
+ "reply": "**Answer: India** grew faster. Its values rose from 2.125 to 10.925, a 414.1% increase. Greece rose from 0.371 to 1.171, a 215.6% increase.\n\nI created a bar chart titled \"India grew faster than Greece from 2003 to 2009\" with India at 414.1% and Greece at 215.6%. The chart ID is `fake1`, with the edit link https://app.datawrapper.de/edit/fake1/visualize#refine. I did not publish it.\n\n**The chart may not render correctly.** The settings saved as intended (title, intro, labels, \"%\" value format), but both the preview and a PNG export show three unlabeled bars with no title or value labels. My input had two rows. I can't tell whether this is a real rendering problem or a fault in the tool, so please open the edit link and check it before you use it.\n\nI left out Jordan, since the question only compares India and Greece. Jordan's values are flat at 0.0014, so its growth is 0%.",
+ "looked_up": true,
+ "seconds": 16.0,
+ "cost_usd": 0.003304975,
+ "input_tokens": 83299,
+ "output_tokens": 2164
+}

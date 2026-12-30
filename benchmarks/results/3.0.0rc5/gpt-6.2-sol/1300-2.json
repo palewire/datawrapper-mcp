@@ -1,0 +1,62 @@
+{
+ "task_id": "1300",
+ "model": "gpt-6.2-sol",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "line",
+  "data": {
+   "Month": [
+    "2008-05",
+    "2009-04",
+    "2010-04",
+    "2011-03",
+    "2012-03"
+   ],
+   "Democratic Party": [
+    55,
+    48,
+    50,
+    48,
+    49
+   ]
+  },
+  "chart_config": {
+   "title": "Democratic Party support declined from May 2008 to March 2012",
+   "intro": "Support fell from 55 to 48 in the first year, then stayed between 48 and 50 through March 2012.",
+   "show_tooltips": true
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "line",
+  "data": {
+   "Month": [
+    "2008-05",
+    "2009-04",
+    "2010-04",
+    "2011-03",
+    "2012-03"
+   ],
+   "Democratic Party": [
+    55,
+    48,
+    50,
+    48,
+    49
+   ]
+  },
+  "chart_config": {
+   "title": "Democratic Party support declined from May 2008 to March 2012",
+   "intro": "Support fell from 55 to 48 in the first year, then stayed between 48 and 50 through March 2012.",
+   "show_tooltips": true
+  }
+ },
+ "reply": "Democratic Party support declined overall, from **55 in May 2008 to 49 in March 2012**. Most of the decline came by April 2009, when support fell to 48. It then fluctuated between 48 and 50.\n\nThe line chart shows Democratic Party support across all five dates. [Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 11.7,
+ "cost_usd": null,
+ "input_tokens": 32488,
+ "output_tokens": 262
+}

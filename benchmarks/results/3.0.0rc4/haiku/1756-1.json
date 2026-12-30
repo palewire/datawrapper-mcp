@@ -1,0 +1,190 @@
+{
+ "task_id": "1756",
+ "model": "haiku",
+ "try_number": 1,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittances": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittances": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittances": 586
+   },
+   {
+    "Country": "China",
+    "Remittances": 335
+   },
+   {
+    "Country": "India",
+    "Remittances": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittances": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittances": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittances": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittances": 67
+   },
+   {
+    "Country": "France",
+    "Remittances": 40
+   },
+   {
+    "Country": "United States",
+    "Remittances": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittances": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittances": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittances": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittances": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittances": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittances": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittances": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive far more remittances than any other country",
+   "intro": "Remittances received, in million U.S. dollars",
+   "label_column": "Country",
+   "bar_column": "Remittances",
+   "sort_bars": true,
+   "show_value_labels": true,
+   "value_label_format": "#,##0",
+   "source_name": "",
+   "notes": "Values are in million U.S. dollars."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittances": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittances": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittances": 586
+   },
+   {
+    "Country": "China",
+    "Remittances": 335
+   },
+   {
+    "Country": "India",
+    "Remittances": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittances": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittances": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittances": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittances": 67
+   },
+   {
+    "Country": "France",
+    "Remittances": 40
+   },
+   {
+    "Country": "United States",
+    "Remittances": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittances": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittances": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittances": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittances": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittances": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittances": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittances": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines receive far more remittances than any other country",
+   "intro": "Remittances received, in million U.S. dollars",
+   "label_column": "Country",
+   "bar_column": "Remittances",
+   "sort_bars": true,
+   "show_value_labels": true,
+   "value_label_format": "#,##0",
+   "source_name": "",
+   "notes": "Values are in million U.S. dollars."
+  }
+ },
+ "reply": "I created the chart as a sorted horizontal bar chart with all 18 countries. It is unpublished, and the edit link is https://app.datawrapper.de/edit/fake1/visualize#refine.\n\nThe preview image I received showed only three bars. The saved chart data has all 18 rows, so this looks like a preview rendering problem, but please check the edit link to confirm.\n\n**Which countries receive the most:** Indonesia (2,152 million USD) and the Philippines (1,962 million USD) are far ahead of everyone else. Together they account for about 67% of the total of 6,110 million USD across the 18 countries.\n\n**Outliers and patterns:**\n- **Two clear outliers:** Indonesia and the Philippines are roughly three times the next country, Thailand (586).\n- **Steep drop-off:** After Thailand, values fall to 335 (China), then 287 (India), 208 (Bangladesh) and 190 (Nepal). Below 200, the values form a long tail.\n- **Skewed distribution:** The mean is about 339 million USD, but the median is about 99 million USD, so a few large values pull the average up.\n- **Asia dominates the top:** Most of the high values are in South and Southeast Asia.\n- **Unexpected high-income countries:** France (40), the United States (32), Japan (27) and Australia (14) appear in the list. Remittances to these countries are unusual and may be worth checking against the source.\n\n**Choices I made:**\n- I left the source name and URL blank because the data didn't include one. You can add it in the chart settings.\n- I used \"Remittances\" as the column name and put the unit (million U.S. dollars) in the intro line.\n- The title states the main finding, and the value labels show each figure.",
+ "looked_up": true,
+ "seconds": 14.1,
+ "cost_usd": 0.003098395,
+ "input_tokens": 61590,
+ "output_tokens": 2253
+}

@@ -1,0 +1,114 @@
+{
+ "task_id": "1756",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Indonesia and the Philippines lead in remittances",
+   "intro": "Remittances received, in millions of U.S. dollars. The top two account for about 67% of the total across these 18 countries. Thailand is a distant third, and 10 countries receive less than $100 million each.",
+   "show_value_labels": true
+  },
+  "data": {
+   "Country": [
+    "Indonesia",
+    "Philippines",
+    "Thailand",
+    "China",
+    "India",
+    "Bangladesh",
+    "Nepal",
+    "Vietnam",
+    "Pakistan",
+    "France",
+    "United States",
+    "Japan",
+    "Nigeria",
+    "Myanmar",
+    "Australia",
+    "Sri Lanka",
+    "South Korea",
+    "Guatemala"
+   ],
+   "Remittances (US$ millions)": [
+    2152,
+    1962,
+    586,
+    335,
+    287,
+    208,
+    190,
+    130,
+    67,
+    40,
+    32,
+    27,
+    27,
+    19,
+    14,
+    14,
+    12,
+    8
+   ]
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Indonesia and the Philippines lead in remittances",
+   "intro": "Remittances received, in millions of U.S. dollars. The top two account for about 67% of the total across these 18 countries. Thailand is a distant third, and 10 countries receive less than $100 million each.",
+   "show_value_labels": true
+  },
+  "data": {
+   "Country": [
+    "Indonesia",
+    "Philippines",
+    "Thailand",
+    "China",
+    "India",
+    "Bangladesh",
+    "Nepal",
+    "Vietnam",
+    "Pakistan",
+    "France",
+    "United States",
+    "Japan",
+    "Nigeria",
+    "Myanmar",
+    "Australia",
+    "Sri Lanka",
+    "South Korea",
+    "Guatemala"
+   ],
+   "Remittances (US$ millions)": [
+    2152,
+    1962,
+    586,
+    335,
+    287,
+    208,
+    190,
+    130,
+    67,
+    40,
+    32,
+    27,
+    27,
+    19,
+    14,
+    14,
+    12,
+    8
+   ]
+  }
+ },
+ "reply": "Created a ranked horizontal bar chart with value labels for all 18 countries. [Open the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\n**Indonesia ($2.152 billion) and the Philippines ($1.962 billion) are the clear outliers.** Together they account for about 67% of the remittances shown. Thailand ranks third at $586 million, and 10 of the 18 countries receive less than $100 million each.",
+ "looked_up": true,
+ "seconds": 10.2,
+ "cost_usd": null,
+ "input_tokens": 32716,
+ "output_tokens": 347
+}

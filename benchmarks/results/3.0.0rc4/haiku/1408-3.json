@@ -1,0 +1,142 @@
+{
+ "task_id": "1408",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "multiple_line",
+  "data": [
+   {
+    "Year": "2002",
+    "Local news programming": 0,
+    "Broadcast network news": 30,
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2003",
+    "Local news programming": 0,
+    "Broadcast network news": 0,
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2004",
+    "Local news programming": 0,
+    "Broadcast network news": 29,
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2005",
+    "Local news programming": 16,
+    "Broadcast network news": 0,
+    "Cable news networks": 43
+   },
+   {
+    "Year": "2006",
+    "Local news programming": 13,
+    "Broadcast network news": 27,
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2007",
+    "Local news programming": 18,
+    "Broadcast network news": 27,
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2008",
+    "Local news programming": 0,
+    "Broadcast network news": 24,
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2009",
+    "Local news programming": 16,
+    "Broadcast network news": 24,
+    "Cable news networks": 39
+   },
+   {
+    "Year": "2010",
+    "Local news programming": 16,
+    "Broadcast network news": 22,
+    "Cable news networks": 36
+   }
+  ],
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "Values by year, 2002 to 2010",
+   "source-name": "Source: provided data"
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "multiple_line",
+  "data": [
+   {
+    "Year": "2002",
+    "Local news programming": 0,
+    "Broadcast network news": 30,
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2003",
+    "Local news programming": 0,
+    "Broadcast network news": 0,
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2004",
+    "Local news programming": 0,
+    "Broadcast network news": 29,
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2005",
+    "Local news programming": 16,
+    "Broadcast network news": 0,
+    "Cable news networks": 43
+   },
+   {
+    "Year": "2006",
+    "Local news programming": 13,
+    "Broadcast network news": 27,
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2007",
+    "Local news programming": 18,
+    "Broadcast network news": 27,
+    "Cable news networks": 0
+   },
+   {
+    "Year": "2008",
+    "Local news programming": 0,
+    "Broadcast network news": 24,
+    "Cable news networks": 40
+   },
+   {
+    "Year": "2009",
+    "Local news programming": 16,
+    "Broadcast network news": 24,
+    "Cable news networks": 39
+   },
+   {
+    "Year": "2010",
+    "Local news programming": 16,
+    "Broadcast network news": 22,
+    "Cable news networks": 36
+   }
+  ],
+  "chart_config": {
+   "title": "Cable news networks peaked in 2005",
+   "intro": "Values by year, 2002 to 2010",
+   "source-name": "Source: provided data"
+  }
+ },
+ "reply": "The peak for \"Cable news networks\" was **2005**, at 43. The chart I made is saved, but its preview renders as three bars rather than lines, so I can't confirm it looks right.\n\n- **Chart:** ID `fake1`, type `multiple_line`, titled \"Cable news networks peaked in 2005\". Its stored data matches what you sent. Edit link: https://app.datawrapper.de/edit/fake1/visualize#refine\n- **Preview problem:** both the create call and a PNG export returned the same three-bar image. The stored type is line, so this may be a rendering or tool problem. Open the edit link to see what it actually shows. I haven't published it.\n- **Cleaned labels:** I read `'03` as 2003, `107` as 2007 and `109` as 2009. I also read the header \"30 Broadcast network news\" as \"Broadcast network news\", since the 30 looks like a stray value.\n- **Zeros kept as given:** Cable news shows 0 in 2002, 2003, 2006 and 2007. These may be missing data rather than true zeros. If so, they would drop the line to zero, so you may want to blank them out.",
+ "looked_up": false,
+ "seconds": 15.0,
+ "cost_usd": 0.00283552,
+ "input_tokens": 62066,
+ "output_tokens": 2212
+}

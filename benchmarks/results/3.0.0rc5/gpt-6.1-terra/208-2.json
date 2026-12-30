@@ -1,0 +1,188 @@
+{
+ "task_id": "208",
+ "model": "gpt-6.1-terra",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "The largest annual decrease was 5.2% in 2004",
+   "intro": "Percentage decrease in deaths per 100,000 population compared with the previous year",
+   "notes": "Calculated as (previous year's rate − current year's rate) ÷ previous year's rate. In 2004, the rate fell from 19.1 to 18.1.",
+   "label_column": "Year",
+   "bar_column": "Decrease (%)",
+   "show_value_labels": true,
+   "sort_bars": false,
+   "source_name": "Data provided by user"
+  },
+  "data": [
+   {
+    "Year": "2000",
+    "Decrease (%)": 0.96
+   },
+   {
+    "Year": "2001",
+    "Decrease (%)": 2.42
+   },
+   {
+    "Year": "2002",
+    "Decrease (%)": 1.98
+   },
+   {
+    "Year": "2003",
+    "Decrease (%)": 3.54
+   },
+   {
+    "Year": "2004",
+    "Decrease (%)": 5.24
+   },
+   {
+    "Year": "2005",
+    "Decrease (%)": 2.76
+   },
+   {
+    "Year": "2006",
+    "Decrease (%)": 1.7
+   },
+   {
+    "Year": "2007",
+    "Decrease (%)": 2.31
+   },
+   {
+    "Year": "2008",
+    "Decrease (%)": 2.37
+   },
+   {
+    "Year": "2009",
+    "Decrease (%)": 4.24
+   },
+   {
+    "Year": "2010",
+    "Decrease (%)": 1.9
+   },
+   {
+    "Year": "2011",
+    "Decrease (%)": 2.58
+   },
+   {
+    "Year": "2012",
+    "Decrease (%)": 2.65
+   },
+   {
+    "Year": "2013",
+    "Decrease (%)": 1.36
+   },
+   {
+    "Year": "2014",
+    "Decrease (%)": 2.76
+   },
+   {
+    "Year": "2015",
+    "Decrease (%)": 0.71
+   },
+   {
+    "Year": "2016",
+    "Decrease (%)": 2.14
+   },
+   {
+    "Year": "2017",
+    "Decrease (%)": 1.46
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "The largest annual decrease was 5.2% in 2004",
+   "intro": "Percentage decrease in deaths per 100,000 population compared with the previous year",
+   "notes": "Calculated as (previous year's rate − current year's rate) ÷ previous year's rate. In 2004, the rate fell from 19.1 to 18.1.",
+   "label_column": "Year",
+   "bar_column": "Decrease (%)",
+   "show_value_labels": true,
+   "sort_bars": false,
+   "source_name": "Data provided by user"
+  },
+  "data": [
+   {
+    "Year": "2000",
+    "Decrease (%)": 0.96
+   },
+   {
+    "Year": "2001",
+    "Decrease (%)": 2.42
+   },
+   {
+    "Year": "2002",
+    "Decrease (%)": 1.98
+   },
+   {
+    "Year": "2003",
+    "Decrease (%)": 3.54
+   },
+   {
+    "Year": "2004",
+    "Decrease (%)": 5.24
+   },
+   {
+    "Year": "2005",
+    "Decrease (%)": 2.76
+   },
+   {
+    "Year": "2006",
+    "Decrease (%)": 1.7
+   },
+   {
+    "Year": "2007",
+    "Decrease (%)": 2.31
+   },
+   {
+    "Year": "2008",
+    "Decrease (%)": 2.37
+   },
+   {
+    "Year": "2009",
+    "Decrease (%)": 4.24
+   },
+   {
+    "Year": "2010",
+    "Decrease (%)": 1.9
+   },
+   {
+    "Year": "2011",
+    "Decrease (%)": 2.58
+   },
+   {
+    "Year": "2012",
+    "Decrease (%)": 2.65
+   },
+   {
+    "Year": "2013",
+    "Decrease (%)": 1.36
+   },
+   {
+    "Year": "2014",
+    "Decrease (%)": 2.76
+   },
+   {
+    "Year": "2015",
+    "Decrease (%)": 0.71
+   },
+   {
+    "Year": "2016",
+    "Decrease (%)": 2.14
+   },
+   {
+    "Year": "2017",
+    "Decrease (%)": 1.46
+   }
+  ]
+ },
+ "reply": "The greatest decrease was **5.2%**, from 2003 to 2004: the rate fell from 19.1 to 18.1 deaths per 100,000.\n\n[View the Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine)",
+ "looked_up": true,
+ "seconds": 11.4,
+ "cost_usd": null,
+ "input_tokens": 30481,
+ "output_tokens": 720
+}

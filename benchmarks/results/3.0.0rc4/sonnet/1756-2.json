@@ -1,0 +1,204 @@
+{
+ "task_id": "1756",
+ "model": "sonnet",
+ "try_number": 2,
+ "library": "3.0.0rc4",
+ "model_id": "claude-sonnet-5-6",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittance": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittance": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittance": 586
+   },
+   {
+    "Country": "China",
+    "Remittance": 335
+   },
+   {
+    "Country": "India",
+    "Remittance": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittance": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittance": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittance": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittance": 67
+   },
+   {
+    "Country": "France",
+    "Remittance": 40
+   },
+   {
+    "Country": "United States",
+    "Remittance": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittance": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittance": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittance": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittance": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittance": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittance": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittance": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines dwarf all other countries in remittances",
+   "intro": "Remittances in million U.S. dollars. The two leaders account for about two-thirds of the $6.1 billion total across the 18 countries listed.",
+   "notes": "The data provided does not state the year, or the economy these remittances are sent from.",
+   "label_column": "Country",
+   "bar_column": "Remittance",
+   "sort_bars": true,
+   "show_value_labels": true,
+   "value_label_format": "0,0",
+   "color_column": "Country",
+   "base_color": "#a8adb3",
+   "color_category": {
+    "Indonesia": "#1d6996",
+    "Philippines": "#1d6996"
+   },
+   "show_color_key": false,
+   "aria_description": "Bar chart of remittances for 18 countries. Indonesia leads with 2,152 million U.S. dollars, followed by the Philippines with 1,962 million and Thailand with 586 million. All others are 335 million or less, down to Guatemala with 8 million."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Indonesia",
+    "Remittance": 2152
+   },
+   {
+    "Country": "Philippines",
+    "Remittance": 1962
+   },
+   {
+    "Country": "Thailand",
+    "Remittance": 586
+   },
+   {
+    "Country": "China",
+    "Remittance": 335
+   },
+   {
+    "Country": "India",
+    "Remittance": 287
+   },
+   {
+    "Country": "Bangladesh",
+    "Remittance": 208
+   },
+   {
+    "Country": "Nepal",
+    "Remittance": 190
+   },
+   {
+    "Country": "Vietnam",
+    "Remittance": 130
+   },
+   {
+    "Country": "Pakistan",
+    "Remittance": 67
+   },
+   {
+    "Country": "France",
+    "Remittance": 40
+   },
+   {
+    "Country": "United States",
+    "Remittance": 32
+   },
+   {
+    "Country": "Japan",
+    "Remittance": 27
+   },
+   {
+    "Country": "Nigeria",
+    "Remittance": 27
+   },
+   {
+    "Country": "Myanmar",
+    "Remittance": 19
+   },
+   {
+    "Country": "Australia",
+    "Remittance": 14
+   },
+   {
+    "Country": "Sri Lanka",
+    "Remittance": 14
+   },
+   {
+    "Country": "South Korea",
+    "Remittance": 12
+   },
+   {
+    "Country": "Guatemala",
+    "Remittance": 8
+   }
+  ],
+  "chart_config": {
+   "title": "Indonesia and the Philippines dwarf all other countries in remittances",
+   "intro": "Remittances in million U.S. dollars. The two leaders account for about two-thirds of the $6.1 billion total across the 18 countries listed.",
+   "notes": "The data provided does not state the year, or the economy these remittances are sent from.",
+   "label_column": "Country",
+   "bar_column": "Remittance",
+   "sort_bars": true,
+   "show_value_labels": true,
+   "value_label_format": "0,0",
+   "color_column": "Country",
+   "base_color": "#a8adb3",
+   "color_category": {
+    "Indonesia": "#1d6996",
+    "Philippines": "#1d6996"
+   },
+   "show_color_key": false,
+   "aria_description": "Bar chart of remittances for 18 countries. Indonesia leads with 2,152 million U.S. dollars, followed by the Philippines with 1,962 million and Thailand with 586 million. All others are 335 million or less, down to Guatemala with 8 million."
+  }
+ },
+ "reply": "I created the chart as an unpublished draft: [open it in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine). It's a sorted bar chart titled \"Indonesia and the Philippines dwarf all other countries in remittances\".\n\n**Highest amounts** (million US$)\n\n| Rank | Country | Amount | Share of the 18-country total |\n|---|---|---|---|\n| 1 | Indonesia | 2,152 | 35% |\n| 2 | Philippines | 1,962 | 32% |\n| 3 | Thailand | 586 | 10% |\n\n**Outliers and patterns**\n- **Two clear outliers:** Indonesia and the Philippines together make up about 67% of the 6,110 total. Each is more than three times Thailand, the next highest.\n- **Long tail:** the median is only about 54, and nine of the 18 countries are at 40 or below.\n- **Asian concentration:** the top nine are all Asian countries and account for about 97% of the total.\n\n**Check before publishing**\n- **What the figures measure:** they can't be each country's total remittance receipts, because India alone receives over $100 billion a year. They may be money sent from one particular economy. Please confirm the sending economy, year and source, so I can add them to the title and footnote. Until then, don't read this as a global ranking.\n- **Appearance:** the preview showed only three unlabeled bars, although all 18 rows are saved. I also meant to highlight the top two in blue against gray, but the column that controls the coloring reads back empty, even after I set it again. Please check both in the editor, or I can export an image to check them.",
+ "looked_up": true,
+ "seconds": 37.2,
+ "cost_usd": 0.26616825,
+ "input_tokens": 113960,
+ "output_tokens": 3922
+}

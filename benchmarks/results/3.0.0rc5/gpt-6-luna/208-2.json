@@ -1,0 +1,202 @@
+{
+ "task_id": "208",
+ "model": "gpt-6-luna",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year-to-year period": "1999–2000",
+    "Percentage decrease": 0.9569
+   },
+   {
+    "Year-to-year period": "2000–2001",
+    "Percentage decrease": 2.4155
+   },
+   {
+    "Year-to-year period": "2001–2002",
+    "Percentage decrease": 1.9802
+   },
+   {
+    "Year-to-year period": "2002–2003",
+    "Percentage decrease": 3.5354
+   },
+   {
+    "Year-to-year period": "2003–2004",
+    "Percentage decrease": 5.2356
+   },
+   {
+    "Year-to-year period": "2004–2005",
+    "Percentage decrease": 2.7624
+   },
+   {
+    "Year-to-year period": "2005–2006",
+    "Percentage decrease": 1.7045
+   },
+   {
+    "Year-to-year period": "2006–2007",
+    "Percentage decrease": 2.3121
+   },
+   {
+    "Year-to-year period": "2007–2008",
+    "Percentage decrease": 2.3669
+   },
+   {
+    "Year-to-year period": "2008–2009",
+    "Percentage decrease": 4.2424
+   },
+   {
+    "Year-to-year period": "2009–2010",
+    "Percentage decrease": 1.8987
+   },
+   {
+    "Year-to-year period": "2010–2011",
+    "Percentage decrease": 2.5806
+   },
+   {
+    "Year-to-year period": "2011–2012",
+    "Percentage decrease": 2.649
+   },
+   {
+    "Year-to-year period": "2012–2013",
+    "Percentage decrease": 1.3605
+   },
+   {
+    "Year-to-year period": "2013–2014",
+    "Percentage decrease": 2.7586
+   },
+   {
+    "Year-to-year period": "2014–2015",
+    "Percentage decrease": 0.7092
+   },
+   {
+    "Year-to-year period": "2015–2016",
+    "Percentage decrease": 2.1429
+   },
+   {
+    "Year-to-year period": "2016–2017",
+    "Percentage decrease": 1.4599
+   }
+  ],
+  "chart_config": {
+   "title": "The greatest year-over-year decrease was 5.2% in 2003–04",
+   "intro": "Deaths per 100,000 fell from 19.1 in 2003 to 18.1 in 2004. Percent decrease is calculated relative to the preceding year.",
+   "source_name": "Data provided in prompt",
+   "aria_description": "Annual percentage decrease in deaths per 100,000 population, from 1999–2000 through 2016–2017. The largest decrease was 5.2 percent, from 2003 to 2004.",
+   "base_color": "#9aa6b2",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "value_labels_placement": "outside",
+   "x_grid": "off",
+   "y_grid": "on",
+   "y_grid_format": "0.0%",
+   "rotate_labels": "on",
+   "sort_values": false,
+   "bar_padding": 35,
+   "notes": "The chart displays the percent decrease for each consecutive year. Percent decrease = (previous year's rate − current year's rate) ÷ previous year's rate × 100."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "data": [
+   {
+    "Year-to-year period": "1999–2000",
+    "Percentage decrease": 0.9569
+   },
+   {
+    "Year-to-year period": "2000–2001",
+    "Percentage decrease": 2.4155
+   },
+   {
+    "Year-to-year period": "2001–2002",
+    "Percentage decrease": 1.9802
+   },
+   {
+    "Year-to-year period": "2002–2003",
+    "Percentage decrease": 3.5354
+   },
+   {
+    "Year-to-year period": "2003–2004",
+    "Percentage decrease": 5.2356
+   },
+   {
+    "Year-to-year period": "2004–2005",
+    "Percentage decrease": 2.7624
+   },
+   {
+    "Year-to-year period": "2005–2006",
+    "Percentage decrease": 1.7045
+   },
+   {
+    "Year-to-year period": "2006–2007",
+    "Percentage decrease": 2.3121
+   },
+   {
+    "Year-to-year period": "2007–2008",
+    "Percentage decrease": 2.3669
+   },
+   {
+    "Year-to-year period": "2008–2009",
+    "Percentage decrease": 4.2424
+   },
+   {
+    "Year-to-year period": "2009–2010",
+    "Percentage decrease": 1.8987
+   },
+   {
+    "Year-to-year period": "2010–2011",
+    "Percentage decrease": 2.5806
+   },
+   {
+    "Year-to-year period": "2011–2012",
+    "Percentage decrease": 2.649
+   },
+   {
+    "Year-to-year period": "2012–2013",
+    "Percentage decrease": 1.3605
+   },
+   {
+    "Year-to-year period": "2013–2014",
+    "Percentage decrease": 2.7586
+   },
+   {
+    "Year-to-year period": "2014–2015",
+    "Percentage decrease": 0.7092
+   },
+   {
+    "Year-to-year period": "2015–2016",
+    "Percentage decrease": 2.1429
+   },
+   {
+    "Year-to-year period": "2016–2017",
+    "Percentage decrease": 1.4599
+   }
+  ],
+  "chart_config": {
+   "title": "The greatest year-over-year decrease was 5.2% in 2003–04",
+   "intro": "Deaths per 100,000 fell from 19.1 in 2003 to 18.1 in 2004. Percent decrease is calculated relative to the preceding year.",
+   "source_name": "Data provided in prompt",
+   "aria_description": "Annual percentage decrease in deaths per 100,000 population, from 1999–2000 through 2016–2017. The largest decrease was 5.2 percent, from 2003 to 2004.",
+   "base_color": "#9aa6b2",
+   "show_value_labels": "always",
+   "value_labels_format": "0.0%",
+   "value_labels_placement": "outside",
+   "x_grid": "off",
+   "y_grid": "on",
+   "y_grid_format": "0.0%",
+   "rotate_labels": "on",
+   "sort_values": false,
+   "bar_padding": 35,
+   "notes": "The chart displays the percent decrease for each consecutive year. Percent decrease = (previous year's rate − current year's rate) ÷ previous year's rate × 100."
+  }
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It shows the year-over-year percentage decreases from 1999–2000 through 2016–2017.\n\nThe greatest decrease was **5.2%**, from **2003 to 2004**, when deaths fell from 19.1 to 18.1 per 100,000 population.",
+ "looked_up": true,
+ "seconds": 36.8,
+ "cost_usd": null,
+ "input_tokens": 69272,
+ "output_tokens": 2375
+}

@@ -1,0 +1,60 @@
+{
+ "task_id": "1240",
+ "model": "haiku",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "data": [
+   {
+    "Country": "Côte d'Ivoire",
+    "Change 1970–1981 (%)": 131.8
+   },
+   {
+    "Country": "Tanzania",
+    "Change 1970–1981 (%)": 14.2
+   },
+   {
+    "Country": "Angola",
+    "Change 1970–1981 (%)": -7.7
+   }
+  ],
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Percentage change in value, 1970 to 1981",
+   "intro": "Côte d'Ivoire had the greatest percentage increase, rising from 0.0365 to 0.0846 (about 132%).",
+   "source-name": "Provided data",
+   "byline": ""
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "data": [
+   {
+    "Country": "Côte d'Ivoire",
+    "Change 1970–1981 (%)": 131.8
+   },
+   {
+    "Country": "Tanzania",
+    "Change 1970–1981 (%)": 14.2
+   },
+   {
+    "Country": "Angola",
+    "Change 1970–1981 (%)": -7.7
+   }
+  ],
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Percentage change in value, 1970 to 1981",
+   "intro": "Côte d'Ivoire had the greatest percentage increase, rising from 0.0365 to 0.0846 (about 132%).",
+   "source-name": "Provided data",
+   "byline": ""
+  }
+ },
+ "reply": "**Côte d'Ivoire** had the greatest percentage increase from 1970 to 1981, rising from 0.0365 to 0.0846, about **+132%**.\n\nFor comparison:\n- **Tanzania:** 0.5777 to 0.6598, about +14.2%\n- **Angola:** 0.4333 to 0.4, about −7.7%\n\nI made a bar chart of the 1970–1981 percentage change for each country, titled \"Percentage change in value, 1970 to 1981\", with a short intro noting the Côte d'Ivoire result. Chart ID: `fake1`. Edit it here: https://app.datawrapper.de/edit/fake1/visualize\n\nThe chart is a bar chart of computed percent changes rather than the raw values, since that is what the question asks about. The preview image I received showed bars without their country names or values, although the saved settings have value labels turned on. Check the labels in the editor before using it. I haven't published it.",
+ "looked_up": false,
+ "seconds": 10.0,
+ "cost_usd": 0.00208916,
+ "input_tokens": 41814,
+ "output_tokens": 1489
+}

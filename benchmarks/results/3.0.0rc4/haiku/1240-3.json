@@ -1,0 +1,70 @@
+{
+ "task_id": "1240",
+ "model": "haiku",
+ "try_number": 3,
+ "library": "3.0.0rc4",
+ "model_id": "claude-haiku-5-5",
+ "sent": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Cote d'Ivoire",
+    "Change 1970–1981 (%)": 131.8
+   },
+   {
+    "Country": "Tanzania",
+    "Change 1970–1981 (%)": 14.2
+   },
+   {
+    "Country": "Angola",
+    "Change 1970–1981 (%)": -7.7
+   }
+  ],
+  "chart_config": {
+   "title": "Cote d'Ivoire had the greatest percentage increase, 1970–1981",
+   "intro": "Percentage change in value from 1970 to 1981",
+   "label_column": "Country",
+   "bar_column": "Change 1970–1981 (%)",
+   "sort_bars": true,
+   "show_value_labels": true,
+   "value_label_format": "0.0",
+   "source_name": "Provided data",
+   "notes": "Percentage change = (1981 value − 1970 value) ÷ 1970 value. Cote d'Ivoire: 0.0365 → 0.0846 (+131.8%). Tanzania: 0.5777 → 0.6598 (+14.2%). Angola: 0.4333 → 0.4000 (−7.7%)."
+  }
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "Cote d'Ivoire",
+    "Change 1970–1981 (%)": 131.8
+   },
+   {
+    "Country": "Tanzania",
+    "Change 1970–1981 (%)": 14.2
+   },
+   {
+    "Country": "Angola",
+    "Change 1970–1981 (%)": -7.7
+   }
+  ],
+  "chart_config": {
+   "title": "Cote d'Ivoire had the greatest percentage increase, 1970–1981",
+   "intro": "Percentage change in value from 1970 to 1981",
+   "label_column": "Country",
+   "bar_column": "Change 1970–1981 (%)",
+   "sort_bars": true,
+   "show_value_labels": true,
+   "value_label_format": "0.0",
+   "source_name": "Provided data",
+   "notes": "Percentage change = (1981 value − 1970 value) ÷ 1970 value. Cote d'Ivoire: 0.0365 → 0.0846 (+131.8%). Tanzania: 0.5777 → 0.6598 (+14.2%). Angola: 0.4333 → 0.4000 (−7.7%)."
+  }
+ },
+ "reply": "**Answer: Cote d'Ivoire** had the greatest percentage increase from 1970 to 1981, at about **+131.8%**.\n\n| Country | 1970 | 1981 | % change |\n|---|---|---|---|\n| Cote d'Ivoire | 0.0365 | 0.0846 | **+131.8%** |\n| Tanzania | 0.5777 | 0.6598 | +14.2% |\n| Angola | 0.4333 | 0.4000 | −7.7% |\n\nTanzania has the largest absolute increase (0.082 vs. 0.048), but Cote d'Ivoire's starting value is so small that its percentage gain is much larger.\n\nI made a sorted bar chart of the percentage change: https://app.datawrapper.de/edit/fake1/visualize#refine\n\n- **Chart ID:** fake1\n- **Settings:** the title, intro, value labels to one decimal, the source note, and the calculation in the notes are all saved. The chart is unpublished.\n\nThe preview image I got back showed the bars without their labels or title, so please check the chart in the editor before using it. The column header in the stored data also has a garbled dash (\"â€“\") in place of the en dash. The chart still points at that column, so it should work, but the header may show the wrong character.",
+ "looked_up": true,
+ "seconds": 14.2,
+ "cost_usd": 0.0029566949999999996,
+ "input_tokens": 62005,
+ "output_tokens": 2005
+}

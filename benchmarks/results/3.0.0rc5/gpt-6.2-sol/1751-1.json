@@ -1,0 +1,76 @@
+{
+ "task_id": "1751",
+ "model": "gpt-6.2-sol",
+ "try_number": 1,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Search platform generates more than half of total revenue",
+   "intro": "Revenue in billions of South Korean won, with each business unit’s share of the 5,304.2 billion won total in parentheses.",
+   "show_value_labels": true,
+   "value_label_format": "0,0.0"
+  },
+  "data": [
+   {
+    "Business unit": "Search platform (52.8%)",
+    "Revenue": 2803.1
+   },
+   {
+    "Business unit": "Commerce (20.5%)",
+    "Revenue": 1089.7
+   },
+   {
+    "Business unit": "Fintech (12.8%)",
+    "Revenue": 677.5
+   },
+   {
+    "Business unit": "Contents (8.7%)",
+    "Revenue": 460.2
+   },
+   {
+    "Business unit": "Cloud (5.2%)",
+    "Revenue": 273.7
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "Search platform generates more than half of total revenue",
+   "intro": "Revenue in billions of South Korean won, with each business unit’s share of the 5,304.2 billion won total in parentheses.",
+   "show_value_labels": true,
+   "value_label_format": "0,0.0"
+  },
+  "data": [
+   {
+    "Business unit": "Search platform (52.8%)",
+    "Revenue": 2803.1
+   },
+   {
+    "Business unit": "Commerce (20.5%)",
+    "Revenue": 1089.7
+   },
+   {
+    "Business unit": "Fintech (12.8%)",
+    "Revenue": 677.5
+   },
+   {
+    "Business unit": "Contents (8.7%)",
+    "Revenue": 460.2
+   },
+   {
+    "Business unit": "Cloud (5.2%)",
+    "Revenue": 273.7
+   }
+  ]
+ },
+ "reply": "Created a horizontal bar chart that ranks the five business units by revenue and shows each unit’s share of the total in parentheses. [Open the chart in Datawrapper](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nSearch platform led with **2,803.1 billion South Korean won**, or **52.8%** of total revenue. Commerce contributed 20.5%, Fintech 12.8%, Contents 8.7%, and Cloud 5.2%.",
+ "looked_up": true,
+ "seconds": 15.5,
+ "cost_usd": null,
+ "input_tokens": 59974,
+ "output_tokens": 434
+}

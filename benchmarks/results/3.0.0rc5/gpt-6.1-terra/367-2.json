@@ -1,0 +1,100 @@
+{
+ "task_id": "367",
+ "model": "gpt-6.1-terra",
+ "try_number": 2,
+ "library": "3.0.0rc5",
+ "model_id": null,
+ "sent": {
+  "chart_type": "column",
+  "chart_config": {
+   "title": "June ad expenditure, 2013–2020",
+   "intro": "June averaged $633.88 million across the eight years. Expenditure fell 6.29% from 2019 to 2020.",
+   "notes": "Figures in millions of U.S. dollars. Average is the arithmetic mean of the eight June figures.",
+   "source_name": "Data provided by user"
+  },
+  "data": [
+   {
+    "Year": "2013",
+    "Ad expenditure (million US$)": 750.2
+   },
+   {
+    "Year": "2014",
+    "Ad expenditure (million US$)": 733.2
+   },
+   {
+    "Year": "2015",
+    "Ad expenditure (million US$)": 717.85
+   },
+   {
+    "Year": "2016",
+    "Ad expenditure (million US$)": 634.9
+   },
+   {
+    "Year": "2017",
+    "Ad expenditure (million US$)": 642.3
+   },
+   {
+    "Year": "2018",
+    "Ad expenditure (million US$)": 524.3
+   },
+   {
+    "Year": "2019",
+    "Ad expenditure (million US$)": 551.5
+   },
+   {
+    "Year": "2020",
+    "Ad expenditure (million US$)": 516.8
+   }
+  ]
+ },
+ "rejected": null,
+ "accepted": {
+  "chart_type": "column",
+  "chart_config": {
+   "title": "June ad expenditure, 2013–2020",
+   "intro": "June averaged $633.88 million across the eight years. Expenditure fell 6.29% from 2019 to 2020.",
+   "notes": "Figures in millions of U.S. dollars. Average is the arithmetic mean of the eight June figures.",
+   "source_name": "Data provided by user"
+  },
+  "data": [
+   {
+    "Year": "2013",
+    "Ad expenditure (million US$)": 750.2
+   },
+   {
+    "Year": "2014",
+    "Ad expenditure (million US$)": 733.2
+   },
+   {
+    "Year": "2015",
+    "Ad expenditure (million US$)": 717.85
+   },
+   {
+    "Year": "2016",
+    "Ad expenditure (million US$)": 634.9
+   },
+   {
+    "Year": "2017",
+    "Ad expenditure (million US$)": 642.3
+   },
+   {
+    "Year": "2018",
+    "Ad expenditure (million US$)": 524.3
+   },
+   {
+    "Year": "2019",
+    "Ad expenditure (million US$)": 551.5
+   },
+   {
+    "Year": "2020",
+    "Ad expenditure (million US$)": 516.8
+   }
+  ]
+ },
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nJune expenditure averaged **$633.88 million**. From 2019 to 2020, it **decreased by 6.29%**.",
+ "looked_up": true,
+ "seconds": 12.4,
+ "cost_usd": null,
+ "input_tokens": 30303,
+ "output_tokens": 462
+}
