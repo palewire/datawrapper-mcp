@@ -36,13 +36,13 @@ a.bm-card img {
   aspect-ratio: 4 / 3;
   background: rgba(127, 127, 127, 0.1);
 }
-.bm-prompt {
-  font-size: 1.15em;
-}
-details pre {
-  overflow-x: auto;
-}
 figcaption.bm-card strong,
 .bm-card figcaption strong {
   display: block;
+}
+
+/* The fold that holds a challenge's full prompt. */
+details > summary {
+  cursor: pointer;
+  margin-bottom: 1rem;
 }

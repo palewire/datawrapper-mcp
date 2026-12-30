@@ -2,6 +2,7 @@
  {
   "id": "2026-01-13",
   "title": "The Languages of Africa",
+  "summary": "Explore the popular languages spoken across Africa, using a table drawn from Wikipedia.",
   "prompt": "# The Languages of Africa\n\nThis week we're exploring data about popular languages spoken on the African \ncontinent. The dataset this week comes from the Languages of Africa page on Wikipedia.\n\n> The number of languages natively spoken in Africa is variously estimated (depending on the delineation of language vs. dialect) at between 1,250 and 2,100 and by some counts at over 3,000.\n\nThe dataset is rich with information on the number of languages spoken across \nthe continent. Some of the questions that could be thought of include:\n\n- Which country in Africa has the largest number of spoken languages?\n- Which family of languages has the highest density of speakers?\n- Are there any languages that cut across multiple countries?\n\nCan't wait to see the kind of visualisations that can be created!",
   "files": [
    "africa.csv",
@@ -11,6 +12,7 @@
  {
   "id": "2026-02-17",
   "title": "Agricultural Production Statistics in New Zealand",
+  "summary": "Explore farm production in New Zealand, where sheep have long outnumbered people, using figures compiled from Stats NZ.",
   "prompt": "# Agricultural Production Statistics in New Zealand\n\nThis week we are exploring agriculture production statistics in New Zealand using data compiled from StatsNZ. \n\nSheep have long outnumbered people in New Zealand, but the ratio of sheep to people peaked in the 1980s and has been in steady decline\n\n> The gap between people and sheep in New Zealand is rapidly closing. There's now about 4.5 sheep to every person in New Zealand compared to a peak of 22 sheep per person in the 1980s, that's according to figures released by Stats NZ this week.\n\n- Is sheep production unique in its decline? Do other types of meat production show the same pattern?\n- Which agricultural industries have shown the most production growth?",
   "files": [
    "dataset.csv",
@@ -20,6 +22,7 @@
  {
   "id": "2026-03-24",
   "title": "One Million Digits of Pi",
+  "summary": "Explore the first million digits of pi, and how often each digit turns up.",
   "prompt": "# One Million Digits of Pi\n\nThis week we're exploring the digits of π with a dataset submission in celebration of Pi Day (March 14).\nThe dataset contains the first one million digits of π, beginning with 3.14159 …,\ncollected from publicly available sources and curated for analysis and visualization.\n\nOne million digits of Pi represents an incredible achievement in mathematical computation. While we know Pi is infinite and irrational, having access to a million digits allows for:\n\n- Advanced mathematical research\n- Testing computational algorithms\n- Statistical analysis of number patterns\n- Educational purposes and demonstrations\n\n> \"Pi is an irrational number, meaning its decimal representation never ends and never settles into a permanent repeating pattern.\"\" — Eve Andersson, collector of the one million digits dataset\n\nThe digits are available from multiple open sources, including:\n\n- PiDay  \n- Eneko Pi (one-million)\n\nThese files provide the canonical sequence of π digits, starting with 3.14159, and have been tidied into a structured dataset for this week’s challenge.\n\n- Where does your birthday first appear in π?\n- Are the digits of π uniformly distributed across 0–9?\n- What patterns or runs of repeated digits occur in the first million digits?\n- How can we visualize π creatively (spirals, radial plots, or color-coded art)?\n- Does each digit appear exactly 1/10 of the time, or are some more common than others?\n- Does the frequency distribution change as you use more digits — does it converge to uniform?\n- At what position does the distribution first \"stabilise\" around 10% each?",
   "files": [
    "pi_digits.csv",
@@ -29,6 +32,7 @@
  {
   "id": "2026-04-14",
   "title": "Bird Sightings at Sea",
+  "summary": "Explore logbooks of seabirds sighted from ships near New Zealand from 1969 to 1990, kept by the Museum of New Zealand.",
   "prompt": "# Bird Sightings at Sea\n\nThis week we're exploring Bird Sightings at Sea! The data this week comes from Te Papa Tongarewa, The Museum of New Zealand. It consists of log book entries of bird sightings at sea near New Zealand, from 1969 to 1990.\n\n\n> The data was recorded using guidelines for the Australasian Seabird Mapping Scheme and counts seabirds seen from a ship during a 10 minute period. The data includes geolocations of the sightings, bird species, numbers and behaviour, observer and ship name, and observation date and time.\n\n- The data was recorded by hand and split into standardized columns. Do the logbook entries in `species_common_name` in the `birds` dataset always match up with the split columns such as `species_scientific_name`, `age`, `wan_plumage_phase`, `plumage_phase`, and `sex`.",
   "files": [
    "beaufort_scale.csv",
@@ -41,6 +45,7 @@
  {
   "id": "2026-05-12",
   "title": "Twinned Cities",
+  "summary": "Explore the twin-city, or sister-city, links that connect cities around the world.",
   "prompt": "# Twinned Cities\n\nThis week we're exploring data about links between cities! Twinned towns (also known as sister cities) are a form of legal or social agreement between two geographically and politically distinct localities for the purpose of promoting cultural and commercial ties. This dataset looks at links specifically between cities, i.e. it does not include towns, villages or other geographic entities..\n \nWikipedia states:\n\n> While there are early examples of international links between municipalities akin to what are now known as sister cities dating back to the 9th century, the modern concept was first established and adopted worldwide during World War II.\n\n* Is every country connected through a chain of twin city links?\n* Which city is the most connected?\n* Which countries are the most connected to each other?",
   "files": [
    "cities.csv",
@@ -51,6 +56,7 @@
  {
   "id": "2026-06-02",
   "title": "European Parenting Leave Policies",
+  "summary": "Explore how parental leave rules changed in 21 European countries from 1970 to 2024.",
   "prompt": "# European Parenting Leave Policies\n\nThis week we're exploring European Parenting Leave Policies. The European Parenting Leave Policies (EPLP) Dataset provides harmonised data on maternity, co-parent, paid parental, and job-protected leave regulations across 21 European countries from 1970 to 2024.\n\n> The dataset enables quantitative analyses of policy trends, cross-national differences, and the effects of major reforms – for researchers, policymakers, and others interested in family policy.\n\nGiven the variety of parental leave schemes across countries, the dataset considers three different dimensions of parental leave duration for each country, if applicable. Dimension 1 (par1) identifies the paid parental leave scheme with the longest possible duration. Dimension 2 (par2) identifies the paid parental leave duration with the highest monthly flat rate payment. Dimension 3 (par3) identifies the duration with the highest replacement rate. \n\nValues that are missing are represented as `NA`. Some values are missing because they are not applicable. These values are encoded as `\"Not applicable\"` for character vectors, and `-98` for numeric variables.\n\n* Which countries were the first to implement co-parent leave policies?\n* Has parenting leave decreased in any countries?\n\nCite the dataset as: S. Spitzer et al., “The European Parenting Leave Policies (EPLP) Dataset”. Zenodo, Nov. 19, 2025. doi: 10.5281/zenodo.17648712.",
   "files": [
    "eplp.csv",
@@ -60,6 +66,7 @@
  {
   "id": "2026-07-07",
   "title": "UFC Athletes and Fight Data",
+  "summary": "Explore Ultimate Fighting Championship bouts, fighters, rankings and betting odds.",
   "prompt": "# UFC Athletes and Fight Data\n\nThis week we're stepping into the Octagon to explore Ultimate Fighting Championship (UFC) data! \n\nThe data this week comes from the `{fightr}` R package, which compiles a collection of datasets from UFC athlete profiles, UFCStats, Kaggle, and the Octagon API. \n\n> The `fightr` package provides a comprehensive, historical dataset of Ultimate Fighting Championship (UFC) bouts and athlete-level profile information. It tracks divisional and pound-for-pound rankings over time, career records, physical attributes, fighting styles, gym affiliations, and summarized performance statistics, offering a longitudinal view of a fighter's status and performance within the promotion.\n\nHere are a few questions you might want to try and answer with this week's data:\n\n- How do physical attribute advantages such as height, reach, or age differences (`reach_dif`, `age_dif`) correlate with the likelihood of winning a bout?\n- How has the distribution of fight finishes (KO/TKO vs. Submission vs. Decision) evolved over the history of the UFC?\n- Is there a discernible relationship between a fighter's historical striking/takedown accuracy and their peak divisional ranking?\n- How accurate are the betting odds (`r_ev`, `b_ev`) at predicting the actual winner of a title bout?",
   "files": [
    "readme.md",
@@ -73,6 +80,7 @@
  {
   "id": "2026-08-18",
   "title": "IELTS exam results",
+  "summary": "Explore average scores on the IELTS English language test by test takers' first language, nationality and reason for taking it.",
   "prompt": "# IELTS exam results\n\nThis week we're exploring **International English Language Testing System (IELTS) Tests statistics**.\nThe dataset comes from the IELTS research website and contains mean scores in various aggregations. \n\n> IELTS is proud to offer transparent statistics on our testing system. \n> The following data has been compiled from the scores achieved by various groups of test takers. \n> It helps researchers and teachers understand the performance of the test and how test takers perform in particular countries or regions.\n\nThe IELTS exam consists of 4 parts: Listening, Speaking, Reading and Writing. \nEach part is scored using a \"band\" system from 1 to 9, and then the four parts are averaged for an overall score. \nYou can find more information on what each band means in the IELTS website.\nThere are two versions of the exam: Academic and General Training. \nThe dataset provides values for the years 2022, 2023 and 2024. \n\nSome questions you can answer:  \n\n- Do English speakers consistently get top marks on the English language test?\n- Which parts of the test do test takers find the most difficult? Is it the same for all test takers?\n- Does the reason for taking the test affect the score?\n- Has there been a change in tests scores in the three years for which we have information?",
   "files": [
    "demo_by_first_language.csv",
@@ -86,6 +94,7 @@
  {
   "id": "2026-09-01",
   "title": "World Castles, Fortresses and Palaces",
+  "summary": "Explore 5,793 castles, fortresses, palaces and ruins in 138 countries.",
   "prompt": "# World Castles, Fortresses and Palaces\n\nThis week we're exploring the Castlemap dataset of 5,793 castles, fortresses, palaces and ruins in 138 countries. The data comes from Wikidata, and every landmark has verified coordinates, a Wikipedia article and a photo on Wikimedia Commons. Each also has a fame rank, based on how many languages have an article on it and how often that article is read. The Great Wall of China is first.\n\n- Which countries have the most castles?\n- Are palaces newer than fortresses?\n- Which landmarks have articles in many languages but few readers?",
   "files": [
    "readme.md",
@@ -95,6 +104,7 @@
  {
   "id": "2026-10-06",
   "title": "Avocado Oil Authenticity",
+  "summary": "Explore lab tests by UC Davis researchers of whether avocado oil, and foods made with it, are what their labels say.",
   "prompt": "# Avocado Oil Authenticity\n\nThis week we're exploring avocado oil authenticity data from UC Davis researchers. The dataset includes two studies: one from 2020 examining bottled avocado oils and one from 2026 examining processed foods made with avocado oil. The studies reveal widespread fraud in the avocado oil market. The 2020 study found that 82% of bottled avocado oils were either rancid or adulterated with cheaper oils like soybean oil. Six years later, the problem had spread to processed foods: 89% of chips, mayonnaise, and salad dressings labeled as \"made with avocado oil\" failed authenticity testing. By contrast, olive oil products (which have been regulated for decades) were overwhelmingly pure.\n\nThe bottled oil dataset includes detailed chemical fingerprints (fatty acid profiles, sterol composition, and vitamin E content) that researchers use to detect fraud. The processed foods dataset tracks which specific brands and product categories passed or failed lot-level testing. Together, these datasets tell the story of a premium food category with almost no consumer protection.\n\n> Consumers are increasingly paying a premium for products made with avocado oil or olive oil. They deserve to get what they pay for and food manufacturers deserve confidence that the ingredients they purchase from suppliers are authentic.\n>\n> Selina Wang, Professor of Cooperative Extension, UC Davis Department of Food Science and Technology\n\n- Can you use the fatty acid and sterol profiles to build a classifier that distinguishes pure avocado oil from adulterated samples?\n- Which chemical markers are the strongest indicators of soybean oil vs. sunflower/safflower oil adulteration?\n- How does the failure rate differ across product categories (chips vs. mayo vs. dressings), and why might mayo fare better?\n- Does price correlate with authenticity for bottled oils? Are consumers paying more for genuine products?\n- How do the olive oil results compare to avocado oil results, and what does that tell us about the value of industry regulation?",
   "files": [
    "avocado_oil_bottles.csv",
@@ -105,6 +115,7 @@
  {
   "id": "2026-11-24",
   "title": "Filming Locations",
+  "summary": "Explore where films and TV series were shot, as recorded on Wikidata.",
   "prompt": "# Filming Locations\n\nThis week we're exploring filming locations: where films and TV series were shot, as recorded on Wikidata. The data comes from Movie Scene Map, a free map of filming locations that publishes its files under CC0 at moviescenemap.com/data. This cut keeps only Wikidata's \"filming location\" (P915) statements: 20,283 links between 12,134 films and series and 7,128 places in 130 countries, from Man Walking Around a Corner (1887) to announced releases. Places read from Wikipedia articles, film archives and city permits, which the site keeps in separate columns, are left out, and so are the video games, anime and manga it places where their stories are set.\n\n> A place is not a scene. P915 records that a production filmed at a place and stops there. Which scene was shot where is not in the data, so it is not in these files either, and it must not be inferred from them.\n\n- Which cities have hosted the most productions, and has that changed from decade to decade?\n- Do TV series film in more places than films do?\n- In which countries are productions filmed at specific spots rather than recorded only at the city level?",
   "files": [
    "locations.csv",
@@ -116,6 +127,7 @@
  {
   "id": "2026-12-01",
   "title": "Documented Catholic Miracles",
+  "summary": "Explore records of Catholic miracles spanning nearly two thousand years, including claims the Church did not approve.",
   "prompt": "# Documented Catholic Miracles\n\nThis week we're exploring documented Catholic miracles spanning nearly two millennia. The dataset contains 1990 events across 6 categories: Marian apparitions, Eucharistic miracles, miraculous images, incorrupt bodies, stigmata, and Lourdes healing cures. The data was scraped from three primary source websites: MiracleHunter.com, the Carlo Acutis Eucharistic Miracles Exhibition, and the Official Lourdes Sanctuary.\n\nThe dataset captures both approved events and rejected/uninvestigated claims, giving information about the Catholic Church's discernment process. Of 808 Marian apparition claims since 1900, fewer than 25 received positive rulings, a rejection rate over 96%. At Lourdes, only 72 of 7,000+ reported cures have been declared \"medically inexplicable\" by the Church.\n\n- What is the Church's approval rate for miracle claims, and how does it vary by category?\n- Which countries and centuries have the most documented miracles, and why?\n- How do approved vs. rejected Marian apparitions differ in their characteristics?\n- Are there geographic clusters of Eucharistic miracles, incorrupt bodies, or stigmata?\n- What patterns exist in the types of miraculous images across different centuries?",
   "files": [
    "catholic_miracles.csv",

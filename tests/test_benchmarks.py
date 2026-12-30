@@ -194,8 +194,8 @@ def test_every_saved_chart_can_still_be_built() -> None:
         build_chart(run.chart)
 
 
-def test_site_quotes_the_prompt_and_shows_the_charts(tmp_path: Path) -> None:
-    """Each week's page has the prompt in quotation marks and one card a model."""
+def test_site_folds_away_the_prompt_and_shows_the_charts(tmp_path: Path) -> None:
+    """Each page sums up the challenge, hides the prompt and shows each chart."""
     docs = tmp_path / "docs"
     image = docs / f"_static/benchmarks/sonnet/{WEEK.id}.png"
     image.parent.mkdir(parents=True)
@@ -207,7 +207,9 @@ def test_site_quotes_the_prompt_and_shows_the_charts(tmp_path: Path) -> None:
     assert "TidyTuesday" in landing
     assert f'<img src="../_static/benchmarks/sonnet/{WEEK.id}.png"' in landing
     page = (docs / f"benchmarks/week-{WEEK.id}.md").read_text()
-    assert "> \u201cTidyTuesday is a weekly social data project." in page
+    assert WEEK.summary in page
+    assert "<summary>Show the full prompt</summary>\n\n> \u201cTidyTuesday" in page
+    assert page.index("</details>") < page.index("<figure")
     assert page.count("<figure") == len(MODELS)
     assert len(list((docs / "benchmarks").glob("week-*.md"))) == 12
 

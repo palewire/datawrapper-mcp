@@ -33,6 +33,7 @@ class Task(BaseModel):
     Attributes:
         id: The week's date, such as 2026-01-13.
         title: The week's name.
+        summary: A sentence on what the challenge was.
         prompt: The text at the top of the week's README, links removed.
         files: The week's data files.
     """
@@ -41,6 +42,7 @@ class Task(BaseModel):
 
     id: str
     title: str
+    summary: str
     prompt: str
     files: list[str]
 
@@ -68,7 +70,9 @@ class Task(BaseModel):
             TidyTuesday's instructions, the week's text and where the files are.
 
         Examples:
-            >>> task = Task(id="1", title="t", prompt="Why?", files=["a.csv"])
+            >>> task = Task(
+            ...     id="1", title="t", summary="s", prompt="Why?", files=["a.csv"]
+            ... )
             >>> task.request(Path("d"), Path("o")).split("The data")[0][-6:]
             'Why?\n\n'
         """

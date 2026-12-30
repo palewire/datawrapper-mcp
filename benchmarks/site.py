@@ -122,7 +122,7 @@ class SiteBuilder:
             "TidyTuesday's instructions, that week's text and the untouched data "
             "files, which it could explore with Python, and was asked for a "
             "Datawrapper graphic. Each had one try.",
-            "## Weeks",
+            "## Challenges",
             '<div class="bm-grid bm-gallery">\n' + "\n".join(cards) + "\n</div>",
             f"```{{toctree}}\n:hidden:\n\n{toctree}\n```",
         ]
@@ -179,8 +179,12 @@ class SiteBuilder:
         prompt = task.prompt.removeprefix(f"# {task.title}").strip()
         parts = [
             f"# {task.title}",
+            html.escape(task.summary, quote=False),
+            f"[See this challenge on TidyTuesday's GitHub]({task.url})",
+            # The blank lines let Markdown work inside the fold.
+            "<details>\n<summary>Show the full prompt</summary>",
             self._quote(f"{INSTRUCTION}\n\n{prompt}"),
-            f"[The data for this week]({task.url})",
+            "</details>",
             '<div class="bm-grid">\n' + "\n".join(cards) + "\n</div>",
         ]
         return "\n\n".join(parts) + "\n"
