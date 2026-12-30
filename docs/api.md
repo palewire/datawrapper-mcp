@@ -175,3 +175,45 @@ The Python modules behind the server, generated from their docstrings.
 ```{eval-rst}
 .. automodule:: datawrapper_mcp.handlers.whoami
 ```
+
+## sign_in.check
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.sign_in.check
+```
+
+## sign_in.page
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.sign_in.page
+```
+
+## sign_in.provider
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.sign_in.provider
+```
+
+## sign_in.redirects
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.sign_in.redirects
+```
+
+## sign_in.sealing
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.sign_in.sealing
+```
+
+## sign_in.settings
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.sign_in.settings
+```
+
+## sign_in.tokens
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.sign_in.tokens
+```

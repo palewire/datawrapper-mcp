@@ -61,7 +61,10 @@ intersphinx_mapping = {
 }
 # These libraries publish no list of names that Sphinx can link to.
 nitpick_ignore_regex = [
-    ("py:.*", r"(fastmcp|mcp_types|prefab_ui)\..*"),
+    ("py:.*", r"(fastmcp|mcp|mcp_types|prefab_ui|pydantic|starlette)\..*"),
+    # Errors from those libraries that docstrings name without the module.
+    ("py:exc", r"(Authorize|InvalidRedirectUri|Registration|Token)Error"),
+    ("py:class", r".*\.SealedT"),
 ]
 
 linkcheck_timeout = 10
