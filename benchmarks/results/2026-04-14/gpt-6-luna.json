@@ -1,0 +1,60 @@
+{
+ "task_id": "2026-04-14",
+ "model": "gpt-6-luna",
+ "chart": {
+  "chart_type": "table",
+  "data": [
+   {
+    "Field checked": "Age",
+    "Logbook codes checked": 10177,
+    "Aligned": 10175,
+    "Mismatch": 2
+   },
+   {
+    "Field checked": "Wandering albatross plumage",
+    "Logbook codes checked": 9574,
+    "Aligned": 9574,
+    "Mismatch": 0
+   },
+   {
+    "Field checked": "Other plumage",
+    "Logbook codes checked": 81,
+    "Aligned": 81,
+    "Mismatch": 0
+   },
+   {
+    "Field checked": "Sex",
+    "Logbook codes checked": 4,
+    "Aligned": 4,
+    "Mismatch": 0
+   },
+   {
+    "Field checked": "Total field checks",
+    "Logbook codes checked": 19836,
+    "Aligned": 19834,
+    "Mismatch": 2
+   }
+  ],
+  "chart_config": {
+   "title": "Only two age codes conflict with the split fields",
+   "intro": "Across 19,836 checks where a descriptor in the logbook name could be matched to its standardized field, 19,834 agreed. Both discrepancies are “Subantarctic skua AD” records coded as juvenile.",
+   "notes": "Checks match the logbook abbreviations to the corresponding populated field: AD/SUBAD/JUV/IMM to age; PL1–PL6 to wandering albatross plumage; DRK/LGHT/INT/WHITE to other plumage; and ADF/M to sex. Scientific names were not independently checked against common names. These comparisons show consistency in the recorded data, not biological certainty.",
+   "source_name": "TidyTuesday; Te Papa Tongarewa",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
+   "aria_description": "A table showing logbook-to-field checks. There were 10,177 age checks with two mismatches, 9,574 wandering albatross plumage checks with zero mismatches, 81 other plumage checks with zero mismatches, and four sex checks with zero mismatches. In total, 19,834 of 19,836 checks agreed."
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}')\nprint('exists',p.exists())\nprint('files',[x.name for x in p.iterdir()] if p.exists() else None)\nfor f in ['readme.md']:\n print('\\n---',f,'---')\n print((p/f).read_text()[:12000])\nimport pandas as pd\nb=pd.read_csv(p/'birds.csv')\nprint('\\nshape',b.shape)\nprint('\\ncolumns',b.columns.tolist())\nprint('\\ndtypes\\n',b.dtypes.to_string())\nprint('\\nhead\\n',b.head(8).to_string(index=False))",
+  "import pandas as pd, numpy as np, re\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv')\nprint('null counts')\nprint(b.isna().sum().to_string())\nprint('\\nSpecies names top 50:')\nprint(b.species_common_name.value_counts(dropna=False).head(50).to_string())\nprint('\\nDistinct standardized field values:')\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']:\n print('\\n',c, b[c].value_counts(dropna=False).to_dict())\n print(b.loc[b[c].notna(),['species_common_name',c]].drop_duplicates().head(35).to_string(index=False))\n# detailed unique combinations with common name and parse expected keyword checks\nprint('\\nNon-null descriptors rows and examples')\ncols=['age','wan_plumage_phase','plumage_phase','sex']\nfor c in cols:\n print('\\n',c)\n print(b.loc[b[c].notna(),['species_common_name','species_scientific_name',c]].drop_duplicates().head(30).to_string(index=False))",
+  "from pathlib import Path\nimport pandas as pd, numpy as np, re\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv')\nprint('null counts')\nprint(b.isna().sum().to_string())\nprint('\\nSpecies names top 50:')\nprint(b.species_common_name.value_counts(dropna=False).head(50).to_string())\nprint('\\nDistinct standardized field values:')\nfor c in ['age','wan_plumage_phase','plumage_phase','sex']:\n print('\\n',c, b[c].value_counts(dropna=False).to_dict())\n print(b.loc[b[c].notna(),['species_common_name',c]].drop_duplicates().head(35).to_string(index=False))",
+  "from pathlib import Path\nimport pandas as pd, re\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv', dtype={'sex':'string'})\n# normalize\nname=b.species_common_name.fillna('').str.upper().str.strip()\nchecks={\n 'Age': ('age', {'AD':'adult','SUBAD':'subadult','JUV':'juvenile','IMM':'immature'}, r'\\b(AD|SUBAD|JUV|IMM)\\b'),\n 'Wandering albatross plumage': ('wan_plumage_phase', {'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white','PL6':'white'}, r'\\b(PL[1-6])\\b'),\n 'Other plumage': ('plumage_phase', {'DRK':'dark','LGHT':'light','INT':'intermediate','WHITE':'white'}, r'\\b(DRK|LGHT|INT|WHITE)\\b'),\n 'Sex': ('sex', {'ADF':'female','M':'male'}, r'\\b(ADF|M)\\b')\n}\nfor label,(col,mapping,pat) in checks.items():\n tok=name.str.extract(pat, expand=False)\n eligible=tok.notna() & b[col].notna()\n expected=tok.map(mapping)\n # normalize sex value (string could variants?)\n got=b[col].astype('string').str.lower()\n mismatch=eligible & (expected != got)\n print('\\n',label, 'code rows',tok.notna().sum(),'eligible',eligible.sum(),'field populated among code', (tok.notna()&b[col].notna()).sum(),'matches', (eligible&~mismatch).sum(),'mismatches', mismatch.sum())\n if mismatch.any():\n  print(b.loc[mismatch,['species_common_name',col]].value_counts().head(25).to_string())\n print('token counts',tok.value_counts().to_dict())\n# species naming scientific null / perhaps show examples\nprint('\\nNo birds rows',b.species_common_name.isna().sum())\nprint('scientific absent named', ((b.species_common_name.notna())&b.species_scientific_name.isna()).sum())\nprint('mappings unique for coded rows')\nfor label,(col,mapping,pat) in checks.items():\n tok=name.str.extract(pat,expand=False)\n eligible=tok.notna() & b[col].notna()\n expected=tok.map(mapping); got=b[col].astype('string').str.lower()\n d=b.loc[eligible & (expected!=got), ['species_common_name',col]].copy()\n print(label, d.drop_duplicates().to_dict('records')[:20])",
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv', dtype={'sex':'string'})\nprint(b.loc[b.species_common_name.eq('Subantarctic skua AD'),['bird_observation_id','record_id','species_common_name','species_scientific_name','age']].to_string(index=False))\n# inspect validated plumage terms to discern actual suffix codes\nfor token,col in [('WHITE','plumage_phase'),('LGHT','plumage_phase'),('PL6','wan_plumage_phase'),('ADF','sex'),('M','sex')]:\n s=b.loc[b.species_common_name.str.contains(r'\\b'+token+r'\\b', case=False, regex=True, na=False),['species_common_name',col]]\n if s[col].notna().any(): print('\\n',token, s.loc[s[col].notna()].drop_duplicates().to_string(index=False))\n# 2 exact discrepancy rows\nprint('total records',len(b))\nprint('unique species common names',b.species_common_name.nunique(dropna=True))",
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}')\nb=pd.read_csv(p/'birds.csv', dtype={'sex':'string'})\nname=b.species_common_name.fillna('').str.upper().str.strip()\nchecks=[('Age','age',{'AD':'adult','SUBAD':'subadult','JUV':'juvenile','IMM':'immature'},r'(AD|SUBAD|JUV|IMM)$'),('Wandering albatross plumage','wan_plumage_phase',{'PL1':'all brown','PL2':'brown plumage breaking','PL3':'white patch on wing','PL4':'wing patch breaking','PL5':'white','PL6':'white'},r'(PL[1-6])$'),('Other plumage','plumage_phase',{'DRK':'dark','LGHT':'light','INT':'intermediate','WHITE':'white'},r'(DRK|LGHT|INT|WHITE)$'),('Sex','sex',{'ADF':'female','M':'male'},r'(ADF|M)$')]\nfor label,col,mapping,pat in checks:\n tok=name.str.extract(pat,expand=False)\n eligible=tok.notna() & b[col].notna()\n mis=eligible & (tok.map(mapping)!=b[col].astype('string').str.lower())\n print(label, 'eligible', int(eligible.sum()),'match',int((eligible&~mis).sum()),'mismatch',int(mis.sum()),'tokens',tok[eligible].value_counts().to_dict())\n print('descriptor but missing standardized field',int((tok.notna()&b[col].isna()).sum()))\n"
+ ],
+ "reply": "Created the Datawrapper table: [Only two age codes conflict with the split fields](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nIt summarizes 19,836 checks: 19,834 agreed, and two age entries labeled “Subantarctic skua AD” have age recorded as juvenile. The chart notes that scientific names weren’t independently checked.",
+ "seconds": 74.0,
+ "cost_usd": null,
+ "input_tokens": 159627,
+ "output_tokens": 6276
+}

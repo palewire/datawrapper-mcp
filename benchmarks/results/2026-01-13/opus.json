@@ -1,0 +1,4370 @@
+{
+ "task_id": "2026-01-13",
+ "model": "opus",
+ "chart": {
+  "chart_type": "scatter",
+  "data": [
+   {
+    "Language": "Arabic",
+    "Position": 0.0,
+    "Speakers": 150000000,
+    "Group": "10 million or more",
+    "Family": "Afroasiatic",
+    "Countries": "Algeria, Chad, Comoros, Djibouti, Egypt, Libya, Mauritania, Morocco, Somalia, Sudan, Tanzania, Tunisia"
+   },
+   {
+    "Language": "Hausa",
+    "Position": 0.0,
+    "Speakers": 54000000,
+    "Group": "10 million or more",
+    "Family": "Afroasiatic",
+    "Countries": "Ghana, Niger, Nigeria"
+   },
+   {
+    "Language": "Yoruba",
+    "Position": -110.0,
+    "Speakers": 45000000,
+    "Group": "10 million or more",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Nigeria, Togo"
+   },
+   {
+    "Language": "Fulani",
+    "Position": 90.0,
+    "Speakers": 40000000,
+    "Group": "10 million or more",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Burkina Faso, Cameroon, Gambia, Ghana, Guinea, Mali, Niger, Nigeria, Senegal"
+   },
+   {
+    "Language": "Oromo",
+    "Position": -20.0,
+    "Speakers": 37071900,
+    "Group": "10 million or more",
+    "Family": "Afroasiatic",
+    "Countries": "Ethiopia, Kenya, Somalia"
+   },
+   {
+    "Language": "Amharic",
+    "Position": -180.0,
+    "Speakers": 35000000,
+    "Group": "10 million or more",
+    "Family": "Afroasiatic",
+    "Countries": "Ethiopia"
+   },
+   {
+    "Language": "Igbo",
+    "Position": 150.0,
+    "Speakers": 31000000,
+    "Group": "10 million or more",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Somali",
+    "Position": -60.0,
+    "Speakers": 21937940,
+    "Group": "10 million or more",
+    "Family": "Afroasiatic",
+    "Countries": "Djibouti, Ethiopia, Kenya, Somalia"
+   },
+   {
+    "Language": "Lingala",
+    "Position": 50.0,
+    "Speakers": 21000000,
+    "Group": "10 million or more",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Malagasy",
+    "Position": -150.0,
+    "Speakers": 18000000,
+    "Group": "10 million or more",
+    "Family": "Austronesian",
+    "Countries": "Madagascar"
+   },
+   {
+    "Language": "Portuguese",
+    "Position": 110.0,
+    "Speakers": 17000000,
+    "Group": "10 million or more",
+    "Family": "Indo-European",
+    "Countries": "Angola, Cape Verde, Equatorial Guinea, Guinea, Mozambique"
+   },
+   {
+    "Language": "Berber",
+    "Position": 5.0,
+    "Speakers": 16000000,
+    "Group": "10 million or more",
+    "Family": "Afroasiatic",
+    "Countries": "Algeria, Morocco"
+   },
+   {
+    "Language": "Kinyarwanda",
+    "Position": -85.0,
+    "Speakers": 15000000,
+    "Group": "10 million or more",
+    "Family": "Niger–Congo",
+    "Countries": "Rwanda"
+   },
+   {
+    "Language": "Kituba",
+    "Position": 60.0,
+    "Speakers": 13000000,
+    "Group": "10 million or more",
+    "Family": "Kongo-based creole",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kirundi",
+    "Position": -185.0,
+    "Speakers": 13000000,
+    "Group": "10 million or more",
+    "Family": "Niger–Congo",
+    "Countries": "Burundi"
+   },
+   {
+    "Language": "Mooré",
+    "Position": 150.0,
+    "Speakers": 12000000,
+    "Group": "10 million or more",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Burkina Faso, Ghana, Ivory Coast, Mali, Niger, Senegal, Togo"
+   },
+   {
+    "Language": "Zulu",
+    "Position": -125.0,
+    "Speakers": 12000000,
+    "Group": "10 million or more",
+    "Family": "Niger–Congo",
+    "Countries": "South Africa"
+   },
+   {
+    "Language": "Tigrinya",
+    "Position": 0.0,
+    "Speakers": 9700000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Eritrea, Ethiopia"
+   },
+   {
+    "Language": "Kanuri",
+    "Position": -9.0,
+    "Speakers": 9600000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Cameroon, Chad, Niger, Nigeria"
+   },
+   {
+    "Language": "Akan",
+    "Position": 8.0,
+    "Speakers": 8900000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Shona",
+    "Position": -16.5,
+    "Speakers": 8400000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique, Zimbabwe"
+   },
+   {
+    "Language": "Gikuyu",
+    "Position": 16.0,
+    "Speakers": 8100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Kenya"
+   },
+   {
+    "Language": "Xhosa",
+    "Position": 0.0,
+    "Speakers": 7600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Botswana, Lesotho, South Africa, Zimbabwe"
+   },
+   {
+    "Language": "Afrikaans",
+    "Position": -8.5,
+    "Speakers": 7200000,
+    "Group": "Under 10 million",
+    "Family": "Indo-European",
+    "Countries": "Namibia, South Africa"
+   },
+   {
+    "Language": "Wolof",
+    "Position": -22.5,
+    "Speakers": 7100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Senegal"
+   },
+   {
+    "Language": "Tumbuka",
+    "Position": 23.5,
+    "Speakers": 7100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Malawi, Tanzania, Zambia"
+   },
+   {
+    "Language": "Umbundu",
+    "Position": 8.5,
+    "Speakers": 7000000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola"
+   },
+   {
+    "Language": "Chewa",
+    "Position": -31.5,
+    "Speakers": 7000000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Malawi, Zimbabwe"
+   },
+   {
+    "Language": "Luhya",
+    "Position": 32.0,
+    "Speakers": 6800000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Kenya"
+   },
+   {
+    "Language": "Kalenjin",
+    "Position": -40.0,
+    "Speakers": 6600000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Kenya, Uganda"
+   },
+   {
+    "Language": "Ibibio",
+    "Position": 40.5,
+    "Speakers": 6300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Tshiluba",
+    "Position": -48.5,
+    "Speakers": 6300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kongo",
+    "Position": 0.0,
+    "Speakers": 6000000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Zarma",
+    "Position": -14.0,
+    "Speakers": 6000000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Burkina Faso, Mali, Niger, Nigeria"
+   },
+   {
+    "Language": "Tswana",
+    "Position": 14.0,
+    "Speakers": 5800000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Botswana, Namibia, South Africa, Zimbabwe"
+   },
+   {
+    "Language": "Sesotho",
+    "Position": -22.5,
+    "Speakers": 5600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Lesotho, South Africa, Zimbabwe"
+   },
+   {
+    "Language": "Luganda",
+    "Position": 23.0,
+    "Speakers": 5600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Uganda"
+   },
+   {
+    "Language": "Swahili",
+    "Position": -31.0,
+    "Speakers": 5300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.), Kenya, Rwanda, Tanzania, Uganda"
+   },
+   {
+    "Language": "Tiv",
+    "Position": -7.0,
+    "Speakers": 5200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Hassaniya Arabic",
+    "Position": 31.5,
+    "Speakers": 5200000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Mali, Morocco"
+   },
+   {
+    "Language": "Sepedi",
+    "Position": 1.0,
+    "Speakers": 4700000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "South Africa"
+   },
+   {
+    "Language": "Nigerian Pidgin",
+    "Position": 10.0,
+    "Speakers": 4700000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Maninka",
+    "Position": -14.5,
+    "Speakers": 4600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Dinka",
+    "Position": 18.0,
+    "Speakers": 4238400,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Luo",
+    "Position": -22.5,
+    "Speakers": 4200000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Kenya, Tanzania"
+   },
+   {
+    "Language": "Bambara",
+    "Position": 27.0,
+    "Speakers": 4200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "Bemba",
+    "Position": -6.0,
+    "Speakers": 4100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.), Tanzania, Zambia"
+   },
+   {
+    "Language": "Tsonga or Xitsonga",
+    "Position": 2.0,
+    "Speakers": 3700000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Eswatini, Mozambique, South Africa, Zimbabwe"
+   },
+   {
+    "Language": "Anaang",
+    "Position": 0.0,
+    "Speakers": 2900000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Sena",
+    "Position": 9.0,
+    "Speakers": 2869000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Malawi, Mozambique, Zimbabwe"
+   },
+   {
+    "Language": "Masaba",
+    "Position": -8.5,
+    "Speakers": 2700000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Kenya"
+   },
+   {
+    "Language": "Northern Ndebele",
+    "Position": 17.0,
+    "Speakers": 2600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zimbabwe"
+   },
+   {
+    "Language": "Dyula",
+    "Position": -17.0,
+    "Speakers": 2600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ivory Coast, Mali"
+   },
+   {
+    "Language": "Kassonke",
+    "Position": 25.5,
+    "Speakers": 2500000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "Afar",
+    "Position": -25.5,
+    "Speakers": 2500000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Djibouti, Eritrea, Ethiopia"
+   },
+   {
+    "Language": "Izon",
+    "Position": 34.0,
+    "Speakers": 2400000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Susu",
+    "Position": -34.0,
+    "Speakers": 2400000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Guinea, Sierra Leone"
+   },
+   {
+    "Language": "Ndau",
+    "Position": 43.0,
+    "Speakers": 2400000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zimbabwe"
+   },
+   {
+    "Language": "Fon",
+    "Position": -0.5,
+    "Speakers": 2300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin"
+   },
+   {
+    "Language": "Soninke",
+    "Position": -42.5,
+    "Speakers": 2300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Gambia, Ghana, Guinea, Ivory Coast, Mali, Mauritania, Senegal"
+   },
+   {
+    "Language": "Swazi",
+    "Position": -51.5,
+    "Speakers": 2300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "South Africa"
+   },
+   {
+    "Language": "Ebira",
+    "Position": 8.0,
+    "Speakers": 2200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Mandinka",
+    "Position": -8.5,
+    "Speakers": 2100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Senegal"
+   },
+   {
+    "Language": "Gwari",
+    "Position": 2.0,
+    "Speakers": 1840000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Nupe",
+    "Position": 12.5,
+    "Speakers": 1800000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Zande",
+    "Position": -15.0,
+    "Speakers": 1800000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic, Congo (DRC and/or Rep.), South Sudan"
+   },
+   {
+    "Language": "Kimbundu",
+    "Position": 21.0,
+    "Speakers": 1700000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola"
+   },
+   {
+    "Language": "Nuer",
+    "Position": -23.5,
+    "Speakers": 1700000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Ethiopia, South Sudan"
+   },
+   {
+    "Language": "Lugbara",
+    "Position": -5.0,
+    "Speakers": 1600000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.), Uganda"
+   },
+   {
+    "Language": "Igala",
+    "Position": 29.5,
+    "Speakers": 1600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Eton",
+    "Position": 6.5,
+    "Speakers": 1500000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Tonga",
+    "Position": -31.0,
+    "Speakers": 1500000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zambia, Zimbabwe"
+   },
+   {
+    "Language": "Gourmanché",
+    "Position": 38.0,
+    "Speakers": 1500000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Burkina Faso, Ghana, Niger, Nigeria, Togo"
+   },
+   {
+    "Language": "Ovambo",
+    "Position": -39.5,
+    "Speakers": 1441000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Namibia"
+   },
+   {
+    "Language": "Bukusu",
+    "Position": -12.5,
+    "Speakers": 1400000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Kenya"
+   },
+   {
+    "Language": "Bono",
+    "Position": 15.0,
+    "Speakers": 1400000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana, Ivory Coast"
+   },
+   {
+    "Language": "Abron",
+    "Position": 46.5,
+    "Speakers": 1393000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana, Ivory Coast"
+   },
+   {
+    "Language": "Venda",
+    "Position": -0.5,
+    "Speakers": 1300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique, South Africa, Zimbabwe"
+   },
+   {
+    "Language": "Dagaare",
+    "Position": -21.0,
+    "Speakers": 1300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana, Ivory Coast"
+   },
+   {
+    "Language": "Tswa",
+    "Position": 21.5,
+    "Speakers": 1200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique"
+   },
+   {
+    "Language": "Dagbani",
+    "Position": 30.5,
+    "Speakers": 1200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana, Togo"
+   },
+   {
+    "Language": "Bariba",
+    "Position": 5.5,
+    "Speakers": 1100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Burkina Faso, Niger, Nigeria, Togo"
+   },
+   {
+    "Language": "Mauritian Creole",
+    "Position": -6.5,
+    "Speakers": 1100000,
+    "Group": "Under 10 million",
+    "Family": "French-based creole",
+    "Countries": "Mauritius"
+   },
+   {
+    "Language": "Comorian",
+    "Position": -27.0,
+    "Speakers": 1100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Comoros"
+   },
+   {
+    "Language": "Southern Ndebele",
+    "Position": -36.0,
+    "Speakers": 1100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "South Africa"
+   },
+   {
+    "Language": "Chopi",
+    "Position": 38.5,
+    "Speakers": 1100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique"
+   },
+   {
+    "Language": "Spanish",
+    "Position": -45.0,
+    "Speakers": 1100000,
+    "Group": "Under 10 million",
+    "Family": "Indo-European",
+    "Countries": "Equatorial Guinea, Morocco"
+   },
+   {
+    "Language": "Dangme",
+    "Position": 14.0,
+    "Speakers": 1020000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Fang",
+    "Position": -14.5,
+    "Speakers": 1000000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Congo (DRC and/or Rep.), Equatorial Guinea, Gabon"
+   },
+   {
+    "Language": "Lobedu",
+    "Position": 46.5,
+    "Speakers": 1000000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "South Africa"
+   },
+   {
+    "Language": "Songhoyboro Ciine",
+    "Position": 22.5,
+    "Speakers": 946000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Niger"
+   },
+   {
+    "Language": "Konkomba",
+    "Position": 0.0,
+    "Speakers": 920000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana, Togo"
+   },
+   {
+    "Language": "Kissi",
+    "Position": 31.0,
+    "Speakers": 910000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Guinea, Liberia, Sierra Leone"
+   },
+   {
+    "Language": "Kanembu",
+    "Position": -22.0,
+    "Speakers": 880000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Tyap",
+    "Position": -31.0,
+    "Speakers": 875000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Cape Verdean Creole",
+    "Position": 39.5,
+    "Speakers": 871000,
+    "Group": "Under 10 million",
+    "Family": "Portuguese-based creole",
+    "Countries": "Cape Verde"
+   },
+   {
+    "Language": "Cebaara",
+    "Position": -40.0,
+    "Speakers": 860000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ivory Coast"
+   },
+   {
+    "Language": "Krio",
+    "Position": -49.0,
+    "Speakers": 860000,
+    "Group": "Under 10 million",
+    "Family": "English-based creole",
+    "Countries": "Sierra Leone"
+   },
+   {
+    "Language": "Bulu",
+    "Position": 53.5,
+    "Speakers": 860000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Ndonga",
+    "Position": 7.5,
+    "Speakers": 810000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Namibia"
+   },
+   {
+    "Language": "Fur",
+    "Position": -6.5,
+    "Speakers": 790000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad, Sudan"
+   },
+   {
+    "Language": "Lendu",
+    "Position": -15.0,
+    "Speakers": 760000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Tetela",
+    "Position": 16.0,
+    "Speakers": 760000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Ga",
+    "Position": 25.0,
+    "Speakers": 745000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Minyanka",
+    "Position": 46.0,
+    "Speakers": 740000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "Lozi",
+    "Position": 34.0,
+    "Speakers": 725000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Botswana, Namibia, South Africa, Zambia, Zimbabwe"
+   },
+   {
+    "Language": "Ronga",
+    "Position": -55.0,
+    "Speakers": 720000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique, South Africa"
+   },
+   {
+    "Language": "Daza",
+    "Position": -23.5,
+    "Speakers": 700000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad, Niger"
+   },
+   {
+    "Language": "Kwanyama",
+    "Position": 0.0,
+    "Speakers": 670000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Namibia"
+   },
+   {
+    "Language": "Kuranko",
+    "Position": -32.0,
+    "Speakers": 670000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Guinea, Sierra Leone"
+   },
+   {
+    "Language": "Mangbetu",
+    "Position": -41.0,
+    "Speakers": 662000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Shi",
+    "Position": 53.5,
+    "Speakers": 660000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Farefare",
+    "Position": 62.5,
+    "Speakers": 660000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana"
+   },
+   {
+    "Language": "Twi",
+    "Position": 8.5,
+    "Speakers": 630000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Jju",
+    "Position": -8.0,
+    "Speakers": 600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Nsenga",
+    "Position": 17.0,
+    "Speakers": 600000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique, Zambia, Zimbabwe"
+   },
+   {
+    "Language": "Bissa",
+    "Position": -17.0,
+    "Speakers": 590000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana, Togo"
+   },
+   {
+    "Language": "Ewondo",
+    "Position": 26.0,
+    "Speakers": 580000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Central Banda",
+    "Position": 36.5,
+    "Speakers": 580000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic, Congo (DRC and/or Rep.), South Sudan"
+   },
+   {
+    "Language": "Maba",
+    "Position": 45.5,
+    "Speakers": 570000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Limba",
+    "Position": 0.0,
+    "Speakers": 520000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Guinea, Sierra Leone"
+   },
+   {
+    "Language": "Tsotsitaal and Camtho, aka Iscamtho",
+    "Position": 9.5,
+    "Speakers": 500000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "South Africa"
+   },
+   {
+    "Language": "Yemba",
+    "Position": -23.5,
+    "Speakers": 500000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Aringa",
+    "Position": -32.5,
+    "Speakers": 495000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Uganda"
+   },
+   {
+    "Language": "Nyungwe",
+    "Position": -41.5,
+    "Speakers": 490000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique"
+   },
+   {
+    "Language": "Kulango",
+    "Position": -8.0,
+    "Speakers": 470000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana, Ivory Coast"
+   },
+   {
+    "Language": "Supyire",
+    "Position": 18.0,
+    "Speakers": 460000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "Zaghawa",
+    "Position": 27.0,
+    "Speakers": 450000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad, Sudan"
+   },
+   {
+    "Language": "Lega",
+    "Position": 36.0,
+    "Speakers": 450000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kita Maninka",
+    "Position": 45.0,
+    "Speakers": 449000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "Dendi",
+    "Position": -49.5,
+    "Speakers": 440000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Benin, Niger, Nigeria"
+   },
+   {
+    "Language": "Moba",
+    "Position": 54.0,
+    "Speakers": 440000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana, Togo"
+   },
+   {
+    "Language": "Koyraboro Senni",
+    "Position": -16.0,
+    "Speakers": 430000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "Bamum",
+    "Position": 3.5,
+    "Speakers": 420000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Masalit",
+    "Position": -58.0,
+    "Speakers": 410000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad, Sudan"
+   },
+   {
+    "Language": "Mongo",
+    "Position": -26.0,
+    "Speakers": 400000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Ntcham",
+    "Position": -35.0,
+    "Speakers": 390000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana, Togo"
+   },
+   {
+    "Language": "Berta",
+    "Position": -4.5,
+    "Speakers": 380000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Ethiopia, Sudan"
+   },
+   {
+    "Language": "Mbandja",
+    "Position": 10.0,
+    "Speakers": 360000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo (Ubangian)",
+    "Countries": "Central African Republic, Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Bade",
+    "Position": 19.0,
+    "Speakers": 360000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Lala-Bisa",
+    "Position": 28.0,
+    "Speakers": 350000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.), Zambia"
+   },
+   {
+    "Language": "Ghomalaʼ",
+    "Position": 37.0,
+    "Speakers": 350000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Bobo",
+    "Position": -12.5,
+    "Speakers": 340000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Mali"
+   },
+   {
+    "Language": "Massa",
+    "Position": -42.0,
+    "Speakers": 340000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Cameroon, Chad"
+   },
+   {
+    "Language": "Tonga",
+    "Position": 45.5,
+    "Speakers": 330000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique"
+   },
+   {
+    "Language": "Bomu",
+    "Position": 1.5,
+    "Speakers": 320000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Mali"
+   },
+   {
+    "Language": "Ma'di",
+    "Position": -20.5,
+    "Speakers": 310000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan, Uganda"
+   },
+   {
+    "Language": "Bacama",
+    "Position": -29.5,
+    "Speakers": 300000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Hyam",
+    "Position": -49.5,
+    "Speakers": 300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Nyaneka",
+    "Position": 53.5,
+    "Speakers": 300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola"
+   },
+   {
+    "Language": "Saya",
+    "Position": -58.5,
+    "Speakers": 300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Niger"
+   },
+   {
+    "Language": "Adara",
+    "Position": 62.5,
+    "Speakers": 300000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Kalabari",
+    "Position": -2.0,
+    "Speakers": 258000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Kasena",
+    "Position": 7.0,
+    "Speakers": 250000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana"
+   },
+   {
+    "Language": "Juba Arabic",
+    "Position": -11.0,
+    "Speakers": 250000,
+    "Group": "Under 10 million",
+    "Family": "Arabic-based creole",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Ngiemboon",
+    "Position": 16.0,
+    "Speakers": 250000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Bole",
+    "Position": -24.0,
+    "Speakers": 250000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Jarawa",
+    "Position": 25.0,
+    "Speakers": 250000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Bembe",
+    "Position": 34.0,
+    "Speakers": 250000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.), Tanzania"
+   },
+   {
+    "Language": "Herero",
+    "Position": -35.0,
+    "Speakers": 250000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Botswana, Namibia"
+   },
+   {
+    "Language": "Nso",
+    "Position": 42.5,
+    "Speakers": 240000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Mampruli",
+    "Position": -43.5,
+    "Speakers": 230000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana, Ivory Coast, Mali, Togo"
+   },
+   {
+    "Language": "Moru",
+    "Position": 51.0,
+    "Speakers": 230000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Budza",
+    "Position": -52.5,
+    "Speakers": 230000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Samo",
+    "Position": 60.0,
+    "Speakers": 230000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Mali"
+   },
+   {
+    "Language": "Bozo",
+    "Position": -61.5,
+    "Speakers": 230000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo (Mande)",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "Yela-Kela",
+    "Position": -17.5,
+    "Speakers": 213000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Senara",
+    "Position": 68.0,
+    "Speakers": 210000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Mali"
+   },
+   {
+    "Language": "Medumba",
+    "Position": -69.5,
+    "Speakers": 210000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Kom",
+    "Position": 77.0,
+    "Speakers": 210000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Bono",
+    "Position": 0.0,
+    "Speakers": 200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Koyra Chiini",
+    "Position": 9.5,
+    "Speakers": 200000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "South Banda",
+    "Position": 18.5,
+    "Speakers": 200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo (Ubangian)",
+    "Countries": "Central African Republic, Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Ngangam",
+    "Position": -26.5,
+    "Speakers": 200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Togo"
+   },
+   {
+    "Language": "Khoekhoe",
+    "Position": 27.5,
+    "Speakers": 200000,
+    "Group": "Under 10 million",
+    "Family": "Khoe–Kwadi",
+    "Countries": "Namibia"
+   },
+   {
+    "Language": "Lia-Ntomba",
+    "Position": 36.5,
+    "Speakers": 200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Lamba",
+    "Position": -78.0,
+    "Speakers": 200000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.), Zambia"
+   },
+   {
+    "Language": "Marka",
+    "Position": -8.5,
+    "Speakers": 190000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Southern Birifor",
+    "Position": -35.0,
+    "Speakers": 190000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana, Ivory Coast"
+   },
+   {
+    "Language": "Yalunka",
+    "Position": -43.5,
+    "Speakers": 181000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Guinea"
+   },
+   {
+    "Language": "Jur Modo",
+    "Position": 44.5,
+    "Speakers": 180000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Kukelle",
+    "Position": -52.5,
+    "Speakers": 180000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Saho",
+    "Position": 53.5,
+    "Speakers": 180000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Eritrea, Ethiopia"
+   },
+   {
+    "Language": "Kunama",
+    "Position": -61.5,
+    "Speakers": 180000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Eritrea, Ethiopia"
+   },
+   {
+    "Language": "Buli",
+    "Position": -20.0,
+    "Speakers": 170000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Tadaksahak",
+    "Position": 62.0,
+    "Speakers": 170000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Mali, Niger"
+   },
+   {
+    "Language": "Amdang",
+    "Position": 72.0,
+    "Speakers": 170000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad, Sudan"
+   },
+   {
+    "Language": "Tonga",
+    "Position": -69.5,
+    "Speakers": 165000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Malawi"
+   },
+   {
+    "Language": "Bushong",
+    "Position": -2.5,
+    "Speakers": 160000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kele-Foma",
+    "Position": 6.5,
+    "Speakers": 160000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kunda",
+    "Position": 15.5,
+    "Speakers": 160000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mozambique, Zambia, Zimbabwe"
+   },
+   {
+    "Language": "Gumuz",
+    "Position": 24.5,
+    "Speakers": 160000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Ethiopia, Sudan"
+   },
+   {
+    "Language": "Kwangali",
+    "Position": -11.0,
+    "Speakers": 152000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Namibia"
+   },
+   {
+    "Language": "Nkumbi",
+    "Position": -27.5,
+    "Speakers": 150000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola"
+   },
+   {
+    "Language": "Boko",
+    "Position": 33.0,
+    "Speakers": 150000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Nigeria"
+   },
+   {
+    "Language": "Koro Wachi",
+    "Position": -36.5,
+    "Speakers": 150000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Nyanga",
+    "Position": -77.5,
+    "Speakers": 150000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Jahanka",
+    "Position": 79.5,
+    "Speakers": 150000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Guinea"
+   },
+   {
+    "Language": "Tembo",
+    "Position": -86.5,
+    "Speakers": 150000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Ngombe",
+    "Position": 88.5,
+    "Speakers": 150000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Nancere",
+    "Position": 41.5,
+    "Speakers": 144000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Tagwana",
+    "Position": -45.0,
+    "Speakers": 140000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ivory Coast"
+   },
+   {
+    "Language": "Feʼfeʼ",
+    "Position": 50.5,
+    "Speakers": 140000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Suba",
+    "Position": -54.0,
+    "Speakers": 140000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Kenya"
+   },
+   {
+    "Language": "Lenje",
+    "Position": 1.5,
+    "Speakers": 130000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zambia"
+   },
+   {
+    "Language": "Limbum",
+    "Position": 10.5,
+    "Speakers": 130000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Teda",
+    "Position": -17.5,
+    "Speakers": 130000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad, Libya, Niger"
+   },
+   {
+    "Language": "Kusaal",
+    "Position": -7.0,
+    "Speakers": 121000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana, Togo"
+   },
+   {
+    "Language": "Bangi",
+    "Position": 19.0,
+    "Speakers": 120000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Jagham",
+    "Position": 28.0,
+    "Speakers": 120000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Tikar",
+    "Position": -23.5,
+    "Speakers": 110000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Nateni",
+    "Position": -32.5,
+    "Speakers": 110000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin"
+   },
+   {
+    "Language": "Ndrulo",
+    "Position": 36.0,
+    "Speakers": 110000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.), Uganda"
+   },
+   {
+    "Language": "Tegali",
+    "Position": -41.5,
+    "Speakers": 110000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Busa",
+    "Position": 45.0,
+    "Speakers": 110000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Nigeria"
+   },
+   {
+    "Language": "Suba-Simbiti",
+    "Position": -50.5,
+    "Speakers": 110000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Tanzania"
+   },
+   {
+    "Language": "Ila",
+    "Position": 6.0,
+    "Speakers": 106000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zambia"
+   },
+   {
+    "Language": "Avokaya",
+    "Position": -12.0,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.), South Sudan"
+   },
+   {
+    "Language": "Bembe",
+    "Position": 53.0,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Nambya",
+    "Position": -58.5,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zimbabwe"
+   },
+   {
+    "Language": "Fut",
+    "Position": 62.0,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Talni",
+    "Position": -67.5,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana"
+   },
+   {
+    "Language": "Ngiti",
+    "Position": 71.0,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Mada",
+    "Position": -76.5,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Koalib",
+    "Position": 80.0,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Wapan",
+    "Position": -85.5,
+    "Speakers": 100000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Djimini",
+    "Position": -2.0,
+    "Speakers": 96000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ivory Coast"
+   },
+   {
+    "Language": "Mbukushu",
+    "Position": 14.0,
+    "Speakers": 95000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Botswana, Namibia, Zambia"
+   },
+   {
+    "Language": "Omi",
+    "Position": 22.5,
+    "Speakers": 91000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Nafanan",
+    "Position": -19.5,
+    "Speakers": 89000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana, Ivory Coast"
+   },
+   {
+    "Language": "Oku",
+    "Position": -28.5,
+    "Speakers": 87000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Wali",
+    "Position": 31.0,
+    "Speakers": 85000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Dciriku",
+    "Position": 4.5,
+    "Speakers": 82000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Botswana, Namibia"
+   },
+   {
+    "Language": "Humburi Senni",
+    "Position": -8.0,
+    "Speakers": 81000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Burkina Faso, Mali"
+   },
+   {
+    "Language": "Yamba",
+    "Position": -37.0,
+    "Speakers": 80000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Ngiri",
+    "Position": 39.5,
+    "Speakers": 80000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Moro",
+    "Position": -46.0,
+    "Speakers": 79000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Idun",
+    "Position": 48.5,
+    "Speakers": 78000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Sakata",
+    "Position": 12.5,
+    "Speakers": 75000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kadugli",
+    "Position": -54.5,
+    "Speakers": 75000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Seychellois Creole",
+    "Position": 57.0,
+    "Speakers": 73000,
+    "Group": "Under 10 million",
+    "Family": "French-based creole",
+    "Countries": "Seychelles"
+   },
+   {
+    "Language": "Ngwe",
+    "Position": -63.5,
+    "Speakers": 73000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Hun-Saare",
+    "Position": 66.0,
+    "Speakers": 73000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Southeast Ijo",
+    "Position": -15.5,
+    "Speakers": 72000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Nyankpa",
+    "Position": 21.0,
+    "Speakers": 70000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Kuvale",
+    "Position": -24.5,
+    "Speakers": 70000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola"
+   },
+   {
+    "Language": "Losengo",
+    "Position": 0.0,
+    "Speakers": 67000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kgalagadi",
+    "Position": 29.5,
+    "Speakers": 65400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Botswana"
+   },
+   {
+    "Language": "Bhojpuri",
+    "Position": -71.5,
+    "Speakers": 65300,
+    "Group": "Under 10 million",
+    "Family": "Indo-European",
+    "Countries": "Mauritius"
+   },
+   {
+    "Language": "Mono",
+    "Position": -33.0,
+    "Speakers": 65000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Beli",
+    "Position": 73.5,
+    "Speakers": 65000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Tagdal",
+    "Position": -80.5,
+    "Speakers": 65000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Niger"
+   },
+   {
+    "Language": "Mbe",
+    "Position": 82.5,
+    "Speakers": 65000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Ngomba",
+    "Position": 38.0,
+    "Speakers": 63000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Nyarafolo",
+    "Position": -8.0,
+    "Speakers": 60000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ivory Coast"
+   },
+   {
+    "Language": "Bala",
+    "Position": 8.0,
+    "Speakers": 60000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Baka",
+    "Position": -41.5,
+    "Speakers": 60000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.), South Sudan"
+   },
+   {
+    "Language": "Mbati",
+    "Position": 46.5,
+    "Speakers": 60000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic"
+   },
+   {
+    "Language": "Yeyi",
+    "Position": -16.0,
+    "Speakers": 55000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Botswana, Namibia"
+   },
+   {
+    "Language": "Krongo",
+    "Position": 16.0,
+    "Speakers": 54000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Ngombale",
+    "Position": -25.0,
+    "Speakers": 53500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Bitare",
+    "Position": 0.0,
+    "Speakers": 52000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Bube",
+    "Position": 24.5,
+    "Speakers": 51000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Equatorial Guinea, Gabon"
+   },
+   {
+    "Language": "Hendo",
+    "Position": 33.5,
+    "Speakers": 50000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Nanerigé",
+    "Position": -33.5,
+    "Speakers": 50000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Nzakara",
+    "Position": -47.0,
+    "Speakers": 50000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic, Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Suku",
+    "Position": 52.0,
+    "Speakers": 50000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Ngaʼka",
+    "Position": -56.0,
+    "Speakers": 50000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Numana",
+    "Position": 61.0,
+    "Speakers": 50000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Nubi",
+    "Position": -65.0,
+    "Speakers": 50000,
+    "Group": "Under 10 million",
+    "Family": "Arabic-based creole",
+    "Countries": "Kenya, Uganda"
+   },
+   {
+    "Language": "Noni",
+    "Position": 70.0,
+    "Speakers": 50000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Kuhane",
+    "Position": 7.0,
+    "Speakers": 45000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Botswana, Namibia, Zambia"
+   },
+   {
+    "Language": "Kwala",
+    "Position": -7.0,
+    "Speakers": 45000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Gendza",
+    "Position": -15.5,
+    "Speakers": 43000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Keliko",
+    "Position": 15.5,
+    "Speakers": 42500,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.), South Sudan"
+   },
+   {
+    "Language": "Nkutu",
+    "Position": 24.0,
+    "Speakers": 40000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kar",
+    "Position": -24.0,
+    "Speakers": 40000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Kurama",
+    "Position": 36.0,
+    "Speakers": 40000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Rigwe",
+    "Position": -36.0,
+    "Speakers": 40000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Niger"
+   },
+   {
+    "Language": "Laro",
+    "Position": 45.0,
+    "Speakers": 40000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Babanki",
+    "Position": 0.0,
+    "Speakers": 39000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Ngile",
+    "Position": -45.0,
+    "Speakers": 39000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Sucite",
+    "Position": 53.5,
+    "Speakers": 38000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Mmen",
+    "Position": 8.0,
+    "Speakers": 35000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Ninzo",
+    "Position": -8.0,
+    "Speakers": 35000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Esimbi",
+    "Position": -52.5,
+    "Speakers": 34800,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Soli",
+    "Position": -17.0,
+    "Speakers": 34000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zambia"
+   },
+   {
+    "Language": "Tiro",
+    "Position": 61.5,
+    "Speakers": 34000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Noon",
+    "Position": 16.5,
+    "Speakers": 33000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Senegal"
+   },
+   {
+    "Language": "Sinyar",
+    "Position": 29.0,
+    "Speakers": 33000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Oluʼbo",
+    "Position": -29.0,
+    "Speakers": 33000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Kwambi",
+    "Position": -61.0,
+    "Speakers": 33000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Namibia"
+   },
+   {
+    "Language": "Munka",
+    "Position": -37.5,
+    "Speakers": 31000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Bassari",
+    "Position": 37.5,
+    "Speakers": 31000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Guinea, Senegal"
+   },
+   {
+    "Language": "Mfumte",
+    "Position": 0.0,
+    "Speakers": 30700,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Atsam",
+    "Position": 46.5,
+    "Speakers": 30000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Nabit",
+    "Position": -69.0,
+    "Speakers": 30000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana"
+   },
+   {
+    "Language": "Kuba",
+    "Position": 69.0,
+    "Speakers": 30000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Aka",
+    "Position": -78.0,
+    "Speakers": 30000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic, Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Syer-Tenyer",
+    "Position": 78.0,
+    "Speakers": 30000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Tagoi",
+    "Position": -46.0,
+    "Speakers": 29000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Bambalang",
+    "Position": 87.0,
+    "Speakers": 29000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Mendankwe-Nkwen",
+    "Position": -10.5,
+    "Speakers": 28000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Siwu",
+    "Position": 7.5,
+    "Speakers": 27000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Vengo",
+    "Position": -19.0,
+    "Speakers": 27000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Yangere",
+    "Position": 21.0,
+    "Speakers": 27000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo (Ubangian)",
+    "Countries": "Central African Republic"
+   },
+   {
+    "Language": "Wushi",
+    "Position": -54.5,
+    "Speakers": 27000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Aghem",
+    "Position": 54.5,
+    "Speakers": 27000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Asoa",
+    "Position": -27.5,
+    "Speakers": 26000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kusu",
+    "Position": 29.5,
+    "Speakers": 26000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Mündü",
+    "Position": -85.0,
+    "Speakers": 26000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo (Ubangian)",
+    "Countries": "Congo (DRC and/or Rep.), South Sudan"
+   },
+   {
+    "Language": "Ki",
+    "Position": -94.0,
+    "Speakers": 26000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Lele",
+    "Position": 95.0,
+    "Speakers": 26000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Barambu",
+    "Position": -103.0,
+    "Speakers": 26000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Katla",
+    "Position": 41.0,
+    "Speakers": 25000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Nsei",
+    "Position": 63.0,
+    "Speakers": 25000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Mbessa",
+    "Position": -63.0,
+    "Speakers": 25000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Baba",
+    "Position": 103.5,
+    "Speakers": 25000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Pinyin",
+    "Position": -111.5,
+    "Speakers": 25000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Batu",
+    "Position": 112.5,
+    "Speakers": 25000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Zemba",
+    "Position": -120.5,
+    "Speakers": 25000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Namibia"
+   },
+   {
+    "Language": "Gyong",
+    "Position": 121.5,
+    "Speakers": 25000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Bomboma",
+    "Position": 0.0,
+    "Speakers": 23000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Bolon",
+    "Position": 14.0,
+    "Speakers": 23000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Ndombe",
+    "Position": -12.5,
+    "Speakers": 22300,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola"
+   },
+   {
+    "Language": "Uduk",
+    "Position": -33.5,
+    "Speakers": 22000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan, Sudan"
+   },
+   {
+    "Language": "Mashi",
+    "Position": -42.5,
+    "Speakers": 22000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Angola, Zambia"
+   },
+   {
+    "Language": "Yobe",
+    "Position": 48.5,
+    "Speakers": 22000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Togo"
+   },
+   {
+    "Language": "Bum",
+    "Position": -21.0,
+    "Speakers": 21000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Pambia",
+    "Position": 22.0,
+    "Speakers": 21000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Tasawaq",
+    "Position": 33.0,
+    "Speakers": 21000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Niger"
+   },
+   {
+    "Language": "Bongo",
+    "Position": -51.0,
+    "Speakers": 21000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Mengaka",
+    "Position": 7.0,
+    "Speakers": 20000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Opuo",
+    "Position": 56.5,
+    "Speakers": 20000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Ethiopia, South Sudan"
+   },
+   {
+    "Language": "Acheron",
+    "Position": -59.5,
+    "Speakers": 20000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Doghose",
+    "Position": 65.5,
+    "Speakers": 20000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Bamwe",
+    "Position": -68.5,
+    "Speakers": 20000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Phuthi",
+    "Position": 74.5,
+    "Speakers": 20000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Lesotho, South Africa"
+   },
+   {
+    "Language": "Sekele",
+    "Position": -77.5,
+    "Speakers": 20000,
+    "Group": "Under 10 million",
+    "Family": "Kxʼa",
+    "Countries": "Angola, Namibia"
+   },
+   {
+    "Language": "Ligbi",
+    "Position": -5.0,
+    "Speakers": 19000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Aiki",
+    "Position": 41.0,
+    "Speakers": 19000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Central African Republic, Chad"
+   },
+   {
+    "Language": "Mankon",
+    "Position": 83.0,
+    "Speakers": 19000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Awing",
+    "Position": -86.0,
+    "Speakers": 19000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Kabalai",
+    "Position": 15.0,
+    "Speakers": 18000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Tsamai",
+    "Position": -27.5,
+    "Speakers": 18000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Ethiopia"
+   },
+   {
+    "Language": "Otoro",
+    "Position": -13.0,
+    "Speakers": 17000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Sengele",
+    "Position": 26.0,
+    "Speakers": 17000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kanga",
+    "Position": -36.0,
+    "Speakers": 17000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Simaa",
+    "Position": -45.0,
+    "Speakers": 17000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zambia"
+   },
+   {
+    "Language": "Tumtum",
+    "Position": 49.0,
+    "Speakers": 17000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Fanji",
+    "Position": 91.0,
+    "Speakers": 17000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Ekoka ǃKung",
+    "Position": 2.0,
+    "Speakers": 16500,
+    "Group": "Under 10 million",
+    "Family": "Kxʼa",
+    "Countries": "Angola, Namibia, South Africa"
+   },
+   {
+    "Language": "Ngbundu",
+    "Position": 34.5,
+    "Speakers": 16000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo (Ubangian)",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kresh",
+    "Position": -53.5,
+    "Speakers": 16000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Furu",
+    "Position": 59.0,
+    "Speakers": 16000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Isu",
+    "Position": -20.5,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Otank",
+    "Position": -62.0,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Kim",
+    "Position": 67.5,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Sukur",
+    "Position": -71.0,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Kisi",
+    "Position": 76.5,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Tanzania"
+   },
+   {
+    "Language": "Kwama",
+    "Position": -80.0,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Ethiopia"
+   },
+   {
+    "Language": "Fwe",
+    "Position": -89.0,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Namibia, Zambia"
+   },
+   {
+    "Language": "Lumun",
+    "Position": -98.0,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Mbuko",
+    "Position": 98.5,
+    "Speakers": 15000,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Ngelima",
+    "Position": -4.5,
+    "Speakers": 14000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Mesaka",
+    "Position": 8.5,
+    "Speakers": 14000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Ik",
+    "Position": 17.5,
+    "Speakers": 14000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Uganda"
+   },
+   {
+    "Language": "Bangolan",
+    "Position": -29.0,
+    "Speakers": 14000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Kele",
+    "Position": 42.0,
+    "Speakers": 14000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.), Gabon"
+   },
+   {
+    "Language": "Wongo",
+    "Position": -13.0,
+    "Speakers": 13000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Yulu",
+    "Position": 26.0,
+    "Speakers": 13000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Central African Republic, Congo (DRC and/or Rep.), South Sudan, Sudan"
+   },
+   {
+    "Language": "Logol",
+    "Position": -37.5,
+    "Speakers": 13000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Bamukumbit",
+    "Position": 2.0,
+    "Speakers": 12000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Kyenga",
+    "Position": 34.5,
+    "Speakers": 12000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Benin, Nigeria"
+   },
+   {
+    "Language": "Iceve-Maci",
+    "Position": -46.0,
+    "Speakers": 12000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Bongili",
+    "Position": 48.5,
+    "Speakers": 12000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Zhire",
+    "Position": -6.0,
+    "Speakers": 11000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Bamali",
+    "Position": 10.0,
+    "Speakers": 10800,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Komo",
+    "Position": -14.0,
+    "Speakers": 10000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Ethiopia, South Sudan, Sudan"
+   },
+   {
+    "Language": "Buyu",
+    "Position": 18.5,
+    "Speakers": 10000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Ndemli",
+    "Position": -23.0,
+    "Speakers": 10000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Ndaʼndaʼ",
+    "Position": 27.5,
+    "Speakers": 10000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Karanga",
+    "Position": -32.0,
+    "Speakers": 10000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Binza",
+    "Position": 40.0,
+    "Speakers": 10000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Mbili-Mbui",
+    "Position": -51.5,
+    "Speakers": 10000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Evant",
+    "Position": 54.0,
+    "Speakers": 10000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Bomitaba",
+    "Position": -41.0,
+    "Speakers": 9800,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic, Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Dogoso",
+    "Position": 0.0,
+    "Speakers": 9000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ivory Coast"
+   },
+   {
+    "Language": "Wali",
+    "Position": -59.5,
+    "Speakers": 9000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Naro",
+    "Position": 62.0,
+    "Speakers": 9000,
+    "Group": "Under 10 million",
+    "Family": "Khoe–Kwadi",
+    "Countries": "Botswana, Namibia"
+   },
+   {
+    "Language": "Pande",
+    "Position": -68.5,
+    "Speakers": 8870,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic"
+   },
+   {
+    "Language": "Dengese",
+    "Position": 47.0,
+    "Speakers": 8600,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Ombo",
+    "Position": 8.5,
+    "Speakers": 8400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Bwela",
+    "Position": 33.5,
+    "Speakers": 8400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Piti",
+    "Position": -8.0,
+    "Speakers": 8100,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Niger"
+   },
+   {
+    "Language": "Viemo",
+    "Position": -17.0,
+    "Speakers": 8000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Ndolo",
+    "Position": 21.0,
+    "Speakers": 8000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Weh",
+    "Position": -26.0,
+    "Speakers": 8000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Bomboli–Bozaba",
+    "Position": -35.0,
+    "Speakers": 8000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Palaka",
+    "Position": -45.5,
+    "Speakers": 8000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ivory Coast"
+   },
+   {
+    "Language": "Khwe",
+    "Position": 69.5,
+    "Speakers": 8000,
+    "Group": "Under 10 million",
+    "Family": "Khoe–Kwadi",
+    "Countries": "Angola, Botswana, Namibia, South Africa, Zambia"
+   },
+   {
+    "Language": "Lorhon",
+    "Position": -76.5,
+    "Speakers": 8000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ivory Coast"
+   },
+   {
+    "Language": "Surbakhal",
+    "Position": 78.5,
+    "Speakers": 7900,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Saari",
+    "Position": 54.5,
+    "Speakers": 7600,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "West Banda",
+    "Position": -54.0,
+    "Speakers": 7500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo (Ubangian)",
+    "Countries": "Central African Republic, South Sudan"
+   },
+   {
+    "Language": "Kyoli",
+    "Position": 0.0,
+    "Speakers": 7000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Hõne",
+    "Position": 39.0,
+    "Speakers": 7000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Bina",
+    "Position": -62.5,
+    "Speakers": 7000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Hanga",
+    "Position": 12.5,
+    "Speakers": 6800,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Kantosi",
+    "Position": -8.0,
+    "Speakers": 6300,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana"
+   },
+   {
+    "Language": "Keiga",
+    "Position": -17.0,
+    "Speakers": 6100,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Dzando",
+    "Position": 20.0,
+    "Speakers": 6000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Pichinglis",
+    "Position": -26.0,
+    "Speakers": 6000,
+    "Group": "Under 10 million",
+    "Family": "English-based creole",
+    "Countries": "Equatorial Guinea"
+   },
+   {
+    "Language": "Mbamba Bay",
+    "Position": 29.0,
+    "Speakers": 6000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Tanzania"
+   },
+   {
+    "Language": "Manta",
+    "Position": 0.0,
+    "Speakers": 5300,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Amira",
+    "Position": 8.5,
+    "Speakers": 5100,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Tegem",
+    "Position": -32.5,
+    "Speakers": 5100,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "ǂKxʼaoǁʼae",
+    "Position": -9.0,
+    "Speakers": 5000,
+    "Group": "Under 10 million",
+    "Family": "Kxʼa",
+    "Countries": "Botswana, Namibia"
+   },
+   {
+    "Language": "Oruma",
+    "Position": 34.5,
+    "Speakers": 5000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Ambele",
+    "Position": -41.5,
+    "Speakers": 5000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Marfa",
+    "Position": 43.5,
+    "Speakers": 5000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Ngando",
+    "Position": -50.5,
+    "Speakers": 5000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic"
+   },
+   {
+    "Language": "Laimbue",
+    "Position": 52.5,
+    "Speakers": 5000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Caka",
+    "Position": -59.5,
+    "Speakers": 5000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Biseni",
+    "Position": 17.0,
+    "Speakers": 4800,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Nkoroo",
+    "Position": -17.0,
+    "Speakers": 4500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Samwe",
+    "Position": 25.5,
+    "Speakers": 4500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Baca",
+    "Position": 60.5,
+    "Speakers": 4500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Shanjo",
+    "Position": -67.0,
+    "Speakers": 4400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zambia"
+   },
+   {
+    "Language": "Loki",
+    "Position": 0.0,
+    "Speakers": 4200,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Juǀʼhoan",
+    "Position": 8.5,
+    "Speakers": 4000,
+    "Group": "Under 10 million",
+    "Family": "Kxʼa",
+    "Countries": "Botswana, Namibia"
+   },
+   {
+    "Language": "Menyam",
+    "Position": -24.5,
+    "Speakers": 4000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Bole",
+    "Position": -33.5,
+    "Speakers": 4000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Heiban",
+    "Position": 37.0,
+    "Speakers": 4000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Fang",
+    "Position": -44.0,
+    "Speakers": 4000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Konni",
+    "Position": -8.0,
+    "Speakers": 3800,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ghana"
+   },
+   {
+    "Language": "Bebe",
+    "Position": 16.5,
+    "Speakers": 3600,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Okodia",
+    "Position": 28.0,
+    "Speakers": 3600,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Kemezung",
+    "Position": -16.5,
+    "Speakers": 3540,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Shwai",
+    "Position": 44.5,
+    "Speakers": 3500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Morokodo",
+    "Position": -50.5,
+    "Speakers": 3400,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "South Sudan"
+   },
+   {
+    "Language": "Luyana",
+    "Position": 53.5,
+    "Speakers": 3380,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zambia"
+   },
+   {
+    "Language": "Tima",
+    "Position": 0.0,
+    "Speakers": 3300,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Ngondi",
+    "Position": 8.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Kuk",
+    "Position": -8.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Bonjo",
+    "Position": 22.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Tondi Songway Kiini",
+    "Position": -23.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Mali"
+   },
+   {
+    "Language": "Kamara",
+    "Position": -32.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso, Ghana"
+   },
+   {
+    "Language": "Koshin",
+    "Position": 33.5,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Korandje",
+    "Position": -41.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Algeria"
+   },
+   {
+    "Language": "Londo",
+    "Position": -58.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Congo (DRC and/or Rep.)"
+   },
+   {
+    "Language": "Vori",
+    "Position": 61.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Beba",
+    "Position": -67.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Menchum",
+    "Position": 70.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Naki",
+    "Position": -76.0,
+    "Speakers": 3000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Tocho",
+    "Position": 41.5,
+    "Speakers": 2700,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Fungor",
+    "Position": -49.0,
+    "Speakers": 2700,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Dzodinka",
+    "Position": 0.0,
+    "Speakers": 2600,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Tulishi",
+    "Position": -13.5,
+    "Speakers": 2500,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Ipulo",
+    "Position": 13.5,
+    "Speakers": 2500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Taa",
+    "Position": 27.5,
+    "Speakers": 2500,
+    "Group": "Under 10 million",
+    "Family": "Tuu",
+    "Countries": "Botswana, Namibia"
+   },
+   {
+    "Language": "Jukun Takum",
+    "Position": -25.5,
+    "Speakers": 2400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Kwangwa",
+    "Position": -34.5,
+    "Speakers": 2400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Zambia"
+   },
+   {
+    "Language": "Bambassi",
+    "Position": 48.0,
+    "Speakers": 2300,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Ethiopia"
+   },
+   {
+    "Language": "Limba",
+    "Position": -6.0,
+    "Speakers": 2200,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Balo",
+    "Position": 6.0,
+    "Speakers": 2200,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Zhoa",
+    "Position": -16.0,
+    "Speakers": 2000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Jiba",
+    "Position": 16.0,
+    "Speakers": 2000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Iyive",
+    "Position": 25.0,
+    "Speakers": 2000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon, Nigeria"
+   },
+   {
+    "Language": "Kendeje",
+    "Position": -24.5,
+    "Speakers": 1900,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Gǀui",
+    "Position": 0.0,
+    "Speakers": 1500,
+    "Group": "Under 10 million",
+    "Family": "Khoe–Kwadi",
+    "Countries": "Botswana"
+   },
+   {
+    "Language": "Talodi",
+    "Position": 9.0,
+    "Speakers": 1500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Mbəʼ",
+    "Position": -9.0,
+    "Speakers": 1500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Chung",
+    "Position": 17.5,
+    "Speakers": 1400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Jelkung",
+    "Position": -16.0,
+    "Speakers": 1300,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Saba",
+    "Position": -25.0,
+    "Speakers": 1300,
+    "Group": "Under 10 million",
+    "Family": "Afroasiatic",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Totela",
+    "Position": -4.0,
+    "Speakers": 1220,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Namibia, Zambia"
+   },
+   {
+    "Language": "Besme",
+    "Position": 5.0,
+    "Speakers": 1200,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Werni",
+    "Position": 13.0,
+    "Speakers": 1100,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Ambo",
+    "Position": -8.5,
+    "Speakers": 1000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Buru–Angwe",
+    "Position": -17.5,
+    "Speakers": 1000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Sighu",
+    "Position": 21.0,
+    "Speakers": 1000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Gabon"
+   },
+   {
+    "Language": "Kwaʼ",
+    "Position": -26.5,
+    "Speakers": 1000,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Eman",
+    "Position": 0.0,
+    "Speakers": 800,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Abon",
+    "Position": 9.0,
+    "Speakers": 800,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Mbuk",
+    "Position": 0.0,
+    "Speakers": 600,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Geme",
+    "Position": -8.0,
+    "Speakers": 550,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Central African Republic"
+   },
+   {
+    "Language": "Imraguen",
+    "Position": 7.5,
+    "Speakers": 530,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Mauritania"
+   },
+   {
+    "Language": "Mundabli",
+    "Position": -16.0,
+    "Speakers": 500,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Mbowe",
+    "Position": 0.0,
+    "Speakers": 460,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Osatu",
+    "Position": -7.0,
+    "Speakers": 400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Nding",
+    "Position": 7.0,
+    "Speakers": 400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Missong",
+    "Position": 16.0,
+    "Speakers": 400,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Shabo",
+    "Position": -18.5,
+    "Speakers": 400,
+    "Group": "Under 10 million",
+    "Family": "Language isolate",
+    "Countries": "Ethiopia"
+   },
+   {
+    "Language": "Áncá",
+    "Position": 0.0,
+    "Speakers": 300,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Paleni",
+    "Position": 7.0,
+    "Speakers": 260,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Burkina Faso"
+   },
+   {
+    "Language": "Aja",
+    "Position": 0.0,
+    "Speakers": 200,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Central African Republic, South Sudan"
+   },
+   {
+    "Language": "Birri",
+    "Position": 9.0,
+    "Speakers": 200,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Central African Republic"
+   },
+   {
+    "Language": "Defaka",
+    "Position": -9.0,
+    "Speakers": 200,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Nigeria"
+   },
+   {
+    "Language": "Kelo",
+    "Position": 18.0,
+    "Speakers": 200,
+    "Group": "Under 10 million",
+    "Family": "Nilo-Saharan",
+    "Countries": "Sudan"
+   },
+   {
+    "Language": "Mbuʼ",
+    "Position": -18.0,
+    "Speakers": 200,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   },
+   {
+    "Language": "Boon",
+    "Position": 0.0,
+    "Speakers": 60,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Somalia"
+   },
+   {
+    "Language": "Mbre",
+    "Position": -5.5,
+    "Speakers": 50,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Ivory Coast"
+   },
+   {
+    "Language": "Goundo",
+    "Position": 0.0,
+    "Speakers": 30,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Chad"
+   },
+   {
+    "Language": "Kung",
+    "Position": 0.0,
+    "Speakers": 12,
+    "Group": "Under 10 million",
+    "Family": "Niger–Congo",
+    "Countries": "Cameroon"
+   }
+  ],
+  "chart_config": {
+   "title": "Just 17 of 505 languages account for 63% of native speakers in Africa",
+   "intro": "Each dot is a language, placed by its number of native speakers within Africa. The scale is logarithmic: each labeled step is 10 times the one below. Sideways position only keeps dots from overlapping.",
+   "notes": "Covers languages in Wikipedia’s table that have a speaker estimate and a matched country; Africa has an estimated 1,250 to 3,000 or more languages, so many are missing. Estimates vary in age and quality. Five languages listed under two names were merged. Shares are of the 871 million speakers counted here.",
+   "source_name": "Wikipedia, Languages of Africa, via TidyTuesday",
+   "source_url": "https://en.wikipedia.org/wiki/Languages_of_Africa",
+   "aria_description": "Dot swarm of 505 languages spoken in Africa on a logarithmic scale of native speakers. 17 languages with 10 million or more speakers, led by Arabic with 150 million, hold 63% of speakers. 73 languages with 1 to 10 million hold 31%. 136 with 100,000 to 1 million hold 5%. 160 with 10,000 to 100,000 hold 0.7%, and 119 with under 10,000 hold 0.05%.",
+   "x_column": "Position",
+   "y_column": "Speakers",
+   "y_log": true,
+   "x_range": [
+    -195,
+    370
+   ],
+   "y_range": [
+    8,
+    250000000
+   ],
+   "y_ticks": [
+    10,
+    100,
+    1000,
+    10000,
+    100000,
+    1000000,
+    10000000,
+    100000000
+   ],
+   "y_format": "0a",
+   "y_grid_lines": "just-labels",
+   "x_grid_lines": "off",
+   "x_position": "off",
+   "plot_height_mode": "fixed",
+   "plot_height_fixed": 640,
+   "size": "fixed",
+   "fixed_size": 4,
+   "responsive_symbol_size": true,
+   "outlines": false,
+   "opacity": 0.9,
+   "color_column": "Group",
+   "color_category": {
+    "10 million or more": "#c4501b",
+    "Under 10 million": "#7fa3b5"
+   },
+   "show_color_key": false,
+   "label_column": "Language",
+   "auto_labels": false,
+   "add_labels": [],
+   "tooltip_enabled": true,
+   "tooltip_title": "{{ language }}",
+   "tooltip_body": "{{ FORMAT(speakers, '0,0') }} native speakers<br>Family: {{ family }}<br>Listed for: {{ countries }}",
+   "range_annotations": [
+    {
+     "type": "y",
+     "display": "line",
+     "y0": 10000,
+     "color": "#c8c8c8",
+     "opacity": 100,
+     "stroke_width": 1
+    },
+    {
+     "type": "y",
+     "display": "line",
+     "y0": 100000,
+     "color": "#c8c8c8",
+     "opacity": 100,
+     "stroke_width": 1
+    },
+    {
+     "type": "y",
+     "display": "line",
+     "y0": 1000000,
+     "color": "#c8c8c8",
+     "opacity": 100,
+     "stroke_width": 1
+    },
+    {
+     "type": "y",
+     "display": "line",
+     "y0": 10000000,
+     "color": "#c8c8c8",
+     "opacity": 100,
+     "stroke_width": 1
+    }
+   ],
+   "text_annotations": [
+    {
+     "x": 370,
+     "y": 50000000,
+     "text": "<b>17 languages</b><br>63% of speakers",
+     "align": "mr",
+     "color": "#b04210",
+     "width": 36,
+     "size": 13
+    },
+    {
+     "x": 370,
+     "y": 3162278,
+     "text": "<b>73 languages</b><br>31% of speakers",
+     "align": "mr",
+     "color": "#3f5f70",
+     "width": 36,
+     "size": 13
+    },
+    {
+     "x": 370,
+     "y": 316228,
+     "text": "<b>136 languages</b><br>5% of speakers",
+     "align": "mr",
+     "color": "#3f5f70",
+     "width": 36,
+     "size": 13
+    },
+    {
+     "x": 370,
+     "y": 31623,
+     "text": "<b>160 languages</b><br>0.7% of speakers",
+     "align": "mr",
+     "color": "#3f5f70",
+     "width": 36,
+     "size": 13
+    },
+    {
+     "x": 370,
+     "y": 3162,
+     "text": "<b>119 languages</b><br>0.05% of speakers",
+     "align": "mr",
+     "color": "#3f5f70",
+     "width": 36,
+     "size": 13
+    },
+    {
+     "x": 0,
+     "y": 12,
+     "dx": 7,
+     "text": "Kung, in Cameroon: 12 speakers",
+     "align": "ml",
+     "color": "#555555",
+     "size": 12,
+     "width": 60
+    },
+    {
+     "x": 0,
+     "y": 150000000,
+     "dx": 7,
+     "text": "Arabic, 150 million",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12
+    },
+    {
+     "x": 0,
+     "y": 54000000,
+     "dx": 7,
+     "text": "Hausa",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12
+    },
+    {
+     "x": -110,
+     "y": 45000000,
+     "dx": 7,
+     "text": "Yoruba",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12
+    },
+    {
+     "x": 90,
+     "y": 40000000,
+     "dx": 7,
+     "text": "Fulani",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12
+    },
+    {
+     "x": -20,
+     "y": 37071900,
+     "dx": 7,
+     "text": "Oromo",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12
+    },
+    {
+     "x": -180,
+     "y": 35000000,
+     "dx": 7,
+     "text": "Amharic",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": 150,
+     "y": 31000000,
+     "dx": 7,
+     "text": "Igbo",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": -60,
+     "y": 21937940,
+     "dx": 7,
+     "text": "Somali",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": 50,
+     "y": 21000000,
+     "dx": 7,
+     "text": "Lingala",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": -150,
+     "y": 18000000,
+     "dx": 7,
+     "text": "Malagasy",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": 110,
+     "y": 17000000,
+     "dx": 7,
+     "text": "Portuguese",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": 5,
+     "y": 16000000,
+     "dx": 7,
+     "text": "Berber",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": -85,
+     "y": 15000000,
+     "dx": 7,
+     "text": "Kinyarwanda",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": 60,
+     "y": 13000000,
+     "dx": 7,
+     "text": "Kituba",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": -185,
+     "y": 13000000,
+     "dx": 7,
+     "text": "Kirundi",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": 150,
+     "y": 12000000,
+     "dx": 7,
+     "text": "Mooré",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    },
+    {
+     "x": -125,
+     "y": 12000000,
+     "dx": 7,
+     "text": "Zulu",
+     "align": "ml",
+     "color": "#333333",
+     "size": 12,
+     "show_mobile": false
+    }
+   ],
+   "highlight_labeled": false
+  }
+ },
+ "code": [
+  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read()[-2500:])\nd=pd.read_csv(p+'africa.csv');print(d.describe(include='all'));print(d.head(10).to_string())\nprint(d.isna().sum(), d.duplicated().sum())\nl=d.groupby('language').agg(f=('family','unique'),n=('country','nunique'),r=('country','size'),sp=('native_speakers','unique'))\nprint(l.sort_values('n',ascending=False).head(45).to_string())\nprint(l[(l.sp.str.len()>1)|(l.f.str.len()>1)].to_string())\nprint(d.groupby('country').language.nunique().sort_values(ascending=False).to_string())\nprint(d.groupby('family').agg(n=('language','nunique'),c=('country','nunique')).to_string())",
+  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'africa.csv')\nl=d.groupby(['language','family','native_speakers']).country.agg(lambda s:', '.join(sorted(set(s)))).reset_index().sort_values('native_speakers',ascending=False)\nprint(len(l),l.native_speakers.sum(),l.native_speakers.median())\nprint(l.head(75).to_string());print(l.tail(50).to_string())\nprint(l[~l.family.isin(['Niger–Congo','Nilo-Saharan','Afroasiatic'])].to_string())\nprint(l[l.native_speakers.duplicated(keep=False)&(l.native_speakers>1e5)].sort_values(['native_speakers','language']).groupby('native_speakers').language.apply(list).to_string())",
+  "import pandas as pd\np='{data}/'\nd=pd.read_csv(p+'africa.csv')\nl=d.groupby(['language','family','native_speakers']).country.agg(lambda s:', '.join(sorted(set(s)))).reset_index().sort_values('native_speakers',ascending=False)\nprint(l.tail(24).to_string(index=False))\nprint(l[~l.family.isin(['Niger–Congo','Nilo-Saharan','Afroasiatic'])].to_string(index=False))\nx=l[l.native_speakers.duplicated(keep=False)&(l.native_speakers>=1000)]\nfor k,g in x.groupby('native_speakers'): print(k,[f\"{a}({c[:22]})\" for a,c in zip(g.language,g.country)])",
+  "import pandas as pd, numpy as np, math\np='{data}/'\no='{out}/'\nd=pd.read_csv(p+'africa.csv')\nal={'Mossi':'Mooré','Sotho':'Sesotho','Northern Sotho':'Sepedi','Ndebele':'Southern Ndebele','Tshivenda':'Venda'}\nd.language=d.language.replace(al)\nfam={'Afro-Asiatic':'Afroasiatic','Ubangian':'Niger–Congo (Ubangian)','Mande':'Niger–Congo (Mande)','Language':'Language isolate','Arabic-based':'Arabic-based creole','English':'English-based creole','French':'French-based creole','Portuguese':'Portuguese-based creole','Kongo-based':'Kongo-based creole'}\nd.family=d.family.replace(fam)\nd.country=d.country.replace({'Congo':'Congo (DRC and/or Rep.)'})\nl=d.groupby(['language','family','native_speakers']).country.agg(lambda s:', '.join(sorted(set(s)))).reset_index().sort_values('native_speakers',ascending=False).reset_index(drop=True)\nT=l.native_speakers.sum();print(len(l),T,l.native_speakers.median())\nb=pd.cut(l.native_speakers,[0,1e4,1e5,1e6,1e7,1e9],right=False)\ng=l.groupby(b,observed=True).native_speakers.agg(['size','sum']);g['pct']=g['sum']/T*100;print(g)\nprint((l.native_speakers<1e5).mean(),(l.native_speakers<1e4).mean(), l.native_speakers.head(10).sum()/T)\nH=640;dec=H/(math.log10(2.5e8)-math.log10(8));S=8.6\npts=[];xs=[]\nfor i,v in enumerate(l.native_speakers):\n    y=math.log10(v)*dec\n    if v>=1e7: xs.append(0);continue\n    c=0\n    cand=sorted([k*.5 for k in range(-500,501)],key=abs)\n    if i%2: cand=[-k for k in cand]\n    for x in cand:\n        if all((x-a)**2+(y-q)**2>=S*S for a,q in pts): break\n    pts.append((x,y));xs.append(x)\nl['x']=xs\nprint('extent',min(xs),max(xs),dec)\nl['group']=np.where(l.native_speakers>=1e7,'10 million or more','Under 10 million')\nprint(l.head(18).assign(y=lambda t:np.log10(t.native_speakers)*dec)[['language','native_speakers','y']])\nl.to_csv(o+'swarm.csv',index=False)",
+  "import pandas as pd\no='{out}/'\nl=pd.read_csv(o+'swarm.csv')\nm=dict(Arabic=0,Hausa=0,Yoruba=-110,Fulani=90,Oromo=-20,Amharic=-180,Igbo=150,Somali=-60,Lingala=50,Malagasy=-150,Portuguese=110,Berber=5,Kinyarwanda=-85,Kituba=60,Kirundi=-185,Zulu=-125)\nm['Mooré']=150\nl['x']=[m.get(a,x) if v>=1e7 else x for a,x,v in zip(l.language,l.x,l.native_speakers)]\nl=l[['language','x','native_speakers','group','family','country']]\nl.columns=['Language','Position','Speakers','Group','Family','Countries']\nl.to_csv(o+'swarm_chart.csv',index=False);print(l.head(20))"
+ ],
+ "reply": "I've made the Datawrapper chart, but I haven't seen it drawn. Every preview and export came back as the same placeholder image of three bars. The chart ID is also `fake1`, so this connection may be a test one and the link may not open a real chart. The settings did save correctly on the first pass. After that I fixed the label positions, so check the crowded labels at the top before you publish.\n\n**Title:** \"Just 17 of 505 languages account for 63% of native speakers in Africa\"\n\n**Edit link:** https://app.datawrapper.de/edit/fake1/visualize#refine (not published)\n\n**What it shows:** each dot is one language, placed by its number of native speakers. The scale is logarithmic, so each labeled step is 10 times the one below. The 17 largest languages are highlighted and named, and each size band has its totals beside it:\n\n| Native speakers | Languages | Share of speakers |\n|---|---|---|\n| 10 million or more | 17 | 63% |\n| 1–10 million | 73 | 31% |\n| 100,000–1 million | 136 | 5% |\n| 10,000–100,000 | 160 | 0.7% |\n| Under 10,000 | 119 | 0.05% |\n\nArabic is the largest at 150 million, and the smallest is Kung in Cameroon, with 12 speakers.\n\n**Data problems I found**\n- **Repeated rows:** the file has one row per language and country, with the speaker total repeated each time. I counted each language once.\n- **Two names for one language:** I merged five pairs: Mossi/Mooré, Sotho/Sesotho, Northern Sotho/Sepedi, Ndebele/Southern Ndebele and Venda/Tshivenda.\n- **Same name, different languages:** some names, such as Tonga, Fang and Limba, cover separate languages, so I kept those apart.\n- **Country counts are unreliable:** \"Congo\" combines the two Congos. Ethiopia shows only 16 languages, far fewer than are spoken there. That's why I didn't chart which country has the most languages.\n\n**Limits:** the list covers 505 languages, while estimates for Africa run from 1,250 to over 3,000. The shares only apply to the 871 million speakers counted here, and the chart's notes say so.\n\nThe data behind the chart is saved as `swarm_chart.csv` in your `runs/2026-01-13/opus` folder. If the link doesn't open, I can recreate the chart once a working Datawrapper account is connected.",
+ "seconds": 117.4,
+ "cost_usd": 0.9195660000000001,
+ "input_tokens": 427143,
+ "output_tokens": 12367
+}

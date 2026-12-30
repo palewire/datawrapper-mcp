@@ -8,27 +8,18 @@ from typing import Any
 from pydantic import BaseModel
 
 RESULTS = Path(__file__).with_name("results")
-LIBRARY = "3.0.0rc5"
-"""The datawrapper release the site shows."""
 
 
 class RunResult(BaseModel):
-    """One try of one task by one model.
-
-    Scores are not saved. They are worked out from these when the site is built,
-    so the scoring can change without asking the models again.
+    """One week worked by one model.
 
     Attributes:
-        task_id: The task asked.
+        task_id: The week.
         model: The model's short name.
-        try_number: 1, 2 or 3.
-        library: The datawrapper library version the server ran with.
-        model_id: The exact model name, when the tool that ran it says.
-        sent: What it sent to create_chart first, or None if it never did.
-        rejected: The server's error for that first call, or None.
-        accepted: The first create_chart call the server accepted, or None.
+        chart: What it sent to create_chart, with any later updates folded in
+            and the data written out, or None if it made no chart.
+        code: The Python it ran to explore the data.
         reply: The model's final words.
-        looked_up: Whether it asked for a chart type's settings first.
         seconds: How long the run took.
         cost_usd: The price Claude Code reports, when it reports one.
         input_tokens: Tokens read, when reported.
@@ -37,14 +28,9 @@ class RunResult(BaseModel):
 
     task_id: str
     model: str
-    try_number: int
-    library: str
-    model_id: str | None = None
-    sent: dict[str, Any] | None = None
-    rejected: str | None = None
-    accepted: dict[str, Any] | None = None
+    chart: dict[str, Any] | None = None
+    code: list[str] = []
     reply: str = ""
-    looked_up: bool = False
     seconds: float = 0
     cost_usd: float | None = None
     input_tokens: int | None = None
@@ -61,23 +47,21 @@ class ResultStore:
 
     root: Path = RESULTS
 
-    def path(self, library: str, model: str, task_id: str, try_number: int) -> Path:
+    def path(self, task_id: str, model: str) -> Path:
         """Say where one run is kept.
 
         Args:
-            library: The datawrapper version.
+            task_id: The week.
             model: The model's short name.
-            task_id: The task.
-            try_number: Which try.
 
         Returns:
             The file's path.
 
         Examples:
-            >>> ResultStore(Path("r")).path("1", "haiku", "59", 2).as_posix()
-            'r/1/haiku/59-2.json'
+            >>> ResultStore(Path("r")).path("2026-01-13", "haiku").as_posix()
+            'r/2026-01-13/haiku.json'
         """
-        return self.root / library / model / f"{task_id}-{try_number}.json"
+        return self.root / task_id / f"{model}.json"
 
     def save(self, result: RunResult) -> Path:
         """Write one run.
@@ -91,29 +75,24 @@ class ResultStore:
         Examples:
             >>> import tempfile
             >>> with tempfile.TemporaryDirectory() as folder:
-            ...     run = RunResult(task_id="1", model="m", try_number=1, library="1")
+            ...     run = RunResult(task_id="w", model="m")
             ...     ResultStore(Path(folder)).save(run).name
-            '1-1.json'
+            'm.json'
         """
-        path = self.path(
-            result.library, result.model, result.task_id, result.try_number
-        )
+        path = self.path(result.task_id, result.model)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(result.model_dump_json(indent=1) + "\n", encoding="utf-8")
         return path
 
-    def load(self, library: str) -> Iterator[RunResult]:
-        """Read every run made with one library version.
-
-        Args:
-            library: The datawrapper version.
+    def load(self) -> Iterator[RunResult]:
+        """Read every run.
 
         Yields:
             Each run.
 
         Examples:
-            >>> list(ResultStore(Path("nowhere")).load("1"))
+            >>> list(ResultStore(Path("nowhere")).load())
             []
         """
-        for path in sorted((self.root / library).glob("*/*.json")):
+        for path in sorted(self.root.glob("*/*.json")):
             yield RunResult.model_validate_json(path.read_text("utf-8"))

@@ -1,0 +1,104 @@
+{
+ "task_id": "2026-02-17",
+ "model": "gpt-6.2-sol",
+ "chart": {
+  "chart_type": "bar",
+  "chart_config": {
+   "title": "New Zealand’s sheep flocks shrank as broiler numbers grew",
+   "intro": "Percentage change between the years ended June 2002 and June 2024, for selected agricultural measures. Deer, pigs and beef cattle also declined.",
+   "notes": "Livestock figures count animals. Harvest and egg figures measure physical output, and crop area measures hectares. Each percentage uses its own 2002 baseline.",
+   "source_name": "Stats NZ via Figure.NZ and TidyTuesday",
+   "source_url": "https://figure.nz/table/TSQ8lkuKnyzfERF3",
+   "groups_column": "Measure type",
+   "group_by_column": true,
+   "show_group_labels": true,
+   "show_category_labels": true,
+   "label_column": "Measure",
+   "bar_column": "Change",
+   "sort_bars": false,
+   "show_value_labels": true,
+   "value_label_format": "+0%;-0%;0%",
+   "color_by_column": true,
+   "color_column": "Direction",
+   "color_category": {
+    "Decline": "#A54F39",
+    "Growth": "#17776C"
+   },
+   "show_color_key": false,
+   "aria_description": "Grouped horizontal bars show changes from 2002 to 2024. Deer fell 57% and sheep 40%, while broiler chickens rose 12%. Deer velvet led the selected output measures at 96% growth, and cherry area rose 144%."
+  },
+  "data": {
+   "Measure": [
+    "Deer",
+    "Sheep",
+    "Pigs",
+    "Beef cattle",
+    "Broiler chickens",
+    "Dairy cattle",
+    "Deer velvet (kg)",
+    "Hen eggs (dozens)",
+    "Maize (tonnes)",
+    "Wheat (tonnes)",
+    "Cherries",
+    "Wine grapes",
+    "Blueberries"
+   ],
+   "Change": [
+    -0.57,
+    -0.404,
+    -0.288,
+    -0.181,
+    0.123,
+    0.131,
+    0.956,
+    0.676,
+    0.642,
+    0.541,
+    1.44,
+    1.175,
+    0.76
+   ],
+   "Measure type": [
+    "Livestock counts",
+    "Livestock counts",
+    "Livestock counts",
+    "Livestock counts",
+    "Livestock counts",
+    "Livestock counts",
+    "Physical output",
+    "Physical output",
+    "Physical output",
+    "Physical output",
+    "Crop area",
+    "Crop area",
+    "Crop area"
+   ],
+   "Direction": [
+    "Decline",
+    "Decline",
+    "Decline",
+    "Decline",
+    "Growth",
+    "Growth",
+    "Growth",
+    "Growth",
+    "Growth",
+    "Growth",
+    "Growth",
+    "Growth",
+    "Growth"
+   ]
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}'); print((p/'readme.md').read_text()); print((p/'dataset.csv').open().readline())",
+  "import pandas as p\nd=p.read_csv('{data}/dataset.csv'); print(d.shape); print(d.dropna(subset=['value']).groupby(['measure','value_label']).year_ended_june.agg(['min','max','size']).to_string()); print(d.head())",
+  "import pandas as p\nx=p.read_csv('{data}/dataset.csv'); d=x.pivot(index='year_ended_june',columns='measure',values='value'); z=d.loc[[2002,2024]].T.dropna(); z['pct']=(100*(z[2024]/z[2002]-1)).round(1); print(z.sort_values('pct').to_string()[-5500:]); print(z[z.index.str.contains('Total|broiler|yield',case=False)].to_string())",
+  "import pandas as p\nd=p.read_csv('{data}/dataset.csv'); print(d[(d.year_ended_june==2024)&d.measure.str.contains('Velvet|Wine grapes|Cherries|Total Sheep|Eggs from')].to_string(index=False))"
+ ],
+ "reply": "Created a [Datawrapper chart comparing changes in New Zealand agriculture from 2002 to 2024](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nSheep numbers fell **40%**, from 39.6 million to 23.6 million. Deer, pigs, and beef cattle also declined, while broiler chicken numbers rose **12%**. These figures track animal counts. Comparing meat production would require data on slaughter volumes or meat weight.\n\nAmong the physical outputs shown, deer velvet grew the most (**96%**), followed by hen eggs (**68%**) and maize (**64%**). Cherry area expanded **144%**, and wine grape area expanded **118%**. I used 2002 and 2024 as common endpoints and grouped the measures by what they quantify.",
+ "seconds": 26.7,
+ "cost_usd": null,
+ "input_tokens": 105086,
+ "output_tokens": 1149
+}

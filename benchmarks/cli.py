@@ -5,10 +5,11 @@ from pathlib import Path
 
 import click
 
-from .harnesses import ROOT, Server
+from .chart_server import IMAGE
+from .harnesses import run_program
 from .models import MODELS
 from .render import Renderer
-from .results import LIBRARY, RESULTS, ResultStore
+from .results import ResultStore
 from .runner import Runner
 from .site import SiteBuilder
 from .tasks import load_tasks
@@ -20,7 +21,8 @@ def cli() -> None:
 
 
 @cli.command(
-    help="Ask models for charts. Uses your accounts; finished runs are skipped."
+    help="Ask models for charts. Needs Docker and uses your accounts; finished "
+    "runs are skipped."
 )
 @click.option(
     "--model",
@@ -29,68 +31,42 @@ def cli() -> None:
     type=click.Choice([m.key for m in MODELS]),
     help="Model to ask. Repeat for more. Default: all.",
 )
-@click.option("--task", "task_ids", multiple=True, help="Task ID. Default: all.")
-@click.option("--tries", default=3, show_default=True, help="Tries for each task.")
-@click.option("--jobs", default=8, show_default=True, help="Runs at once.")
-@click.option(
-    "--checkout",
-    type=click.Path(exists=True, file_okay=False, path_type=Path),
-    default=ROOT,
-    help="The copy of this project whose server the models get.",
-)
-@click.option(
-    "--python",
-    type=click.Path(exists=True, dir_okay=False, path_type=Path),
-    help="Python that runs the server, to try another library release. "
-    "Default: the checkout's .venv.",
-)
-def run(
-    model_keys: tuple[str, ...],
-    task_ids: tuple[str, ...],
-    tries: int,
-    jobs: int,
-    checkout: Path,
-    python: Path | None,
-) -> None:
-    """Ask models for charts. Uses your accounts; finished runs are skipped.
+@click.option("--week", "weeks", multiple=True, help="Week's date. Default: all.")
+@click.option("--jobs", default=6, show_default=True, help="Runs at once.")
+def run(model_keys: tuple[str, ...], weeks: tuple[str, ...], jobs: int) -> None:
+    """Ask models for charts.
 
     Raises:
-        ClickException: A task or command is missing, or some runs failed.
+        ClickException: A week or command is missing, or some runs failed.
     """
     models = [m for m in MODELS if not model_keys or m.key in model_keys]
-    tasks = [t for t in load_tasks() if not task_ids or t.id in task_ids]
-    if missing := set(task_ids) - {t.id for t in tasks}:
-        raise click.ClickException(f"No such task: {', '.join(sorted(missing))}")
-    for command in sorted(
-        {"codex" if m.harness == "codex" else "claude" for m in models}
-    ):
+    tasks = [t for t in load_tasks() if not weeks or t.id in weeks]
+    if missing := set(weeks) - {t.id for t in tasks}:
+        raise click.ClickException(f"No such week: {', '.join(sorted(missing))}")
+    harnesses = {"codex" if m.harness == "codex" else "claude" for m in models}
+    for command in sorted(harnesses | {"docker"}):
         if shutil.which(command) is None:
             raise click.ClickException(f"The {command} command is not installed.")
-    checkout = checkout.resolve()
-    # Not resolved: a virtual environment's Python is a link that must stay one.
-    python = python.absolute() if python else checkout / ".venv/bin/python"
-    runner = Runner(Server(checkout, python), ResultStore(), jobs, report=click.echo)
-    if failed := runner.run(models, tasks, tries):
+    folder = Path(__file__).parent
+    built = run_program(["docker", "build", "-q", "-t", IMAGE, str(folder)])
+    if built.returncode:
+        raise click.ClickException(built.stderr.strip()[-500:])
+    if failed := Runner(ResultStore(), jobs, report=click.echo).run(models, tasks):
         raise click.ClickException(f"{failed} runs did not happen. Run it again.")
 
 
 @cli.command(
-    help="Draw first tries with the REAL Datawrapper, then delete the drafts. "
+    help="Draw the charts with the REAL Datawrapper, then delete the drafts. "
     'Run it with: make run-with-secrets ARGS="python -m benchmarks render"'
 )
-@click.option("--library", default=LIBRARY, show_default=True, help="Runs to draw.")
 @click.option("--again", is_flag=True, help="Redraw pictures that already exist.")
-def render(library: str, again: bool) -> None:
-    """Draw first tries with the REAL Datawrapper, then delete the drafts.
-
-    Run it with: make run-with-secrets ARGS="python -m benchmarks render"
+def render(again: bool) -> None:
+    """Draw the charts with the REAL Datawrapper, then delete the drafts.
 
     Raises:
         ClickException: Some charts could not be drawn.
     """
-    if failed := Renderer(ResultStore(RESULTS), report=click.echo).render(
-        library, again
-    ):
+    if failed := Renderer(ResultStore(), report=click.echo).render(again):
         raise click.ClickException(f"{failed} charts could not be drawn.")
 
 

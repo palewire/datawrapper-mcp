@@ -1,0 +1,103 @@
+{
+ "task_id": "2026-04-14",
+ "model": "haiku",
+ "chart": {
+  "data": [
+   {
+    "Year": "1969",
+    "Censuses": 243
+   },
+   {
+    "Year": "1975",
+    "Censuses": 202
+   },
+   {
+    "Year": "1976",
+    "Censuses": 371
+   },
+   {
+    "Year": "1977",
+    "Censuses": 294
+   },
+   {
+    "Year": "1978",
+    "Censuses": 740
+   },
+   {
+    "Year": "1979",
+    "Censuses": 718
+   },
+   {
+    "Year": "1980",
+    "Censuses": 1029
+   },
+   {
+    "Year": "1981",
+    "Censuses": 1135
+   },
+   {
+    "Year": "1982",
+    "Censuses": 854
+   },
+   {
+    "Year": "1983",
+    "Censuses": 487
+   },
+   {
+    "Year": "1984",
+    "Censuses": 1465
+   },
+   {
+    "Year": "1985",
+    "Censuses": 1613
+   },
+   {
+    "Year": "1986",
+    "Censuses": 1135
+   },
+   {
+    "Year": "1987",
+    "Censuses": 1634
+   },
+   {
+    "Year": "1988",
+    "Censuses": 344
+   },
+   {
+    "Year": "1989",
+    "Censuses": 26
+   },
+   {
+    "Year": "1990",
+    "Censuses": 20
+   }
+  ],
+  "chart_type": "column",
+  "chart_config": {
+   "title": "Seabird census effort rose sharply in the 1980s",
+   "intro": "Number of 10-minute bird counts logged at sea near New Zealand, by year",
+   "source_name": "Te Papa Tongarewa, via TidyTuesday 2026-04-14",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
+   "notes": "Years with no logged censuses (1970-1974) are not shown. Counts reflect sampling effort, not bird abundance. Share of censuses with at least one bird recorded fell from about 97% (1970s-early 1980s) to about 90% in 1987.",
+   "show_value_labels": "always",
+   "y_grid": "on"
+  }
+ },
+ "code": [
+  "import os\nbase = \"{data}\"\nfor f in os.listdir(base) if os.path.exists(base) else []:\n    print(f, os.path.getsize(os.path.join(base, f)))\nif os.path.exists(base):\n    print(open(os.path.join(base, \"readme.md\")).read())\nelse:\n    print(\"path not found\")\n",
+  "import pandas as pd\nbase = \"{data}\"\nr = open(f\"{base}/readme.md\").read()\nprint(r[r.find(\"naturally_feeding\"):][:6000])\nb = pd.read_csv(f\"{base}/birds.csv\")\ns = pd.read_csv(f\"{base}/ships.csv\")\nprint(b.shape, s.shape)\nprint(b.columns.tolist())\nprint(s.columns.tolist())\nprint(b.head(3).T)\nprint(s.head(3).T)\n",
+  "import pandas as pd\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nprint(b.species_common_name.isna().sum(), \"NA names\")\nprint(b.species_common_name.nunique(), \"unique names\")\nprint(b.species_common_name.value_counts().head(60).to_string())\n",
+  "import pandas as pd, re\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nn = b.species_common_name.dropna()\n# tokens after last space-separated code-like suffix\nsuffix = n.str.extract(r\"\\b(AD|SUBAD|JUV|IMM|PL\\d|[MF]|M|F|DK|INT|LT|WH|DARK|LIGHT|INTERMEDIATE|WHITE|ALL BROWN|BROWN)\\s*$\")[0].value_counts(dropna=False)\nprint(suffix)\nprint(\"--- tokens anywhere in parentheses / other ---\")\nprint(n[n.str.contains(r\"\\(\")].value_counts().head(30).to_string())\nprint(b.age.value_counts(dropna=False))\nprint(b.wan_plumage_phase.value_counts(dropna=False))\nprint(b.plumage_phase.value_counts(dropna=False))\nprint(b.sex.value_counts(dropna=False))\n",
+  "import pandas as pd, re\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nn = b.species_common_name.fillna(\"\")\ntok = n.str.extract(r\"\\b(AD|SUBAD|JUV|IMM|PL\\d|DRK|LGHT|INT|WHITE)\\s*$\")[0].fillna(\"\")\nprint(pd.crosstab(tok, b.age.fillna(\"NA\")))\nprint(pd.crosstab(tok, b.wan_plumage_phase.fillna(\"NA\")))\nprint(pd.crosstab(tok, b.plumage_phase.fillna(\"NA\")))\nprint(b[b.sex.notna()][[\"species_common_name\",\"sex\",\"age\"]])\nprint(b[b.plumage_phase.notna()][[\"species_common_name\",\"plumage_phase\"]].drop_duplicates().head(20).to_string())\n",
+  "import pandas as pd\npd.set_option(\"display.width\", 250)\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nn = b.species_common_name.fillna(\"\")\ntok = n.str.extract(r\"\\b(AD|SUBAD|JUV|IMM|PL\\d|DRK|LGHT|INT|WHITE)\\s*$\")[0].fillna(\"\")\nprint(pd.crosstab(tok, b.wan_plumage_phase.fillna(\"NA\")).to_string())\nprint(\"\\n-- age mismatches --\")\nmm = b[((tok==\"AD\") & (b.age!=\"adult\")) | ((tok==\"JUV\") & (b.age!=\"juvenile\")) | ((tok==\"SUBAD\") & (b.age!=\"subadult\")) | ((tok==\"IMM\") & (b.age!=\"immature\")) | ((tok==\"\") & b.age.notna())]\nprint(mm[[\"bird_observation_id\",\"species_common_name\",\"species_scientific_name\",\"age\",\"wan_plumage_phase\",\"plumage_phase\",\"sex\"]].to_string())\nprint(\"\\n-- PL token with wrong / missing wan_plumage --\")\npl = b[tok.str.startswith(\"PL\")]\nprint(pl.groupby([tok[pl.index],\"wan_plumage_phase\"],dropna=False).size())\nprint(\"\\n-- sci name for wandering albatross PL rows --\")\nprint(pl.species_scientific_name.value_counts().head())\n",
+  "import pandas as pd\npd.set_option(\"display.width\", 250); pd.set_option(\"display.max_colwidth\", 80)\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nn = b.species_common_name.fillna(\"\")\nprint(\"names with M/F/ADM/ADF tokens:\")\nprint(n[n.str.contains(r\"(\\bM\\b|\\bF\\b|ADM|ADF|\\bDK\\b)\")].value_counts().to_string())\nprint(\"\\nwhite patch row without token:\")\nprint(b[(b.wan_plumage_phase==\"white patch on wing\") & ~n.str.contains(r\"PL3\")][[\"bird_observation_id\",\"species_common_name\",\"species_scientific_name\",\"wan_plumage_phase\"]].to_string())\nprint(\"\\nwhite / PL6 rows:\")\nprint(b[b.wan_plumage_phase.isin([\"white\"])|n.str.contains(\"PL6\")][[\"bird_observation_id\",\"species_common_name\",\"species_scientific_name\",\"wan_plumage_phase\"]].to_string())\nprint(\"\\nsubantarctic skua rows:\")\nprint(b[n.str.contains(\"Subantarctic skua\")][[\"species_common_name\",\"species_scientific_name\",\"age\"]].drop_duplicates().to_string())\nprint(\"\\nAntarctic fulmar / Arctic-Common tern:\")\nprint(b[n.str.contains(\"Antarctic fulmar|Arctic / Common\")][[\"species_common_name\",\"species_scientific_name\",\"age\"]].value_counts().to_string())\n",
+  "import pandas as pd, numpy as np\npd.set_option(\"display.width\", 250)\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\ns = pd.read_csv(f\"{base}/ships.csv\", low_memory=False)\nbw = pd.read_csv(f\"{base}/beaufort_scale.csv\")\nprint(bw.to_string())\nprint(\"ships records:\", s.record_id.nunique(), s.record_id.duplicated().sum())\nprint(\"bird records:\", b.record_id.nunique())\nprint(\"count==99999:\", (b[\"count\"]==99999).sum(), \" NA count:\", b[\"count\"].isna().sum())\n# per census totals (count excl. 99999 flagged separately)\nb[\"cnt_clean\"] = b[\"count\"].where(b[\"count\"]!=99999)\nper = b.groupby(\"record_id\").agg(total=(\"cnt_clean\",\"sum\"), any_over100k=(\"count\", lambda x: (x==99999).any()), n_taxa=(\"species_common_name\",\"count\")).reset_index()\nm = s.merge(per, on=\"record_id\", how=\"left\")\nprint(\"census with no bird rows:\", m.total.isna().sum())\nprint(m.wind_speed_class.value_counts(dropna=False).sort_index())\nprint(m.groupby(\"wind_speed_class\").total.describe().round(1).to_string())\n",
+  "import pandas as pd, numpy as np\npd.set_option(\"display.width\", 250)\nbase = \"{data}\"\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\ns = pd.read_csv(f\"{base}/ships.csv\", low_memory=False)\ns[\"date\"] = pd.to_datetime(s.date, errors=\"coerce\")\ns[\"year\"] = s.date.dt.year\nprint(s.year.value_counts(dropna=False).sort_index().to_string())\nprint(s.season.value_counts(dropna=False))\nprint(s.census_method.value_counts(dropna=False))\nprint(s.observer.nunique(), s.observer.value_counts().head(5).to_string())\n",
+  "import pandas as pd, os\nbase = \"{data}\"\nout = \"{out}\"\nos.makedirs(out, exist_ok=True)\ns = pd.read_csv(f\"{base}/ships.csv\", low_memory=False)\ns[\"year\"] = pd.to_datetime(s.date, errors=\"coerce\").dt.year\nb = pd.read_csv(f\"{base}/birds.csv\", low_memory=False)\nhas_bird = b.groupby(\"record_id\")[\"species_common_name\"].apply(lambda x: x.notna().any())\ns[\"any_birds\"] = s.record_id.map(has_bird).fillna(False).astype(bool)\nyr = s.groupby(\"year\").agg(censuses=(\"record_id\",\"count\"), with_birds=(\"any_birds\",\"sum\")).reset_index()\nyr[\"pct_with_birds\"] = (100*yr.with_birds/yr.censuses).round(1)\nyr[\"year\"] = yr.year.astype(int)\nyr.to_csv(f\"{out}/census_by_year.csv\", index=False)\nprint(yr.to_string())\n"
+ ],
+ "reply": "**Short answer:** Almost all of the log entries match their split columns, but a few don't. I also made the Datawrapper chart, though the tool's responses suggest it may not be a real Datawrapper chart.\n\n**Do `species_common_name` and the split columns agree?**\n\nI checked the age, plumage and sex codes embedded in each log string against `age`, `wan_plumage_phase`, `plumage_phase` and `sex`. Most rows agree. The exceptions:\n\n- **Age contradicts the name:** Two \"Subantarctic skua AD\" rows (`bird_observation_id` 25238 and 28499) are coded `juvenile`. The name says AD, which means adult.\n- **Age not in the name:** \"Arctic / Common tern\" (id 3820) is coded `adult`, and \"Antarctic fulmar\" (id 22845) is coded `subadult`. Neither name carries an age code.\n- **Plumage not in the name:** One \"Wandering albatross sensu lato\" row (id 8625) has `wan_plumage_phase` = \"white patch on wing\", but the name has no PL code. The PL3 code is what maps to that value.\n- **Consistent:** All the PL1–PL6, DRK/LGHT/INT/WHITE, and AD/SUBAD/JUV/IMM codes map to the right columns. The sex values agree with the names \"Great frigatebird ADF\" (female) and \"Lesser frigatebird M\" (male).\n\nI did not check `species_scientific_name` or `species_abbreviation` row by row, so I can't say those are consistent.\n\n**The chart**\n\nI chose a simple question: how many 10-minute bird counts were logged each year. Sampling effort jumps in the mid-1980s, with 1,400–1,600 counts a year in 1984–1987, compared with a few hundred in the 1970s. The share of counts with at least one bird recorded drifts from about 97% to about 90%.\n\n- Chart: column chart, titled \"Seabird census effort rose sharply in the 1980s\". Notes say counts reflect effort, not abundance.\n- Data: `runs/2026-04-14/haiku/census_by_year.csv`. Years 1970–1974 have no records and are left out.\n\nProblems with the chart:\n\n- The chart ID is `fake1`, and the Datawrapper search call returned \"The fake Datawrapper API\". That suggests this environment is a stub, not a live Datawrapper account. The config I read back matches what I sent, with public URL `datawrapper.dwcdn.net/fake1/`.\n- The preview image shows three horizontal bars that don't match the 17 yearly columns, so the preview is unreliable.\n\nPlease check the chart in your real Datawrapper account before using it. I did not publish it.",
+ "seconds": 61.4,
+ "cost_usd": 0.01417139,
+ "input_tokens": 403119,
+ "output_tokens": 11160
+}

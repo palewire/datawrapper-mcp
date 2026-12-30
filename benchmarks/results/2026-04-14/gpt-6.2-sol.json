@@ -1,0 +1,51 @@
+{
+ "task_id": "2026-04-14",
+ "model": "gpt-6.2-sol",
+ "chart": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Standardized field": "Age",
+    "Logbook labels with varying values": 3
+   },
+   {
+    "Standardized field": "Wandering albatross plumage phase",
+    "Logbook labels with varying values": 1
+   },
+   {
+    "Standardized field": "Scientific name",
+    "Logbook labels with varying values": 0
+   },
+   {
+    "Standardized field": "Other plumage phase",
+    "Logbook labels with varying values": 0
+   },
+   {
+    "Standardized field": "Sex",
+    "Logbook labels with varying values": 0
+   }
+  ],
+  "chart_config": {
+   "title": "Four seabird logbook labels vary across standardized records",
+   "intro": "Of 321 distinct logbook labels, three had varying age entries and one had a varying wandering albatross plumage phase. “Subantarctic skua AD” was coded adult in six rows and juvenile in two.",
+   "notes": "Counts are distinct logbook labels with more than one recorded state for a field. Blank versus filled counts as variation and accounts for three of the four labels. The 691 rows with no birds recorded are excluded.",
+   "source_name": "Te Papa Tongarewa via TidyTuesday",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-04-14",
+   "block_labels": true,
+   "show_value_labels": true,
+   "sort_bars": false,
+   "base_color": "#24777C",
+   "aria_description": "Bar chart of five standardized fields. Three logbook labels vary in age, one varies in wandering albatross plumage phase, and zero vary in scientific name, other plumage phase, or sex."
+  }
+ },
+ "code": [
+  "from pathlib import Path\nimport pandas as pd\np=Path('{data}'); print((p/'readme.md').read_text()[-10000:]); d=pd.read_csv(p/'birds.csv',low_memory=False); print(d.shape);print(d.columns.tolist())",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); t=(p/'readme.md').read_text(); print(t[:6800]);d=pd.read_csv(p/'birds.csv'); cols=d.columns[[2,3,5,6,7,8]];print(d[cols].nunique());print(d.groupby(cols[0])[list(cols[1:])].nunique(dropna=False).gt(1).sum()); print(d[cols].drop_duplicates().head(65).to_string(index=False))",
+  "import pandas as pd\np='{data}/';d=pd.read_csv(p+'birds.csv'); c='species_common_name'; f=['species_scientific_name','age','wan_plumage_phase','plumage_phase','sex'];g=d.groupby(c);print(d[c].isna().sum());print(g[f].nunique().gt(1).sum());print(g[f].nunique(dropna=False).loc[lambda x:x.gt(1).any(axis=1)]); print(d[d[c].isin(g[f].nunique(dropna=False).loc[lambda x:x.gt(1).any(axis=1)].index)].groupby([c]+f,dropna=False).size().to_string());print(d[f].isna().sum());print('\\n'.join(l.split('|')[1:4].__str__() for l in open(p+'readme.md') if l.startswith(tuple('|'+x for x in [c]+f))))"
+ ],
+ "reply": "[Open the Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\n**The same logbook label didn’t always yield the same standardized fields.** Among 321 distinct labels, three varied in age and one varied in wandering albatross plumage phase. Scientific name, other plumage phase, and sex were consistent within each label.\n\nThe clearest discrepancy was **“Subantarctic skua AD”**. Six rows were coded adult and two were coded juvenile. The other three labels varied between a blank and a filled value.\n\nThe chart treats blanks as a distinct state and excludes 691 rows marked as having no birds recorded. It measures consistency across repeated labels. A consistently coded label can still contain a transcription or classification error.",
+ "seconds": 23.8,
+ "cost_usd": null,
+ "input_tokens": 84761,
+ "output_tokens": 1043
+}

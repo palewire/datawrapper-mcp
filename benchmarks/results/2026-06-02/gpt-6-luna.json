@@ -1,0 +1,123 @@
+{
+ "task_id": "2026-06-02",
+ "model": "gpt-6-luna",
+ "chart": {
+  "chart_type": "dot_plot",
+  "data": [
+   {
+    "Country": "Spain",
+    "First year recorded": 1970
+   },
+   {
+    "Country": "Belgium",
+    "First year recorded": 1978
+   },
+   {
+    "Country": "Norway",
+    "First year recorded": 1978
+   },
+   {
+    "Country": "Sweden",
+    "First year recorded": 1980
+   },
+   {
+    "Country": "Denmark",
+    "First year recorded": 1984
+   },
+   {
+    "Country": "Finland",
+    "First year recorded": 1991
+   },
+   {
+    "Country": "Greece",
+    "First year recorded": 1993
+   },
+   {
+    "Country": "Netherlands",
+    "First year recorded": 2001
+   },
+   {
+    "Country": "Hungary",
+    "First year recorded": 2002
+   },
+   {
+    "Country": "Estonia",
+    "First year recorded": 2002
+   },
+   {
+    "Country": "France",
+    "First year recorded": 2002
+   },
+   {
+    "Country": "Slovenia",
+    "First year recorded": 2003
+   },
+   {
+    "Country": "United Kingdom",
+    "First year recorded": 2003
+   },
+   {
+    "Country": "Lithuania",
+    "First year recorded": 2006
+   },
+   {
+    "Country": "Poland",
+    "First year recorded": 2010
+   },
+   {
+    "Country": "Italy",
+    "First year recorded": 2013
+   },
+   {
+    "Country": "Ireland",
+    "First year recorded": 2016
+   },
+   {
+    "Country": "Austria",
+    "First year recorded": 2017
+   },
+   {
+    "Country": "Czechia",
+    "First year recorded": 2018
+   },
+   {
+    "Country": "Slovakia",
+    "First year recorded": 2022
+   }
+  ],
+  "chart_config": {
+   "title": "Spain is the earliest country with co-parent leave in the EPLP record",
+   "intro": "First year with a positive co-parent leave duration, by country. The dataset starts in 1970, so this shows the earliest year observed—not necessarily the policy’s actual introduction.",
+   "notes": "Germany has no positive co-parent leave duration recorded through 2024. Two countries first show a positive duration in 1978: Belgium and Norway.\n\nSource: S. Spitzer et al., “The European Parenting Leave Policies (EPLP) Dataset”. Zenodo, Nov. 19, 2025. doi: 10.5281/zenodo.17648712.",
+   "source_name": "European Parenting Leave Policies (EPLP) Dataset",
+   "source_url": "https://doi.org/10.5281/zenodo.17648712",
+   "base_color": "#2369a1",
+   "custom_range": [
+    1968,
+    2024
+   ],
+   "custom_grid_lines": [
+    1970,
+    1980,
+    1990,
+    2000,
+    2010,
+    2020
+   ],
+   "show_value_labels": true,
+   "value_label_visibility": "always",
+   "sort_bars": false,
+   "aria_description": "Dot plot showing the earliest year with positive recorded co-parent leave duration in 20 European countries. Spain is first in 1970, Belgium and Norway tie in 1978, and Slovakia is latest in 2022. Germany has no positive duration through 2024."
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}')\nprint('exists', p.exists())\nprint((p/'readme.md').read_text()[:12000])\nimport pandas as pd\nf=p/'eplp.csv'\ndf=pd.read_csv(f)\nprint('\\nshape',df.shape)\nprint('columns',df.columns.tolist())\nprint(df.head(8).to_string(index=False))",
+  "import pandas as pd, numpy as np\npd.set_option('display.max_rows',100)\n# co-parent leave starts by country\nstarts=(df[df.co_ld.notna() & (df.co_ld>0)].groupby('country').year.min().sort_values().rename('first_year').reset_index())\nprint('countries',df.country.nunique(), sorted(df.country.unique()))\nprint(starts.to_string(index=False))\nprint('\\nmax co_ld initial/latest by country')\nrows=[]\nfor c,g in df.groupby('country'):\n    g=g.sort_values('year')\n    pos=g[g.co_ld.fillna(0)>0]\n    rows.append([c, int(g.year.min()), int(g.year.max()), int(pos.year.min()) if len(pos) else None, g.loc[g.year.idxmin(),'co_ld'],g.loc[g.year.idxmax(),'co_ld'],g.co_ld.max()])\nprint(pd.DataFrame(rows,columns=['country','from','to','first_positive','start','latest','max']).sort_values('first_positive',na_position='last').to_string(index=False))\nprint('\\nvalue ranges/special codes:')\nfor col in ['mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab','co_ld','jp_ld_m','jp_ld_co','par1_ld','par2_ld','par3_ld']:\n print(col,df[col].min(),df[col].max(),df[col].isna().sum(), sorted(df[col].dropna().unique())[:20])",
+  "import pandas as pd, numpy as np\nfrom pathlib import Path\ndf=pd.read_csv('{data}/eplp.csv')\nstarts=(df[df.co_ld.notna() & (df.co_ld>0)].groupby('country').year.min().sort_values().rename('first_year').reset_index())\nprint('countries',df.country.nunique(), sorted(df.country.unique()))\nprint(starts.to_string(index=False))\nprint('\\nfirst, latest, max co_ld by country')\nrows=[]\nfor c,g in df.groupby('country'):\n    g=g.sort_values('year'); pos=g[g.co_ld.fillna(0)>0]\n    rows.append([c, int(g.year.min()), int(g.year.max()), int(pos.year.min()) if len(pos) else None, g.iloc[0].co_ld,g.iloc[-1].co_ld,g.co_ld.max()])\nprint(pd.DataFrame(rows,columns=['country','from','to','first_positive','initial','latest','max']).sort_values('first_positive',na_position='last').to_string(index=False))\nprint('\\nvalue ranges/special codes:')\nfor col in ['mat_m_ld_bb','mat_m_ld_ab','mat_v_ld_bb','mat_v_ld_ab','co_ld','jp_ld_m','jp_ld_co','par1_ld','par2_ld','par3_ld']:\n print(col,df[col].min(),df[col].max(),df[col].isna().sum(), sorted(df[col].dropna().unique())[:20])"
+ ],
+ "reply": "Created the Datawrapper dot plot: [Open the chart editor](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nSpain has the earliest positive co-parent leave duration in the dataset, in 1970; Belgium and Norway follow in 1978. The chart notes that 1970 is the dataset’s first observation, so it may not be the policy’s actual start year. Germany has no positive duration recorded through 2024. The EPLP dataset citation is included in the chart notes.",
+ "seconds": 44.4,
+ "cost_usd": null,
+ "input_tokens": 145645,
+ "output_tokens": 3707
+}

@@ -94,7 +94,7 @@ def build_chart(arguments: dict[str, Any]) -> DraftChart:
 
 @dataclass
 class Renderer:
-    """Save a picture of each first try.
+    """Save a picture of each chart.
 
     Attributes:
         store: Where the runs are.
@@ -146,40 +146,37 @@ class Renderer:
             The PNG's path.
 
         Examples:
-            >>> run = RunResult(task_id="1", model="m", try_number=1, library="1")
+            >>> run = RunResult(task_id="w", model="m")
             >>> Renderer(ResultStore(), Path("i")).path(run).as_posix()
-            'i/m/1.png'
+            'i/m/w.png'
         """
         return self.images / result.model / f"{result.task_id}.png"
 
-    def render(self, library: str, again: bool = False) -> int:
-        """Draw every first try that has a chart and no picture yet.
+    def render(self, again: bool = False) -> int:
+        """Draw every chart that has no picture yet.
 
         Args:
-            library: Which runs to draw.
             again: Whether to redraw pictures that exist.
 
         Returns:
             How many could not be drawn.
 
         Examples:
-            >>> Renderer(ResultStore()).render("3.0.0rc5")  # doctest: +SKIP
+            >>> Renderer(ResultStore()).render()  # doctest: +SKIP
         """
         failed = 0
-        for result in self.store.load(library):
+        for result in self.store.load():
             path = self.path(result)
-            if result.try_number != 1 or result.accepted is None:
-                continue
-            if path.exists() and not again:
+            if result.chart is None or (path.exists() and not again):
                 continue
             try:
-                picture = self.draw(result.accepted)
+                picture = self.draw(result.chart)
             # One bad chart should not stop the rest.
             except DATAWRAPPER_ERRORS as error:
                 failed += 1
-                self.report(f"{result.model} task {result.task_id}: {error}")
+                self.report(f"{result.model} week {result.task_id}: {error}")
                 continue
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(picture)
-            self.report(f"{result.model} task {result.task_id}: saved")
+            self.report(f"{result.model} week {result.task_id}: saved")
         return failed

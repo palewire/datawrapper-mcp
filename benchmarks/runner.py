@@ -1,41 +1,69 @@
-"""Run tasks against models, keeping what has already been done."""
+"""Give weeks to models, keeping what has already been done."""
 
+import json
 import re
 import threading
 import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
+
+import pandas as pd
 
 from .harnesses import HARNESSES, Harness, NotRunError, Server, Transcript
 from .models import Model
 from .results import ResultStore, RunResult
-from .tasks import Task
+from .tasks import DATA, Task
+
+RUNS = Path(__file__).with_name("runs")
+# Words that mean the provider wants us to slow down.
+RATE_LIMITED = re.compile(r"429|529|rate.?limit|too many requests|overloaded", re.I)
 
 
-@dataclass(frozen=True)
-class Job:
-    """One try of one task by one model.
-
-    Attributes:
-        model: The model.
-        task: The task.
-        try_number: Which try.
-    """
-
-    model: Model
-    task: Task
-    try_number: int
-
-
-def to_result(job: Job, library: str, transcript: Transcript) -> RunResult:
-    """Pick out what is worth keeping from a run.
+def inline(arguments: dict[str, Any], folders: tuple[Path, ...]) -> dict[str, Any]:
+    """Swap a file path for the rows in it, so the chart can be drawn later.
 
     Args:
-        job: What was asked.
-        library: The datawrapper version the server had.
+        arguments: What the model sent to create_chart or update_chart.
+        folders: The only folders a file may be read from.
+
+    Returns:
+        The arguments, with the data written out and no access token.
+
+    Examples:
+        >>> inline({"data": "/etc/hosts", "access_token": "x"}, ())
+        {'data': '/etc/hosts'}
+    """
+    arguments = {k: v for k, v in arguments.items() if k != "access_token"}
+    value = arguments.get("data")
+    if not isinstance(value, str) or value.lstrip().startswith(("[", "{", '"')):
+        return arguments
+    path = Path(value).resolve()
+    inside = any(path.is_relative_to(folder.resolve()) for folder in folders)
+    if not inside or not path.is_file():
+        return arguments
+    if path.suffix == ".csv":
+        rows = json.loads(str(pd.read_csv(path).to_json(orient="records")))
+    else:
+        rows = json.loads(path.read_text("utf-8"))
+    return arguments | {"data": rows}
+
+
+def to_result(
+    task: Task, model: Model, transcript: Transcript, data: Path, out: Path
+) -> RunResult:
+    """Pick out what is worth keeping from a run.
+
+    Folders on this computer are taken out of the code and the reply.
+
+    Args:
+        task: The week.
+        model: The model.
         transcript: What the model did.
+        data: The folder holding the week's files.
+        out: The folder the model saved files in.
 
     Returns:
         The run to save.
@@ -43,38 +71,49 @@ def to_result(job: Job, library: str, transcript: Transcript) -> RunResult:
     Examples:
         >>> from .models import MODELS
         >>> from .tasks import load_tasks
-        >>> job = Job(MODELS[0], load_tasks()[0], 1)
-        >>> to_result(job, "1", Transcript(finished=True)).sent is None
-        True
+        >>> run = to_result(
+        ...     load_tasks()[0],
+        ...     MODELS[0],
+        ...     Transcript(reply="Saved to /o/a.csv"),
+        ...     Path("/d"),
+        ...     Path("/o"),
+        ... )
+        >>> run.reply
+        'Saved to {out}/a.csv'
     """
-    made = [c for c in transcript.calls if c.name == "create_chart"]
-    names = [c.name for c in transcript.calls]
-    before = names[: names.index("create_chart")] if made else []
 
-    def clean(arguments: dict[str, Any]) -> dict[str, Any]:
-        return {k: v for k, v in arguments.items() if k != "access_token"}
+    def hide(text: str) -> str:
+        for folder, name in ((out, "{out}"), (data, "{data}")):
+            text = text.replace(str(folder), name)
+        return text
 
-    accepted = next((c for c in made if c.error is None), None)
+    chart: dict[str, Any] | None = None
+    for call in transcript.calls:
+        if call.error is not None:
+            continue
+        if call.name == "create_chart" and chart is None:
+            chart = inline(call.arguments, (data, out))
+        elif call.name == "update_chart" and chart is not None:
+            change = inline(call.arguments, (data, out))
+            config = chart.get("chart_config") or {}
+            chart["chart_config"] = config | (change.get("chart_config") or {})
+            if change.get("data"):
+                chart["data"] = change["data"]
     return RunResult(
-        task_id=job.task.id,
-        model=job.model.key,
-        try_number=job.try_number,
-        library=library,
-        model_id=transcript.model_id,
-        sent=clean(made[0].arguments) if made else None,
-        rejected=made[0].error if made else None,
-        accepted=clean(accepted.arguments) if accepted else None,
-        reply=transcript.reply,
-        looked_up="get_chart_schema" in before,
+        task_id=task.id,
+        model=model.key,
+        chart=chart,
+        code=[
+            hide(str(c.arguments.get("code", "")))
+            for c in transcript.calls
+            if c.name == "run_python"
+        ],
+        reply=hide(transcript.reply),
         seconds=transcript.seconds,
         cost_usd=transcript.cost_usd,
         input_tokens=transcript.input_tokens,
         output_tokens=transcript.output_tokens,
     )
-
-
-# Words that mean the provider wants us to slow down.
-RATE_LIMITED = re.compile(r"429|529|rate.?limit|too many requests|overloaded", re.I)
 
 
 @dataclass
@@ -141,85 +180,87 @@ class Runner:
     """Do the runs that have not been done.
 
     Attributes:
-        server: The chart server the models get.
         store: Where runs are kept.
         jobs: How many runs go at the same time.
         attempts: How many times to try a run that does not get to happen.
+        data: Where downloaded data goes.
+        runs: Where the models save files.
         report: Where to send progress messages.
         throttle: Shared pause for rate limits.
         harnesses: How to reach each kind of model.
     """
 
-    server: Server
     store: ResultStore
-    jobs: int = 8
-    attempts: int = 6
+    jobs: int = 6
+    attempts: int = 3
+    data: Path = DATA
+    runs: Path = RUNS
     report: Callable[[str], None] = print
     throttle: Throttle = field(default_factory=Throttle)
     harnesses: dict[str, Harness] = field(
         default_factory=lambda: {name: kind() for name, kind in HARNESSES.items()}
     )
 
-    def run(self, models: list[Model], tasks: list[Task], tries: int) -> int:
-        """Run every missing try.
+    def run(self, models: list[Model], tasks: list[Task]) -> int:
+        """Run every missing pair of model and week.
 
         Args:
             models: The models to ask.
-            tasks: The tasks to ask them.
-            tries: How many times each model tries each task.
+            tasks: The weeks to give them.
 
         Returns:
-            How many tries failed to run.
+            How many failed to run.
 
         Examples:
-            >>> Runner(server, ResultStore()).run(
-            ...     MODELS, load_tasks(), 3
-            ... )  # doctest: +SKIP
+            >>> Runner(ResultStore()).run(MODELS, load_tasks())  # doctest: +SKIP
         """
-        library = self.server.library_version()
         todo = [
-            Job(model, task, number)
-            for number in range(1, tries + 1)
+            (task, model)
             for task in tasks
             for model in models
-            if not self.store.path(library, model.key, task.id, number).exists()
+            if not self.store.path(task.id, model.key).exists()
         ]
-        self.report(f"{len(todo)} runs to do with datawrapper {library}")
+        self.report(f"{len(todo)} runs to do")
+        for task in {task.id: task for task, _ in todo}.values():
+            task.fetch(self.data)
         with ThreadPoolExecutor(self.jobs) as pool:
-            done = list(pool.map(lambda job: self._one(job, library), todo))
+            done = list(pool.map(lambda pair: self._one(*pair), todo))
         return done.count(False)
 
-    def _one(self, job: Job, library: str) -> bool:
+    def _one(self, task: Task, model: Model) -> bool:
         """Do one run and save it, trying again if it does not happen.
 
         Errors, rate limits and running out of time say nothing about the
         model, so nothing is saved for them.
 
         Args:
-            job: What to ask.
-            library: The datawrapper version the server has.
+            task: The week.
+            model: The model.
 
         Returns:
             Whether the model got to try.
 
         Examples:
-            >>> runner._one(job, "3.0.0rc5")  # doctest: +SKIP
+            >>> runner._one(task, model)  # doctest: +SKIP
         """
-        name = f"{job.model.key} task {job.task.id} try {job.try_number}"
+        name = f"{model.key} week {task.id}"
+        data = (self.data / task.id).resolve()
+        out = (self.runs / task.id / model.key).resolve()
+        out.mkdir(parents=True, exist_ok=True)
         for attempt in range(1, self.attempts + 1):
             self.throttle.wait()
             try:
-                transcript = self.harnesses[job.model.harness].ask(
-                    job.task.request, job.model.name, self.server
+                transcript = self.harnesses[model.harness].ask(
+                    task.request(data, out), model.name, Server(data, out)
                 )
             except NotRunError as error:
                 self.report(f"{name}: attempt {attempt} did not run, {error}")
                 if RATE_LIMITED.search(str(error)):
                     self.throttle.slow_down()
                 continue
-            result = to_result(job, library, transcript)
+            result = to_result(task, model, transcript, data, out)
             self.store.save(result)
-            made = "made a chart" if result.sent else "made no chart"
+            made = "made a chart" if result.chart else "made no chart"
             self.report(f"{name}: {made} in {result.seconds:.0f}s")
             return True
         return False

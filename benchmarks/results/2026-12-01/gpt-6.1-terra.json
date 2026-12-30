@@ -1,0 +1,41 @@
+{
+ "task_id": "2026-12-01",
+ "model": "gpt-6.1-terra",
+ "chart": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Recorded status": "No decision",
+    "Records": 446
+   },
+   {
+    "Recorded status": "Negative decision",
+    "Records": 50
+   },
+   {
+    "Recorded status": "All other status text",
+    "Records": 59
+   }
+  ],
+  "chart_config": {
+   "title": "Most modern Marian apparition records say “No decision”",
+   "intro": "Recorded status for 555 Marian apparition entries dated 1900 or later",
+   "notes": "The first two bars match the status text exactly. Other text includes detailed rulings, uninvestigated claims and approvals of faith expression; it is not a single ruling category. The dataset is a selection of records, not all claims, and is not a basis for an overall approval rate.",
+   "source_name": "TidyTuesday · Catholic Miracles, from MiracleHunter.com",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-12-01",
+   "show_value_labels": true,
+   "base_color": "#536b86",
+   "aria_description": "Of 555 Marian apparition records dated 1900 or later, 446 have the exact status No decision, 50 have the exact status Negative decision, and 59 have other status text."
+  }
+ },
+ "code": [
+  "import pandas as pd\np='{data}/'\nprint(open(p+'readme.md').read()[:24000])\ndf=pd.read_csv(p+'catholic_miracles.csv')\nprint('\\nSHAPE',df.shape,'\\nCOLUMNS',df.columns.tolist())\nprint(df.head().to_string())",
+  "import pandas as pd\np='{data}/catholic_miracles.csv'\nd=pd.read_csv(p)\nprint(pd.crosstab(d.category,d.approval_status,dropna=False).to_string())\nm=d[(d.category=='Marian Apparition')&(d.year>=1900)]\nprint('\\nMODERN',len(m));print(m.approval_status.fillna('MISSING').value_counts().to_string()); print('\\nCOUNTRIES',d.country.value_counts().head(15).to_string())\nprint('\\nYEARS',d.groupby('category').year.agg(['count','min','max']).to_string())",
+  "import pandas as pd\nD=pd.read_csv('{data}/catholic_miracles.csv')\nprint(D.category.value_counts().to_string())\nm=D[(D.category=='Marian Apparition')&(D.year>=1900)]\nprint('modern',len(m)); print(m.approval_status.fillna('MISSING').value_counts().head(20).to_string())\nprint('\\ncountry by category'); print(pd.crosstab(D.category,D.country).T.sum(axis=1).sort_values(ascending=False).head(12).to_string())\nprint('\\nmissing countries',D.groupby('category').country.apply(lambda x:x.isna().sum()).to_string())\nprint('\\nsource and category'); print(pd.crosstab(D.category,D.source_reference).to_string())"
+ ],
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It shows that 446 of 555 modern Marian apparition records are labeled “No decision.”",
+ "seconds": 22.2,
+ "cost_usd": null,
+ "input_tokens": 90845,
+ "output_tokens": 990
+}

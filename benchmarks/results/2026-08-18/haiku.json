@@ -1,0 +1,199 @@
+{
+ "task_id": "2026-08-18",
+ "model": "haiku",
+ "chart": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "language": "German",
+    "score": 7.6
+   },
+   {
+    "language": "Greek",
+    "score": 7.24
+   },
+   {
+    "language": "English",
+    "score": 7.06
+   },
+   {
+    "language": "Italian",
+    "score": 7
+   },
+   {
+    "language": "Portuguese",
+    "score": 6.92
+   },
+   {
+    "language": "Filipino",
+    "score": 6.81
+   },
+   {
+    "language": "Hindi",
+    "score": 6.76
+   },
+   {
+    "language": "French",
+    "score": 6.75
+   },
+   {
+    "language": "Marathi",
+    "score": 6.74
+   },
+   {
+    "language": "Spanish",
+    "score": 6.7
+   },
+   {
+    "language": "Tagalog",
+    "score": 6.7
+   },
+   {
+    "language": "Kannada",
+    "score": 6.7
+   },
+   {
+    "language": "Indonesian",
+    "score": 6.67
+   },
+   {
+    "language": "Malayalam",
+    "score": 6.64
+   },
+   {
+    "language": "Swahili",
+    "score": 6.62
+   },
+   {
+    "language": "Tamil",
+    "score": 6.61
+   },
+   {
+    "language": "Ukrainian",
+    "score": 6.59
+   },
+   {
+    "language": "Russian",
+    "score": 6.59
+   },
+   {
+    "language": "Azeri",
+    "score": 6.59
+   },
+   {
+    "language": "Farsi",
+    "score": 6.57
+   },
+   {
+    "language": "Burmese",
+    "score": 6.55
+   },
+   {
+    "language": "Sinhalese",
+    "score": 6.47
+   },
+   {
+    "language": "Turkish",
+    "score": 6.44
+   },
+   {
+    "language": "Urdu",
+    "score": 6.42
+   },
+   {
+    "language": "Telugu",
+    "score": 6.41
+   },
+   {
+    "language": "Mongolian",
+    "score": 6.34
+   },
+   {
+    "language": "Korean",
+    "score": 6.28
+   },
+   {
+    "language": "Gujarati",
+    "score": 6.27
+   },
+   {
+    "language": "Nepali",
+    "score": 6.21
+   },
+   {
+    "language": "Thai",
+    "score": 6.21
+   },
+   {
+    "language": "Kazakh",
+    "score": 6.2
+   },
+   {
+    "language": "Vietnamese",
+    "score": 6.2
+   },
+   {
+    "language": "Punjabi",
+    "score": 6.17
+   },
+   {
+    "language": "Uzbek",
+    "score": 6.04
+   },
+   {
+    "language": "Bengali",
+    "score": 6.03
+   },
+   {
+    "language": "Khmer",
+    "score": 6.03
+   },
+   {
+    "language": "Arabic",
+    "score": 5.95
+   },
+   {
+    "language": "Chinese",
+    "score": 5.95
+   },
+   {
+    "language": "Japanese",
+    "score": 5.82
+   }
+  ],
+  "chart_config": {
+   "title": "English speakers rank third on the IELTS Academic test, behind German and Greek speakers",
+   "intro": "Mean overall IELTS band score by native language, Academic test, 2024-2025. Native English speakers score 7.06, against 7.60 for German speakers and 7.24 for Greek speakers.",
+   "source_name": "IELTS research: test taker performance data",
+   "source_url": "https://ielts.org/researchers/our-research/test-statistics",
+   "notes": "Overall score is the mean of the four parts (listening, reading, writing, speaking), on the 1-9 band scale. Shows the Academic test for 2024-2025 only. The 'Other' category is excluded. Across all six combinations of year (2022-2025) and test type (Academic, General Training), native English speakers ranked between 3rd and 6th, never first. Group sizes are not in this dataset, so small differences between languages should not be over-read.",
+   "sort_bars": false,
+   "label_column": "language",
+   "bar_column": "score",
+   "show_value_labels": true,
+   "value_label_format": "0.00",
+   "custom_range": [
+    0,
+    9
+   ],
+   "base_color": "#cccccc",
+   "highlighted_series": [
+    "English"
+   ]
+  }
+ },
+ "code": [
+  "import os\nbase = \"{data}\"\nprint(os.path.exists(base))\nif os.path.exists(base):\n    print(os.listdir(base))\n    print(open(os.path.join(base, \"readme.md\")).read())\n",
+  "import pandas as pd\nbase = \"{data}/\"\nfiles = [\"demo_by_first_language\",\"demo_by_nationality\",\"demo_by_reasons\",\"performance_by_first_language\",\"performance_by_nationality\"]\nfor f in files:\n    df = pd.read_csv(base+f+\".csv\")\n    print(\"==\",f,df.shape)\n    print(df.head(8).to_string())\n    for c in df.columns:\n        if df[c].dtype==object and df[c].nunique()<60:\n            print(c, sorted(df[c].dropna().unique())[:60])\n",
+  "import pandas as pd\nbase = \"{data}/\"\npl = pd.read_csv(base+\"performance_by_first_language.csv\")\npn = pd.read_csv(base+\"performance_by_nationality.csv\")\ndr = pd.read_csv(base+\"demo_by_reasons.csv\")\nprint(pl.year.unique(), pl.type.unique(), pl.part.unique())\nprint(pl.language.unique())\nprint(pn.nationality.unique())\nprint(dr.reason.unique())\nprint(pl.groupby(['year','type']).language.nunique())\nprint(pl.isna().sum().sum(), pn.isna().sum().sum(), dr.isna().sum().sum())\n",
+  "import pandas as pd\nbase = \"{data}/\"\npl = pd.read_csv(base+\"performance_by_first_language.csv\")\npn = pd.read_csv(base+\"performance_by_nationality.csv\")\ndr = pd.read_csv(base+\"demo_by_reasons.csv\")\n# Part difficulty: mean across languages by type/year\nprint(pl.groupby(['type','year','part']).score.mean().unstack().round(2).to_string())\n# English native\ne = pl[(pl.language=='English')]\nprint(e.pivot_table(index=['type','year'],columns='part',values='score').round(2).to_string())\n# overall ranking 2024-2025 Academic\na = pl[(pl.type=='Academic')&(pl.year=='2024-2025')&(pl.part=='overall')].sort_values('score',ascending=False)\nprint(a[['language','score']].head(10).to_string()); print(a[['language','score']].tail(5).to_string())\n# rank of English\na=a.reset_index(drop=True); print(\"English rank\", a[a.language=='English'].index.tolist(), len(a))\n",
+  "import pandas as pd\nbase = \"{data}/\"\npl = pd.read_csv(base+\"performance_by_first_language.csv\")\no = pl[pl.part=='overall'].copy()\no['rank'] = o.groupby(['type','year']).score.rank(ascending=False, method='min')\nprint(o[o.language=='English'][['type','year','score','rank']].to_string())\nprint(o.groupby(['type','year']).score.agg(['mean','max','min']).round(2))\n# Top language per group\nprint(o.loc[o.groupby(['type','year']).score.idxmax(), ['type','year','language','score']].to_string())\n# Check languages with duplicates\nprint(sorted(pl.language.unique()))\n",
+  "import pandas as pd\nbase = \"{data}/\"\npl = pd.read_csv(base+\"performance_by_first_language.csv\")\no = pl[pl.part=='overall']\nfor name in ['Gujarati','Gujurati','Sinhalese','Singhalese','Ibo/Igbo','Ibo/lgbo']:\n    print(name, o[o.language==name][['type','year','score']].values.tolist())\n",
+  "import pandas as pd, os\nbase = \"{data}/\"\nout = \"{out}\"\nos.makedirs(out, exist_ok=True)\npl = pd.read_csv(base+\"performance_by_first_language.csv\")\nd = pl[(pl.type=='Academic')&(pl.year=='2024-2025')&(pl.part=='overall')&(pl.language!='Other')].copy()\nd = d.sort_values('score', ascending=False)[['language','score']]\nd['score']=d.score.round(2)\nd.columns=['first_language','overall_score']\nd.to_csv(os.path.join(out,\"academic_overall_by_first_language_2024_2025.csv\"), index=False)\nprint(len(d)); print(d.to_string())\n"
+ ],
+ "reply": "The chart is created, but I can't confirm it works. The stored settings are right, but the preview and export don't match them, and the service returns the ID \"fake1\" and rejects account searches. I haven't published it.\n\n**Finding (question 1: do English speakers get top marks?)**\nNo. On the IELTS Academic test for 2024-2025, native English speakers have a mean overall band of 7.06, third of 39 languages. German speakers score 7.60 and Greek speakers 7.24. English speakers ranked between 3rd and 6th in all six combinations of year (2022-2025) and test type (Academic, General Training), and were never first. German was top in every combination.\n\nThis is a descriptive result. The data doesn't say why the ranking looks this way, and the group sizes aren't in these files, so small gaps between languages shouldn't be over-read.\n\n**What I built**\n- A horizontal bar chart of overall score by native language, Academic 2024-2025, with English highlighted, on a 0–9 axis. Title: \"English speakers rank third on the IELTS Academic test, behind German and Greek speakers.\" The chart ID is `fake1`, with a public URL at `https://datawrapper.dwcdn.net/fake1/`. I didn't publish it.\n- Choices I made: I used the latest year and the Academic test only. I dropped the \"Other\" category. I kept the source's language names as they are.\n- Cleaned data: `{out}/academic_overall_by_first_language_2024_2025.csv`\n\n**Data issues**\n- Some language names appear in two spellings across years (Gujarati/Gujurati, Sinhalese/Singhalese, Igbo/Ibo-lgbo). Each pair is split across different years, so I didn't need to merge any of them for this chart.\n\n**What I didn't cover**\nI only worked on the first question. I didn't chart part difficulty, the effect of reasons for taking the test, or year-on-year change.\n\n**Next step:** Please check whether the Datawrapper connection is live. If it is, I can recreate the chart and check that its preview shows all 39 bars and the highlight. I'd wait for that before publishing.",
+ "seconds": 48.3,
+ "cost_usd": 0.011704115000000001,
+ "input_tokens": 372115,
+ "output_tokens": 8706
+}

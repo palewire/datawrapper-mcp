@@ -1,0 +1,125 @@
+{
+ "task_id": "2026-06-02",
+ "model": "gpt-6.1-terra",
+ "chart": {
+  "chart_type": "dot_plot",
+  "data": [
+   {
+    "Country": "Spain*",
+    "First recorded year": 1970
+   },
+   {
+    "Country": "Belgium",
+    "First recorded year": 1978
+   },
+   {
+    "Country": "Norway",
+    "First recorded year": 1978
+   },
+   {
+    "Country": "Sweden",
+    "First recorded year": 1980
+   },
+   {
+    "Country": "Denmark",
+    "First recorded year": 1984
+   },
+   {
+    "Country": "Finland",
+    "First recorded year": 1991
+   },
+   {
+    "Country": "Greece",
+    "First recorded year": 1993
+   },
+   {
+    "Country": "Netherlands",
+    "First recorded year": 2001
+   },
+   {
+    "Country": "Estonia",
+    "First recorded year": 2002
+   },
+   {
+    "Country": "France",
+    "First recorded year": 2002
+   },
+   {
+    "Country": "Hungary",
+    "First recorded year": 2002
+   },
+   {
+    "Country": "Slovenia",
+    "First recorded year": 2003
+   },
+   {
+    "Country": "United Kingdom",
+    "First recorded year": 2003
+   },
+   {
+    "Country": "Lithuania",
+    "First recorded year": 2006
+   },
+   {
+    "Country": "Poland",
+    "First recorded year": 2010
+   },
+   {
+    "Country": "Italy",
+    "First recorded year": 2013
+   },
+   {
+    "Country": "Ireland",
+    "First recorded year": 2016
+   },
+   {
+    "Country": "Austria",
+    "First recorded year": 2017
+   },
+   {
+    "Country": "Czechia",
+    "First recorded year": 2018
+   },
+   {
+    "Country": "Slovakia",
+    "First recorded year": 2022
+   }
+  ],
+  "chart_config": {
+   "title": "When did co-parent leave first appear in the data?",
+   "intro": "First year with a positive maximum co-parent leave duration, among 21 European countries, 1970–2024.",
+   "notes": "* Spain already had co-parent leave in 1970, the first year covered; its policy may be older. Germany had no positive co-parent leave duration recorded through 2024. First recorded years do not necessarily establish the precise date of enactment. Co-parent leave is distinct from other leave available to co-parents.",
+   "source_name": "S. Spitzer et al., “The European Parenting Leave Policies (EPLP) Dataset”, Zenodo, 19 Nov 2025.",
+   "source_url": "https://doi.org/10.5281/zenodo.17648712",
+   "base_color": "#286a73",
+   "custom_range": [
+    1968,
+    2025
+   ],
+   "range_extent": "custom",
+   "custom_grid_lines": [
+    1970,
+    1980,
+    1990,
+    2000,
+    2010,
+    2020
+   ],
+   "value_label_format": "0",
+   "axis_label_format": "0",
+   "value_label_visibility": "always",
+   "show_value_labels": true,
+   "show_color_key": false,
+   "aria_description": "Dot plot showing the first year positive co-parent leave is recorded: Spain in 1970, Belgium and Norway in 1978, and Slovakia last in 2022. Germany has no positive duration recorded through 2024."
+  }
+ },
+ "code": [
+  "import pandas as pd\np='{data}/'\ndf=pd.read_csv(p+'eplp.csv')\nprint(df.shape)\nprint(df.columns.tolist())\nprint(df.head(3).to_string())\nprint(open(p+'readme.md').read()[:25000])",
+  "import pandas as pd\np='{data}/eplp.csv'; d=pd.read_csv(p)\nprint(d.groupby('country').agg(first=('year','min'), missing=('co_ld',lambda s:s.isna().sum()), naflag=('co_ld',lambda s:(s==-98).sum()), positive=('co_ld',lambda s:(s>0).sum())).to_string())\nprint(d[d.co_ld>0].sort_values('year').groupby('country').first()[['year','co_ld']].sort_values('year').to_string())\nprint('1970',d[d.year==1970][['country','co_ld']].to_string(index=False))"
+ ],
+ "reply": "Created the [Datawrapper chart](https://app.datawrapper.de/edit/fake1/visualize#refine). It shows when co-parent leave first appears in the dataset; Spain’s policy was already recorded when coverage began in 1970.",
+ "seconds": 22.1,
+ "cost_usd": null,
+ "input_tokens": 86466,
+ "output_tokens": 1136
+}

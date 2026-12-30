@@ -1,0 +1,54 @@
+{
+ "task_id": "2026-10-06",
+ "model": "gpt-6.2-sol",
+ "chart": {
+  "chart_type": "grouped_bar",
+  "data": [
+   {
+    "Food": "Salad dressing",
+    "Avocado oil": 1,
+    "Olive oil": 0
+   },
+   {
+    "Food": "Chips",
+    "Avocado oil": 0.928571,
+    "Olive oil": 0.1
+   },
+   {
+    "Food": "Mayonnaise",
+    "Avocado oil": 0.714286,
+    "Olive oil": 0
+   }
+  ],
+  "chart_config": {
+   "title": "Avocado oil failed authenticity tests more often in every food category",
+   "intro": "Share of tested lots that failed oil authenticity testing in a 2026 UC Davis study, by food category and declared oil type.",
+   "notes": "Failures out of lots tested (avocado oil vs. olive oil): salad dressing 12/12 vs. 0/6, chips 26/28 vs. 1/10, mayonnaise 10/14 vs. 0/4. Each product contributed two lots.",
+   "source_name": "UC Davis researchers via TidyTuesday",
+   "source_url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2026/2026-10-06",
+   "show_color_key": true,
+   "show_value_labels": true,
+   "value_label_format": "0%",
+   "axis_label_format": "0%",
+   "custom_range": [
+    0,
+    1
+   ],
+   "sort_bars": false,
+   "color_category": {
+    "Avocado oil": "#9C4025",
+    "Olive oil": "#305F70"
+   },
+   "aria_description": "Avocado oil failure rates were 100% in salad dressing, 93% in chips, and 71% in mayonnaise. Olive oil failure rates were 0%, 10%, and 0%, respectively."
+  }
+ },
+ "code": [
+  "from pathlib import Path\np=Path('{data}')\nfor f in p.glob('*'):\n print(f.name, f.read_text()[:4500])\nprint(p.exists(),Path.cwd())",
+  "import pandas as pd\nfrom pathlib import Path\np=Path('{data}'); d=pd.read_csv(p/'avocado_oil_processed_foods.csv');print(d.groupby(['oil_type','category']).authentic.agg(['size','count','sum'])); print(d.groupby(['oil_type','product_id']).authentic.all().groupby(level=0).agg(['size','sum']));print((p/'readme.md').read_text()[4500:6800])"
+ ],
+ "reply": "[Open the Datawrapper graphic](https://app.datawrapper.de/edit/fake1/visualize#refine)\n\nI used tested lots as the unit of comparison. In the 2026 UC Davis sample, lots labeled with avocado oil failed authenticity testing more often than those labeled with olive oil in every food category.\n\n| Food | Avocado oil | Olive oil |\n|---|---:|---:|\n| Salad dressing | 100% (12 of 12) | 0% (0 of 6) |\n| Chips | 93% (26 of 28) | 10% (1 of 10) |\n| Mayonnaise | 71% (10 of 14) | 0% (0 of 4) |\n\nMayonnaise had the lowest failure rate among avocado oil lots, though 10 of 14 still failed. The study measured differences across the sampled products. Why mayonnaise fared better and whether regulation contributed to the gap between oils remain open questions.",
+ "seconds": 17.0,
+ "cost_usd": null,
+ "input_tokens": 81193,
+ "output_tokens": 825
+}

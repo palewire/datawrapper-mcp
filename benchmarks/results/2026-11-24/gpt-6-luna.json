@@ -1,0 +1,190 @@
+{
+ "task_id": "2026-11-24",
+ "model": "gpt-6-luna",
+ "chart": {
+  "chart_type": "bar",
+  "data": [
+   {
+    "Country": "United Kingdom",
+    "Exact share": 0.5737,
+    "Production–place links": 1933,
+    "Exact links": 1109
+   },
+   {
+    "Country": "Czech Republic",
+    "Exact share": 0.5091,
+    "Production–place links": 495,
+    "Exact links": 252
+   },
+   {
+    "Country": "Japan",
+    "Exact share": 0.472,
+    "Production–place links": 125,
+    "Exact links": 59
+   },
+   {
+    "Country": "France",
+    "Exact share": 0.3544,
+    "Production–place links": 2359,
+    "Exact links": 836
+   },
+   {
+    "Country": "Germany",
+    "Exact share": 0.3049,
+    "Production–place links": 751,
+    "Exact links": 229
+   },
+   {
+    "Country": "Sweden",
+    "Exact share": 0.2628,
+    "Production–place links": 392,
+    "Exact links": 103
+   },
+   {
+    "Country": "Finland",
+    "Exact share": 0.2257,
+    "Production–place links": 412,
+    "Exact links": 93
+   },
+   {
+    "Country": "Australia",
+    "Exact share": 0.2256,
+    "Production–place links": 297,
+    "Exact links": 67
+   },
+   {
+    "Country": "Hungary",
+    "Exact share": 0.2229,
+    "Production–place links": 157,
+    "Exact links": 35
+   },
+   {
+    "Country": "Russia",
+    "Exact share": 0.2043,
+    "Production–place links": 416,
+    "Exact links": 85
+   },
+   {
+    "Country": "Italy",
+    "Exact share": 0.2035,
+    "Production–place links": 747,
+    "Exact links": 152
+   },
+   {
+    "Country": "Ukraine",
+    "Exact share": 0.1756,
+    "Production–place links": 131,
+    "Exact links": 23
+   },
+   {
+    "Country": "Netherlands",
+    "Exact share": 0.1683,
+    "Production–place links": 101,
+    "Exact links": 17
+   },
+   {
+    "Country": "United States",
+    "Exact share": 0.1451,
+    "Production–place links": 5822,
+    "Exact links": 845
+   },
+   {
+    "Country": "Poland",
+    "Exact share": 0.1419,
+    "Production–place links": 296,
+    "Exact links": 42
+   },
+   {
+    "Country": "Spain",
+    "Exact share": 0.137,
+    "Production–place links": 1168,
+    "Exact links": 160
+   },
+   {
+    "Country": "China",
+    "Exact share": 0.1062,
+    "Production–place links": 160,
+    "Exact links": 17
+   },
+   {
+    "Country": "Mexico",
+    "Exact share": 0.1,
+    "Production–place links": 110,
+    "Exact links": 11
+   },
+   {
+    "Country": "Argentina",
+    "Exact share": 0.0864,
+    "Production–place links": 162,
+    "Exact links": 14
+   },
+   {
+    "Country": "Canada",
+    "Exact share": 0.0694,
+    "Production–place links": 1498,
+    "Exact links": 104
+   },
+   {
+    "Country": "Turkey",
+    "Exact share": 0.0672,
+    "Production–place links": 238,
+    "Exact links": 16
+   },
+   {
+    "Country": "India",
+    "Exact share": 0.0595,
+    "Production–place links": 252,
+    "Exact links": 15
+   },
+   {
+    "Country": "Brazil",
+    "Exact share": 0.0353,
+    "Production–place links": 170,
+    "Exact links": 6
+   },
+   {
+    "Country": "Hong Kong",
+    "Exact share": 0.0084,
+    "Production–place links": 237,
+    "Exact links": 2
+   }
+  ],
+  "chart_config": {
+   "title": "Where do filming-location records name specific spots?",
+   "intro": "Share of production–place links tagged “exact” (a building, street, park or studio), among countries with at least 100 links. The rest name a whole city, town or district.",
+   "notes": "A place is a production-level filming-location statement, not a scene; the data does not identify what was filmed at each place. Countries missing from the location data are excluded. Source: Movie Scene Map (CC0), Wikidata P915 statements; TidyTuesday, 2026-11-24.",
+   "source_name": "Movie Scene Map / TidyTuesday",
+   "source_url": "https://moviescenemap.com/data/",
+   "label_column": "Country",
+   "bar_column": "Exact share",
+   "show_value_labels": true,
+   "value_label_format": "0%",
+   "axis_label_format": "0%",
+   "custom_range": [
+    0,
+    0.6
+   ],
+   "custom_grid_lines": [
+    0,
+    0.2,
+    0.4,
+    0.6
+   ],
+   "base_color": "#2878A5",
+   "reverse_order": false,
+   "sort_bars": false,
+   "aria_description": "Horizontal bars rank 24 countries by the share of production to place links tagged exact, specific spots, among countries with at least 100 links. Shares range from 57 percent in the United Kingdom to 1 percent in Hong Kong."
+  }
+ },
+ "code": [
+  "from pathlib import Path\nbase=Path('{data}')\nprint('exists',base.exists())\nfor p in base.iterdir():\n    print(p.name, p.stat().st_size)\nprint('\\nREADME\\n', (base/'readme.md').read_text()[:12000])",
+  "import pandas as pd\nbase='{data}/'\nloc=pd.read_csv(base+'locations.csv')\npl=pd.read_csv(base+'production_locations.csv')\nprod=pd.read_csv(base+'productions.csv')\nprint('shapes',loc.shape,pl.shape,prod.shape)\nprint('\\nlocation fields/categories/resolutions')\nprint(loc.dtypes.to_string())\nprint(loc['category'].value_counts(dropna=False).to_string())\nprint(loc['resolution'].value_counts(dropna=False).to_string())\nprint('\\nProductions kinds/year')\nprint(prod['kind'].value_counts(dropna=False).to_string())\nprint(prod['year'].describe(percentiles=[.25,.5,.75,.9]).to_string())\nprint('\\nTop locations by linked production')\nprint(loc.sort_values('n_productions',ascending=False)[['name','category','resolution','country','n_productions']].head(20).to_string(index=False))\nprint('\\nCountry exact proportions weighted and location counts, minimum links >= 100')\nlc=loc.groupby('country').agg(links=('n_productions','sum'),places=('location_id','size'),exact_links=('n_productions',lambda x:0))\n# direct summarize\nlc=loc.assign(exact=loc.resolution.eq('exact')).groupby('country').apply(lambda x: pd.Series({'links':x.n_productions.sum(),'places':len(x),'exact_links':x.loc[x.exact,'n_productions'].sum(),'exact_places':x.exact.sum()}),include_groups=False).reset_index()\nlc['exact_share']=lc.exact_links/lc.links\nprint(lc[lc.links>=100].sort_values('exact_share',ascending=False).head(30).to_string(index=False))\nprint('\\nHighest-volume countries')\nprint(lc.sort_values('links',ascending=False).head(20).to_string(index=False))\n",
+  "# Country-level weighted resolution shares among countries with >=100 linked production-place records.\ns=loc.dropna(subset=['country']).assign(exact=loc['resolution'].eq('exact')).groupby('country').apply(lambda x: pd.Series({'links':int(x.n_productions.sum()),'exact_links':int(x.loc[x.exact,'n_productions'].sum())}),include_groups=False).reset_index()\ns=s[s.links>=100].copy()\ns['exact_share']=s.exact_links/s.links\ns=s.sort_values(['exact_share','country'],ascending=[False,True]).reset_index(drop=True)\nprint('n countries',len(s))\nprint(s.to_string(index=False,formatters={'exact_share':'{:.1%}'.format}))\nprint('\\nTotals', 'links',s.links.sum(), 'exact',s.exact_links.sum())\n",
+  "import pandas as pd\nbase='{data}/'\nloc=pd.read_csv(base+'locations.csv')\ns=loc.dropna(subset=['country']).assign(exact=lambda d:d.resolution.eq('exact')).groupby('country').apply(lambda x: pd.Series({'links':int(x.n_productions.sum()),'exact_links':int(x.loc[x.exact,'n_productions'].sum())}),include_groups=False).reset_index()\ns=s[s.links>=100].copy(); s['exact_share']=s.exact_links/s.links\ns=s.sort_values(['exact_share','country'],ascending=[False,True]).reset_index(drop=True)\nprint(s.to_json(orient='records', double_precision=4))"
+ ],
+ "reply": "Created a Datawrapper draft: [open the chart](https://app.datawrapper.de/edit/fake1/visualize#refine).\n\nIt compares the share of production–place links tagged “exact” across 24 countries with at least 100 links. The share ranges from 57% in the United Kingdom to under 1% in Hong Kong. The chart notes that these are production-level place records, not scene locations.",
+ "seconds": 47.0,
+ "cost_usd": null,
+ "input_tokens": 186347,
+ "output_tokens": 4100
+}
