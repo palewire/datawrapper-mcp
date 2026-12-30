@@ -17,6 +17,9 @@ import requests
 from starlette.middleware import Middleware
 from starlette.middleware.cors import CORSMiddleware
 
+SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg"><text>Zürich 東京 €</text></svg>'.encode()
+)
 PNG_WIDTH = 600
 PNG_HEIGHT = 400
 
@@ -57,7 +60,7 @@ def make_png() -> bytes:
 def fake_request(
     session: requests.Session, method: str, url: str, **kwargs: Any
 ) -> requests.Response:
-    """Answer the requests that creating a chart sends to Datawrapper.
+    """Answer the requests that creating and exporting a chart send to Datawrapper.
 
     This stands in for ``requests.Session.request``, which every ``requests``
     call goes through, so no request can leave this process that way.
@@ -93,6 +96,21 @@ def fake_request(
         case "GET", "/v3/charts/fake1/export/png":
             response.headers["content-type"] = "image/png"
             response._content = make_png()
+        case "GET", "/v3/charts/fake1":
+            response.headers["content-type"] = "application/json"
+            response._content = json.dumps(
+                {"id": "fake1", "type": "d3-bars", "title": "Fake", "metadata": {}}
+            ).encode()
+        case "GET", "/v3/charts/fake1/data":
+            response.headers["content-type"] = "text/csv"
+            response._content = b"fruit,count\nApples,8\n"
+        case "GET", "/v3/charts/fake1/export/svg":
+            response.headers["content-type"] = "image/svg+xml"
+            response._content = SVG
+        case "GET", "/v3/charts/fake1/export/pdf":
+            # Lets the test see what happens when an export fails.
+            response.status_code = 500
+            response._content = b"Server broke"
         case _:
             raise RuntimeError(f"The fake Datawrapper API has no {method} {url}")
     return response

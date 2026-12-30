@@ -29,6 +29,30 @@ EXPORT_SETTINGS = (
 )
 
 
+MIME_TYPES = {
+    "png": "image/png",
+    "svg": "image/svg+xml",
+    "pdf": "application/pdf",
+}
+
+
+def _file_name(chart_id: str, file_format: str) -> str:
+    """Name an exported file.
+
+    Args:
+        chart_id: ID of the chart.
+        file_format: File type, used as the extension.
+
+    Returns:
+        The file name.
+
+    Example:
+        >>> _file_name("abc123", "pdf")
+        'datawrapper-abc123.pdf'
+    """
+    return f"datawrapper-{chart_id}.{file_format}"
+
+
 def _export_settings(arguments: Mapping[str, object]) -> dict[str, Any]:
     """Pick out the export settings that the caller provided.
 
@@ -43,6 +67,61 @@ def _export_settings(arguments: Mapping[str, object]) -> dict[str, Any]:
         {'width': 800}
     """
     return {key: arguments[key] for key in EXPORT_SETTINGS if key in arguments}
+
+
+async def _export(arguments: ExportChartArgs) -> bytes:
+    """Ask Datawrapper for the exported chart.
+
+    Args:
+        arguments: The same arguments as ``export_chart``.
+
+    Returns:
+        The PNG, SVG or PDF file.
+    """
+    file_format = arguments.get("format", "png")
+    token = arguments.get("access_token")
+    export_params = _export_settings(arguments)
+    if file_format == "pdf":
+        export_params["mode"] = arguments.get("mode", "rgb")
+
+    # Both calls wait on the network. Run them in a thread so a slow request
+    # doesn't hold up every other tool call on this server.
+    chart = await asyncio.to_thread(
+        get_chart, arguments["chart_id"], access_token=token
+    )
+    export = {
+        "png": chart.export_png,
+        "svg": chart.export_svg,
+        "pdf": chart.export_pdf,
+    }[file_format]
+    return await asyncio.to_thread(export, **export_params, access_token=token)
+
+
+async def download_chart(arguments: ExportChartArgs) -> dict[str, str]:
+    """Export a chart in the form the preview's download buttons need.
+
+    Args:
+        arguments: The chart ID, the file format (PNG if not given), and an
+            optional Datawrapper access token.
+
+    Returns:
+        The file's ``filename``, its ``mime_type``, and its contents as base64
+        under ``data``.
+
+    Example:
+        >>> file = await download_chart(
+        ...     {"chart_id": "abc123", "format": "pdf"}
+        ... )  # doctest: +SKIP
+        >>> file["filename"]  # doctest: +SKIP
+        'datawrapper-abc123.pdf'
+    """
+    file_format = arguments.get("format", "png")
+    data = await _export({**arguments, "format": file_format})
+    return {
+        "filename": _file_name(arguments["chart_id"], file_format),
+        "mime_type": MIME_TYPES[file_format],
+        "data": base64.b64encode(data).decode("ascii"),
+    }
 
 
 async def export_chart(
@@ -76,7 +155,6 @@ async def export_chart(
     """
     chart_id = arguments["chart_id"]
     file_format = arguments.get("format", "png")
-    token = arguments.get("access_token")
     mode = arguments.get("mode", "rgb")
 
     if file_format != "pdf" and mode == "cmyk":
@@ -87,40 +165,27 @@ async def export_chart(
             "size of an SVG or PDF."
         )
 
-    export_params = _export_settings(arguments)
-    if file_format == "pdf":
-        export_params["mode"] = mode
-
-    # Both calls wait on the network. Run them in a thread so a slow request
-    # doesn't hold up every other tool call on this server.
-    chart = await asyncio.to_thread(get_chart, chart_id, access_token=token)
-    export = {
-        "png": chart.export_png,
-        "svg": chart.export_svg,
-        "pdf": chart.export_pdf,
-    }[file_format]
-    data = await asyncio.to_thread(export, **export_params, access_token=token)
-
+    data = await _export(arguments)
     if file_format == "png":
         return [
             ImageContent(
                 type="image",
                 data=base64.b64encode(data).decode("ascii"),
-                mime_type="image/png",
+                mime_type=MIME_TYPES["png"],
             )
         ]
 
-    file_name = f"datawrapper-{chart_id}.{file_format}"
+    file_name = _file_name(chart_id, file_format)
     uri = f"file:///{file_name}"
     resource: TextResourceContents | BlobResourceContents
     if file_format == "svg":
         resource = TextResourceContents(
-            uri=uri, mime_type="image/svg+xml", text=data.decode("utf-8")
+            uri=uri, mime_type=MIME_TYPES["svg"], text=data.decode("utf-8")
         )
     else:
         resource = BlobResourceContents(
             uri=uri,
-            mime_type="application/pdf",
+            mime_type=MIME_TYPES["pdf"],
             blob=base64.b64encode(data).decode("ascii"),
         )
 

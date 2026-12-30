@@ -15,16 +15,22 @@ from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
-from playwright.sync_api import ConsoleMessage, Page, expect, sync_playwright
+from playwright.sync_api import (
+    ConsoleMessage,
+    FrameLocator,
+    Page,
+    expect,
+    sync_playwright,
+)
 
-from tests.browser.fake_datawrapper_server import PNG_WIDTH
+from tests.browser.fake_datawrapper_server import PNG_WIDTH, SVG, make_png
 from tests.integration.conftest import free_port, wait_until_ready
 
 pytestmark = [pytest.mark.browser, pytest.mark.timeout(120)]
 
 ROOT = Path(__file__).resolve().parents[2]
 HOST_DIR = ROOT / ".cache" / "mcp-apps-host"
-SCREENSHOT = ROOT / "browser-screenshots" / "chart-preview.png"
+SCREENSHOTS = ROOT / "browser-screenshots"
 # The built host page has this address written into it, so it cannot move.
 SANDBOX_PORT = 8081
 TITLE = "Browser test chart"
@@ -115,7 +121,11 @@ def watch_for_problems(page: Page) -> list[str]:
     return problems
 
 
-def test_create_chart_preview_renders(host_url: str) -> None:
+@contextmanager
+def open_preview(
+    host_url: str, options: str = ""
+) -> Iterator[tuple[Page, FrameLocator]]:
+    """Create a chart in the host and give the page and the preview inside it."""
     tool_input = {
         "data": [{"fruit": "Apples", "count": 8}, {"fruit": "Pears", "count": 5}],
         "chart_type": "bar",
@@ -126,7 +136,7 @@ def test_create_chart_preview_renders(host_url: str) -> None:
         page = browser.new_page()
         problems = watch_for_problems(page)
         try:
-            page.goto(f"{host_url}/?tool=create_chart&theme=hide")
+            page.goto(f"{host_url}/?tool=create_chart&theme=hide{options}")
             # The host fills in the tool's defaults when it picks the tool, so
             # wait for that before typing over them.
             expect(page.locator("select").nth(1)).to_have_value("create_chart")
@@ -139,12 +149,41 @@ def test_create_chart_preview_renders(host_url: str) -> None:
             expect(image).to_be_visible(timeout=30_000)
             # A broken image can still be "visible"; only a decoded one has a width.
             expect(image).to_have_js_property("naturalWidth", PNG_WIDTH)
+            yield page, preview
             # Let the host finish resizing the frame and late errors show up.
             page.wait_for_timeout(1000)
         finally:
-            SCREENSHOT.parent.mkdir(exist_ok=True)
-            page.screenshot(path=SCREENSHOT, full_page=True)
+            SCREENSHOTS.mkdir(exist_ok=True)
+            name = "chart-preview-downloads.png" if options else "chart-preview.png"
+            page.screenshot(path=SCREENSHOTS / name, full_page=True)
             print("--- browser problems", *problems, sep="\n")
             browser.close()
 
     assert problems == []
+
+
+def test_preview_without_downloads(host_url: str) -> None:
+    """An app that can't save files shows the chart and no download buttons."""
+    with open_preview(host_url) as (page, preview):
+        # The buttons would appear a moment after the image.
+        page.wait_for_timeout(1000)
+        expect(preview.get_by_role("button")).to_have_count(0)
+
+
+def test_preview_downloads_a_file(host_url: str) -> None:
+    """The buttons save the file, and explain when the export fails."""
+    with open_preview(host_url, "&downloads") as (page, preview):
+        pdf = preview.get_by_role("button", name="Download PDF")
+        for file_format, contents in [("png", make_png()), ("svg", SVG)]:
+            name = f"Download {file_format.upper()}"
+            with page.expect_download() as download:
+                preview.get_by_role("button", name=name).click()
+            file = download.value
+            assert file.suggested_filename == f"datawrapper-fake1.{file_format}"
+            assert Path(file.path()).read_bytes() == contents
+            expect(preview.get_by_role("button", name=name)).to_be_enabled()
+
+        # The fake Datawrapper fails every PDF export.
+        pdf.click()
+        expect(preview.get_by_text("The PDF couldn't be made")).to_be_visible()
+        expect(pdf).to_be_enabled()

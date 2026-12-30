@@ -8,13 +8,6 @@
       "count": 1
     },
     {
-      "path": "datawrapper_mcp/server.py",
-      "tool": "ty",
-      "rule": "call-arg",
-      "reason": "",
-      "count": 6
-    },
-    {
       "path": "deployment/app.py",
       "tool": "ruff",
       "rule": "S104",

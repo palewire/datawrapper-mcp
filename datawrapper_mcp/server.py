@@ -7,10 +7,9 @@ from collections.abc import Sequence
 from typing import Any, Literal, cast
 
 from fastmcp import FastMCP
+from fastmcp.apps import AppConfig
 from fastmcp.tools import ToolResult
 from mcp.types import EmbeddedResource, ImageContent, TextContent, ToolAnnotations
-from prefab_ui.app import PrefabApp
-from prefab_ui.components import Column, Image, Text
 
 from .config import CHART_TYPES
 from .handlers import (
@@ -19,6 +18,7 @@ from .handlers import (
 from .handlers import create_chart as create_chart_handler
 from .handlers import create_folder as create_folder_handler
 from .handlers import delete_chart as delete_chart_handler
+from .handlers import download_chart as download_chart_handler
 from .handlers import duplicate_chart as duplicate_chart_handler
 from .handlers import export_chart as export_chart_handler
 from .handlers import get_chart_info as get_chart_info_handler
@@ -33,7 +33,9 @@ from .middleware import (
     ErrorHandlingMiddleware,
     RateLimitingMiddleware,
     TimingMiddleware,
+    bearer_token,
 )
+from .preview_app import chart_preview_app
 from .types import (
     CheckDatawrapperConnectionArgs,
     CreateChartArgs,
@@ -48,10 +50,6 @@ from .types import (
     UpdateChartArgs,
 )
 from .utils import server_version
-
-# Maximum base64 PNG size (bytes) to include inline in PrefabUI view.
-# structuredContent has a 25,000 token limit; 200KB base64 ≈ 67K tokens.
-MAX_PREVIEW_BYTES = 200_000
 
 # Initialize the FastMCP server with production middleware.
 # Order matters: the first entry is outermost (runs first on the way in, last
@@ -78,6 +76,7 @@ mcp = FastMCP(
                     "update_chart",
                     "delete_chart",
                     "export_chart",
+                    "download_chart",
                     "check_datawrapper_connection",
                     "duplicate_chart",
                     "list_folders",
@@ -90,6 +89,23 @@ mcp = FastMCP(
         TimingMiddleware(),
     ],
 )
+
+
+def _can_offer_downloads(access_token: str | None) -> bool:
+    """Say whether the preview's download buttons would use the right account.
+
+    The buttons call the server again without the token. That works when the
+    token comes from the request's header or the server's settings. A token
+    given as a tool argument would have to be copied into the preview, so the
+    buttons are left out instead.
+
+    Args:
+        access_token: The token the tool was called with, if any.
+
+    Returns:
+        True unless the token was given as a tool argument.
+    """
+    return not access_token or access_token == bearer_token()
 
 
 @mcp.resource("datawrapper://chart-types")
@@ -356,25 +372,15 @@ async def create_chart(
     if image_item:
         fallback.append(image_item)
 
-    # Build PrefabUI component tree for Apps hosts
-    with Column(gap=4, css_class="p-4") as view:  # type: ignore[call-arg]
-        if image_item and len(image_item.data) <= MAX_PREVIEW_BYTES:
-            Image(
-                src=f"data:{image_item.mime_type};base64,{image_item.data}",
-                alt=title,
-                css_class="w-full rounded",  # type: ignore[call-arg]
-            )
-        else:
-            Text("Chart created (preview too large or unavailable)")
-
     return ToolResult(
         content=fallback,
-        structured_content=PrefabApp(
-            view=view,
-            state={
-                "chart_id": chart_id,
-                "edit_url": edit_url,
-            },
+        structured_content=chart_preview_app(
+            chart_id=chart_id,
+            title=title,
+            image=image_item,
+            no_image_text="Chart created (preview too large or unavailable)",
+            state={"edit_url": edit_url},
+            downloads=_can_offer_downloads(access_token),
         ),
     )
 
@@ -436,26 +442,15 @@ async def publish_chart(chart_id: str, access_token: str | None = None) -> ToolR
     if image_item:
         fallback.append(image_item)
 
-    # Build PrefabUI component tree for Apps hosts
-    with Column(gap=4, css_class="p-4") as view:  # type: ignore[call-arg]
-        if image_item and len(image_item.data) <= MAX_PREVIEW_BYTES:
-            Image(
-                src=f"data:{image_item.mime_type};base64,{image_item.data}",
-                alt=title or f"Chart {chart_id}",
-                css_class="w-full rounded",  # type: ignore[call-arg]
-            )
-        else:
-            Text("Chart published (preview too large or unavailable)")
-
     return ToolResult(
         content=fallback,
-        structured_content=PrefabApp(
-            view=view,
-            state={
-                "chart_id": chart_id,
-                "public_url": public_url,
-                "edit_url": edit_url,
-            },
+        structured_content=chart_preview_app(
+            chart_id=chart_id,
+            title=title or f"Chart {chart_id}",
+            image=image_item,
+            no_image_text="Chart published (preview too large or unavailable)",
+            state={"public_url": public_url, "edit_url": edit_url},
+            downloads=_can_offer_downloads(access_token),
         ),
     )
 
@@ -610,25 +605,15 @@ async def update_chart(
     if image_item:
         fallback.append(image_item)
 
-    # Build PrefabUI component tree for Apps hosts
-    with Column(gap=4, css_class="p-4") as view:  # type: ignore[call-arg]
-        if image_item and len(image_item.data) <= MAX_PREVIEW_BYTES:
-            Image(
-                src=f"data:{image_item.mime_type};base64,{image_item.data}",
-                alt=title,
-                css_class="w-full rounded",  # type: ignore[call-arg]
-            )
-        else:
-            Text("Chart updated (preview too large or unavailable)")
-
     return ToolResult(
         content=fallback,
-        structured_content=PrefabApp(
-            view=view,
-            state={
-                "chart_id": chart_id,
-                "edit_url": edit_url,
-            },
+        structured_content=chart_preview_app(
+            chart_id=chart_id,
+            title=title,
+            image=image_item,
+            no_image_text="Chart updated (preview too large or unavailable)",
+            state={"edit_url": edit_url},
+            downloads=_can_offer_downloads(access_token),
         ),
     )
 
@@ -747,6 +732,41 @@ async def export_chart(
         args["timeout"] = timeout
 
     return await export_chart_handler(cast("ExportChartArgs", args))
+
+
+@mcp.tool(
+    title="Download chart from the preview",
+    # Only for the preview's buttons. Apps such as Claude hide it from the model.
+    app=AppConfig(visibility=["app"]),
+    annotations=ToolAnnotations(
+        read_only_hint=True,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
+)
+async def download_chart(
+    chart_id: str,
+    format: Literal["png", "svg", "pdf"],
+    access_token: str | None = None,
+) -> dict[str, str]:
+    """Used by the download buttons in the chart preview. Do not call this tool.
+    To export a chart, use export_chart instead.
+
+    Args:
+        chart_id: ID of the chart to download
+        format: File type, "png", "svg" or "pdf"
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+
+    Returns:
+        The file's name, type and base64 contents
+    """
+    args: dict[str, Any] = {"chart_id": chart_id, "format": format}
+    if access_token:
+        args["access_token"] = access_token
+    return await download_chart_handler(cast("ExportChartArgs", args))
 
 
 @mcp.tool(

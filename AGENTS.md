@@ -83,6 +83,7 @@ datawrapper_mcp/
 ├── chart_data.py        # ChartData: reads rows and puts them on a chart
 ├── errors.py            # ConfigError: plain-language config problems
 ├── folders.py           # Folders: find a folder by its path
+├── preview_app.py       # Chart preview shown inside apps such as Claude
 ├── utils.py             # Server version lookup
 └── handlers/            # Handler modules for each operation
     ├── create.py        # Chart creation handler
@@ -110,6 +111,9 @@ datawrapper_mcp/
 | `list_folders` | List personal and team folders and their paths |
 | `create_folder` | Create a folder |
 | `move_chart` | Move a chart into a folder |
+
+`download_chart` also exists, but only for the download buttons in the chart
+preview (`preview_app.py`). Use `export_chart` instead.
 
 **Important**: `publish_chart` and `export_chart` should ONLY be used when explicitly requested by the user.
 
