@@ -1,23 +1,24 @@
 # datawrapper-mcp
 
-```{include} ../README.md
-:start-after: "](https://palewi.re/docs/datawrapper-mcp/)**"
-:end-before: "<!-- mcp-name"
-```
+A Model Context Protocol (MCP) server and app for creating Datawrapper charts using AI assistants.
+
+## Getting started
 
 ```{include} ../README.md
-:start-after: "<!-- mcp-name: io.github.palewire/datawrapper-mcp -->"
-:end-before: "## Example Usage"
+:start-after: "## Getting Started"
 ```
 
+## Links
+
+- [Installation guide](installation.md)
+- [API reference](api.md)
 - [Source code](https://github.com/palewire/datawrapper-mcp)
 - [Issue tracker](https://github.com/palewire/datawrapper-mcp/issues)
 - [PyPI](https://pypi.org/project/datawrapper-mcp/)
 
 ```{toctree}
-:maxdepth: 1
+:hidden:
 
-getting-started
 installation
 api
 ```

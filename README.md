@@ -154,11 +154,11 @@ conventions, and the like — without forking the server:
 
 | Client          | Config file                  | Transport                |
 | --------------- | ---------------------------- | ------------------------ |
-| Claude Desktop  | `claude_desktop_config.json` | stdio or streamable-http |
-| Claude.ai       | Personal or org connector    | streamable-http          |
-| Claude Code     | [Plugin marketplace](https://github.com/palewire/datawrapper-mcp) or `.mcp.json` | stdio |
-| VS Code Copilot | `.vscode/mcp.json`           | stdio                    |
-| Cursor          | `.cursor/mcp.json`           | stdio or streamable-http |
-| ChatGPT         | Dev Mode settings            | streamable-http only     |
-| OpenAI Codex    | `~/.codex/config.toml`       | stdio                    |
-| OpenClaw        | [ClawHub plugin](https://clawhub.ai/palewire/plugins/datawrapper-mcp) or `openclaw.json` | stdio |
+| [Claude Desktop](INSTALLATION.md#claude-desktop) | `claude_desktop_config.json` | stdio or streamable-http |
+| [Claude.ai](INSTALLATION.md#claude-claudeai-desktop-and-mobile-via-a-remote-connector) | Personal or org connector    | streamable-http          |
+| [Claude Code](INSTALLATION.md#claude-code) | [Plugin marketplace](https://github.com/palewire/datawrapper-mcp) or `.mcp.json` | stdio |
+| [VS Code Copilot](INSTALLATION.md#vs-code-copilot) | `.vscode/mcp.json`           | stdio                    |
+| [Cursor](INSTALLATION.md#cursor) | `.cursor/mcp.json`           | stdio or streamable-http |
+| [ChatGPT](INSTALLATION.md#chatgpt) | Dev Mode settings            | streamable-http only     |
+| [OpenAI Codex](INSTALLATION.md#openai-codex) | `~/.codex/config.toml`       | stdio                    |
+| [OpenClaw](INSTALLATION.md#openclaw) | [ClawHub plugin](https://clawhub.ai/palewire/plugins/datawrapper-mcp) or `openclaw.json` | stdio |
