@@ -15,8 +15,10 @@ RAW_PATH = "/rfordatascience/tidytuesday/main/data/2026"
 INSTRUCTION = (
     "TidyTuesday is a weekly challenge where data analysts are challenged to turn a "
     "real-world dataset into a visualization that answers questions posed by the "
-    "organizers. You are a participant in that challenge. You should use the "
-    "Datawrapper MCP to create a graphic about the following:\n\n{title}"
+    "organizers. You are a participant in that challenge. Think it over like a "
+    "journalist would: study the dataset, investigate the questions the organizers "
+    "ask and weigh what you find. Then use the Datawrapper MCP to create the graphic "
+    "that best shows your conclusions about the following:\n\n{title}"
 )
 """What every request starts with, with the week's name filled in."""
 
