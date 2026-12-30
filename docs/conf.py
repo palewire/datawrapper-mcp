@@ -61,7 +61,10 @@ intersphinx_mapping = {
 }
 # These libraries publish no list of names that Sphinx can link to.
 nitpick_ignore_regex = [
-    ("py:.*", r"(fastmcp|mcp_types|prefab_ui)\..*"),
+    ("py:.*", r"(fastmcp|mcp|mcp_types|prefab_ui|pydantic|starlette)\..*"),
+    # Errors from those libraries that docstrings name without the module.
+    ("py:exc", r"(Authorize|InvalidRedirectUri|Registration|Token)Error"),
+    ("py:class", r".*\.SealedT"),
 ]
 
 linkcheck_timeout = 10
@@ -72,7 +75,7 @@ linkcheck_ignore = [r"https://app\.datawrapper\.de/account/.*"]
 html_theme = "palewire"
 html_baseurl = "https://palewi.re/docs/datawrapper-mcp/"
 palewire_layout = "wide"
-palewire_navigation = "sidebar"
+palewire_navigation = "minimal"
 
 GITHUB_TREE = "https://github.com/palewire/datawrapper-mcp/tree/main/"
 
@@ -101,14 +104,11 @@ def adapt_included_markdown(
         >>> text
         ['See [the guide](installation.md).']
     """
-    text = content[0].replace("](INSTALLATION.md)", "](installation.md)")
+    text = content[0].replace("](INSTALLATION.md", "](installation.md")
     # Links to folders only work on GitHub.
     text = re.sub(
         r"\]\((\.claude-plugin/|openclaw-plugin/)\)", rf"]({GITHUB_TREE}\1)", text
     )
-    if relative_path.name == "README.md":
-        # Move headings up a level to sit right under the page title.
-        text = re.sub(r"^#(##+ )", r"\1", text, flags=re.MULTILINE)
     content[0] = text
 
 
