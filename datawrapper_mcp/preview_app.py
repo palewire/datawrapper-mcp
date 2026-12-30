@@ -6,7 +6,7 @@ from mcp.types import ImageContent
 from prefab_ui.actions import SetState, ShowToast
 from prefab_ui.actions.mcp import CallTool, DownloadFile
 from prefab_ui.app import PrefabApp
-from prefab_ui.components import Button, Column, Image, Row, Text
+from prefab_ui.components import Button, Column, Image, Link, Row, Text
 from prefab_ui.components.control_flow import If
 
 # Maximum base64 PNG size (bytes) to include inline in PrefabUI view.
@@ -91,6 +91,52 @@ def _download_button(chart_id: str, file_format: Literal["png", "svg", "pdf"]) -
     )
 
 
+def _publish_button(chart_id: str) -> None:
+    """Add a Publish button that turns into the live link once it has worked.
+
+    Clicking it is the person's own request to publish. After it succeeds the
+    button is replaced by the link, so the chart can't be published twice by
+    accident. If publishing fails, a message appears and the button stays.
+
+    Args:
+        chart_id: ID of the chart to publish.
+
+    Example:
+        >>> with Row() as row:
+        ...     _publish_button("abc123")
+        >>> len(row.children)
+        2
+    """
+    done = SetState("publishing", False)
+    with If("published_url == ''"):
+        Button(
+            "{{ publishing ? 'Publishing…' : 'Publish' }}",
+            size="sm",
+            disabled="{{ publishing }}",
+            on_click=[
+                SetState("publishing", True),
+                CallTool(
+                    "publish_for_preview",
+                    arguments={"chart_id": chart_id},
+                    on_success=[
+                        done,
+                        SetState("published_url", "{{ $result.public_url }}"),
+                    ],
+                    on_error=[
+                        done,
+                        ShowToast(
+                            "The chart couldn't be published. You can try again.",
+                            variant="error",
+                        ),
+                    ],
+                ),
+            ],
+        )
+    with If("published_url != ''"), Row(gap=2):
+        Text("Published:")
+        Link("{{ published_url }}", href="{{ published_url }}", target="_blank")
+
+
 def chart_preview_app(
     *,
     chart_id: str,
@@ -99,6 +145,7 @@ def chart_preview_app(
     no_image_text: str,
     state: dict[str, Any],
     downloads: bool,
+    publish: bool = False,
 ) -> PrefabApp:
     """Build the preview of a chart that was just created, updated or published.
 
@@ -110,6 +157,7 @@ def chart_preview_app(
         state: Values to pass along with the preview, such as the chart's links.
         downloads: Whether to offer the chart as a file. The buttons still only
             appear in apps that can save files.
+        publish: Whether to offer a Publish button.
 
     Returns:
         The preview, ready to use as a tool's structured content.
@@ -140,8 +188,13 @@ def chart_preview_app(
                 _download_button(chart_id, "png")
                 _download_button(chart_id, "svg")
                 _download_button(chart_id, "pdf")
+        if publish:
+            with Row(gap=2):
+                _publish_button(chart_id)
 
     if downloads:
         view.on_mount = _check_for_downloads()
         state = state | {"can_download": False, "downloading": ""}
+    if publish:
+        state = state | {"publishing": False, "published_url": ""}
     return PrefabApp(view=view, state={"chart_id": chart_id} | state)

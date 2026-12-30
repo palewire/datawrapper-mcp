@@ -26,6 +26,7 @@ from .handlers import get_chart_schema as get_chart_schema_handler
 from .handlers import list_folders as list_folders_handler
 from .handlers import move_chart as move_chart_handler
 from .handlers import publish_chart as publish_chart_handler
+from .handlers import publish_for_preview as publish_for_preview_handler
 from .handlers import update_chart as update_chart_handler
 from .icon import server_icon
 from .middleware import (
@@ -77,6 +78,7 @@ mcp = FastMCP(
                     "delete_chart",
                     "export_chart",
                     "download_chart",
+                    "publish_for_preview",
                     "check_datawrapper_connection",
                     "duplicate_chart",
                     "list_folders",
@@ -381,6 +383,7 @@ async def create_chart(
             no_image_text="Chart created (preview too large or unavailable)",
             state={"edit_url": edit_url},
             downloads=_can_offer_downloads(access_token),
+            publish=_can_offer_downloads(access_token),
         ),
     )
 
@@ -614,6 +617,7 @@ async def update_chart(
             no_image_text="Chart updated (preview too large or unavailable)",
             state={"edit_url": edit_url},
             downloads=_can_offer_downloads(access_token),
+            publish=_can_offer_downloads(access_token),
         ),
     )
 
@@ -767,6 +771,39 @@ async def download_chart(
     if access_token:
         args["access_token"] = access_token
     return await download_chart_handler(cast("ExportChartArgs", args))
+
+
+@mcp.tool(
+    title="Publish chart from the preview",
+    # Only for the preview's Publish button. Apps such as Claude hide it from
+    # the model, which has publish_chart.
+    app=AppConfig(visibility=["app"]),
+    annotations=ToolAnnotations(
+        read_only_hint=False,
+        destructive_hint=False,
+        idempotent_hint=True,
+        open_world_hint=True,
+    ),
+)
+async def publish_for_preview(
+    chart_id: str, access_token: str | None = None
+) -> dict[str, str]:
+    """Used by the Publish button in the chart preview. Do not call this tool.
+    To publish a chart, use publish_chart instead.
+
+    Args:
+        chart_id: ID of the chart to publish
+        access_token: Optional Datawrapper API token. When provided, uses the
+                      caller's account. When omitted, falls back to the server's
+                      DATAWRAPPER_ACCESS_TOKEN env var.
+
+    Returns:
+        The chart's ID and its public URL
+    """
+    args: dict[str, Any] = {"chart_id": chart_id}
+    if access_token:
+        args["access_token"] = access_token
+    return await publish_for_preview_handler(cast("PublishChartArgs", args))
 
 
 @mcp.tool(
