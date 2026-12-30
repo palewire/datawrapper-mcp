@@ -185,4 +185,5 @@ class SignInClient(OAuthClientInformationFull):
         Examples:
             >>> SignInClient(client_id="a", allowed=AllowedApps()).validate_scope("x")
         """
+        del requested_scope  # Named to match the parent class, but not needed.
         return None
