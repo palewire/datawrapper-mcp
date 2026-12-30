@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .models import MODELS, Model
-from .tasks import INSTRUCTION, Task, load_tasks
+from .tasks import Task, load_tasks
 
 DOCS = Path(__file__).parents[1] / "docs"
 TIDYTUESDAY = "https://github.com/rfordatascience/tidytuesday"
@@ -179,7 +179,7 @@ class SiteBuilder:
             f"[See this challenge on TidyTuesday's GitHub]({task.url})",
             # The blank lines let Markdown work inside the fold.
             "<details>\n<summary>Show the full prompt</summary>",
-            self._quote(f"{INSTRUCTION}\n\n{prompt}"),
+            self._quote(f"{task.opening}\n\n{prompt}"),
             "</details>",
             '<div class="bm-grid">\n' + "\n".join(cards) + "\n</div>",
         ]
