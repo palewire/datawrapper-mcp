@@ -1,6 +1,5 @@
 """Main MCP server implementation for Datawrapper chart creation."""
 
-import contextlib
 import json
 import os
 from collections.abc import Sequence
@@ -342,14 +341,11 @@ async def create_chart(
         Chart ID, editor URL, and an inline
         PNG preview image (if export succeeds)
     """
-    # FastMCP 3.x strict validation: Claude may send these as JSON strings
+    # Claude may send this as a JSON string. ChartData reads data that is JSON text,
+    # because it treats text and lists differently.
     parsed_config: dict[str, Any] = (
         json.loads(chart_config) if isinstance(chart_config, str) else chart_config
     )
-    if isinstance(data, str):
-        # It's a file path or CSV string, not JSON, if this doesn't parse.
-        with contextlib.suppress(json.JSONDecodeError, TypeError):
-            data = json.loads(data)
 
     args: dict[str, Any] = {
         "data": data,
@@ -579,17 +575,15 @@ async def update_chart(
         Confirmation message, editor URL, any warnings about settings that were ignored, and
         an inline PNG preview image (if export succeeds)
     """
-    # FastMCP 3.x strict validation: Claude may send these as JSON strings
+    # Claude may send this as a JSON string. ChartData reads data that is JSON text,
+    # because it treats text and lists differently.
     parsed_config: dict[str, Any] | None = (
         json.loads(chart_config) if isinstance(chart_config, str) else chart_config
     )
-    if isinstance(data, str):
-        # It's a file path or CSV string, not JSON, if this doesn't parse.
-        with contextlib.suppress(json.JSONDecodeError, TypeError):
-            data = json.loads(data)
 
     arguments: dict[str, Any] = {"chart_id": chart_id}
-    if data is not None:
+    # Some assistants send the text "null" to mean no new data.
+    if data is not None and data != "null":
         arguments["data"] = data
     if parsed_config is not None:
         arguments["chart_config"] = parsed_config
