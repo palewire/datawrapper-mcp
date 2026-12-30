@@ -561,7 +561,7 @@
         "open_world_hint": true,
         "read_only_hint": true
       },
-      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nGet information about an existing Datawrapper chart,\nincluding its complete configuration, metadata, and URLs.\n\nThe returned configuration can be used to:\n- Understand how a chart is styled and configured\n- Adapt the configuration to a new dataset\n- Clone a chart's styling to create similar visualizations\n\nReturns:\n- chart_id: The chart's unique identifier\n- title: Chart title\n- type: Simplified chart type name (bar, line, stacked_bar, etc.) - same format\n        as used in list_chart_types and create_chart\n- config: Complete Pydantic model configuration including all styling,\n          colors, axes, tooltips, annotations, and other properties\n- public_url: Public URL if published\n- edit_url: Editor URL",
+      "description": "\u26a0\ufe0f DATAWRAPPER MCP TOOL \u26a0\ufe0f\nThis is part of the Datawrapper MCP server integration.\n\n---\n\nGet information about an existing Datawrapper chart,\nincluding its data, complete configuration, metadata, and URLs.\n\nThe result can be used to:\n- Read the chart's data, for any chart the account can open\n- Change the data: edit the rows, then send all of them to update_chart,\n  which replaces the old data\n- Understand how a chart is styled and configured\n- Adapt the configuration to a new dataset\n- Clone a chart's styling to create similar visualizations\n\nReturns:\n- chart_id: The chart's unique identifier\n- title: Chart title\n- type: Simplified chart type name (bar, line, stacked_bar, etc.) - same format\n        as used in list_chart_types and create_chart\n- config: Complete Pydantic model configuration including all styling,\n          colors, axes, tooltips, annotations, and other properties.\n          The chart's rows are in config.data\n- public_url: Public URL if published\n- edit_url: Editor URL",
       "input_schema": {
         "additionalProperties": false,
         "properties": {
@@ -580,6 +580,11 @@
           "chart_id": {
             "description": "ID of the chart to retrieve",
             "type": "string"
+          },
+          "include_data": {
+            "default": true,
+            "description": "Whether to include the chart's rows. Set this to false when you\n          only need the settings, because some charts have thousands of rows.",
+            "type": "boolean"
           }
         },
         "required": [

@@ -33,6 +33,7 @@ class GetChartArgs(TypedDict):
     """Arguments for get_chart handler."""
 
     chart_id: str
+    include_data: NotRequired[bool]
     access_token: NotRequired[str]
 
 

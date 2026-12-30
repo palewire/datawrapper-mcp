@@ -58,7 +58,7 @@ Here's a more complete example showing how to create, publish, update, and displ
 | `create_chart`     | Create a new chart with data and configuration              |
 | `update_chart`     | Update an existing chart's data or styling                  |
 | `publish_chart`    | Publish a chart to make it publicly accessible              |
-| `get_chart`        | Retrieve a chart's configuration and metadata               |
+| `get_chart`        | Retrieve a chart's data, configuration and metadata         |
 | `delete_chart`     | Permanently delete a chart                                  |
 | `export_chart`     | Export a chart as a PNG image, or an SVG or PDF file        |
 | `duplicate_chart`  | Duplicate a chart, optionally with a new title or folder    |
