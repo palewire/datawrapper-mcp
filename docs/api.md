@@ -8,6 +8,36 @@ The Python modules behind the server, generated from their docstrings.
 .. automodule:: datawrapper_mcp.server
 ```
 
+## tools.discovery
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.tools.discovery
+```
+
+## tools.account
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.tools.account
+```
+
+## tools.charts
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.tools.charts
+```
+
+## tools.preview_buttons
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.tools.preview_buttons
+```
+
+## tools.folders
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.tools.folders
+```
+
 ## config
 
 ```{eval-rst}
@@ -18,6 +48,12 @@ The Python modules behind the server, generated from their docstrings.
 
 ```{eval-rst}
 .. automodule:: datawrapper_mcp.chart_data
+```
+
+## guides
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.guides
 ```
 
 ## samples
@@ -114,6 +150,12 @@ The Python modules behind the server, generated from their docstrings.
 
 ```{eval-rst}
 .. automodule:: datawrapper_mcp.handlers.preview
+```
+
+## handlers.search
+
+```{eval-rst}
+.. automodule:: datawrapper_mcp.handlers.search
 ```
 
 ## handlers.schema

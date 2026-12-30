@@ -120,7 +120,7 @@ def show_tool_docstrings_as_written(
     options: object,
     lines: list[str],
 ) -> None:
-    """Show the server's function docstrings exactly as written.
+    """Show the tools' docstrings exactly as written.
 
     The tool docstrings are instructions that AI models read, so they are not
     laid out like the rest of the docstrings and should not be changed to suit
@@ -142,7 +142,7 @@ def show_tool_docstrings_as_written(
         >>> show_tool_docstrings_as_written(
         ...     None,
         ...     "function",
-        ...     "datawrapper_mcp.server.delete_chart",
+        ...     "datawrapper_mcp.tools.charts.delete_chart",
         ...     None,
         ...     None,
         ...     lines,
@@ -150,7 +150,10 @@ def show_tool_docstrings_as_written(
         >>> lines
         ['.. code-block:: text', '', '   Delete a chart.', '']
     """
-    if what == "function" and name.startswith("datawrapper_mcp.server."):
+    is_tool = name.startswith("datawrapper_mcp.tools.") and not name.endswith(
+        ".register"
+    )
+    if what == "function" and is_tool:
         lines[:] = [".. code-block:: text", "", *[f"   {line}" for line in lines], ""]
 
 
