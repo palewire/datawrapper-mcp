@@ -77,3 +77,29 @@ def can_offer_downloads(access_token: str | None) -> bool:
         True
     """
     return not access_token or access_token == bearer_token()
+
+
+def warnings_text(chart_data: dict[str, Any]) -> str:
+    """Write a chart's likely mistakes as text to add to a reply.
+
+    Args:
+        chart_data: The metadata a create or update handler returned.
+
+    Returns:
+        An empty string when there are no warnings. Otherwise a note that the
+        chart was saved, followed by one line for each warning.
+
+    Examples:
+        >>> warnings_text({})
+        ''
+        >>> "- a: one" in warnings_text({"warnings": ["a: one"]})
+        True
+    """
+    warnings = chart_data.get("warnings")
+    if not warnings:
+        return ""
+    lines = "\n".join(f"- {w}" for w in warnings)
+    return (
+        "\n\nThe chart was saved, but these look like mistakes. "
+        "Fix them with update_chart, unless they are on purpose:\n" + lines
+    )

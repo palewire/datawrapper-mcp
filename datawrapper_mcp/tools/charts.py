@@ -18,7 +18,7 @@ from datawrapper_mcp.types import (
     UpdateChartArgs,
 )
 
-from ._common import annotations, can_offer_downloads, with_token
+from ._common import annotations, can_offer_downloads, warnings_text, with_token
 
 
 def preview_result(
@@ -100,7 +100,10 @@ async def create_chart(
         access_token: Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer.
 
     Returns:
-        Chart ID, editor URL and a PNG preview if one could be made.
+        Chart ID, editor URL and a PNG preview if one could be made. When the
+        chart looks like it has mistakes, such as a column name that is not in
+        the data, the reply also lists them. The chart is still saved. Fix them
+        with update_chart.
     """
     from datawrapper_mcp.handlers.create import create_chart as handler
 
@@ -122,7 +125,8 @@ async def create_chart(
 
     title = chart.get("title", "")
     return preview_result(
-        f"Chart '{title}' created (ID: {chart['chart_id']}). Edit: {chart['edit_url']}",
+        f"Chart '{title}' created (ID: {chart['chart_id']}). Edit: {chart['edit_url']}"
+        + warnings_text(chart),
         images,
         chart_id=chart["chart_id"],
         title=title,
@@ -214,8 +218,8 @@ async def update_chart(
         access_token: Optional Datawrapper API token. Defaults to the token in the request's Authorization header, or to DATAWRAPPER_ACCESS_TOKEN when the server runs on your own computer.
 
     Returns:
-        A confirmation, the editor URL, a warning for each setting that was
-        ignored, and a PNG preview if one could be made.
+        A confirmation, the editor URL, a warning for each likely mistake (the
+        chart is still saved), and a PNG preview if one could be made.
     """
     from datawrapper_mcp.handlers.update import update_chart as handler
 
@@ -237,7 +241,8 @@ async def update_chart(
     edit_url = chart.get("edit_url", "")
     title = chart.get("title", "")
     return preview_result(
-        f"Chart '{title}' updated (ID: {chart_id}). Edit: {edit_url}",
+        f"Chart '{title}' updated (ID: {chart_id}). Edit: {edit_url}"
+        + warnings_text(chart),
         images,
         chart_id=chart_id,
         title=title,
