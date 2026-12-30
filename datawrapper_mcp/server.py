@@ -301,19 +301,23 @@ async def create_chart(
     3. Refer to https://datawrapper.readthedocs.io/en/latest/ for detailed examples
     4. Build your chart_config with the desired styling properties
 
-    Common styling patterns (these are written for line, column and bar charts; the
-    name and shape of a setting can differ by chart type, for example lines is a dict
-    on dual_axis and multiple_line, so check get_chart_schema for your type first):
-    - Basic: {"title": "Monthly Sales", "intro": "Sales data for Q1 2024"}
-    - Colors: {"color_category": {"sales": "#1d81a2", "profit": "#15607a"}}
-    - Line styling: {"lines": [{"column": "sales", "width": "style1", "interpolation": "monotone-x"}]}
-    - Axis ranges: {"custom_range_y": [0, 100], "custom_range_x": [2020, 2024]}
-        NOTE: Datawrapper's automatic axis scaling is excellent. Only set custom ranges when
-        you need specific customization (e.g., comparing multiple charts, forcing zero baseline
-        for specific analytical reasons, or matching a house style guide).
-    - Grid formatting: {"y_grid_format": "0", "x_grid": "on", "y_grid": "on"}
-    - Tooltips: {"tooltip_number_format": "00.00", "tooltip_x_format": "YYYY"}
-    - Annotations: {"text_annotations": [{"x": "2023", "y": 50, "text": "Peak"}]}
+    EXAMPLE SETTINGS, BY CHART TYPE:
+    Setting names differ by chart type, and create_chart rejects a name the type does
+    not have. Copy an example only for the types listed in front of it. For anything
+    else, look the name up with get_chart_schema instead of guessing.
+    - every type: {"title": "Monthly Sales", "intro": "Sales data for Q1 2024"}
+    - bar, stacked_bar, grouped_bar, split_bar, bullet_bar: {"show_value_labels": true, "value_label_format": "0,0"}
+    - column, stacked_column, grouped_column, multiple_column: {"show_value_labels": "always", "value_labels_format": "0,0", "y_grid_format": "0,0"}
+    - line: {"lines": [{"column": "sales", "width": "style1", "interpolation": "monotone-x"}]}
+    - line, area, multiple_line, multiple_column, dual_axis: {"y_grid_format": "0,0", "tooltip_number_format": "0,0.0", "tooltip_x_format": "YYYY"}
+    - pie, donut: {"value_label_format": "0.0"}
+    - every type except waterfall, table, choropleth_map, symbol_map, locator_map: {"color_category": {"sales": "#1d81a2", "profit": "#15607a"}}
+    - every type except pie, donut, multiple_pie, multiple_donut, election_donut, table, locator_map: {"text_annotations": [{"x": "2023", "y": 50, "text": "Peak"}]}
+
+    Axis ranges: Datawrapper's automatic axis scaling is excellent. Only set a range when
+    you need to (e.g., comparing multiple charts, or matching a house style guide).
+    - bar, stacked_bar, grouped_bar, split_bar, bullet_bar, dot_plot, range_plot, arrow: {"custom_range": [0, 100]}
+    - line, area, column, stacked_column, grouped_column, multiple_column, multiple_line, dual_axis, waterfall: {"custom_range_y": [0, 100]}
 
     See the documentation for chart-type specific examples and advanced patterns.
 
@@ -557,11 +561,13 @@ async def update_chart(
     like 'metadata', 'visualize', or other internal API fields.
 
     STYLING UPDATES:
-    Use get_chart_schema to see available fields, then apply styling changes:
-    - Colors: {"color_category": {"sales": "#ff0000"}}
-    - Line properties: {"lines": [{"column": "sales", "width": "style2"}]}
-    - Axis settings: {"custom_range_y": [0, 200], "y_grid_format": "0,0"}
-    - Tooltips: {"tooltip_number_format": "0.0"}
+    Setting names differ by chart type, so use get_chart_schema to see the ones this
+    chart has. Copy an example only for the types listed in front of it:
+    - every type except waterfall, table, choropleth_map, symbol_map, locator_map: {"color_category": {"sales": "#ff0000"}}
+    - bar, stacked_bar, grouped_bar, split_bar, bullet_bar: {"show_value_labels": true, "value_label_format": "0,0"}
+    - column, stacked_column, grouped_column, multiple_column: {"show_value_labels": "always", "value_labels_format": "0,0"}
+    - line: {"lines": [{"column": "sales", "width": "style2"}]}
+    - line, area, multiple_line, multiple_column, dual_axis: {"custom_range_y": [0, 200], "tooltip_number_format": "0.0"}
 
     See https://datawrapper.readthedocs.io/en/latest/ for detailed examples.
     The provided config will be validated through Pydantic and merged with the existing
