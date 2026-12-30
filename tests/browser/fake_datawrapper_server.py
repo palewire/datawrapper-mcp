@@ -7,6 +7,7 @@ Datawrapper and no real token is used.
 
 import json
 import os
+import re
 import struct
 import zlib
 from typing import Any
@@ -22,6 +23,10 @@ SVG = (
 )
 PNG_WIDTH = 600
 PNG_HEIGHT = 400
+
+# What has been saved so far, by chart ID, so a chart reads back as it was made.
+CHARTS: dict[str, dict[str, Any]] = {}
+DATA: dict[str, bytes] = {}
 
 
 def make_png() -> bytes:
@@ -60,7 +65,7 @@ def make_png() -> bytes:
 def fake_request(
     session: requests.Session, method: str, url: str, **kwargs: Any
 ) -> requests.Response:
-    """Answer the requests that creating and exporting a chart send to Datawrapper.
+    """Answer the requests that making, reading and exporting a chart send.
 
     This stands in for ``requests.Session.request``, which every ``requests``
     call goes through, so no request can leave this process that way.
@@ -69,7 +74,7 @@ def fake_request(
         session: The session making the request. Not used.
         method: The HTTP method.
         url: The address asked for.
-        **kwargs: Headers, body and so on. Not used.
+        **kwargs: Headers, body and so on. Only the body, ``data``, is used.
 
     Returns:
         The made-up response.
@@ -79,38 +84,48 @@ def fake_request(
 
     Examples:
         >>> url = "https://api.datawrapper.de/v3/charts"
-        >>> fake_request(requests.Session(), "post", url).json()
+        >>> fake_request(requests.Session(), "post", url, data="{}").json()
         {'id': 'fake1'}
     """
     path = urlsplit(url).path
+    # "/v3/charts/fake1/data" is chart "fake1" and "/v3/charts/ID/data".
+    match_id = re.match(r"/v3/charts/(fake\d+)", path)
+    chart_id = match_id[1] if match_id else ""
+    if chart_id in CHARTS:
+        path = path.replace(chart_id, "ID", 1)
     response = requests.Response()
     response.url = url
     response.status_code = 200
     match method.upper(), path:
         case "POST", "/v3/charts":
+            chart_id = f"fake{len(CHARTS) + 1}"
+            CHARTS[chart_id] = json.loads(kwargs["data"]) | {"id": chart_id}
             response.headers["content-type"] = "application/json"
-            response._content = json.dumps({"id": "fake1"}).encode()
-        case "PUT", "/v3/charts/fake1/data":
+            response._content = json.dumps(CHARTS[chart_id]).encode()
+        case "PATCH", "/v3/charts/ID":
+            CHARTS[chart_id] |= json.loads(kwargs["data"])
+            response.headers["content-type"] = "application/json"
+            response._content = json.dumps(CHARTS[chart_id]).encode()
+        case "PUT", "/v3/charts/ID/data":
+            DATA[chart_id] = kwargs["data"]
             response.status_code = 204
             response._content = b""
-        case "GET", "/v3/charts/fake1/export/png":
+        case "GET", "/v3/charts/ID/export/png":
             response.headers["content-type"] = "image/png"
             response._content = make_png()
-        case "GET", "/v3/charts/fake1":
+        case "GET", "/v3/charts/ID":
             response.headers["content-type"] = "application/json"
-            response._content = json.dumps(
-                {"id": "fake1", "type": "d3-bars", "title": "Fake", "metadata": {}}
-            ).encode()
-        case "GET", "/v3/charts/fake1/data":
+            response._content = json.dumps(CHARTS[chart_id]).encode()
+        case "GET", "/v3/charts/ID/data":
             response.headers["content-type"] = "text/csv"
-            response._content = b"fruit,count\nApples,8\n"
-        case "POST", "/v3/charts/fake1/publish":
+            response._content = DATA[chart_id]
+        case "POST", "/v3/charts/ID/publish":
             response.headers["content-type"] = "application/json"
-            response._content = json.dumps({"data": {"id": "fake1"}}).encode()
-        case "GET", "/v3/charts/fake1/export/svg":
+            response._content = json.dumps({"data": {"id": chart_id}}).encode()
+        case "GET", "/v3/charts/ID/export/svg":
             response.headers["content-type"] = "image/svg+xml"
             response._content = SVG
-        case "GET", "/v3/charts/fake1/export/pdf":
+        case "GET", "/v3/charts/ID/export/pdf":
             # Lets the test see what happens when an export fails.
             response.status_code = 500
             response._content = b"Server broke"
