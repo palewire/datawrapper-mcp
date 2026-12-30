@@ -161,6 +161,58 @@ def test_runner_retries_and_skips_finished_runs(tmp_path: Path) -> None:
     assert WEEK.prompt in harness.asked[0]
 
 
+class DraftingHarness(CodexHarness):
+    """Makes two charts, listing them as drafts the way the server does."""
+
+    def ask(self, request: str, model: str, server: Server) -> Transcript:
+        """Pretend a model made two charts.
+
+        Args:
+            request: What to ask.
+            model: The model's name.
+            server: The server to give it.
+
+        Returns:
+            A transcript with the two calls.
+        """
+        assert server.drafts
+        server.drafts.write_text("first\nlast\n", encoding="utf-8")
+        calls = [
+            Call("create_chart", {"chart_type": "bar"}, made="first"),
+            Call("create_chart", {"chart_type": "line"}, made="last"),
+        ]
+        return Transcript(calls=calls, finished=True)
+
+
+def test_the_final_draft_is_drawn_before_it_is_deleted(tmp_path: Path) -> None:
+    """The picture comes from the model's own last chart, not a rebuilt one."""
+    model = MODELS[-1]
+    (tmp_path / "data" / WEEK.id).mkdir(parents=True)
+    for name in WEEK.files:
+        (tmp_path / "data" / WEEK.id / name).write_text("")
+    done: list[str] = []
+
+    def picture(chart_id: str) -> bytes:
+        done.append(f"draw {chart_id}")
+        return b"png"
+
+    runner = Runner(
+        ResultStore(tmp_path / "results"),
+        data=tmp_path / "data",
+        runs=tmp_path / "runs",
+        report=lambda _: None,
+        harnesses={"codex": DraftingHarness()},
+        review=True,
+        delete=lambda chart_id: done.append(f"delete {chart_id}"),
+        picture=picture,
+    )
+
+    assert runner.run([model], [WEEK]) == 0
+    assert done == ["draw last", "delete first", "delete last"]
+    image = tmp_path / "runs" / "images" / model.key / f"{WEEK.id}.png"
+    assert image.read_bytes() == b"png"
+
+
 class FakeChart:
     """A chart that records what was done to it."""
 

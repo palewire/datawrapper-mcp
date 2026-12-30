@@ -23,7 +23,7 @@ from .harnesses import (
     Transcript,
 )
 from .models import Model
-from .render import DATAWRAPPER_ERRORS
+from .render import DATAWRAPPER_ERRORS, PICTURE_WIDTH
 from .results import ResultStore, RunResult
 from .tasks import DATA, Task
 
@@ -42,6 +42,21 @@ def delete_draft(chart_id: str) -> None:
         >>> delete_draft("abcde")  # doctest: +SKIP
     """
     get_chart(chart_id).delete()
+
+
+def draft_picture(chart_id: str) -> bytes:
+    """Draw one of the model's own drafts.
+
+    Args:
+        chart_id: The draft.
+
+    Returns:
+        The PNG.
+
+    Examples:
+        >>> draft_picture("abcde")  # doctest: +SKIP
+    """
+    return bytes(get_chart(chart_id).export_png(width=PICTURE_WIDTH, zoom=1))
 
 
 def inline(arguments: dict[str, Any], folders: tuple[Path, ...]) -> dict[str, Any]:
@@ -73,7 +88,9 @@ def inline(arguments: dict[str, Any], folders: tuple[Path, ...]) -> dict[str, An
     return arguments | {"data": rows}
 
 
-def final_chart(calls: list[Call], folders: tuple[Path, ...]) -> dict[str, Any] | None:
+def final_chart(
+    calls: list[Call], folders: tuple[Path, ...]
+) -> tuple[str, dict[str, Any]] | None:
     """Work out the chart a model ended on.
 
     A model may make more than one. The one it last created or changed counts,
@@ -84,13 +101,13 @@ def final_chart(calls: list[Call], folders: tuple[Path, ...]) -> dict[str, Any] 
         folders: The only folders a data file may be read from.
 
     Returns:
-        The arguments that draw that chart, or None if it made none.
+        The chart's ID and the arguments that draw it, or None if it made none.
 
     Examples:
         >>> first = Call("create_chart", {"chart_type": "bar"}, made="a")
         >>> second = Call("create_chart", {"chart_type": "line"}, made="b")
-        >>> final_chart([first, second], ())["chart_type"]
-        'line'
+        >>> final_chart([first, second], ())
+        ('b', {'chart_type': 'line'})
     """
     charts: dict[str, dict[str, Any]] = {}
     last = None
@@ -108,7 +125,7 @@ def final_chart(calls: list[Call], folders: tuple[Path, ...]) -> dict[str, Any] 
             chart["chart_config"] = config | (change.get("chart_config") or {})
             if change.get("data"):
                 chart["data"] = change["data"]
-    return charts[last] if last else None
+    return (last, charts[last]) if last else None
 
 
 def to_result(
@@ -153,7 +170,7 @@ def to_result(
     return RunResult(
         task_id=task.id,
         model=model.key,
-        chart=chart,
+        chart=chart[1] if chart else None,
         code=[
             hide(str(c.arguments.get("code", "")))
             for c in transcript.calls
@@ -241,6 +258,7 @@ class Runner:
         harnesses: How to reach each kind of model.
         review: Whether models see real previews and are asked to check them.
         delete: Deletes one draft. Tests pass a fake.
+        picture: Draws one draft. Tests pass a fake.
     """
 
     store: ResultStore
@@ -255,6 +273,7 @@ class Runner:
     )
     review: bool = False
     delete: Callable[[str], None] = delete_draft
+    picture: Callable[[str], bytes] = draft_picture
 
     def run(self, models: list[Model], tasks: list[Task]) -> int:
         """Run every missing pair of model and week.
@@ -316,15 +335,48 @@ class Runner:
                 if RATE_LIMITED.search(str(error)):
                     self.throttle.slow_down()
                 continue
+            else:
+                result = to_result(task, model, transcript, data, out)
+                self.store.save(result)
+                # Before the draft is deleted below.
+                if drafts:
+                    self._keep_picture(result, transcript, (data, out))
             finally:
                 if drafts:
                     self._clean(drafts)
-            result = to_result(task, model, transcript, data, out)
-            self.store.save(result)
             made = "made a chart" if result.chart else "made no chart"
             self.report(f"{name}: {made} in {result.seconds:.0f}s")
             return True
         return False
+
+    def _keep_picture(
+        self, result: RunResult, transcript: Transcript, folders: tuple[Path, ...]
+    ) -> None:
+        """Save a picture of the chart a model ended on, from its own draft.
+
+        If it cannot be drawn now, the render command can rebuild it later.
+
+        Args:
+            result: The run.
+            transcript: What the model did.
+            folders: The only folders a data file may be read from.
+
+        Examples:
+            >>> runner._keep_picture(result, transcript, ())  # doctest: +SKIP
+        """
+        path = self.runs / "images" / result.model / f"{result.task_id}.png"
+        path.unlink(missing_ok=True)
+        chart = final_chart(transcript.calls, folders)
+        if not chart:
+            return
+        try:
+            picture = self.picture(chart[0])
+        # The run still counts without its picture.
+        except DATAWRAPPER_ERRORS as error:
+            self.report(f"{result.model} week {result.task_id}: no picture, {error}")
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(picture)
 
     def _clean(self, drafts: Path) -> None:
         """Delete the drafts one run made.
