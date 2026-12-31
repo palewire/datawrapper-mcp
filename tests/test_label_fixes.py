@@ -4,7 +4,7 @@ from unittest.mock import AsyncMock
 
 import pandas as pd
 import pytest
-from datawrapper import DotPlot, LineChart, ScatterPlot
+from datawrapper import BarChart, DotPlot, LineChart, ScatterPlot
 
 from datawrapper_mcp.handlers.update import update_chart
 from datawrapper_mcp.label_fixes import LabelFixer
@@ -16,6 +16,15 @@ FIRSTS = pd.DataFrame({"Country": ["Spain", "Italy"], "First": [1970, 2013]})
 def types(chart):
     """Read the column types a chart was given."""
     return {f.column: f.type for f in chart.transformations.column_format.formats}
+
+
+def test_a_number_column_that_comes_first_is_left_alone():
+    """Marked as text, it would leave a bar chart with no bars."""
+    chart = BarChart(data=pd.DataFrame({"count": [5], "fruit": ["apples"]}))
+
+    LabelFixer(chart).fix()
+
+    assert types(chart) == {}
 
 
 @pytest.mark.parametrize("number_format", ["0", "0,0.00"])
