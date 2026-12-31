@@ -29,7 +29,7 @@ jobs:
         name: Check with Ruff
         uses: astral-sh/ruff-action@v3
         with:
-          args: 'check --exit-zero --verbose'
+          args: 'check --verbose'
 
       - id: format-ruff
         name: Format with Ruff
@@ -303,7 +303,8 @@ jobs:
   release:
     name: PyPI release
     runs-on: ubuntu-latest
-    # Nothing is published until every check has passed.
+    # Nothing is published until every check in this workflow has passed. The
+    # documentation has its own workflow and doesn't hold up a release.
     needs:
       - lint-python
       - static-analysis
@@ -411,7 +412,7 @@ jobs:
           VERSION=${GITHUB_REF#refs/tags/}
           PLUGIN_VERSION=$(jq -r '.version' .claude-plugin/plugin.json)
           if [ "$VERSION" != "$PLUGIN_VERSION" ]; then
-            echo "::error file=.claude-plugin/plugin.json::version is '$PLUGIN_VERSION', but this release is '$VERSION'. Unlike server.json and openclaw-plugin/package.json, nothing bumps this file automatically. Update it in a PR, then make the release again from the new commit."
+            echo "::error file=.claude-plugin/plugin.json::version is '$PLUGIN_VERSION', but this release is '$VERSION'. Unlike server.json and openclaw-plugin/package.json, nothing bumps this file automatically. See 'What else gets published' in CONTRIBUTING.md for how to recover."
             exit 1
           fi
 
