@@ -90,6 +90,16 @@ or without the sign-in page.
 
 ## Claude Desktop
 
+- **Just for you:** edit the settings file, as described below.
+- **For a team:** run one server for everyone. See
+  [Setting up a team](#setting-up-a-team-on-claude-desktop).
+
+Don't install the [Claude Code plugin](#claude-code) for this. Claude Desktop's
+Chat ignores plugins that start a program on your computer, as this one does,
+and Cowork can't ask you for your Datawrapper token
+([what works where](https://claude.com/docs/plugins/platform-support)). The
+plugin is for Claude Code, including the Code tab in Claude Desktop.
+
 **Using uvx (recommended)**
 
 Open Settings > Developer > Edit Config, which opens (or creates) `claude_desktop_config.json`:
@@ -132,6 +142,27 @@ Then add this to `claude_desktop_config.json`:
 ```
 
 Restart Claude Desktop after editing the file.
+
+### Setting up a team on Claude Desktop
+
+With a server that your organization runs, nobody has to edit a file, set an
+environment variable or install anything. The same connection works in Chat,
+Cowork, Claude Code, the web and the mobile apps.
+
+1. Run the server somewhere your organization controls. See
+   [Kubernetes Deployment](#kubernetes-deployment). Everyone's Datawrapper
+   tokens and unpublished charts pass through it, so don't use a server run by
+   someone you don't know.
+2. [Turn on the sign-in page](#turning-on-the-sign-in-page), so each person
+   works in their own Datawrapper account.
+3. If you have house style rules, set `DATAWRAPPER_MCP_INSTRUCTIONS` on the
+   server. See
+   [Custom instructions](https://palewi.re/docs/datawrapper-mcp/#custom-instructions).
+4. On a Team or Enterprise plan, an admin adds the server's `/mcp` address in
+   **Organization Settings > Connectors**, without a header. On other plans, each
+   person adds it in **Customize > Connectors**.
+5. Each person clicks **Connect** and pastes their own token into the page that
+   opens. See [Signing in on a hosted server](#signing-in-on-a-hosted-server).
 
 ## Claude (Claude.ai, Desktop, and mobile via a remote connector)
 
@@ -181,6 +212,9 @@ their own Datawrapper account on an org-wide connector, turn on the server's
 header, so each person signs in with their own token.
 
 ## Claude Code
+
+This also covers the Code tab in Claude Desktop. For Chat and Cowork, see
+[Claude Desktop](#claude-desktop).
 
 **Using the plugin marketplace (recommended)**
 
