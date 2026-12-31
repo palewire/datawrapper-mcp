@@ -1,6 +1,6 @@
 {
   "name": "datawrapper-mcp",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Create, update and publish Datawrapper charts from an AI assistant",
   "license": "MIT",
   "author": {

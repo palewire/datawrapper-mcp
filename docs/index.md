@@ -1,5 +1,12 @@
 # datawrapper-mcp
 
+```{admonition} Datawrapper now has an official MCP server
+:class: important
+
+It makes this independent project obsolete. To get the official version, follow
+[Datawrapper's guide](https://www.datawrapper.de/docs/connecting-datawrapper-to-ai-assistants).
+```
+
 A Model Context Protocol (MCP) server and app for creating Datawrapper charts using AI assistants.
 
 ## Example
@@ -44,9 +51,9 @@ For other clients (Claude Desktop, Claude.ai, Cursor, VS Code Copilot, ChatGPT, 
 
 | Client          | Config file                  | Transport                |
 | --------------- | ---------------------------- | ------------------------ |
-| [Claude Desktop](installation.md#claude-desktop) | Desktop extension or `claude_desktop_config.json` | stdio or streamable-http |
+| [Claude Desktop](installation.md#claude-desktop) | `claude_desktop_config.json` | stdio or streamable-http |
 | [Claude.ai](installation.md#claude-claudeai-desktop-and-mobile-via-a-remote-connector) | Personal or org connector    | streamable-http          |
-| [Claude Code](installation.md#claude-code) | [Plugin marketplace](https://github.com/palewire/datawrapper-mcp) or `.mcp.json` | stdio |
+| [Claude Code](installation.md#claude-code) | `.mcp.json` | stdio |
 | [VS Code Copilot](installation.md#vs-code-copilot) | `.vscode/mcp.json`           | stdio                    |
 | [Cursor](installation.md#cursor) | `.cursor/mcp.json`           | stdio or streamable-http |
 | [ChatGPT](installation.md#chatgpt) | Dev Mode settings            | streamable-http only     |

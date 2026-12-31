@@ -16,7 +16,6 @@ include Makefile
 include README.md
 include context7.json
 include fly.toml
-include server.json
 include uv.lock
 include zizmor.yml
 recursive-include .devcontainer *
@@ -33,7 +32,5 @@ recursive-include benchmarks *.py *.json Dockerfile
 prune benchmarks/data
 prune benchmarks/runs
 recursive-include scripts *.py *.json *.sh
-recursive-include .claude-plugin *
 recursive-include openclaw-plugin *
-recursive-include desktop-extension *
 recursive-include tests *.json *.py

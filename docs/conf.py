@@ -112,7 +112,7 @@ def adapt_included_markdown(
     """
     # Links to folders only work on GitHub.
     content[0] = re.sub(
-        r"\]\((\.claude-plugin/|desktop-extension/|openclaw-plugin/)\)",
+        r"\]\((openclaw-plugin/)\)",
         rf"]({GITHUB_TREE}\1)",
         content[0],
     )

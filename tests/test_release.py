@@ -74,7 +74,7 @@ def repo(tmp_path, monkeypatch):
 
 
 def test_prepare_sets_every_version_and_opens_a_pull_request(repo):
-    before = (repo.root / "server.json").read_text()
+    before = (repo.root / "openclaw-plugin/package.json").read_text()
 
     assert repo.releaser.prepare("0.5.0") == "https://made"
 
@@ -83,7 +83,9 @@ def test_prepare_sets_every_version_and_opens_a_pull_request(repo):
     assert repo.git("status", "--porcelain") == ""
     assert "release/0.5.0" in repo.git("ls-remote", "--heads", "origin")
     # Only the numbers change, so the rest of each file keeps its layout.
-    assert (repo.root / "server.json").read_text() == before.replace("0.4.0", "0.5.0")
+    assert (repo.root / "openclaw-plugin/package.json").read_text() == before.replace(
+        "0.4.0", "0.5.0"
+    )
     assert repo.gh_calls[0][:3] == ["gh", "pr", "create"]
 
 
@@ -149,14 +151,6 @@ def test_publish_refuses_a_version_already_released(repo):
     assert "must be higher" in result.output
 
 
-def test_check_finds_versions_that_differ(repo):
-    file = repo.root / "openclaw-plugin/package.json"
-    file.write_text(file.read_text().replace("0.4.0", "0.2.4"))
-    result = CliRunner().invoke(main, ["check"])
-    assert result.exit_code == 1
-    assert "openclaw-plugin/package.json: 0.2.4" in result.output
-
-
 def test_check_compares_the_files_with_the_tag(repo):
     assert CliRunner().invoke(main, ["check", "--tag", "0.4.0"]).exit_code == 0
     result = CliRunner().invoke(main, ["check", "--tag", "0.5.0"])
@@ -165,6 +159,8 @@ def test_check_compares_the_files_with_the_tag(repo):
 
 
 def test_check_notices_a_missing_version(repo):
-    (repo.root / "server.json").write_text('{"version": "0.4.0"}')
+    (repo.root / "openclaw-plugin/package.json").write_text("{}")
     result = CliRunner().invoke(main, ["check"])
-    assert "server.json should hold 2 version(s), not 1" in result.output
+    assert (
+        "openclaw-plugin/package.json should hold 1 version(s), not 0" in result.output
+    )

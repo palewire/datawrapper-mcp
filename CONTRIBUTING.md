@@ -114,7 +114,7 @@ From a checkout with no uncommitted changes:
 make release-prepare VERSION=0.5.0
 ```
 
-This makes a branch from the latest `main`, sets the version number in every file that holds one, and opens a pull request. Review and merge it like any other.
+This makes a branch from the latest `main`, sets the version number in `openclaw-plugin/package.json`, and opens a pull request. Review and merge it like any other.
 
 ### 3. Publish it
 
@@ -137,10 +137,7 @@ If one of the later steps fails, open the run and choose "Re-run failed jobs". W
 | Where | What it uses for a version |
 | ----- | -------------------------- |
 | [PyPI](https://pypi.org/project/datawrapper-mcp/) | The git tag, read when the package is built |
-| [MCP Registry](https://registry.modelcontextprotocol.io/) | `server.json`, in two places |
 | [ClawHub](https://clawhub.ai/palewire/plugins/datawrapper-mcp), for OpenClaw | `openclaw-plugin/package.json` |
 | [Docker Hub](https://hub.docker.com/r/palewire/datawrapper-mcp) and the Docker file attached to the release | The git tag, passed in when the image is built |
-| Claude Desktop extension, attached to the release as `datawrapper-mcp.mcpb` | `desktop-extension/manifest.json` |
-| Claude Code plugin | `.claude-plugin/plugin.json`, read straight from `main` as soon as the pull request is merged |
 
-Don't edit these numbers by hand. Every pull request checks that they match each other, and a release checks that they match its tag. If you make a release on the GitHub website with a number the files don't have, nothing is published. Delete the release and its tag, then start from step 2.
+Don't edit the number in `openclaw-plugin/package.json` by hand. A release checks that it matches the tag. If you make a release on the GitHub website with a different number, nothing is published. Delete the release and its tag, then start from step 2.

@@ -3,7 +3,6 @@
 .goals
 
 *.tar
-.mcpregistry*
 .DS_Store
 .env.worktree
 
