@@ -4,7 +4,6 @@ UV ?= uv
 UV_PYTHON ?=
 PYTHON ?= python3
 PACKAGE ?= datawrapper_mcp
-COVERAGE_FAIL_UNDER ?= 80
 TEST_ARGS ?=
 # uv stops with "No environment file found" when UV_ENV_FILE names a file that
 # does not exist (common in a fresh worktree). Skip dotenv loading only when the
@@ -18,7 +17,7 @@ RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run $(if $(wildcard $(ENV_
 # Also installs the documentation tools.
 RUN_DOCS = $(RUN) --group docs
 
-.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test benchmark try install install-all install-dev install-test install-test-extras install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
+.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test benchmark try install install-all install-dev install-test install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check dead-code-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean version-check release-prepare release-publish update-schema-snapshot hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -55,15 +54,12 @@ install-dev: ## Install dependencies for static checks
 install-test: ## Install dependencies for tests
 	$(UV) sync --group test --locked $(if $(UV_PYTHON),--python $(UV_PYTHON))
 
-install-test-extras: ## Install optional test utilities
-	$(UV) sync --group test --group test-extras --locked $(if $(UV_PYTHON),--python $(UV_PYTHON))
-
 install-docs: ## Install dependencies for documentation
 	$(UV) sync --group docs --locked $(if $(UV_PYTHON),--python $(UV_PYTHON))
 
 all: verify ## Run the complete verification suite
 
-check: diff-check lint format-check type-check dependency-check workflow-check suppression-check ## Run fast, non-mutating code checks
+check: diff-check lint format-check type-check dependency-check dead-code-check workflow-check suppression-check version-check ## Run fast, non-mutating code checks
 
 verify: check test manifest-check build docs-check ## Run all local CI checks
 
@@ -89,11 +85,24 @@ type-check: ## Check static types with ty
 dependency-check: ## Check dependency declarations with Deptry
 	$(RUN) deptry .
 
+dead-code-check: ## Look for unused code with Vulture
+	$(RUN) vulture datawrapper_mcp deployment
+
 workflow-check: ## Audit GitHub Actions workflows with Zizmor
 	$(RUN) zizmor .github/workflows
 
 suppression-check: ## Fail if lint or type-check suppressions grew past the baseline
 	$(RUN) python scripts/check_suppression_inventory.py
+
+version-check: ## Check that every version number matches
+	$(RUN) python -m scripts.release check
+
+release-prepare: ## Open a pull request for a release, for example: make release-prepare VERSION=0.5.0
+	@test -n "$(VERSION)" || { echo "Say which version, such as VERSION=0.5.0"; exit 2; }
+	$(RUN) python -m scripts.release prepare "$(VERSION)"
+
+release-publish: ## Publish the version on main, after checking that it is ready
+	$(RUN) python -m scripts.release publish $(ARGS)
 
 manifest-check: ## Check source distribution contents
 	$(RUN) check-manifest
@@ -106,9 +115,9 @@ test-serial: test ## Run tests without parallel workers
 test-parallel: ## Run independent tests with parallel workers
 	$(RUN) pytest -n auto $(TEST_ARGS)
 
-coverage: ## Enforce coverage for PACKAGE
+coverage: ## Enforce the minimum coverage set in pyproject.toml
 	@test -n "$(PACKAGE)" || { echo "Set PACKAGE to the library import name."; exit 2; }
-	$(RUN) pytest $(TEST_ARGS) --cov="$(PACKAGE)" --cov-branch --cov-report=term-missing:skip-covered --cov-fail-under="$(COVERAGE_FAIL_UNDER)"
+	$(RUN) pytest $(TEST_ARGS) --cov="$(PACKAGE)" --cov-branch --cov-report=term-missing:skip-covered
 
 mcp-apps-host: ## Fetch and build the MCP Apps host used by the browser test
 	scripts/build_mcp_apps_host.sh
@@ -134,7 +143,7 @@ package-check: ## Build, install, and import PACKAGE in an isolated environment
 package-verify: package-check coverage ## Run package import and coverage checks
 
 docker-image: ## Build and save the Docker image as a tarball
-	docker build -t datawrapper-mcp --platform linux/amd64 --file Dockerfile .
+	docker build -t datawrapper-mcp --platform linux/amd64 --build-arg VERSION="$(VERSION)" --file Dockerfile .
 	docker save -o datawrapper-mcp.tar datawrapper-mcp:latest
 
 docker-clean: ## Remove the saved Docker image tarball

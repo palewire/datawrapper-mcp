@@ -1,15 +1,39 @@
 {
   "name": "datawrapper-mcp",
-  "version": "0.2.4",
+  "version": "0.4.0",
   "description": "Create, update and publish Datawrapper charts from an AI assistant",
+  "license": "MIT",
+  "author": {
+    "name": "Ben Welsh",
+    "url": "https://palewi.re"
+  },
+  "homepage": "https://palewi.re/docs/datawrapper-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/palewire/datawrapper-mcp.git",
+    "directory": "openclaw-plugin"
+  },
+  "bugs": {
+    "url": "https://github.com/palewire/datawrapper-mcp/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "datawrapper",
+    "charts",
+    "maps",
+    "mcp"
+  ],
   "main": "index.js",
   "openclaw": {
-    "extensions": ["./index.js"],
+    "extensions": [
+      "./index.js"
+    ],
     "compat": {
       "pluginApi": ">=2026.9.4"
     },
     "build": {
-      "openclawVersion": "2026.9.4"
+      "openclawVersion": "2026.12.24"
     }
   }
 }

@@ -15,6 +15,7 @@ async def test_update_validates_via_setattr(mock_api_token):
     # Mock get_chart to return a ColumnChart instance
     with patch("datawrapper_mcp.handlers.update.get_chart") as mock_get_chart:
         mock_chart = MagicMock()
+        type(mock_chart).model_fields = {}
         mock_chart.chart_id = "test123"
         mock_chart.chart_type = "column-chart"
         mock_chart.update = MagicMock()
@@ -53,6 +54,7 @@ async def test_update_only_sets_provided_fields(mock_api_token):
 
     with patch("datawrapper_mcp.handlers.update.get_chart") as mock_get_chart:
         mock_chart = MagicMock()
+        type(mock_chart).model_fields = {}
         mock_chart.chart_id = "test123"
         mock_chart.chart_type = "column-chart"
         mock_chart.title = "Original Title"

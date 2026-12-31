@@ -402,29 +402,8 @@ If you're using the [Codex Desktop Application](https://openai.com/codex/), you 
 
 ## OpenClaw
 
-Make sure [uv](https://docs.astral.sh/uv/getting-started/installation/) is
-installed and `uvx` is on `PATH` before configuring either option below —
-if it's missing, the MCP server currently fails with a generic
-`Connection closed` error rather than a clear one
-([openclaw/openclaw#146268](https://github.com/openclaw/openclaw/issues/146268)).
-
-**Manual configuration (recommended for now)**
-
-Add this to `openclaw.json`:
-
-```json
-{
-  "mcpServers": {
-    "datawrapper": {
-      "command": "uvx",
-      "args": ["datawrapper-mcp"],
-      "env": {
-        "DATAWRAPPER_ACCESS_TOKEN": "your-token-here"
-      }
-    }
-  }
-}
-```
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first, and
+make sure `uvx` is on `PATH`. Without it the server can't start.
 
 **Using the ClawHub plugin**
 
@@ -437,17 +416,39 @@ gateway, then run `openclaw gateway restart`. See
 [`openclaw-plugin/`](openclaw-plugin/) in this repository for what gets
 installed.
 
-**Currently unreliable**: a plugin that only declares a static `mcpServers`
-entry (like this one) can get silently excluded from OpenClaw's gateway
-startup plan on restart, with no error on any diagnostic surface short of
-`openclaw doctor --fix`
-([openclaw/openclaw#117243](https://github.com/openclaw/openclaw/issues/117243)
-— not something we can fix from this repo). The manual configuration
-above bypasses the plugin loader entirely and isn't affected. See
-[issue #72](https://github.com/palewire/datawrapper-mcp/issues/72) for
-details. After installing either way, run `openclaw doctor --fix` to
-confirm the server actually started — "enabled" in the Control UI doesn't
-guarantee that.
+Versions 0.4.0 and earlier of the plugin could be left out when OpenClaw
+started, with no error
+([issue #72](https://github.com/palewire/datawrapper-mcp/issues/72)). Use a
+later version, or the manual configuration below.
+
+**Manual configuration**
+
+Add this to `openclaw.json`:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "datawrapper": {
+        "command": "uvx",
+        "args": ["datawrapper-mcp"],
+        "env": {
+          "DATAWRAPPER_ACCESS_TOKEN": "your-token-here"
+        }
+      }
+    }
+  }
+}
+```
+
+Then confirm that it connects. OpenClaw only allows this check while the gateway
+is stopped:
+
+```bash
+openclaw gateway stop
+openclaw mcp probe
+openclaw gateway start
+```
 
 ## Kubernetes Deployment
 

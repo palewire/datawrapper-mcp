@@ -19,7 +19,7 @@ uv run pre-commit install
 ```
 
 Run the fast, non-mutating checks (Ruff lint/format, `ty` static typing,
-Deptry dependency checks, Zizmor workflow audits).
+Deptry dependency checks, Vulture unused code checks, Zizmor workflow audits, matching version numbers).
 
 ```sh
 make check
@@ -100,92 +100,46 @@ the Environment it opens.
 
 ## Releasing
 
-# Releasing
+A release is two commands with a pull request in between. Only the maintainers can make one. You need the [`gh` tool](https://cli.github.com/), signed in to an account that can write to this repository.
 
-Our release process is automated as a [continuous deployment](https://en.wikipedia.org/wiki/Continuous_deployment) via the [GitHub Actions](https://github.com/features/actions) framework. The logic that governs the process is stored in the `workflows` directory.
+### 1. Choose a number
 
-That means that everything necessary to make a release can be done with a few clicks on the GitHub website. All you need to do is make a [tagged release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository), then wait for the computers to handle the job.
+Use three numbers separated by periods, like `1.0.1`. Raise the first for a major release that breaks how people use the package, the second for new features, and the third for fixes and small changes. If you're unsure, see [semver.org](https://semver.org), but don't worry about it too much.
 
-Before you can begin, you have to do the following one-time configuration:
+### 2. Prepare it
 
-* Visit PyPI and [create an API key](https://pypi.org/help/#apitoken) with permission to release a package
-* Save the key as a secret called `PYPI_API_TOKEN` [in your repository settings](https://docs.github.com/en/codespaces/managing-codespaces-for-your-organization/managing-encrypted-secrets-for-your-repository-and-organization-for-github-codespaces)
+From a checkout with no uncommitted changes:
 
-Once that is done, you can automatically release new versions. Here’s how to do it, step by step. The screenshots are from a different repository, but the process is the same.
+```bash
+make release-prepare VERSION=0.5.0
+```
 
-## 1. Go to the releases page
+This makes a branch from the latest `main`, sets the version number in every file that holds one, and opens a pull request. Review and merge it like any other.
 
-The first step is to visit your repository's homepage and click on the "releases" headline in the right rail.
+### 3. Publish it
 
-![Release button](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-releases-button.png)
+Once the checks on `main` pass:
 
-## 2. Click 'Draft a new release'
+```bash
+make release-publish
+```
 
-Note the number of the latest release. Click the "Draft a new release" button in the upper-right corner. If you don't see this button, you do not have permission to make a release. Only the maintainers of the repository are able to release new code.
+This stops if a number doesn't match, if the version was already released, or if any check on `main` hasn't passed. Otherwise it asks you to confirm, then creates the GitHub release with notes drawn from the merged pull requests.
 
-![Draft button](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-draft-button.png)
+### 4. Wait for it to go out
 
-## 3. Create a new tag
+Creating the release starts the [Continuous deployment](https://github.com/palewire/datawrapper-mcp/actions/workflows/continuous-deployment.yaml) workflow. It runs every check again. Only if they all pass does it publish to PyPI, and then to the rest.
 
-Think about how big your changes are and decide if you're a major, minor or patch release.
+If one of the later steps fails, open the run and choose "Re-run failed jobs". What already went out is left alone.
 
-All version numbers should feature three numbers separated by the periods, like `1.0.1`. If you're making a major release that isn't backwards compatible, the latest release’s first number should go up by one. If you're making a minor release by adding a feature or major a large change, the second number should go up. If you're only fixing bugs or making small changes, the third number should go up.
+## What gets published
 
-If you're unsure, review the standards defined at [semver.org](https://semver.org) to help make a decision. In the end don't worry about it too much. Our version numbers don't need to be perfect. They just need to be three numbers separated by periods.
+| Where | What it uses for a version |
+| ----- | -------------------------- |
+| [PyPI](https://pypi.org/project/datawrapper-mcp/) | The git tag, read when the package is built |
+| [MCP Registry](https://registry.modelcontextprotocol.io/) | `server.json`, in two places |
+| [ClawHub](https://clawhub.ai/palewire/plugins/datawrapper-mcp), for OpenClaw | `openclaw-plugin/package.json` |
+| [Docker Hub](https://hub.docker.com/r/palewire/datawrapper-mcp) and the Docker file attached to the release | The git tag, passed in when the image is built |
+| Claude Code plugin | `.claude-plugin/plugin.json`, read straight from `main` as soon as the pull request is merged |
 
-Once you've settled on the number for your new release, click on the "Choose a tag" pull down.
-
-![Tag button](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-tag-button.png)
-
-Enter your version number into the box. Then click the "Create new tag" option that appears.
-
-![Tag dropdown](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-name-tag.png)
-
-## 4. Name the release
-
-Enter the same number into the "Release title" box.
-
-![Name box](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-name-release.png)
-
-## 5. Auto-generate release notes
-
-Click the "Auto-generate release notes" button in the upper right corner of the large description box.
-
-![Auto-generate release notes button](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-changelog-button.png)
-
-That should fill in the box below. What appears will depend on how many pull requests you've merged since the last release.
-
-![Auto-generate release notes results](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-changelog-entered.png)
-
-## 6. Publish the release
-
-Click the green button that says "Publish release" at the bottom of the page.
-
-![Publish button](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-publish-button.png)
-
-## 7. Wait for the Action to finish
-
-GitHub will take you to a page dedicated to your new release and start an automated process that release our new version to the world. Follow its progress by clicking on the Actions tab near the top of the page.
-
-![Release page](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-release-published.png)
-
-That will take you to the Actions monitoring page. The task charged with publishing your release should be at the top.
-
-![Actions page](https://raw.githubusercontent.com/palewire/python-open-source-template/main/.github/images/releasing-actions-start.png)
-
-After a few minutes, the process there should finish and show a green check mark. When it does, visit your package’s page on [PyPI](https://pypi.org/), where you should see the latest version displayed at the top of the page.
-
-If the action fails, something has gone wrong with the deployment process. You can click into its debugging panel to search for the cause or ask the project maintainers for help.
-
-## What else gets published
-
-A single tagged release also publishes this package to the [MCP Registry](https://registry.modelcontextprotocol.io/), [ClawHub](https://clawhub.ai/palewire/plugins/datawrapper-mcp) (for OpenClaw), and Docker Hub, and updates the Docker tar attached to the release. Each of those uses a version number of its own, and they don't all stay in sync automatically:
-
-| File                             | What it's for                          | Bumped by                                                                         |
-| --------------------------------- | --------------------------------------- | ---------------------------------------------------------------------------------- |
-| (no file — derived from the git tag) | PyPI package version                | Automatic. `setuptools_scm` reads the tag at build time; nothing to edit.          |
-| `server.json`                     | MCP Registry listing                    | Automatic, but only in CI's ephemeral checkout — the committed file is expected to lag behind and show an old version. That's fine; it isn't what actually gets published. |
-| `openclaw-plugin/package.json`    | ClawHub / OpenClaw plugin                | Same as `server.json` — CI bumps its own ephemeral copy before publishing. The committed value drifting behind the latest release is expected. |
-| `.claude-plugin/plugin.json`      | Claude Code plugin marketplace          | **Manual.** Nothing bumps this file automatically, and it's read directly from the repo — a stale version here is a real, user-visible bug, not cosmetic drift. Bump it in the same PR that prepares a release. |
-
-If you forget the last one, CI will fail the `check-claude-plugin-version` job on the tag push (it doesn't block the PyPI/MCP Registry/ClawHub publishes, which don't depend on that file) — fix it with a follow-up PR bumping `.claude-plugin/plugin.json`'s `version` field to match the release tag.
+Don't edit these numbers by hand. Every pull request checks that they match each other, and a release checks that they match its tag. If you make a release on the GitHub website with a number the files don't have, nothing is published. Delete the release and its tag, then start from step 2.

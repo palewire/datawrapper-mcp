@@ -18,7 +18,7 @@ async def test_update_with_alias_field_names(mock_api_token):
         # Mock model_fields to include a field with an alias
         mock_field_info = MagicMock()
         mock_field_info.alias = "base-color"
-        mock_chart.model_fields = {
+        type(mock_chart).model_fields = {
             "base_color": mock_field_info,
             "title": MagicMock(alias=None),
         }
@@ -62,7 +62,7 @@ async def test_update_with_python_field_names(mock_api_token):
         # Mock model_fields
         mock_field_info = MagicMock()
         mock_field_info.alias = "base-color"
-        mock_chart.model_fields = {
+        type(mock_chart).model_fields = {
             "base_color": mock_field_info,
             "title": MagicMock(alias=None),
         }
@@ -104,7 +104,7 @@ async def test_update_with_mixed_alias_and_python_names(mock_api_token):
         )
 
         # Mock model_fields with multiple fields with aliases
-        mock_chart.model_fields = {
+        type(mock_chart).model_fields = {
             "base_color": MagicMock(alias="base-color"),
             "source_name": MagicMock(alias="source-name"),
             "title": MagicMock(alias=None),
