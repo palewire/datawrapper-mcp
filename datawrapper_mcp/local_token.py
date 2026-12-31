@@ -152,6 +152,7 @@ class TokenPage:
         self._server: _QuietServer | None = None
         self._tasks: set[asyncio.Task[None]] = set()
         self._done = asyncio.Event()
+        self._saving = asyncio.Lock()
         self.url = ""
 
     @property
@@ -220,6 +221,37 @@ class TokenPage:
             await asyncio.wait_for(self._done.wait(), WAIT_SECONDS)
         return self._done.is_set()
 
+    async def answer(
+        self, prompt: Coroutine[None, None, ElicitResult]
+    ) -> ElicitResult | None:
+        """Wait for the app's prompt, but stop once the page is finished with.
+
+        Some apps leave the prompt open after the person has used the page, or
+        never answer it at all.
+
+        Args:
+            prompt: The request that shows the prompt in the app.
+
+        Returns:
+            The app's answer, an acceptance if the person gave a token first, or
+            None if the link ran out.
+        """
+        asking = asyncio.create_task(prompt)
+        finishing = asyncio.create_task(self._done.wait())
+        try:
+            await asyncio.wait(
+                {asking, finishing},
+                timeout=LINK_LASTS_SECONDS,
+                return_when=asyncio.FIRST_COMPLETED,
+            )
+            if self._done.is_set():
+                return ElicitResult(action="accept")
+            return asking.result() if asking.done() else None
+        finally:
+            asking.cancel()
+            finishing.cancel()
+            await asyncio.gather(asking, finishing, return_exceptions=True)
+
     async def _handle(self, request: Request) -> Response:
         """Show the form, or take the token from it.
 
@@ -252,9 +284,14 @@ class TokenPage:
         status = await TokenCheck().check(token)
         if status is not TokenStatus.WORKS:
             return LocalTokenPage(error=PROBLEMS[status]).response(400)
-        saved = await self._keychain.save(token.get_secret_value())
-        os.environ[ENVIRONMENT_NAME] = token.get_secret_value()
-        self._done.set()
+        # One at a time, so a second token sent at the same moment can't replace
+        # the first.
+        async with self._saving:
+            if self._done.is_set():
+                return Response("This link has already been used.", status_code=410)
+            saved = await self._keychain.save(token.get_secret_value())
+            os.environ[ENVIRONMENT_NAME] = token.get_secret_value()
+            self._done.set()
         return LocalTokenPage(connected=True, saved=saved).response()
 
 
@@ -383,8 +420,10 @@ class LocalTokenMiddleware(Middleware):
             given = answers.get("connect")
             answer = given if isinstance(given, ElicitResult) else None
         else:
-            answer = await ctx.session.elicit_url(
-                PROMPT, page.url, secrets.token_urlsafe(8), ctx.request_id
+            answer = await page.answer(
+                ctx.session.elicit_url(
+                    PROMPT, page.url, secrets.token_urlsafe(8), ctx.request_id
+                )
             )
         if answer is not None and answer.action == "decline":
             raise ToolError("The person chose not to connect Datawrapper.")

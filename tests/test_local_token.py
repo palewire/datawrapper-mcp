@@ -7,6 +7,7 @@ link and posts a token. Only Datawrapper's answer and the keychain are faked.
 import asyncio
 import os
 import re
+import threading
 
 import httpx
 import pytest
@@ -196,6 +197,52 @@ async def test_the_page_turns_away_bad_tokens_and_strangers(server, memory_keych
         assert "accept this token" in rejected.text
         assert "bad-token" not in rejected.text
     assert memory_keychain.saved == {}
+
+
+async def test_a_prompt_left_open_does_not_hold_up_a_finished_person(server):
+    async def person(message, response_type, params, context):
+        await paste(params.url)
+        await asyncio.sleep(60)
+
+    async with Client(server, elicitation_handler=person, mode="legacy") as client:
+        async with asyncio.timeout(5):
+            result = await client.call_tool("uses_datawrapper")
+        # The connection still works afterwards.
+        assert (await client.call_tool("needs_nothing")).data == "fine"
+    assert result.data == "used good-token"
+
+
+async def test_a_prompt_nobody_answers_ends_with_the_link(server, monkeypatch):
+    monkeypatch.setattr(local_token, "LINK_LASTS_SECONDS", 0.3)
+
+    async def person(*args):
+        await asyncio.sleep(60)
+
+    async with Client(server, elicitation_handler=person, mode="legacy") as client:
+        async with asyncio.timeout(5):
+            with pytest.raises(ToolError, match="isn't connected yet"):
+                await client.call_tool("uses_datawrapper")
+
+
+async def test_only_the_first_of_two_tokens_sent_together_is_kept(
+    server, datawrapper, memory_keychain, monkeypatch
+):
+    datawrapper.add("other-token")
+    both_checked = threading.Barrier(2, timeout=5)
+    ask = TokenCheck._ask
+
+    def ask_together(self, token):
+        both_checked.wait()
+        return ask(self, token)
+
+    monkeypatch.setattr(TokenCheck, "_ask", ask_together)
+    async with Client(server) as client:
+        url = await link_from(client)
+        pages = await asyncio.gather(paste(url), paste(url, "other-token"))
+    assert sorted(page.status_code for page in pages) == [200, 410]
+    kept = ("good-token", "other-token")[pages[1].status_code == 200]
+    assert os.environ[ENVIRONMENT_NAME] == kept
+    assert memory_keychain.saved == {KEY: kept}
 
 
 async def test_the_page_closes_once_it_has_been_used(server):
