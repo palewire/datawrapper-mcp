@@ -30,7 +30,7 @@ jobs:
         name: Check with Ruff
         uses: astral-sh/ruff-action@v3
         with:
-          args: 'check --exit-zero --verbose'
+          args: 'check --verbose'
 
       - id: format-ruff
         name: Format with Ruff
@@ -309,7 +309,8 @@ jobs:
   release:
     name: PyPI release
     runs-on: ubuntu-latest
-    # Nothing is published until every check has passed.
+    # Nothing is published until every check in this workflow has passed. The
+    # documentation has its own workflow and doesn't hold up a release.
     needs:
       - lint-python
       - static-analysis

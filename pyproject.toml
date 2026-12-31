@@ -231,6 +231,8 @@ omit = ["*/__pycache__/*", "datawrapper_mcp/__main__.py"]
 [tool.coverage.report]
 # The only place the minimum is set. CI and `make coverage` both read it.
 fail_under = 95
+# Without this, 94.5% would be rounded up to 95% and pass.
+precision = 2
 exclude_also = [
     "if __name__ == .__main__.:",
 ]
