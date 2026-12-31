@@ -13,6 +13,10 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # The tool that publishes the OpenClaw plugin, used by the trial run and the release.
+  CLAWHUB: clawhub@0.23.3
+
 jobs:
   lint-python:
     name: Lint Python code
@@ -319,6 +323,7 @@ jobs:
       - browser-test
       - mcp-inspector
       - check-release-versions
+      - check-clawhub-publish
       - build
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
     permissions:
@@ -383,11 +388,11 @@ jobs:
           node-version: '22'
 
       - name: Authenticate to ClawHub
-        run: npx --yes clawhub@0.23.3 login --token "${{ secrets.CLAWHUB_TOKEN }}"
+        run: npx --yes "$CLAWHUB" login --token "${{ secrets.CLAWHUB_TOKEN }}"
 
       - name: Publish to ClawHub
         run: >
-          npx --yes clawhub@0.23.3 package publish ./openclaw-plugin
+          npx --yes "$CLAWHUB" package publish ./openclaw-plugin
           --family code-plugin --owner palewire
           --source-path openclaw-plugin --wait
 
@@ -444,6 +449,30 @@ jobs:
         run: |
           mv datawrapper-mcp.tar "datawrapper-mcp-${GITHUB_REF_NAME}.tar"
           gh release upload "$GITHUB_REF_NAME" "datawrapper-mcp-${GITHUB_REF_NAME}.tar" --clobber
+
+  check-clawhub-publish:
+    name: Try out the ClawHub publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - id: setup-node
+        name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # Uploads nothing and needs no token. It shows what a release would send.
+      - name: Preview the publish
+        run: >
+          npx --yes "$CLAWHUB" package publish ./openclaw-plugin
+          --family code-plugin --owner palewire
+          --source-path openclaw-plugin --dry-run
 
   check-release-versions:
     name: Check that version numbers match

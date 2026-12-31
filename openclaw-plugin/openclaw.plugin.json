@@ -2,6 +2,20 @@
   "id": "datawrapper-mcp",
   "name": "Datawrapper",
   "description": "Create, update and publish Datawrapper charts from an AI assistant",
+  "activation": {
+    "onStartup": true
+  },
+  "categories": [
+    "data-analytics"
+  ],
+  "recommendedPrompts": [
+    "Make a bar chart in Datawrapper from the numbers I paste next.",
+    "Find my most recent Datawrapper charts about housing.",
+    "Change the title and colors of one of my Datawrapper charts."
+  ],
+  "skills": [
+    "./skills"
+  ],
   "configSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -11,7 +25,9 @@
     "datawrapper": {
       "transport": "stdio",
       "command": "uvx",
-      "args": ["datawrapper-mcp"],
+      "args": [
+        "datawrapper-mcp"
+      ],
       "env": {
         "DATAWRAPPER_ACCESS_TOKEN": "${DATAWRAPPER_ACCESS_TOKEN}"
       }
