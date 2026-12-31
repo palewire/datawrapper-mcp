@@ -441,7 +441,14 @@ Add this to `openclaw.json`:
 }
 ```
 
-Then run `openclaw mcp probe` to confirm that it connects.
+Then confirm that it connects. OpenClaw only allows this check while the gateway
+is stopped:
+
+```bash
+openclaw gateway stop
+openclaw mcp probe
+openclaw gateway start
+```
 
 ## Kubernetes Deployment
 
