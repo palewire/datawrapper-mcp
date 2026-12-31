@@ -104,6 +104,8 @@ class Server:
         drafts: When set, the server draws with the REAL Datawrapper, so the
             model sees its chart, and lists the drafts it makes in this file.
             When None, Datawrapper is faked.
+        plain: Whether to serve the server as it is, with no tool for running
+            code and nothing changed in its replies.
     """
 
     data: Path
@@ -111,6 +113,7 @@ class Server:
     checkout: Path = ROOT
     python: Path = ROOT / ".venv/bin/python"
     drafts: Path | None = None
+    plain: bool = False
 
     @property
     def command(self) -> dict[str, Any]:
@@ -127,6 +130,8 @@ class Server:
         args = [str(script), str(self.checkout), str(self.data), str(self.out)]
         if self.drafts:
             args.append(str(self.drafts))
+        if self.plain:
+            args.append("--plain")
         return {"command": str(self.python), "args": args}
 
     @property

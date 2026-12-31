@@ -289,7 +289,13 @@ class TextAndPicture(Middleware):
         return ToolResult(content=result.content)
 
 
-def main(checkout: Path, data: Path, out: Path, drafts: Path | None = None) -> None:
+def main(
+    checkout: Path,
+    data: Path,
+    out: Path,
+    drafts: Path | None = None,
+    plain: bool = False,
+) -> None:
     """Serve the checkout's tools, faking Datawrapper unless drafts are listed.
 
     Args:
@@ -297,6 +303,7 @@ def main(checkout: Path, data: Path, out: Path, drafts: Path | None = None) -> N
         data: The week's files.
         out: Where the model may save files.
         drafts: When set, use the real Datawrapper and list the drafts here.
+        plain: Leave out the code tool and the changes to replies.
 
     Examples:
         The benchmark starts it for each run::
@@ -313,13 +320,18 @@ def main(checkout: Path, data: Path, out: Path, drafts: Path | None = None) -> N
     from datawrapper_mcp.server import mcp
 
     sandbox = Sandbox(data.resolve(), out.resolve())
-    mcp.add_middleware(TextAndPicture())
     mcp.add_middleware(KeepFilesInside(sandbox))
     if drafts is not None:
         mcp.add_middleware(DraftsOnly(drafts))
-    mcp.tool(sandbox.run_python)
+    if not plain:
+        mcp.add_middleware(TextAndPicture())
+        mcp.tool(sandbox.run_python)
     mcp.run(transport="stdio", show_banner=False)
 
 
 if __name__ == "__main__":
-    main(*(Path(argument).resolve() for argument in sys.argv[1:5]))
+    arguments = [a for a in sys.argv[1:] if a != "--plain"]
+    main(
+        *(Path(argument).resolve() for argument in arguments),
+        plain="--plain" in sys.argv,
+    )

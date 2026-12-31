@@ -16,6 +16,7 @@ from benchmarks.results import ResultStore, RunResult
 from benchmarks.runner import Runner, inline, to_result
 from benchmarks.site import SiteBuilder
 from benchmarks.tasks import load_tasks
+from benchmarks.try_prompt import PromptTry
 
 WEEK = load_tasks()[0]
 
@@ -318,3 +319,37 @@ def test_weeks_file_is_plain_json() -> None:
 
     assert len(json.loads(text)) == 12
     assert "/Users/" not in text
+
+
+def test_one_prompt_saves_a_picture_and_deletes_the_draft(tmp_path: Path) -> None:
+    """A dropped connection is retried, then the last chart is drawn and deleted."""
+
+    class Harness(CodexHarness):
+        asked = 0
+
+        def ask(self, request: str, model: str, server: Server) -> Transcript:
+            self.asked += 1
+            if self.asked == 1:
+                raise NotRunError("connection dropped")
+            assert server.plain
+            assert server.drafts
+            assert server.command["args"][-1] == "--plain"
+            server.drafts.write_text("abc\n", encoding="utf-8")
+            calls = [Call("create_chart", {"chart_type": "bar"}, made="abc")]
+            return Transcript(calls=calls, finished=True)
+
+    deleted: list[str] = []
+    attempt = PromptTry(
+        MODELS[1],
+        folder=tmp_path,
+        report=lambda _: None,
+        harness=Harness(),
+        picture=lambda _: b"png",
+        delete=deleted.append,
+    )
+
+    path = attempt.run("Chart this")
+
+    assert path
+    assert path.read_bytes() == b"png"
+    assert deleted == ["abc"]
