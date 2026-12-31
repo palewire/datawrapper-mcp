@@ -78,6 +78,48 @@ footer { margin-top: 2rem; font-size: .9rem; }
 _STYLE_HASH = base64.b64encode(hashlib.sha256(STYLE.encode()).digest()).decode()
 
 
+async def read_form(request: Request) -> dict[str, str] | None:
+    """Read the posted form, refusing a large one.
+
+    Args:
+        request: The POST.
+
+    Returns:
+        The first value of each field, or None if the body is too large.
+
+    Examples:
+        >>> form = await read_form(request)  # doctest: +SKIP
+    """
+    body = bytearray()
+    async for chunk in request.stream():
+        body += chunk
+        if len(body) > MAX_BODY_BYTES:
+            return None
+    fields = parse_qs(body.decode("utf-8", errors="replace"))
+    return {name: values[0] for name, values in fields.items()}
+
+
+def clean_token(text: str) -> SecretStr | None:
+    """Tidy a pasted token and turn away anything that can't be one.
+
+    Args:
+        text: What the person pasted.
+
+    Returns:
+        The token, or None if it is empty, too long or has odd characters.
+
+    Examples:
+        >>> clean_token(" abc ").get_secret_value()
+        'abc'
+        >>> clean_token("two words") is None
+        True
+    """
+    token = text.strip()
+    if 0 < len(token) <= MAX_TOKEN_LENGTH and all("!" <= c <= "~" for c in token):
+        return SecretStr(token)
+    return None
+
+
 class SignInPage(BaseModel):
     """One showing of the page.
 
@@ -131,16 +173,27 @@ class SignInPage(BaseModel):
             >>> "Sorry" in SignInPage(error="Sorry").render()
             True
         """
-        body = self._form() if self.request else self._error_only()
         return (
             '<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             "<title>Connect to Datawrapper</title>"
             f"<style>{STYLE}</style></head><body><main>"
-            f"<h1>Connect to Datawrapper</h1>{body}"
+            f"<h1>Connect to Datawrapper</h1>{self.body()}"
             "<footer>This is a community project. It is not run by Datawrapper."
             "</footer></main></body></html>"
         )
+
+    def body(self) -> str:
+        """Write everything between the heading and the footer.
+
+        Returns:
+            The HTML.
+
+        Examples:
+            >>> "Sorry" in SignInPage(error="Sorry").body()
+            True
+        """
+        return self._form() if self.request else self._error_only()
 
     def _error_only(self) -> str:
         """Write the body shown when there is nothing to sign in to.
@@ -263,7 +316,7 @@ class SignInEndpoint:
                 return SignInPage(error=EXPIRED).response(400)
             return SignInPage(request=wanted, sealed=sealed).response()
 
-        form = await self._read_form(request)
+        form = await read_form(request)
         if form is None:
             return SignInPage(error="That was too much to send.").response(413)
         sealed = form.get("request", "")
@@ -275,13 +328,9 @@ class SignInEndpoint:
             page = SignInPage(request=wanted, sealed=sealed, error=error)
             return page.response(status_code)
 
-        token = form.get("token", "").strip()
-        if not (
-            0 < len(token) <= MAX_TOKEN_LENGTH
-            and all("!" <= character <= "~" for character in token)
-        ):
+        secret = clean_token(form.get("token", ""))
+        if secret is None:
             return again(PASTE_AGAIN, 400)
-        secret = SecretStr(token)
         status = await self._provider.token_check.check(secret)
         if status is not TokenStatus.WORKS:
             code = 502 if status is TokenStatus.UNREACHABLE else 400
@@ -291,23 +340,3 @@ class SignInEndpoint:
             status_code=303,
             headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"},
         )
-
-    async def _read_form(self, request: Request) -> dict[str, str] | None:
-        """Read the posted form, refusing a large one.
-
-        Args:
-            request: The POST.
-
-        Returns:
-            The first value of each field, or None if the body is too large.
-
-        Examples:
-            >>> form = await endpoint._read_form(request)  # doctest: +SKIP
-        """
-        body = bytearray()
-        async for chunk in request.stream():
-            body += chunk
-            if len(body) > MAX_BODY_BYTES:
-                return None
-        fields = parse_qs(body.decode("utf-8", errors="replace"))
-        return {name: values[0] for name, values in fields.items()}
