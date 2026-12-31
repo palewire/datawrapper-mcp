@@ -1,7 +1,0 @@
-# What uv installs for the extension. The build script adds the server itself
-# and a lock file, so people get the same package versions we test with.
-[project]
-name = "datawrapper-desktop-extension"
-version = "0"
-requires-python = ">=3.11"
-dependencies = []

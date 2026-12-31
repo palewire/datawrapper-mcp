@@ -17,7 +17,7 @@ RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run $(if $(wildcard $(ENV_
 # Also installs the documentation tools.
 RUN_DOCS = $(RUN) --group docs
 
-.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test benchmark try install install-all install-dev install-test install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check dead-code-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify desktop-extension docker-image docker-clean version-check release-prepare release-publish update-schema-snapshot hooks clean
+.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test benchmark try install install-all install-dev install-test install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check dead-code-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean version-check release-prepare release-publish update-schema-snapshot hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -141,9 +141,6 @@ package-check: ## Build, install, and import PACKAGE in an isolated environment
 	cd "$$temp_dir" && "$$temp_dir/venv/bin/python" -c 'import importlib; importlib.import_module("$(PACKAGE)")'
 
 package-verify: package-check coverage ## Run package import and coverage checks
-
-desktop-extension: ## Build the Claude Desktop extension (needs Node.js)
-	UV="$(UV)" scripts/build_desktop_extension.sh
 
 docker-image: ## Build and save the Docker image as a tarball
 	docker build -t datawrapper-mcp --platform linux/amd64 --build-arg VERSION="$(VERSION)" --file Dockerfile .

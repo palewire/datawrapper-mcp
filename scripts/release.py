@@ -28,11 +28,7 @@ from scripts.worktree_prune import run_command
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = "continuous-deployment.yaml"
 VERSION_FILES = {
-    ".claude-plugin/plugin.json": 1,
-    "desktop-extension/manifest.json": 1,
     "openclaw-plugin/package.json": 1,
-    # The server's own version, and the version of the PyPI package it runs.
-    "server.json": 2,
 }
 """Each file that holds our version number, and how many times it does."""
 
@@ -78,7 +74,7 @@ def find_versions(path: str, text: str) -> list[str]:
         click.ClickException: If the file holds more or fewer than expected.
 
     Examples:
-        >>> find_versions(".claude-plugin/plugin.json", '{"version": "0.5.0"}')
+        >>> find_versions("openclaw-plugin/package.json", '{"version": "0.5.0"}')
         ['0.5.0']
     """
     found = [match.group(2) for match in VERSION_LINE.finditer(text)]
@@ -102,7 +98,7 @@ def shared_version(texts: dict[str, str]) -> str:
 
     Examples:
         >>> one = '{"version": "0.5.0"}'
-        >>> shared_version({".claude-plugin/plugin.json": one})
+        >>> shared_version({"openclaw-plugin/package.json": one})
         '0.5.0'
     """
     versions = {path: find_versions(path, text) for path, text in texts.items()}

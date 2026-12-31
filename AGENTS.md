@@ -68,9 +68,6 @@ make live-test
 # Claude account and Datawrapper token, so ask before running it.
 make try ARGS='"make a bar chart of apples 5, pears 3 and plums 2"'
 
-# Build the Claude Desktop extension from desktop-extension/ (needs Node.js)
-make desktop-extension
-
 # Run any command in the project environment
 make run ARGS="pytest -x"
 
@@ -369,13 +366,11 @@ for, and `tests/test_docstring_examples.py` checks those labels.
 
 ## Releasing
 
-A release goes to PyPI, the MCP Registry, ClawHub and Docker Hub. The Claude
-Desktop extension is attached to the GitHub release, and the Claude Code plugin
-is read straight from `main`. It takes two commands, described in
+A release goes to PyPI, ClawHub and Docker Hub. It takes two commands, described in
 [CONTRIBUTING.md](CONTRIBUTING.md#releasing):
 
 ```bash
-# Set every version number and open a pull request
+# Set the version number and open a pull request
 make release-prepare VERSION=0.5.0
 
 # After it is merged and main passes, publish everywhere (ask first)
