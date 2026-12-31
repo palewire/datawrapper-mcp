@@ -55,7 +55,7 @@ make coverage
 # Check the chart preview renders in a real browser (needs Node.js)
 make browser-test
 
-# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Zizmor, suppression baseline)
+# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Vulture, Zizmor, suppression baseline)
 make check
 
 # Run a command that needs the Datawrapper token from 1Password
@@ -366,7 +366,8 @@ A tagged GitHub release publishes to PyPI, the MCP Registry, ClawHub, and
 Docker Hub — see [CONTRIBUTING.md](CONTRIBUTING.md#what-else-gets-published)
 for the full process. One thing that will NOT happen automatically: bump
 `.claude-plugin/plugin.json`'s `version` field to match the new release tag
-in the same PR. Every other version-bearing file (`server.json`,
+in the same PR. If you forget, the PyPI, MCP Registry and ClawHub releases are
+held back. Every other version-bearing file (`server.json`,
 `openclaw-plugin/package.json`) is bumped by CI in an ephemeral checkout at
 publish time, so their committed values lagging behind is expected and not a
 bug — only `.claude-plugin/plugin.json` is read directly from the repo with

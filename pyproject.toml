@@ -206,6 +206,13 @@ addopts = [
 asyncio_mode = "auto"
 timeout = 60
 xfail_strict = true
+filterwarnings = [
+    # Fail when our own code uses something a library plans to remove.
+    # Warnings from inside other packages are still only reported.
+    "error::DeprecationWarning:(datawrapper_mcp|deployment)",
+    "error::PendingDeprecationWarning:(datawrapper_mcp|deployment)",
+    "error::FutureWarning:(datawrapper_mcp|deployment)",
+]
 markers = [
     "unit: Unit tests",
     "component: Component tests",
@@ -222,6 +229,8 @@ relative_files = true
 omit = ["*/__pycache__/*", "datawrapper_mcp/__main__.py"]
 
 [tool.coverage.report]
+# The only place the minimum is set. CI and `make coverage` both read it.
+fail_under = 95
 exclude_also = [
     "if __name__ == .__main__.:",
 ]

@@ -52,6 +52,7 @@ async def _assert_runs_off_the_event_loop(handler_coro) -> None:
 
 def _mock_chart(**overrides):
     chart = MagicMock()
+    type(chart).model_fields = {}
     chart.chart_id = "abc123"
     chart.title = "Test Chart"
     chart.get_editor_url.return_value = "https://app.datawrapper.de/chart/abc123/edit"

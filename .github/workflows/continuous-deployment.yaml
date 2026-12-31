@@ -119,7 +119,7 @@ jobs:
         name: Run tests
         run: >
           uv run --python ${{ matrix.python }} pytest -sv -m "not integration"
-          --cov --cov-report=term-missing:skip-covered --cov-fail-under=80
+          --cov --cov-report=term-missing:skip-covered
 
   integration-tests:
     name: Integration tests (Docker, HTTP server)
@@ -303,7 +303,16 @@ jobs:
   release:
     name: PyPI release
     runs-on: ubuntu-latest
-    needs: [build]
+    # Nothing is published until every check has passed.
+    needs:
+      - lint-python
+      - static-analysis
+      - test-python
+      - integration-tests
+      - browser-test
+      - mcp-inspector
+      - check-claude-plugin-version
+      - build
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
     permissions:
       id-token: write
@@ -402,7 +411,7 @@ jobs:
           VERSION=${GITHUB_REF#refs/tags/}
           PLUGIN_VERSION=$(jq -r '.version' .claude-plugin/plugin.json)
           if [ "$VERSION" != "$PLUGIN_VERSION" ]; then
-            echo "::error file=.claude-plugin/plugin.json::version is '$PLUGIN_VERSION', but this release is '$VERSION'. Unlike server.json and openclaw-plugin/package.json, nothing bumps this file automatically - open a follow-up PR to update it."
+            echo "::error file=.claude-plugin/plugin.json::version is '$PLUGIN_VERSION', but this release is '$VERSION'. Unlike server.json and openclaw-plugin/package.json, nothing bumps this file automatically. Update it in a PR, then make the release again from the new commit."
             exit 1
           fi
 

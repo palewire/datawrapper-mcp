@@ -60,7 +60,7 @@ async def update_chart(
         try:
             # Build a mapping of aliases to field names
             alias_to_field = {}
-            for field_name, field_info in chart.model_fields.items():
+            for field_name, field_info in chart.__class__.model_fields.items():
                 # Add the field name itself
                 alias_to_field[field_name] = field_name
                 # Add any aliases

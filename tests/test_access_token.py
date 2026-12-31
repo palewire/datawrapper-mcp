@@ -19,6 +19,7 @@ USER_TOKEN = "user_token_xyz"
 def mock_chart():
     """Create a mock chart instance for token-forwarding tests."""
     chart = MagicMock()
+    type(chart).model_fields = {}
     chart.chart_id = "tok_test"
     chart.chart_type = "d3-bars"
     chart.title = "Token Test"
