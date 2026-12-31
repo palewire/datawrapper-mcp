@@ -51,10 +51,10 @@ def check_address(url: str, seconds: float = 8) -> None:
         return
     try:
         address = (parts.hostname, parts.port or 443)
+        context = ssl.create_default_context()
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
         with socket.create_connection(address, seconds) as raw:
-            with ssl.create_default_context().wrap_socket(
-                raw, server_hostname=parts.hostname
-            ):
+            with context.wrap_socket(raw, server_hostname=parts.hostname):
                 return
     except OSError as error:
         raise NotRunError(
