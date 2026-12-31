@@ -49,10 +49,8 @@ LINK_LASTS_SECONDS = 600
 WAIT_SECONDS = 120
 """How long a tool call waits for the person to finish on the page."""
 
-PROMPT = (
-    "Connect your Datawrapper account. The link opens a page on this computer "
-    "where you paste your API token. The token isn't shown in the chat."
-)
+# Kept short because Claude Code cuts off long prompts.
+PROMPT = "Paste your Datawrapper token into a page on this computer, not the chat."
 
 
 def environment_token() -> str | None:
