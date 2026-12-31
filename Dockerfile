@@ -28,6 +28,10 @@ RUN mkdir -p /app/config
 # Expose the server port
 EXPOSE 8501
 
+# The release being built, so the server can report it. Empty for other builds.
+ARG VERSION=""
+ENV DATAWRAPPER_MCP_VERSION=$VERSION
+
 # Set environment variables (can be overridden at runtime)
 ENV MCP_SERVER_HOST="0.0.0.0"
 ENV MCP_SERVER_PORT=8501

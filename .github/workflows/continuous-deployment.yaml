@@ -7,7 +7,8 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Never stop a release halfway through.
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags') }}
 
 permissions:
   contents: read
@@ -292,6 +293,11 @@ jobs:
         name: Build releases
         run: uv build --sdist --wheel
 
+      - id: check-version
+        name: Check that the package has the release's version
+        if: startsWith(github.ref, 'refs/tags')
+        run: ls "dist/datawrapper_mcp-${GITHUB_REF_NAME}-py3-none-any.whl" "dist/datawrapper_mcp-${GITHUB_REF_NAME}.tar.gz"
+
       - id: save
         name: Save artifact
         uses: actions/upload-artifact@v7
@@ -311,7 +317,7 @@ jobs:
       - integration-tests
       - browser-test
       - mcp-inspector
-      - check-claude-plugin-version
+      - check-release-versions
       - build
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
     permissions:
@@ -353,11 +359,6 @@ jobs:
       - name: Authenticate to MCP Registry
         run: ./mcp-publisher login github-oidc
 
-      - name: Update version in server.json
-        run: |
-          VERSION=${GITHUB_REF#refs/tags/}
-          jq --arg v "$VERSION" '.version = $v | .packages[0].version = $v' server.json > server.tmp && mv server.tmp server.json
-
       - name: Publish to MCP Registry
         run: ./mcp-publisher publish
 
@@ -380,11 +381,6 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Update version in openclaw-plugin/package.json
-        run: |
-          VERSION=${GITHUB_REF#refs/tags/}
-          jq --arg v "$VERSION" '.version = $v' openclaw-plugin/package.json > package.tmp && mv package.tmp openclaw-plugin/package.json
-
       - name: Authenticate to ClawHub
         run: npx --yes clawhub@0.23.3 login --token "${{ secrets.CLAWHUB_TOKEN }}"
 
@@ -394,9 +390,10 @@ jobs:
           --family code-plugin --owner palewire
           --source-path openclaw-plugin --wait
 
-  check-claude-plugin-version:
-    name: Check Claude Code plugin version
+  publish-docker:
+    name: Publish to Docker Hub
     runs-on: ubuntu-latest
+    needs: [release]
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
     permissions:
       contents: read
@@ -406,14 +403,69 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Compare .claude-plugin/plugin.json version to the release tag
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and publish the image
+        uses: docker/build-push-action@v7
+        with:
+          push: true
+          build-args: VERSION=${{ github.ref_name }}
+          tags: |
+            palewire/datawrapper-mcp:latest
+            palewire/datawrapper-mcp:${{ github.ref_name }}
+
+  attach-docker-tar:
+    name: Attach the Docker image to the GitHub release
+    runs-on: ubuntu-latest
+    needs: [release]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build the image
+        run: make docker-image VERSION="$GITHUB_REF_NAME"
+
+      - name: Upload it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION=${GITHUB_REF#refs/tags/}
-          PLUGIN_VERSION=$(jq -r '.version' .claude-plugin/plugin.json)
-          if [ "$VERSION" != "$PLUGIN_VERSION" ]; then
-            echo "::error file=.claude-plugin/plugin.json::version is '$PLUGIN_VERSION', but this release is '$VERSION'. Unlike server.json and openclaw-plugin/package.json, nothing bumps this file automatically. Update it in a PR, then make the release again from the new commit."
-            exit 1
-          fi
+          mv datawrapper-mcp.tar "datawrapper-mcp-${GITHUB_REF_NAME}.tar"
+          gh release upload "$GITHUB_REF_NAME" "datawrapper-mcp-${GITHUB_REF_NAME}.tar" --clobber
+
+  check-release-versions:
+    name: Check that version numbers match
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "latest"
+          enable-cache: true
+          cache-dependency-glob: '**/pyproject.toml'
+
+      - name: Compare the version numbers, and the tag on a release
+        env:
+          TAG: ${{ startsWith(github.ref, 'refs/tags') && github.ref_name || '' }}
+        run: uv run --only-group dev python -m scripts.release check --tag "$TAG"
 
   fly-deploy:
     name: Deploy to Fly.io

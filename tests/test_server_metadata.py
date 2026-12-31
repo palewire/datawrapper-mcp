@@ -50,8 +50,19 @@ def test_server_version_reads_the_installed_package():
         assert server_version() == "1.2.3"
 
 
-def test_server_version_falls_back_when_not_installed():
-    """Without package metadata, as in the Docker image, use the fallback."""
+def test_server_version_in_a_released_docker_image(monkeypatch):
+    """The Docker image is told its version when it is built."""
+    monkeypatch.setenv("DATAWRAPPER_MCP_VERSION", "1.2.3")
+    with patch("datawrapper_mcp.utils.version", side_effect=PackageNotFoundError):
+        assert server_version() == "1.2.3"
+
+
+@pytest.mark.parametrize("value", [None, ""])
+def test_server_version_falls_back_when_unknown(monkeypatch, value):
+    """An image built outside a release has an empty version."""
+    monkeypatch.delenv("DATAWRAPPER_MCP_VERSION", raising=False)
+    if value is not None:
+        monkeypatch.setenv("DATAWRAPPER_MCP_VERSION", value)
     with patch("datawrapper_mcp.utils.version", side_effect=PackageNotFoundError):
         assert server_version() == UNKNOWN_VERSION
 
