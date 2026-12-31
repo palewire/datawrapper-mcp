@@ -17,7 +17,7 @@ RUN = $(if $(UV_PYTHON),UV_PYTHON=$(UV_PYTHON)) $(UV) run $(if $(wildcard $(ENV_
 # Also installs the documentation tools.
 RUN_DOCS = $(RUN) --group docs
 
-.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test model-check benchmark install install-all install-dev install-test install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check dead-code-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean update-schema-snapshot hooks clean
+.PHONY: all help bootstrap prune-worktrees run run-with-secrets live-test model-check benchmark install install-all install-dev install-test install-docs docs docs-check linkcheck build-docs serve-docs check verify diff-check lint format-check format fix type-check dependency-check dead-code-check workflow-check suppression-check manifest-check test test-serial test-parallel coverage mcp-apps-host browser-test build package-check package-verify docker-image docker-clean version-check release-prepare release-publish update-schema-snapshot hooks clean
 
 help: ## Show available commands
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z0-9_-]+:.*## / {printf "%-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -59,7 +59,7 @@ install-docs: ## Install dependencies for documentation
 
 all: verify ## Run the complete verification suite
 
-check: diff-check lint format-check type-check dependency-check dead-code-check workflow-check suppression-check ## Run fast, non-mutating code checks
+check: diff-check lint format-check type-check dependency-check dead-code-check workflow-check suppression-check version-check ## Run fast, non-mutating code checks
 
 verify: check test manifest-check build docs-check ## Run all local CI checks
 
@@ -93,6 +93,16 @@ workflow-check: ## Audit GitHub Actions workflows with Zizmor
 
 suppression-check: ## Fail if lint or type-check suppressions grew past the baseline
 	$(RUN) python scripts/check_suppression_inventory.py
+
+version-check: ## Check that every version number matches
+	$(RUN) python -m scripts.release check
+
+release-prepare: ## Open a pull request for a release, for example: make release-prepare VERSION=0.5.0
+	@test -n "$(VERSION)" || { echo "Say which version, such as VERSION=0.5.0"; exit 2; }
+	$(RUN) python -m scripts.release prepare "$(VERSION)"
+
+release-publish: ## Publish the version on main, after checking that it is ready
+	$(RUN) python -m scripts.release publish $(ARGS)
 
 manifest-check: ## Check source distribution contents
 	$(RUN) check-manifest
@@ -133,7 +143,7 @@ package-check: ## Build, install, and import PACKAGE in an isolated environment
 package-verify: package-check coverage ## Run package import and coverage checks
 
 docker-image: ## Build and save the Docker image as a tarball
-	docker build -t datawrapper-mcp --platform linux/amd64 --file Dockerfile .
+	docker build -t datawrapper-mcp --platform linux/amd64 --build-arg VERSION="$(VERSION)" --file Dockerfile .
 	docker save -o datawrapper-mcp.tar datawrapper-mcp:latest
 
 docker-clean: ## Remove the saved Docker image tarball

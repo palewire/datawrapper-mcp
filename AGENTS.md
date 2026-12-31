@@ -55,7 +55,7 @@ make coverage
 # Check the chart preview renders in a real browser (needs Node.js)
 make browser-test
 
-# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Vulture, Zizmor, suppression baseline)
+# Fast, non-mutating checks (Ruff lint/format, ty, Deptry, Vulture, Zizmor, suppression baseline, version numbers)
 make check
 
 # Run a command that needs the Datawrapper token from 1Password
@@ -362,13 +362,18 @@ for, and `tests/test_docstring_examples.py` checks those labels.
 
 ## Releasing
 
-A tagged GitHub release publishes to PyPI, the MCP Registry, ClawHub, and
-Docker Hub — see [CONTRIBUTING.md](CONTRIBUTING.md#what-else-gets-published)
-for the full process. One thing that will NOT happen automatically: bump
-`.claude-plugin/plugin.json`'s `version` field to match the new release tag
-in the same PR. If you forget, the PyPI, MCP Registry and ClawHub releases are
-held back. Every other version-bearing file (`server.json`,
-`openclaw-plugin/package.json`) is bumped by CI in an ephemeral checkout at
-publish time, so their committed values lagging behind is expected and not a
-bug — only `.claude-plugin/plugin.json` is read directly from the repo with
-no publish step to correct it.
+A release goes to PyPI, the MCP Registry, ClawHub and Docker Hub, and the Claude
+Code plugin is read straight from `main`. It takes two commands, described in
+[CONTRIBUTING.md](CONTRIBUTING.md#releasing):
+
+```bash
+# Set every version number and open a pull request
+make release-prepare VERSION=0.5.0
+
+# After it is merged and main passes, publish everywhere (ask first)
+make release-publish
+```
+
+Publishing can't be undone, so never run `make release-publish` unless the user
+asks for that release. It asks a question first; `ARGS=--yes` skips it. Don't
+edit version numbers by hand. `make check` fails if they don't match.
