@@ -83,7 +83,7 @@ async def update_chart(
             # Report every bad setting at once, not just the first.
             raise ConfigError(problems)
 
-    # Stop number labels and years being drawn as something else.
+    # Stop years being drawn as something else.
     LabelFixer(chart, rows).fix()
 
     # Look for likely mistakes. This never blocks the save: some charts do these

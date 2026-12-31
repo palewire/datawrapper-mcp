@@ -248,6 +248,8 @@ async def get_chart_schema(arguments: GetChartSchemaArgs) -> list[TextContent]:
         result["usage"] = "Use these settings in the chart_config of create_chart."
     else:
         result["data"] = chart.type.data_note
+        if chart.type.data_tip:
+            result["tip"] = chart.type.data_tip
         result["sample"] = chart.type.sample.as_dict()
         result["settings"] = chart.summary()
         result["usage"] = (

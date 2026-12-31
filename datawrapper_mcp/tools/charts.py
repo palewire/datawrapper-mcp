@@ -98,7 +98,8 @@ async def create_chart(
         data: The rows, as a list of records such as [{"year": 2020, "sales": 100}],
             a dict of arrays, or a JSON string of either. Do not send CSV text. Only
             for huge tables, and only when the server runs on your own computer, the
-            path of a CSV or JSON file. Layouts: get_guide("data").
+            path of a CSV or JSON file. Put the label column first and send numbers
+            as numbers, not text. Layouts: get_guide("data").
         chart_type: Type of chart to create.
             Bars: bar, stacked_bar, grouped_bar, split_bar, bullet_bar
             Columns: column, stacked_column, grouped_column, multiple_column

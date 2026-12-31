@@ -15,6 +15,24 @@ Do not pass raw CSV text, or file objects.
 Each chart type wants its table laid out differently. get_chart_schema(chart_type)
 shows the layout and a small working sample.
 
+## How Datawrapper reads your table
+
+Datawrapper guesses what each column holds, and draws what it guessed without
+saying so. Most charts come out right when you:
+
+- Put the column of labels first, then the values.
+- Send numbers as plain numbers (1200, not "$1,200"). Put units in the number
+  format or the description.
+- Send percentages as 57.4, not 0.574.
+
+Labels that are all numbers, such as digits or ID codes, can be read as values,
+and the rows come out labeled A, B, C. Years are fine. For other number labels,
+say the label column is text, in chart_config:
+
+{"transformations": {"column_format": [{"column": "Digit", "type": "text"}]}}
+
+Name only the label column there. A column of values marked as text is not drawn.
+
 For a locator_map, each row is one pin: give "longitude" and "latitude" columns
 (in degrees) and an optional "title" column.
 

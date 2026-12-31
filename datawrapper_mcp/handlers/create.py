@@ -52,7 +52,7 @@ async def create_chart(
     # Set data on chart instance
     data.apply_to(chart)
 
-    # Stop number labels and years being drawn as something else.
+    # Stop years being drawn as something else.
     LabelFixer(chart).fix()
 
     # Look for likely mistakes. This never blocks the save: some charts do these

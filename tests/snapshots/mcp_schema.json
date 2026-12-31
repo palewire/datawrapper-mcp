@@ -129,7 +129,7 @@
                 "type": "object"
               }
             ],
-            "description": "The rows, as a list of records such as [{\"year\": 2020, \"sales\": 100}],\na dict of arrays, or a JSON string of either. Do not send CSV text. Only\nfor huge tables, and only when the server runs on your own computer, the\npath of a CSV or JSON file. Layouts: get_guide(\"data\")."
+            "description": "The rows, as a list of records such as [{\"year\": 2020, \"sales\": 100}],\na dict of arrays, or a JSON string of either. Do not send CSV text. Only\nfor huge tables, and only when the server runs on your own computer, the\npath of a CSV or JSON file. Put the label column first and send numbers\nas numbers, not text. Layouts: get_guide(\"data\")."
           },
           "folder": {
             "anyOf": [

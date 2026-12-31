@@ -17,6 +17,35 @@ LOCATOR_MAP_DATA = (
 """The library takes no table for a locator map, but this server makes pins of one."""
 
 
+NUMBER_LABELS_TIP = (
+    'If the labels are numbers other than years, read get_guide("data").'
+)
+"""Shown with the layout of chart types that label rows from a column."""
+
+ROW_LABEL_TYPES = frozenset(
+    {
+        "arrow",
+        "bar",
+        "bullet_bar",
+        "column",
+        "donut",
+        "dot_plot",
+        "election_donut",
+        "grouped_bar",
+        "grouped_column",
+        "multiple_donut",
+        "multiple_pie",
+        "pie",
+        "range_plot",
+        "split_bar",
+        "stacked_bar",
+        "stacked_column",
+        "waterfall",
+    }
+)
+"""The chart types that get the tip about number labels."""
+
+
 @dataclass(frozen=True)
 class ChartType:
     """One chart type the server can create.
@@ -81,6 +110,14 @@ class ChartType:
         paragraphs = (inspect.getdoc(self.chart_class) or "").split("\n\n")
         note = next((text for text in paragraphs if text.startswith("Data:")), "")
         return " ".join(note.removeprefix("Data:").replace("``", "").split())
+
+    @property
+    def data_tip(self) -> str:
+        """A known trap in this type's data, or an empty string.
+
+        Kept apart from ``data_note``, which the short list of types repeats.
+        """
+        return NUMBER_LABELS_TIP if self.name in ROW_LABEL_TYPES else ""
 
     @property
     def sample(self) -> ChartSample:
