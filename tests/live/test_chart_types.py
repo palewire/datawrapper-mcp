@@ -44,7 +44,7 @@ async def test_chart_type_works_against_datawrapper(chart_type: ChartType) -> No
                 "chart_config": {"title": title} | sample.chart_config,
             },
         )
-        chart_id = created.structured_content["state"]["chart_id"]
+        chart_id = created.content[0].text.partition("(ID: ")[2].partition(")")[0]
         try:
             read = await client.call_tool("get_chart", {"chart_id": chart_id})
             assert f'"type": "{name}"' in read.content[0].text

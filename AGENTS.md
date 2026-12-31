@@ -242,6 +242,10 @@ Do NOT pass:
    - Pass through handler results
    - Wrap exceptions in TextContent
 
+Clients that do not say they can show app previews get only text and a picture
+(`preview_result` in `tools/charts.py`). Some, such as Codex in the terminal,
+give the model a reply's structured content in place of the rest.
+
 ### Docstrings
 
 Write Google-style docstrings with `Args`, `Returns` and `Raises` sections.

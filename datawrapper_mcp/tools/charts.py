@@ -18,7 +18,13 @@ from datawrapper_mcp.types import (
     UpdateChartArgs,
 )
 
-from ._common import annotations, can_offer_downloads, warnings_text, with_token
+from ._common import (
+    annotations,
+    can_offer_downloads,
+    can_show_previews,
+    warnings_text,
+    with_token,
+)
 
 
 def preview_result(
@@ -34,6 +40,10 @@ def preview_result(
 ) -> ToolResult:
     """Wrap a chart's result so apps show a preview and others get text and a picture.
 
+    The preview travels as structured content, which some clients give the
+    model in place of the text and picture. So only clients that say they can
+    show previews are sent one, as the MCP Apps standard asks.
+
     Args:
         text: The message for clients that do not show the preview.
         images: The chart's PNG, if one could be made.
@@ -47,12 +57,15 @@ def preview_result(
     Returns:
         The result to send back.
     """
-    from datawrapper_mcp.preview_app import chart_preview_app
-
     image = images[0] if images else None
     fallback: list[TextContent | ImageContent] = [TextContent(type="text", text=text)]
     if image:
         fallback.append(image)
+    if not can_show_previews():
+        return ToolResult(content=fallback)
+
+    from datawrapper_mcp.preview_app import chart_preview_app
+
     return ToolResult(
         content=fallback,
         structured_content=chart_preview_app(
