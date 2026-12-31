@@ -6,13 +6,14 @@ from pathlib import Path
 import click
 
 from .chart_server import IMAGE
-from .harnesses import run_program
+from .harnesses import NotRunError, run_program
 from .models import MODELS
 from .render import Renderer
 from .results import ResultStore
 from .runner import RUNS, Runner
 from .site import SiteBuilder
 from .tasks import load_tasks
+from .try_prompt import PromptTry
 
 REVIEWED = RUNS / "review"
 
@@ -92,6 +93,37 @@ def render(again: bool, review: bool) -> None:
         renderer = Renderer(store, REVIEWED / "images", report=click.echo)
     if failed := renderer.render(again):
         raise click.ClickException(f"{failed} charts could not be drawn.")
+
+
+@cli.command(
+    "try",
+    help="Give one prompt to a real model and save a picture of its chart. Uses "
+    "your accounts. Run it with: make try ARGS='\"your prompt\"'",
+)
+@click.argument("prompt")
+@click.option(
+    "--model",
+    "model_key",
+    default="sonnet",
+    show_default=True,
+    type=click.Choice([m.key for m in MODELS]),
+)
+@click.option("--keep", is_flag=True, help="Leave the draft in your account.")
+def try_prompt(prompt: str, model_key: str, keep: bool) -> None:
+    """Give one prompt to a real model.
+
+    Raises:
+        ClickException: The model's command is missing, or the model could not
+            be reached.
+    """
+    model = next(m for m in MODELS if m.key == model_key)
+    command = "codex" if model.harness == "codex" else "claude"
+    if shutil.which(command) is None:
+        raise click.ClickException(f"The {command} command is not installed.")
+    try:
+        PromptTry(model, keep=keep, report=click.echo).run(prompt)
+    except NotRunError as error:
+        raise click.ClickException(f"The model never ran: {error}") from error
 
 
 @cli.command()
