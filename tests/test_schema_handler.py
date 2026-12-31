@@ -250,3 +250,9 @@ def test_sample_makes_a_valid_chart(chart_type):
         if setting.endswith(("_column", "_columns")):
             names = value if isinstance(value, list) else [value]
             assert set(names) <= set(sample.data)
+
+
+@pytest.mark.parametrize(("name", "tipped"), [("bar", True), ("line", False)])
+def test_the_number_label_tip_is_only_for_charts_with_row_labels(name, tipped):
+    """A line chart's first column is an axis, not a set of labels."""
+    assert ('get_guide("data")' in CHART_TYPES.get(name).data_tip) is tipped
