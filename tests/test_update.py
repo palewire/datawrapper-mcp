@@ -1,7 +1,7 @@
 """Tests for update_chart validation."""
 
 import copy
-from unittest.mock import MagicMock, PropertyMock, patch
+from unittest.mock import MagicMock, patch
 
 import pytest
 from datawrapper import BarChart, Datawrapper, LineChart
@@ -240,7 +240,9 @@ async def test_update_invalid_config_raises_helpful_value_error(
     from datawrapper_mcp.handlers.update import update_chart
 
     mock_chart = mock_get_chart.return_value
-    type(mock_chart).model_fields = PropertyMock(side_effect=RuntimeError("boom"))
+    broken_fields = MagicMock()
+    broken_fields.items.side_effect = RuntimeError("boom")
+    mock_chart.__class__ = type("BrokenChart", (), {"model_fields": broken_fields})
 
     arguments = {"chart_id": "test123", "chart_config": {"title": "New Title"}}
 

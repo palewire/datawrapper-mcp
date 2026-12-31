@@ -19,7 +19,7 @@ uv run pre-commit install
 ```
 
 Run the fast, non-mutating checks (Ruff lint/format, `ty` static typing,
-Deptry dependency checks, Zizmor workflow audits).
+Deptry dependency checks, Vulture unused code checks, Zizmor workflow audits).
 
 ```sh
 make check
@@ -188,4 +188,4 @@ A single tagged release also publishes this package to the [MCP Registry](https:
 | `openclaw-plugin/package.json`    | ClawHub / OpenClaw plugin                | Same as `server.json` — CI bumps its own ephemeral copy before publishing. The committed value drifting behind the latest release is expected. |
 | `.claude-plugin/plugin.json`      | Claude Code plugin marketplace          | **Manual.** Nothing bumps this file automatically, and it's read directly from the repo — a stale version here is a real, user-visible bug, not cosmetic drift. Bump it in the same PR that prepares a release. |
 
-If you forget the last one, CI will fail the `check-claude-plugin-version` job on the tag push (it doesn't block the PyPI/MCP Registry/ClawHub publishes, which don't depend on that file) — fix it with a follow-up PR bumping `.claude-plugin/plugin.json`'s `version` field to match the release tag.
+If you forget the last one, CI will fail the `check-claude-plugin-version` job on the tag push, and nothing will go to PyPI, the MCP Registry or ClawHub. Those three wait for every check in that workflow to pass. Docker Hub and the Docker tar don't wait, because separate workflows publish them. To fix it, merge a PR that sets `.claude-plugin/plugin.json`'s `version` field to the next version number, then make a new release with that number. Don't reuse the old number: Docker may already have published it, and one number should never mean two different builds.
