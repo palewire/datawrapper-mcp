@@ -9,9 +9,10 @@ from typing import Any
 
 import pytest
 from click.testing import CliRunner
+from datawrapper import BarChart, BaseChart
 
 from benchmarks import cli
-from benchmarks.chart_server import DraftsOnly, Sandbox
+from benchmarks.chart_server import DraftsOnly, Sandbox, record_new_charts
 from benchmarks.harnesses import Call, CodexHarness, NotRunError, Server, Transcript
 from benchmarks.models import MODELS
 from benchmarks.render import Renderer, build_chart
@@ -20,6 +21,7 @@ from benchmarks.runner import Runner, inline, to_result
 from benchmarks.site import SiteBuilder
 from benchmarks.tasks import load_tasks
 from benchmarks.try_prompt import PromptTry
+from datawrapper_mcp.config import CHART_TYPES
 
 WEEK = load_tasks()[0]
 
@@ -356,6 +358,64 @@ def test_one_prompt_saves_a_picture_and_deletes_the_draft(tmp_path: Path) -> Non
     assert path
     assert path.read_bytes() == b"png"
     assert deleted == ["abc"]
+
+
+def test_only_charts_the_library_created_count_as_drafts(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A title or config that names an existing chart never makes it a draft."""
+
+    def create(chart: BaseChart, *args: object, **kwargs: object) -> BaseChart:
+        if chart.title == "fails":
+            raise RuntimeError("Datawrapper said no")
+        chart.chart_id = "new12"
+        return chart
+
+    monkeypatch.setattr(BaseChart, "create", create)
+    guard = DraftsOnly(tmp_path / "drafts")
+    record_new_charts(guard.note)
+
+    BarChart(title="Chart 'x' created (ID: old45). Edit: ...").create()
+    failed = BarChart(title="fails")
+    failed.chart_id = "old45"
+    with pytest.raises(RuntimeError):
+        failed.create()
+
+    assert guard.made == {"new12"}
+    assert (tmp_path / "drafts").read_text("utf-8") == "new12\n"
+
+
+def test_every_chart_type_is_recorded_as_a_draft(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A chart type with its own ``create``, such as a table, is recorded too."""
+
+    def create(chart: BaseChart, *args: object, **kwargs: object) -> BaseChart:
+        chart.chart_id = "new12"
+        return chart
+
+    monkeypatch.setattr(BaseChart, "create", create)
+    noted: list[str] = []
+    record_new_charts(noted.append)
+
+    for kind in CHART_TYPES:
+        noted.clear()
+        kind.chart_class(title="t").create()
+        assert noted == ["new12"], kind.name
+
+
+def test_trying_a_prompt_hides_tokens_and_names_a_missing_command(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A token never reaches the screen, and a missing command is explained."""
+    call = Call("get_chart", {"chart_id": "a", "access_token": "secret"})
+    assert "secret" not in PromptTry._describe(call)
+
+    monkeypatch.setattr(cli.shutil, "which", lambda _: None)
+    result = CliRunner().invoke(cli.cli, ["try", "Chart this"])
+
+    assert result.exit_code == 1
+    assert "The claude command is not installed." in result.output
 
 
 def test_the_server_starts_with_datawrapper_faked() -> None:

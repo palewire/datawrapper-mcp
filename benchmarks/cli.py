@@ -113,9 +113,13 @@ def try_prompt(prompt: str, model_key: str, keep: bool) -> None:
     """Give one prompt to a real model.
 
     Raises:
-        ClickException: The model could not be reached.
+        ClickException: The model's command is missing, or the model could not
+            be reached.
     """
     model = next(m for m in MODELS if m.key == model_key)
+    command = "codex" if model.harness == "codex" else "claude"
+    if shutil.which(command) is None:
+        raise click.ClickException(f"The {command} command is not installed.")
     try:
         PromptTry(model, keep=keep, report=click.echo).run(prompt)
     except NotRunError as error:

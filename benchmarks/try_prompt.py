@@ -222,7 +222,8 @@ class PromptTry:
             >>> PromptTry._describe(Call("get_guide", {"name": "data"}))
             'get_guide {"name": "data"}'
         """
-        line = f"{call.name} {json.dumps(call.arguments, ensure_ascii=False)}"
+        shown = {k: v for k, v in call.arguments.items() if k != "access_token"}
+        line = f"{call.name} {json.dumps(shown, ensure_ascii=False)}"
         return f"{line}\n  error: {call.error}" if call.error else line
 
     def _clean(self) -> None:

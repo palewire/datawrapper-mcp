@@ -13,9 +13,10 @@ Run as: python chart_server.py CHECKOUT DATA OUT [DRAFTS]
 import os
 import sys
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 from fastmcp.exceptions import ToolError
 from fastmcp.server.middleware import CallNext, Middleware, MiddlewareContext
@@ -246,16 +247,71 @@ class DraftsOnly(Middleware):
         arguments.pop("access_token", None)
         if reason := self.refusal(context.message.name, arguments):
             raise ToolError(reason)
-        result = cast("ToolResult", await call_next(context))
-        if context.message.name == "create_chart":
-            # Imported here because the server runs this file as a script.
-            from benchmarks.harnesses import created_id
+        return cast("ToolResult", await call_next(context))
 
-            if chart_id := created_id(result.content):
-                self.made.add(chart_id)
-                with self.drafts.open("a", encoding="utf-8") as listed:
-                    listed.write(f"{chart_id}\n")
-        return result
+    def note(self, chart_id: str) -> None:
+        """List a chart as a draft this model made.
+
+        Args:
+            chart_id: The ID Datawrapper gave the new chart.
+
+        Examples:
+            >>> import tempfile
+            >>> with tempfile.TemporaryDirectory() as folder:
+            ...     guard = DraftsOnly(Path(folder, "drafts"))
+            ...     guard.note("abc12")
+            ...     guard.made
+            {'abc12'}
+        """
+        self.made.add(chart_id)
+        with self.drafts.open("a", encoding="utf-8") as listed:
+            listed.write(f"{chart_id}\n")
+
+
+def record_new_charts(note: Callable[[str], None]) -> None:
+    """Report the ID of every chart the library creates from now on.
+
+    The ID comes from the chart object, never from a reply's words. A reply
+    repeats the chart's title, which the model writes and could use to pass off
+    an existing chart as its own draft.
+
+    Args:
+        note: Called with each new chart's ID.
+
+    Examples:
+        The benchmark's server calls this once, before serving::
+
+            record_new_charts(DraftsOnly(Path("drafts")).note)
+    """
+    from datawrapper.charts.base import BaseChart
+
+    create = cast("Callable[..., BaseChart]", BaseChart.create)
+
+    def create_and_note(chart: BaseChart, *args: object, **kwargs: object) -> BaseChart:
+        """Create the chart, then report its ID.
+
+        Args:
+            chart: The chart to create.
+            *args: Passed to the library.
+            **kwargs: Passed to the library.
+
+        Returns:
+            What the library returns.
+
+        Examples:
+            It takes the place of the library's method::
+
+                chart.create()
+        """
+        # A config may arrive with an ID already filled in, which is not ours.
+        before = chart.chart_id
+        try:
+            return create(chart, *args, **kwargs)
+        finally:
+            if chart.chart_id and chart.chart_id != before:
+                note(chart.chart_id)
+
+    BaseChart.create = cast("Any", create_and_note)
 
 
 class TextAndPicture(Middleware):
@@ -322,7 +378,9 @@ def main(
     sandbox = Sandbox(data.resolve(), out.resolve())
     mcp.add_middleware(KeepFilesInside(sandbox))
     if drafts is not None:
-        mcp.add_middleware(DraftsOnly(drafts))
+        guard = DraftsOnly(drafts)
+        record_new_charts(guard.note)
+        mcp.add_middleware(guard)
     if not plain:
         mcp.add_middleware(TextAndPicture())
         mcp.tool(sandbox.run_python)
