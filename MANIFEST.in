@@ -35,4 +35,5 @@ prune benchmarks/runs
 recursive-include scripts *.py *.json *.sh
 recursive-include .claude-plugin *
 recursive-include openclaw-plugin *
+recursive-include desktop-extension *
 recursive-include tests *.json *.py

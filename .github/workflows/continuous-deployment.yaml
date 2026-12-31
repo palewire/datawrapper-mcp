@@ -127,7 +127,7 @@ jobs:
           --cov --cov-report=term-missing:skip-covered
 
   integration-tests:
-    name: Integration tests (Docker, HTTP server)
+    name: Integration tests (Docker, HTTP server, desktop extension)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -153,6 +153,12 @@ jobs:
       - id: install-python-dependencies
         name: Install Python dependencies
         run: uv sync --group test --locked
+
+      - id: setup-node
+        name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
 
       - id: tests
         name: Run integration tests
@@ -449,6 +455,41 @@ jobs:
         run: |
           mv datawrapper-mcp.tar "datawrapper-mcp-${GITHUB_REF_NAME}.tar"
           gh release upload "$GITHUB_REF_NAME" "datawrapper-mcp-${GITHUB_REF_NAME}.tar" --clobber
+
+  attach-desktop-extension:
+    name: Attach the Claude Desktop extension to the GitHub release
+    runs-on: ubuntu-latest
+    needs: [release]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags')
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: "latest"
+          enable-cache: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Build the extension
+        run: make desktop-extension
+
+      - name: Check that it holds this release's version of the server
+        run: ls "build/desktop-extension/datawrapper_mcp-${GITHUB_REF_NAME}-py3-none-any.whl"
+
+      - name: Upload it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" build/datawrapper-mcp.mcpb --clobber
 
   check-clawhub-publish:
     name: Try out the ClawHub publish
