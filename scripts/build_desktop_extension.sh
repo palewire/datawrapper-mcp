@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
 # Build the Claude Desktop extension from desktop-extension/ and this checkout.
 #
-# The finished file is build/datawrapper-mcp.mcpb. It holds the server and a list
-# of the exact packages it needs. Claude Desktop downloads those at install time.
+# The finished file is datawrapper-mcp.mcpb, in build/ unless you name another
+# folder. It holds the server and a list of the exact packages it needs. Claude
+# Desktop downloads those at install time.
 #
 # Usage: make desktop-extension
+#        scripts/build_desktop_extension.sh [output folder, as a full path]
 set -euo pipefail
 
 MCPB=@anthropic-ai/mcpb@2.1.2
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
 uv="${UV:-uv}"
-folder="$root/build/desktop-extension"
-constraints="$root/build/desktop-extension-constraints.txt"
-bundle="$root/build/datawrapper-mcp.mcpb"
+output="${1:-$root/build}"
+folder="$output/desktop-extension"
+constraints="$output/desktop-extension-constraints.txt"
+bundle="$output/datawrapper-mcp.mcpb"
 
 rm -rf "$folder" "$bundle"
 mkdir -p "$folder"

@@ -25,10 +25,12 @@ ROOT = Path(__file__).resolve().parents[2]
 def extension(tmp_path_factory):
     """Build the extension and unpack it somewhere new, as Claude Desktop would."""
     script = ROOT / "scripts/build_desktop_extension.sh"
-    built = subprocess.run([str(script)], capture_output=True, text=True)
+    # A folder of its own, so test workers running at once can't disturb each other.
+    output = tmp_path_factory.mktemp("build")
+    built = subprocess.run([script, output], capture_output=True, text=True)
     assert built.returncode == 0, built.stdout + built.stderr
     folder = tmp_path_factory.mktemp("extension")
-    with zipfile.ZipFile(ROOT / "build/datawrapper-mcp.mcpb") as bundle:
+    with zipfile.ZipFile(output / "datawrapper-mcp.mcpb") as bundle:
         bundle.extractall(folder)
     return folder
 
