@@ -2,6 +2,32 @@
 
 Detailed setup instructions for each supported MCP client, plus Docker and Kubernetes deployment.
 
+## Connecting without a token in your settings (new)
+
+From version 0.5.0, you can leave the token out when the server runs on your own
+computer. Add the server with no `DATAWRAPPER_ACCESS_TOKEN`. In Claude Code:
+
+```bash
+claude mcp add datawrapper --scope user -- uvx datawrapper-mcp
+```
+
+The first time you ask for something that needs Datawrapper, you get a link to a
+page that runs on your own computer. Paste your
+[Datawrapper API token](https://app.datawrapper.de/account/api-tokens) there, not
+in the chat. Some apps, such as Claude Code, show a prompt that opens the link.
+Others show it in the chat. The link works once and lasts 10 minutes.
+
+The token is saved in your computer's keychain, so you aren't asked again. If the
+keychain can't be used, the token lasts until the server stops. A token in your
+settings is always used first. To remove the saved token on a Mac:
+
+```bash
+security delete-generic-password -s datawrapper-mcp
+```
+
+This is new. If it doesn't work for you, please say so on
+[issue #78](https://github.com/palewire/datawrapper-mcp/issues/78).
+
 ## Keeping your token in 1Password
 
 The examples in this guide put your Datawrapper token in a settings file. If you
@@ -255,8 +281,10 @@ claude plugin marketplace add palewire/datawrapper-mcp
 claude plugin install datawrapper-mcp@datawrapper-mcp
 ```
 
-Set `DATAWRAPPER_ACCESS_TOKEN` in your environment before starting Claude
-Code. On macOS, a GUI-launched app (not started from a terminal) won't see
+From version 0.5.0, the server
+[asks for your token](#connecting-without-a-token-in-your-settings-new) the first
+time it needs it. Or set `DATAWRAPPER_ACCESS_TOKEN` in your environment before
+starting Claude Code. On macOS, a GUI-launched app (not started from a terminal) won't see
 a variable set in your shell profile — run `launchctl setenv
 DATAWRAPPER_ACCESS_TOKEN your-token-here` once, then fully quit and
 relaunch the app. See [`.claude-plugin/`](.claude-plugin/) in this

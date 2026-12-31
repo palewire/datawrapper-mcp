@@ -1,6 +1,7 @@
 """Ask Datawrapper whether a token works."""
 
 import asyncio
+import logging
 from enum import Enum
 
 from datawrapper import Datawrapper
@@ -8,7 +9,9 @@ from datawrapper.exceptions import FailedRequestError
 from pydantic import SecretStr
 
 CHARTS_URL = "https://api.datawrapper.de/v3/charts"
-TIMEOUT_SECONDS = 10
+TIMEOUT_SECONDS = 30
+
+logger = logging.getLogger("datawrapper_mcp")
 
 
 class TokenStatus(Enum):
@@ -51,14 +54,23 @@ class TokenCheck:
         """
         client = Datawrapper(access_token=token.get_secret_value())
         try:
-            client.get(CHARTS_URL, params={"limit": 1}, timeout=TIMEOUT_SECONDS)
+            # Only the person's own charts. An account in big teams can see so many
+            # that listing them all may be slow.
+            client.get(
+                CHARTS_URL,
+                params={"userId": "me", "limit": 1},
+                timeout=TIMEOUT_SECONDS,
+            )
         except FailedRequestError as error:
             if error.status_code == 401:
                 return TokenStatus.REJECTED
             if error.status_code == 403:
                 return TokenStatus.MISSING_SCOPES
+            logger.warning("Token check failed: status %s", error.status_code)
             return TokenStatus.UNREACHABLE
         # The network failed, or the reply made no sense.
-        except (OSError, ValueError, KeyError):
+        except (OSError, ValueError, KeyError) as error:
+            # Only the kind of error, in case its text repeats something private.
+            logger.warning("Token check failed: %s", type(error).__name__)
             return TokenStatus.UNREACHABLE
         return TokenStatus.WORKS

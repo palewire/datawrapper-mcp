@@ -2,9 +2,46 @@
 
 from unittest.mock import MagicMock, patch
 
+import keyring
 import pandas as pd
 import pytest
 from datawrapper import BarChart
+from keyring.backend import KeyringBackend
+
+
+class MemoryKeychain(KeyringBackend):
+    """A stand-in for the computer's keychain that forgets everything."""
+
+    priority = 1
+
+    def __init__(self):
+        super().__init__()
+        self.saved = {}
+
+    def get_password(self, service, username):
+        return self.saved.get((service, username))
+
+    def set_password(self, service, username, password):
+        self.saved[service, username] = password
+
+    def delete_password(self, service, username):
+        self.saved.pop((service, username), None)
+
+
+@pytest.fixture(autouse=True)
+def memory_keychain():
+    """Keep every test away from the real keychain of whoever runs it."""
+    real = keyring.get_keyring()
+    fake = MemoryKeychain()
+    keyring.set_keyring(fake)
+    yield fake
+    keyring.set_keyring(real)
+
+
+@pytest.fixture(autouse=True)
+def stand_in_token(monkeypatch):
+    """Set a token, so the server doesn't stop to ask for one."""
+    monkeypatch.setenv("DATAWRAPPER_ACCESS_TOKEN", "stand-in-token")
 
 
 @pytest.fixture

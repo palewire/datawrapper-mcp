@@ -8,6 +8,7 @@ import os
 from fastmcp import FastMCP
 
 from .icon import server_icon
+from .local_token import LocalTokenMiddleware
 from .middleware import (
     BearerTokenMiddleware,
     ErrorHandlingMiddleware,
@@ -40,7 +41,8 @@ TOKEN_TOOLS = frozenset(
 # Order matters: the first entry is outermost (runs first on the way in, last
 # on the way out), so ErrorHandlingMiddleware wraps everything below it,
 # BearerTokenMiddleware injects the token before RateLimitingMiddleware keys
-# off it, and TimingMiddleware sits innermost to time the tool call alone.
+# off it, LocalTokenMiddleware asks for a token when a server on someone's own
+# computer has none, and TimingMiddleware sits innermost to time the tool call alone.
 mcp = FastMCP(
     "datawrapper-mcp",
     # Report our own version to clients, not FastMCP's.
@@ -54,6 +56,7 @@ mcp = FastMCP(
         ErrorHandlingMiddleware(),
         BearerTokenMiddleware(inject_for=TOKEN_TOOLS),
         RateLimitingMiddleware(max_calls=200, period=60),
+        LocalTokenMiddleware(tools=TOKEN_TOOLS),
         TimingMiddleware(),
     ],
 )
