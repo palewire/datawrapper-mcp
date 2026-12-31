@@ -9,6 +9,9 @@ datawrapper>=3.0.0
 cryptography>=43
 pydantic>=2.11
 
+# Imported at startup, though hosted servers never save a token
+keyring>=25
+
 # Data manipulation
 pandas>=3.1.2
 
