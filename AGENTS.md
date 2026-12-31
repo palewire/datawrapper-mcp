@@ -99,6 +99,8 @@ datawrapper_mcp/
 ├── errors.py            # ConfigError: plain-language config problems
 ├── setting_hints.py     # What to suggest for commonly mistaken setting names
 ├── folders.py           # Folders: find a folder by its path
+├── local_token.py       # Asks for a token on a page on the person's own computer
+├── local_token_page.py  # What that page says
 ├── preview_app.py       # Chart preview shown inside apps such as Claude
 ├── utils.py             # Server version lookup
 ├── sign_in/             # Sign-in page for hosted servers (see deployment/app.py)
@@ -151,7 +153,9 @@ uses that token to authenticate with the Datawrapper API, meaning all charts are
 created and owned by the token holder's account.
 
 **Over stdio** (the server runs on your own computer): when omitted, the server
-uses its `DATAWRAPPER_ACCESS_TOKEN` environment variable.
+uses its `DATAWRAPPER_ACCESS_TOKEN` environment variable. If that is missing too,
+`LocalTokenMiddleware` uses the token saved in the computer's keychain, or gives
+the person a link to a page on their own computer where they paste one.
 
 **Over HTTP**: every tool that touches Datawrapper needs the caller's own token,
 and the server never uses its own `DATAWRAPPER_ACCESS_TOKEN`. Pass the token via
@@ -285,7 +289,7 @@ dw.get_chart()
 
 - All tools accept an optional `access_token` parameter for per-request authentication
 - When `access_token` is provided, it is passed directly to the library's API methods
-- Over stdio, when omitted, the library falls back to the `DATAWRAPPER_ACCESS_TOKEN` environment variable
+- Over stdio, when omitted, the library falls back to the `DATAWRAPPER_ACCESS_TOKEN` environment variable, which `LocalTokenMiddleware` fills in from the keychain or the token page
 - Over HTTP (`utils.is_hosted()`), the middleware refuses calls with no token, so that fallback is never reached
 - Never log or include tokens in error messages
 
