@@ -1,4 +1,4 @@
-"""Fix labels Datawrapper would draw wrong because of how it reads a column."""
+"""Fix years Datawrapper would draw wrong because it reads them as dates."""
 
 import re
 from dataclasses import dataclass
@@ -9,7 +9,6 @@ from datawrapper import (
     DotPlot,
     RangePlot,
     ScatterPlot,
-    TableChart,
 )
 from datawrapper.charts import BaseChart
 from datawrapper.charts.models.transforms import ColumnFormat, Transform
@@ -20,12 +19,11 @@ NUMBER_FORMAT = re.compile(r"[0#,.\[\]]+")
 
 @dataclass
 class LabelFixer:
-    """Change a chart's settings so its labels come out as written.
+    """Change a chart's settings so its years come out as written.
 
-    Datawrapper guesses what each column holds. It reads a column of numbers
-    where the row labels belong as values, and labels the rows A, B, C. It
-    reads a column of years as dates, and then draws a number format such as
-    "0" as the text "0". Both were checked against Datawrapper itself.
+    Datawrapper guesses what each column holds. It reads a column of years as
+    dates, and then draws a number format such as "0" as the text "0". This
+    was checked against Datawrapper itself.
 
     Attributes:
         chart: The chart. It is changed in place.
@@ -33,18 +31,18 @@ class LabelFixer:
             update sends only settings.
 
     Examples:
-        >>> from datawrapper import BarChart
-        >>> chart = BarChart(data=pd.DataFrame({"Digit": ["0"], "n": [1]}))
+        >>> from datawrapper import LineChart
+        >>> chart = LineChart(data=pd.DataFrame({"year": [1990]}), x_grid_format="0")
         >>> LabelFixer(chart).fix()
-        >>> chart.transformations.column_format.formats[0].type
-        'text'
+        >>> chart.x_grid_format
+        'YYYY'
     """
 
     chart: BaseChart
     table: pd.DataFrame | None = None
 
     def fix(self) -> None:
-        """Make both kinds of fix.
+        """Make the fix that suits the chart type.
 
         Returns:
             None.
@@ -58,42 +56,10 @@ class LabelFixer:
         data = self.chart.data if self.table is None else self.table
         if not isinstance(data, pd.DataFrame) or data.empty:
             return
-        self._keep_row_labels(data)
         if isinstance(self.chart, DotPlot | RangePlot | ArrowChart):
             self._year_values(data)
         else:
             self._year_axes(data)
-
-    def _keep_row_labels(self, data: pd.DataFrame) -> None:
-        """Mark a column of number labels as text.
-
-        Years are left alone, since they are drawn correctly. So are tables and
-        scatter plots, and charts whose first column is a number axis.
-
-        Args:
-            data: The chart's table.
-
-        Returns:
-            None.
-
-        Examples:
-            >>> from datawrapper import TableChart
-            >>> chart = TableChart()
-            >>> LabelFixer(chart)._keep_row_labels(pd.DataFrame({"a": [1]}))
-            >>> chart.transformations.column_format.formats
-            []
-        """
-        kind = self.chart.chart_type
-        if isinstance(self.chart, TableChart | ScatterPlot):
-            return
-        if any(word in kind for word in ("line", "area", "dual", "map")):
-            return
-        name = getattr(self.chart, "label_column", None) or str(data.columns[0])
-        if name not in data.columns or name == getattr(self.chart, "bar_column", None):
-            return
-        column = pd.Series(data[name])
-        if self._numbers(column) is not None and not self._are_years(column):
-            self._set_type(name, "text")
 
     def _year_values(self, data: pd.DataFrame) -> None:
         """Have years on a value axis read as numbers, not dates.
@@ -184,7 +150,7 @@ class LabelFixer:
 
         Args:
             name: The column.
-            kind: "text" or "number".
+            kind: The type, such as "number".
 
         Returns:
             None.
@@ -192,7 +158,7 @@ class LabelFixer:
         Examples:
             >>> from datawrapper import BarChart
             >>> chart = BarChart()
-            >>> LabelFixer(chart)._set_type("a", "text")
+            >>> LabelFixer(chart)._set_type("a", "number")
             >>> chart.transformations.column_format.formats[0].column
             'a'
         """

@@ -269,12 +269,12 @@ def test_renderer_never_reads_a_file_named_in_a_chart() -> None:
 
 
 def test_pictures_get_the_same_label_fixes_as_the_server() -> None:
-    """A column of digits stays text, so it is not drawn as A, B, C."""
-    arguments = {"chart_type": "bar", "data": [{"Digit": "0", "n": 1}]}
+    """A number format on an axis of years becomes a year format."""
+    arguments = {"chart_type": "line", "data": [{"Year": 1990, "n": 1}]}
 
-    chart: Any = build_chart(arguments | {"chart_config": {}})
+    chart: Any = build_chart(arguments | {"chart_config": {"x_grid_format": "0"}})
 
-    assert chart.transformations.column_format.formats[0].type == "text"
+    assert chart.x_grid_format == "YYYY"
 
 
 def test_every_saved_chart_can_still_be_built() -> None:

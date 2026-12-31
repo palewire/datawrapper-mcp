@@ -1,22 +1,14 @@
-"""Tests for the fixes to labels Datawrapper would draw wrong."""
+"""Tests for the fixes to years Datawrapper would draw wrong."""
 
 from unittest.mock import AsyncMock
 
 import pandas as pd
 import pytest
-from datawrapper import (
-    BarChart,
-    ColumnChart,
-    DotPlot,
-    LineChart,
-    ScatterPlot,
-    TableChart,
-)
+from datawrapper import DotPlot, LineChart, ScatterPlot
 
 from datawrapper_mcp.handlers.update import update_chart
 from datawrapper_mcp.label_fixes import LabelFixer
 
-DIGITS = pd.DataFrame({"Digit": ["0", "1"], "Difference": [-41, 26]})
 YEARS = pd.DataFrame({"Year": [1990, 2024], "value": [10, 44]})
 FIRSTS = pd.DataFrame({"Country": ["Spain", "Italy"], "First": [1970, 2013]})
 
@@ -24,43 +16,6 @@ FIRSTS = pd.DataFrame({"Country": ["Spain", "Italy"], "First": [1970, 2013]})
 def types(chart):
     """Read the column types a chart was given."""
     return {f.column: f.type for f in chart.transformations.column_format.formats}
-
-
-@pytest.mark.parametrize("chart_class", [BarChart, ColumnChart])
-def test_number_labels_are_marked_as_text(chart_class):
-    """Otherwise the rows are labeled A, B, C."""
-    chart = chart_class(data=DIGITS)
-
-    LabelFixer(chart).fix()
-
-    assert types(chart) == {"Digit": "text"}
-    sent = chart.serialize_model()["metadata"]["data"]["column-format"]
-    assert sent["Digit"]["type"] == "text"
-
-
-@pytest.mark.parametrize("chart_class", [TableChart, LineChart])
-def test_tables_and_number_axes_keep_their_numbers(chart_class):
-    """Their first column is not a set of row labels."""
-    chart = chart_class(data=DIGITS)
-
-    LabelFixer(chart).fix()
-
-    assert types(chart) == {}
-
-
-def test_year_labels_and_a_chosen_type_are_left_alone():
-    """Years draw correctly, and what the caller chose wins."""
-    years = BarChart(data=YEARS)
-    chosen = BarChart(
-        data=DIGITS,
-        transformations={"column_format": [{"column": "Digit", "type": "number"}]},
-    )
-
-    LabelFixer(years).fix()
-    LabelFixer(chosen).fix()
-
-    assert types(years) == {}
-    assert types(chosen) == {"Digit": "number"}
 
 
 @pytest.mark.parametrize("number_format", ["0", "0,0.00"])
