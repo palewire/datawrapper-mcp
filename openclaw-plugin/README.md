@@ -5,10 +5,7 @@ maps and tables that look good on any website, used by newsrooms around the worl
 
 This plugin lets your AI assistant build, update and publish Datawrapper charts for you, right from a chat.
 
-> **Status: early and experimental.** This ClawHub listing is under active
-> development and behavior can change between releases. See the known issue
-> below before assuming "enabled" in the Control UI means the server is
-> actually running.
+> **Status: early and experimental.** Behavior can change between releases.
 
 ## What you need
 
@@ -26,15 +23,20 @@ After installing the plugin in the Control UI:
 1. Go to **Settings > Secrets** and add a new entry named
    `DATAWRAPPER_ACCESS_TOKEN` with your API token as the value
 2. Restart the gateway when prompted
-3. Run `openclaw doctor --fix` to confirm the server actually started —
-   see the known issue below before assuming "enabled" means it's running
+3. Ask your assistant to check the Datawrapper connection
 
-## Known issue: may not load on restart
+## If it doesn't start
 
-This plugin only declares a static `mcpServers` entry, which can get
-silently excluded from OpenClaw's gateway startup plan
-([openclaw/openclaw#117243](https://github.com/openclaw/openclaw/issues/117243)).
-If `openclaw doctor --fix` shows the server isn't running, use the manual
-`mcp.servers` configuration in
-[INSTALLATION.md](https://github.com/palewire/datawrapper-mcp/blob/main/INSTALLATION.md#openclaw)
-instead, which bypasses the plugin loader and isn't affected.
+Run this to see the error from the server, if there is one. A missing `uvx` is
+the most common cause.
+
+```bash
+openclaw doctor --lint --json --only core/doctor/runtime-tool-schemas
+```
+
+Versions 0.4.0 and earlier of this plugin could be left out when OpenClaw
+started. If you have one of those, update it with
+`openclaw plugins update datawrapper-mcp`.
+
+You can also skip the plugin and add the server to your settings by hand. See
+[INSTALLATION.md](https://github.com/palewire/datawrapper-mcp/blob/main/INSTALLATION.md#openclaw).
