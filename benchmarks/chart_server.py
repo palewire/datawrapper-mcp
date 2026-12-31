@@ -312,7 +312,7 @@ def main(
     """
     sys.path.insert(0, str(checkout))
     # Imported here so they come from the checkout being served.
-    from tests.model.fake_server import fake_datawrapper
+    from benchmarks.fake_datawrapper import fake_datawrapper
 
     if drafts is None:
         fake_datawrapper()

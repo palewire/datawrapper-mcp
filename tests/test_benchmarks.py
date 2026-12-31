@@ -1,6 +1,9 @@
 """The benchmark package, with no model, network, Docker or Datawrapper calls."""
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -353,3 +356,25 @@ def test_one_prompt_saves_a_picture_and_deletes_the_draft(tmp_path: Path) -> Non
     assert path
     assert path.read_bytes() == b"png"
     assert deleted == ["abc"]
+
+
+def test_the_server_starts_with_datawrapper_faked() -> None:
+    """A run that draws nothing still gets a working server, with a made-up token."""
+    code = (
+        "import os; from benchmarks.fake_datawrapper import fake_datawrapper; "
+        "fake_datawrapper(); from datawrapper import BarChart; "
+        "chart = BarChart(title='t'); chart.create(); "
+        "print(os.environ['DATAWRAPPER_ACCESS_TOKEN'], bool(chart.chart_id))"
+    )
+
+    done = subprocess.run(
+        [sys.executable, "-c", code],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=60,
+        cwd=Path(__file__).parents[1],
+        env=os.environ | {"DATAWRAPPER_ACCESS_TOKEN": "made-up"},
+    )
+
+    assert done.stdout.split() == ["fake-for-benchmarks", "True"]

@@ -64,10 +64,6 @@ make run-with-secrets ARGS="datawrapper-mcp"
 # Create and delete one chart of every type in your real account (ask first)
 make live-test
 
-# Count how often a real Claude model builds charts correctly on its first try.
-# Datawrapper is faked, but it uses your Claude account, so ask before running it.
-make model-check ARGS="--tries 5 --model sonnet"
-
 # Give a real model one prompt and save a picture of its chart. Uses your
 # Claude account and Datawrapper token, so ask before running it.
 make try ARGS='"make a bar chart of apples 5, pears 3 and plums 2"'
