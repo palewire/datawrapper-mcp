@@ -3,7 +3,7 @@
   "name": "io.github.palewire/datawrapper-mcp",
   "title": "Datawrapper",
   "description": "A Model Context Protocol (MCP) server and app for creating Datawrapper charts using AI assistants",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "repository": {
     "url": "https://github.com/palewire/datawrapper-mcp",
     "source": "github"
@@ -13,7 +13,7 @@
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "datawrapper-mcp",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

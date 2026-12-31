@@ -2,7 +2,7 @@
   "manifest_version": "0.4",
   "name": "datawrapper-mcp",
   "display_name": "Datawrapper",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Create, update and publish Datawrapper charts from an AI assistant",
   "author": {
     "name": "Ben Welsh",
