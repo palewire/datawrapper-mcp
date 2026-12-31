@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = "continuous-deployment.yaml"
 VERSION_FILES = {
     ".claude-plugin/plugin.json": 1,
+    "desktop-extension/manifest.json": 1,
     "openclaw-plugin/package.json": 1,
     # The server's own version, and the version of the PyPI package it runs.
     "server.json": 2,

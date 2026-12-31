@@ -44,7 +44,7 @@ For other clients (Claude Desktop, Claude.ai, Cursor, VS Code Copilot, ChatGPT, 
 
 | Client          | Config file                  | Transport                |
 | --------------- | ---------------------------- | ------------------------ |
-| [Claude Desktop](installation.md#claude-desktop) | `claude_desktop_config.json` | stdio or streamable-http |
+| [Claude Desktop](installation.md#claude-desktop) | Desktop extension or `claude_desktop_config.json` | stdio or streamable-http |
 | [Claude.ai](installation.md#claude-claudeai-desktop-and-mobile-via-a-remote-connector) | Personal or org connector    | streamable-http          |
 | [Claude Code](installation.md#claude-code) | [Plugin marketplace](https://github.com/palewire/datawrapper-mcp) or `.mcp.json` | stdio |
 | [VS Code Copilot](installation.md#vs-code-copilot) | `.vscode/mcp.json`           | stdio                    |

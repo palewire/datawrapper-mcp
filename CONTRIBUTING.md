@@ -140,6 +140,7 @@ If one of the later steps fails, open the run and choose "Re-run failed jobs". W
 | [MCP Registry](https://registry.modelcontextprotocol.io/) | `server.json`, in two places |
 | [ClawHub](https://clawhub.ai/palewire/plugins/datawrapper-mcp), for OpenClaw | `openclaw-plugin/package.json` |
 | [Docker Hub](https://hub.docker.com/r/palewire/datawrapper-mcp) and the Docker file attached to the release | The git tag, passed in when the image is built |
+| Claude Desktop extension, attached to the release as `datawrapper-mcp.mcpb` | `desktop-extension/manifest.json` |
 | Claude Code plugin | `.claude-plugin/plugin.json`, read straight from `main` as soon as the pull request is merged |
 
 Don't edit these numbers by hand. Every pull request checks that they match each other, and a release checks that they match its tag. If you make a release on the GitHub website with a number the files don't have, nothing is published. Delete the release and its tag, then start from step 2.

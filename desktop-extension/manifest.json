@@ -1,0 +1,47 @@
+{
+  "manifest_version": "0.4",
+  "name": "datawrapper-mcp",
+  "display_name": "Datawrapper",
+  "version": "0.4.0",
+  "description": "Create, update and publish Datawrapper charts from an AI assistant",
+  "author": {
+    "name": "Ben Welsh",
+    "email": "b@palewi.re"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/palewire/datawrapper-mcp"
+  },
+  "homepage": "https://github.com/palewire/datawrapper-mcp",
+  "documentation": "https://palewi.re/docs/datawrapper-mcp/",
+  "support": "https://github.com/palewire/datawrapper-mcp/issues",
+  "license": "MIT",
+  "keywords": ["datawrapper", "charts", "visualization", "mcp"],
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--frozen", "--directory", "${__dirname}", "src/server.py"],
+      "env": {
+        "DATAWRAPPER_ACCESS_TOKEN": "${user_config.access_token}"
+      }
+    }
+  },
+  "user_config": {
+    "access_token": {
+      "type": "string",
+      "title": "Datawrapper API token",
+      "description": "Create one at app.datawrapper.de/account/api-tokens with the scopes chart:read, chart:write, folder:read and folder:write.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  }
+}

@@ -90,7 +90,8 @@ or without the sign-in page.
 
 ## Claude Desktop
 
-- **Just for you:** edit the settings file, as described below.
+- **Just for you:** install the extension, or edit the settings file. Both are
+  described below.
 - **For a team:** run one server for everyone. See
   [Setting up a team](#setting-up-a-team-on-claude-desktop).
 
@@ -100,7 +101,38 @@ and Cowork can't ask you for your Datawrapper token
 ([what works where](https://claude.com/docs/plugins/platform-support)). The
 plugin is for Claude Code, including the Code tab in Claude Desktop.
 
-**Using uvx (recommended)**
+**Using the extension (new)**
+
+The extension asks for your Datawrapper token when you install it, so there is no
+settings file to edit. It comes with version 0.5.0 and later.
+
+1. Download `datawrapper-mcp.mcpb` from the
+   [latest release](https://github.com/palewire/datawrapper-mcp/releases/latest).
+2. In Claude Desktop, open **Settings > Desktop app** and click **Manage** next to
+   **Extensions**. If your settings have an **Extensions** row, click that instead.
+3. Drag the file onto the page and click **Install**. Claude warns you that it
+   hasn't checked who made the extension.
+4. Paste your [Datawrapper API token](https://app.datawrapper.de/account/api-tokens)
+   when asked.
+
+Things to know:
+
+- We have tested that the extension starts and offers every tool, but not yet
+  inside Claude Desktop. If you try it, please
+  [tell us how it went](https://github.com/palewire/datawrapper-mcp/issues/78).
+- It downloads about 220 MB of packages the first time it starts.
+- If **Install** is grayed out, your organization may only allow extensions it has
+  approved. Ask an administrator, or see
+  [Setting up a team](#setting-up-a-team-on-claude-desktop).
+- Claude Desktop [may show your token](https://github.com/modelcontextprotocol/mcpb/issues/244)
+  on the extension's settings page.
+- If you change the token later, quit and reopen Claude Desktop.
+- To update, download the file from the newest release and install it again.
+
+See [`desktop-extension/`](desktop-extension/) in this repository for what gets
+installed.
+
+**Using uvx**
 
 Open Settings > Developer > Edit Config, which opens (or creates) `claude_desktop_config.json`:
 
