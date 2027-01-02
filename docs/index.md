@@ -144,3 +144,7 @@ installation
 api
 benchmarks/index
 ```
+
+## How this was built
+
+Ben Welsh worked with AI assistants to write the code and documentation for this project.
